@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Glad You Were Born Today</title>
+<meta name="description" content="You're invited. Break the seal to enter the world of Starry &amp; the Crashers — the crew that crashes boring birthday parties and makes them unforgettable." />
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=1" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Sharp poster fetched from the FIRST bytes of the page, ahead of the mp4
+     (user report: the envelope opened on the blurry placeholder and only
+     sharpened "once it loads up"). href must byte-match CFG.poster below or
+     the browser downloads the poster twice. -->
+<link rel="preload" as="image" href="assets/envelope-poster.webp" media="(orientation: landscape)" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/envelope-poster-m.webp" media="(orientation: portrait)" fetchpriority="high" />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --sky:#5BB8F0;
+    --royal:#2E4396;
+    --royal-deep:#1D2B50;
+    --gold:#e6c46a;
+    --gold-deep:#b8862e;
+    --ink:#1D2B50;
+    --cream:#FFF9EE;
+    --pink:#E84A9B;
+    --font-display:"Baloo 2",ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;
+    --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;}
+  body{
+    overflow:hidden;
+    background:var(--sky);
+    font-family:var(--font-body);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---- video stage: placeholder blur-up, then the envelope clip itself ---- */
+  .stage{position:fixed;inset:0;z-index:1;background:var(--sky);}
+  .stage__ph,#scene-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  /* 6px, not 14: the placeholder is now a real 640/360px frame (was a 40px
+     thumb) — just enough blur to hide webp artifacts, reads as soft focus */
+  .stage__ph{filter:blur(6px);transform:scale(1.03);transition:opacity .5s ease;}
+  .stage__ph.gone{opacity:0;}
+  .tap-layer{position:absolute;inset:0;z-index:3;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .tap-layer[disabled]{cursor:default;}
+
+  /* gentle hover-bob while the envelope waits to be opened; the slight scale
+     overscan keeps cover-cropped edges hidden through the whole cycle */
+  @keyframes envelope-idle{
+    0%,100%{transform:translateY(0) scale(1.025);}
+    50%{transform:translateY(-0.9%) scale(1.025);}
+  }
+  .stage.idle #scene-video,.stage.idle .stage__ph{animation:envelope-idle 5.2s ease-in-out infinite;}
+
+  #confetti{position:fixed;inset:0;z-index:5;pointer-events:none;}
+
+  .ui{position:fixed;inset:0;z-index:3;pointer-events:none;}
+
+  /* visible tap-to-open call to action pinned under the envelope */
+  .open-cta{
+    position:fixed;left:50%;bottom:max(clamp(44px,10vh,92px), env(safe-area-inset-bottom));
+    transform:translateX(-50%);
+    animation:cta-pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes cta-pulse{
+    0%,100%{transform:translateX(-50%) scale(1);}
+    50%{transform:translateX(-50%) scale(1.05);}
+  }
+  .open-btn{
+    pointer-events:auto;cursor:pointer;
+    background:linear-gradient(180deg,#FFFDF4,#F6E8C8);
+    color:#8E2233;border:1.5px solid rgba(184,134,46,.65);
+    font-family:var(--font-display);font-size:12.5px;font-weight:700;
+    letter-spacing:.2em;text-transform:uppercase;
+    padding:14px 30px;border-radius:999px;
+    box-shadow:0 10px 28px rgba(80,54,10,.28), inset 0 1px 0 rgba(255,255,255,.85);
+    transition:transform .18s ease, filter .18s ease, box-shadow .18s ease;
+  }
+  .open-btn:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 14px 34px rgba(80,54,10,.34);}
+  .open-btn:active{transform:translateY(0);}
+  .open-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+
+  /* ---- the two choices: rendered ON the letter, tracked in JS ---- */
+  .sheet-actions{
+    position:fixed;left:50%;top:60%;z-index:6;
+    display:flex;flex-direction:column;align-items:stretch;gap:9px;
+    width:min(64vw,272px);   /* trimmed from 306px — sized to the 4K letter */
+    transform:translate(-50%,-50%) scale(var(--s,1));
+    transform-origin:center center;
+    opacity:0;pointer-events:none;
+    transition:opacity .45s ease, visibility .45s;
+  }
+  /* while the envelope is sealed, the invisible choices must swallow NOTHING —
+     visibility (not just opacity) also stops clicks landing through the paper */
+  .sheet-actions[aria-hidden="true"]{visibility:hidden;}
+  .sheet-actions[aria-hidden="true"] .sheet-btn,
+  .sheet-actions[aria-hidden="true"] .sheet-lang{pointer-events:none;}
+  .sheet-btn{
+    pointer-events:auto;cursor:pointer;text-decoration:none;text-align:center;
+    background:linear-gradient(180deg,#FFFDF6,#F8F0DA);
+    color:#8E2233;border:1.2px solid rgba(184,134,46,.55);
+    font-family:var(--font-display);font-size:13.5px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;line-height:1.35;
+    padding:14px 20px;border-radius:12px;
+    box-shadow:0 4px 14px rgba(80,54,10,.16), inset 0 1px 0 rgba(255,255,255,.9);
+    transition:transform .16s ease, filter .16s ease, box-shadow .16s ease;
+  }
+  .sheet-btn:hover{transform:translateY(-2px);filter:brightness(1.08);}
+  .sheet-btn:active{transform:translateY(0);}
+  .sheet-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  .sheet-btn:hover{box-shadow:0 7px 18px rgba(80,54,10,.24);}
+  .sheet-btn.grown{color:#8E2233;}
+  .sheet-btn.kids{color:#2E4396;}
+
+  /* small, unobtrusive language switch below the two choices — shows the
+     OTHER language as the clickable option (Español while reading English,
+     English while reading Spanish) */
+  .sheet-lang{
+    pointer-events:auto;cursor:pointer;text-decoration:none;
+    background:transparent;border:0;color:#8E2233;opacity:.68;
+    font-family:var(--font-display);font-size:11px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;
+    padding:6px 10px;margin-top:-2px;
+    transition:opacity .16s ease;
+  }
+  .sheet-lang:hover{opacity:1;}
+  .sheet-lang:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+
+  .loading{
+    position:fixed;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;
+    background:var(--sky);color:rgba(29,43,80,.75);font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+    font-family:var(--font-display);font-weight:700;
+    transition:opacity .6s ease;
+  }
+  .loading.gone{opacity:0;pointer-events:none;}
+
+  /* ---- cinematic intro: blank sky + lines, then the envelope pops in ---- */
+  .stage.veil{opacity:0;}
+  .stage.pop{animation:stage-pop .8s cubic-bezier(.34,1.56,.64,1) both;}
+  @keyframes stage-pop{
+    0%{opacity:0;transform:scale(.86);}
+    100%{opacity:1;transform:scale(1);}
+  }
+  .cine{
+    position:fixed;left:0;right:0;top:40vh;z-index:4;
+    text-align:center;padding:0 28px;pointer-events:none;
+  }
+  .cine__line{
+    position:absolute;left:0;right:0;margin:0 auto;max-width:560px;
+    font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-style:italic;
+    font-size:clamp(24px,6vw,40px);line-height:1.25;color:var(--ink);
+    text-shadow:0 2px 22px rgba(255,255,255,.85), 0 0 46px rgba(255,255,255,.55);
+    opacity:0;transform:translateY(10px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .cine__line.is-on{opacity:1;transform:translateY(0);}
+
+  /* in-page kids story sits above every envelope layer */
+  .tw{z-index:40;}
+
+  @media (prefers-reduced-motion: reduce){
+    .open-btn,.sheet-actions{transition:none;}
+    .open-cta{animation:none;}
+    .stage.idle #scene-video,.stage.idle .stage__ph{animation:none;}
+  }
+</style>
+</head>
+<body>
+  <div class="stage veil" aria-hidden="true">
+    <!-- ph boots landscape; the CFG block swaps in the portrait file before
+         its first paint matters. No poster attr on the video: the hardcoded
+         portrait poster made DESKTOP download the wrong 111KB image first —
+         JS sets the right one per orientation immediately below. -->
+    <img class="stage__ph" id="ph" src="assets/envelope-p.webp?v=2" alt="" />
+    <video id="scene-video" muted playsinline preload="auto"></video>
+    <button class="tap-layer" id="taplayer" tabindex="-1" aria-hidden="true"></button>
+  </div>
+
+  <div class="ui">
+    <button class="open-btn open-cta" id="toggle" aria-label="Open the envelope">Tap to Open</button>
+  </div>
+
+  <div class="cine" id="cine" aria-hidden="true">
+    <p class="cine__line">Glad You Were Born Today</p>
+    <p class="cine__line">Have a happier birthday</p>
+  </div>
+
+  <!-- choices live on the letter; positioned by JS, revealed when the envelope opens -->
+  <div class="sheet-actions" id="sheet" aria-hidden="true">
+    <a class="sheet-btn grown" href="adult/">Glad You Were Born Today</a>
+    <a class="sheet-btn kids" href="story.html">Glad You Were Born Today (Kids)</a>
+    <button type="button" class="sheet-lang" id="langToggle">Versión en español</button>
+  </div>
+
+  <canvas id="confetti"></canvas>
+  <div class="loading" id="loading">Folding the paper…</div>
+
+  <script src="music.js?v=26" data-once data-gesture-only data-src="assets/audio/envelope.m4a?v=1"></script>
+  <script src="tap-engine.js?v=36"></script>
+  <script src="story-config.js?v=35"></script>
+  <script src="adult-config.js?v=50"></script>
+  <script>
+  // Desktop warm-start: preload BOTH full journeys while the visitor is at
+  // the envelope — but POLITELY (user report: "the website freezes
+  // randomly" — v1 fired ~45 parallel fetches that fought the envelope clip
+  // and, on tap-through, the journey playback itself). One file at a time —
+  // both journey OPENINGS first, then the tails — and the whole thing
+  // ABORTS the instant a letter button is tapped so it never competes with
+  // playback: the engine's own loader owns the network from that moment.
+  (function () {
+    if (Math.min(screen.width, screen.height) <= 600) return;
+    var ac = ("AbortController" in window) ? new AbortController() : null;
+    var sig = ac ? ac.signal : undefined;
+    document.addEventListener("click", function (e) {
+      if (ac && e.target && e.target.closest && e.target.closest(".sheet-btn")) ac.abort();
+    }, true);
+    function fetchSeq(urls, i) {
+      if (!urls || i >= urls.length || (sig && sig.aborted)) return Promise.resolve();
+      return fetch(urls[i], { credentials: "same-origin", signal: sig })
+        .then(function (r) { return r.arrayBuffer ? r.arrayBuffer() : null; })
+        .catch(function () {})
+        .then(function () { return fetchSeq(urls, i + 1); });
+    }
+    function ladderUrls(masterUrl) {
+      var base = masterUrl.split("?")[0].replace(/[^\/]*$/, "");
+      return fetch(masterUrl, { signal: sig }).then(function (r) { return r.text(); }).then(function (t) {
+        var rung = (t.match(/^[^#\s].*\.m3u8.*$/m) || [])[0];
+        if (!rung) return [];
+        return fetch(base + rung, { signal: sig }).then(function (r) { return r.text(); }).then(function (pl) {
+          var urls = [];
+          var init = pl.match(/URI="([^"]+)"/);
+          if (init) urls.push(base + init[1]);
+          (pl.match(/^[^#\s].*\.m4s.*$/mg) || []).forEach(function (sg) { urls.push(base + sg); });
+          return urls;
+        });
+      }).catch(function () { return []; });
+    }
+    // STRICT SEQUENCE, ALTERNATING, ADULT FIRST (user report: kids opened
+    // sharp but adult opened soft then froze — the old order finished the
+    // whole kids side before fetching a single adult byte, so a prompt
+    // adult tap always ran stone cold): the envelope clip finishes loading
+    // first, then BOTH journeys' openings interleaved one file at a time —
+    // adult init, kids init, adult seg 0, kids seg 0, … through segment 8
+    // (~16s each) — then both tails interleaved the same way. Adult leads
+    // each pair because it was the chronic cold-start victim. Either
+    // letter, tapped any time after ~15s of dwell, now plays its opening
+    // from disk cache — sharp from frame one, and cache hits read as huge
+    // hls.js bandwidth samples, so the top rung holds while the tail
+    // streams live. 8s failsafe so a stalled envelope video can never
+    // block the journey preload forever.
+    function whenEnvelopeLoaded(cb) {
+      var v = document.getElementById("scene-video");
+      function ready() {
+        try { var b = v.buffered, d = v.duration; return d && b.length && b.end(b.length - 1) >= d - 0.3; }
+        catch (e) { return true; }
+      }
+      if (!v || ready()) { cb(); return; }
+      var done = false;
+      var fin = function () { if (done) return; done = true; clearInterval(iv); cb(); };
+      var iv = setInterval(function () { if (ready()) fin(); }, 400);
+      v.addEventListener("canplaythrough", fin, { once: true });
+      setTimeout(fin, 8000);
+    }
+    function interleave(a, b) {
+      var out = [], n = Math.max(a.length, b.length);
+      for (var i = 0; i < n; i++) { if (a[i]) out.push(a[i]); if (b[i]) out.push(b[i]); }
+      return out;
+    }
+    var kick = function () {
+      whenEnvelopeLoaded(function () {
+        var HEAD = 9;   // init segment + 8 x 2s media segments ≈ first 16s
+        Promise.all([
+          ladderUrls("/adult/assets/vid/hls/journey-tap/journey.m3u8?v=13"),
+          ladderUrls("/assets/vid/hls/journey-tap/journey.m3u8?v=12")
+        ]).then(function (l) {
+          var heads = interleave(l[0].slice(0, HEAD), l[1].slice(0, HEAD));
+          var tails = interleave(l[0].slice(HEAD), l[1].slice(HEAD));
+          return fetchSeq(heads, 0).then(function () { return fetchSeq(tails, 0); });
+        }).catch(function () {});
+      });
+    };
+    if ("requestIdleCallback" in window) requestIdleCallback(kick, { timeout: 4000 }); else setTimeout(kick, 1200);
+  })();
+  </script>
+  <script>
+  (function () {
+    "use strict";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const portrait = window.matchMedia("(orientation: portrait)").matches;
+
+    // ---- Config (anchor is 0: the video IS the open animation, frame 0 = sealed) ----
+    const CFG = portrait ? {
+      src: "assets/vid/envelope-m.mp4", poster: "assets/envelope-poster-m.webp",
+      ph: "assets/envelope-p-m.webp?v=1",
+      anchor: 0, frameW: 1080, frameH: 1920,
+      letter: { x: 0.50, y: 0.305, h: 0.22 }   // blank zone below the crest, party-cloudscape clip
+    } : {
+      src: "assets/vid/envelope.mp4", poster: "assets/envelope-poster.webp",
+      ph: "assets/envelope-p.webp?v=2",
+      anchor: 0, frameW: 1920, frameH: 1080,
+      // Measured off the 4K envelope's final frame (grid pass 2026-08-18):
+      // the letter sheet spans x 0.39-0.61 / y 0.17-0.60, crown ~0.23, seal
+      // halves ~0.45-0.58. Anchor ABOVE the seal on the letter's writing
+      // area. w 0.22 is the letter sheet's width as a fraction of the frame
+      // (0.61-0.39) — revealSheet() sizes the button stack from it, so the
+      // stack tracks the LETTER at every resolution/zoom instead of the old
+      // viewport-height guess whose clamps drifted (user report 2026-08-18:
+      // "when I scale it differently on different resolutions it seems off").
+      letter: { x: 0.50, y: 0.38, h: 0.38, w: 0.22 }
+    };
+
+    const v = document.getElementById("scene-video");
+    const ph = document.getElementById("ph");
+    const tap = document.getElementById("taplayer");
+    const btn = document.getElementById("toggle");
+    const sheetEl = document.getElementById("sheet");
+    const loading = document.getElementById("loading");
+    const stage = document.querySelector(".stage");
+
+    // portrait swaps its placeholder in before the landscape one can paint;
+    // landscape matches the HTML src exactly, so no second request happens
+    if (ph.getAttribute("src") !== CFG.ph) ph.src = CFG.ph;
+    v.poster = CFG.poster; v.src = CFG.src;
+
+    // ---- Letter language: the envelope ALWAYS greets in English (user
+    // direction) — intro slides and letter buttons boot EN on every visit,
+    // including coming back from a journey (popstate reloads this page). The
+    // stored localStorage choice no longer drives THIS page's boot; only an
+    // explicit ?lang= URL does. Toggling still writes the choice, so the
+    // inner pages (story.html, adult/, store …) keep following it, and the
+    // chosen lang still travels into the in-page kids/adult launches below.
+    function gywbtLang() {
+      const m = /[?&]lang=(en|es)/.exec(location.search);
+      if (m) return m[1];
+      return "en";
+    }
+    const LETTER_TXT = {
+      en: { grown: "Glad You Were Born Today", kids: "Glad You Were Born Today (Kids)", toggle: "Versión en español", toggleAria: "Cambiar a la versión en español",
+            cine1: "Glad You Were Born Today", cine2: "Have a happier birthday",
+            open: "Tap to Open", seal: "Seal it back", openAria: "Open the envelope", sealAria: "Close the envelope" },
+      es: { grown: "Feliz que naciste hoy", kids: "Feliz que naciste hoy (Para Niños)", toggle: "English version", toggleAria: "Switch to the English version",
+            cine1: "Feliz que naciste hoy", cine2: "Que tengas un cumpleaños más feliz",
+            open: "Toca para abrir", seal: "Séllalo de nuevo", openAria: "Abre el sobre", sealAria: "Cierra el sobre" },
+    };
+    let lang = gywbtLang();
+    const grownLink = document.querySelector(".sheet-btn.grown");
+    const kidsLink = document.querySelector(".sheet-btn.kids");
+    const langBtn = document.getElementById("langToggle");
+    function renderLetter() {
+      const T = LETTER_TXT[lang];
+      grownLink.textContent = T.grown;
+      kidsLink.textContent = T.kids;
+      langBtn.textContent = T.toggle;
+      langBtn.setAttribute("aria-label", T.toggleAria);
+      // The intro slides speak the same language as the letter (they render
+      // before the toggle is reachable, so this covers the load-time lang;
+      // a later toggle only matters for a replayed visit).
+      const lines = document.querySelectorAll(".cine__line");
+      if (lines.length >= 2) { lines[0].textContent = T.cine1; lines[1].textContent = T.cine2; }
+      // No stored preference: the chosen language travels ONLY via explicit
+      // URLs (fallback navigation) and the in-page launch's lang argument.
+      grownLink.href = lang === "es" ? "adult/?lang=es" : "adult/";
+      kidsLink.href = lang === "es" ? "story.html?lang=es" : "story.html";
+    }
+    renderLetter();
+    langBtn.addEventListener("click", function () {
+      lang = lang === "es" ? "en" : "es";
+      renderLetter();
+      onState();   // the open/seal button speaks the letter's language too
+    });
+
+    // ---- State machine ----
+    let state = "loading";
+    let fallbackMode = false;   // true once the static-poster bail path takes over
+    function setState(s) { state = s; onState(); }
+
+    const EPS = 1 / 30;      // one frame at 30fps
+    const END = () => (v.duration || 6) - EPS;
+
+    // rAF watcher pauses playback at a target time
+    let watchRAF = 0;
+    function playUntil(t, done) {
+      cancelAnimationFrame(watchRAF);
+      const step = () => {
+        if (v.paused) { v.currentTime = t; done(); return; }
+        if (v.currentTime >= t - EPS) { v.pause(); v.currentTime = t; done(); return; }
+        watchRAF = requestAnimationFrame(step);
+      };
+      v.play().catch(() => { cancelAnimationFrame(watchRAF); v.currentTime = CFG.anchor; setState("sealed"); });  // play only ever follows a user gesture; catch resets safely
+      watchRAF = requestAnimationFrame(step);
+    }
+
+    function onState() {
+      const sealed = state === "sealed", open = state === "open";
+      stage.classList.toggle("idle", sealed);
+      if (sealed) playCine();
+      btn.hidden = !((sealed && introDone) || open);
+      const BT = LETTER_TXT[lang];   // seal/open follow the letter's language (user direction 2026-08-18)
+      btn.textContent = open ? BT.seal : BT.open;
+      btn.setAttribute("aria-label", open ? BT.sealAria : BT.openAria);
+      sheetEl.setAttribute("aria-hidden", open ? "false" : "true");
+      if (!open) { sheetEl.style.opacity = "0"; sheetEl.style.pointerEvents = "none"; }
+      if (open) revealSheet();                     // defined in Task 5
+    }
+
+    // ---- Cinematic intro: blank sky, the lines fade through, THEN the
+    // envelope pops in. A tap during the text skips straight to the envelope
+    // (it does NOT open it sight-unseen). Reduced motion skips to the envelope.
+    const cineEl = document.getElementById("cine");
+    const cineLines = cineEl.querySelectorAll(".cine__line");
+    let cinePlayed = false, introDone = false, cineTimers = [];
+    function stopCine() {
+      cineTimers.forEach(clearTimeout); cineTimers = [];
+      cineLines.forEach(l => l.classList.remove("is-on"));
+    }
+    function endIntro() {
+      if (introDone) return;
+      introDone = true;
+      stopCine();
+      cineEl.style.display = "none";
+      stage.classList.remove("veil");
+      stage.classList.add("pop");
+      onState();                      // reveal the Tap to Open button
+    }
+    function playCine() {
+      if (cinePlayed) return;
+      cinePlayed = true;
+      if (reduced) { endIntro(); return; }
+      const HOLD = 2400, GAP = 300;
+      cineLines.forEach((line, i) => {
+        cineTimers.push(setTimeout(() => {
+          if (introDone) return;
+          line.classList.add("is-on");
+          cineTimers.push(setTimeout(() => line.classList.remove("is-on"), HOLD));
+        }, 400 + i * (HOLD + GAP)));
+      });
+      cineTimers.push(setTimeout(endIntro, 400 + cineLines.length * (HOLD + GAP) + 300));
+    }
+
+    // ---- Boot: no intro video — the page waits on the sealed envelope (frame 0) ----
+    v.addEventListener("loadeddata", () => {
+      if (state !== "loading") return;
+      loading.classList.add("gone"); ph.classList.add("gone");
+      setState("sealed");
+    }, { once: true });
+    v.load();
+
+    // Video never arrives: static-poster fallback — the site must never dead-end
+    const bail = setTimeout(() => {
+      if (state !== "loading") return;
+      fallbackMode = true;
+      v.remove();
+      ph.src = CFG.poster; ph.classList.remove("gone"); ph.style.filter = "none"; ph.style.transform = "none";
+      loading.classList.add("gone");
+      endIntro();                     // never strand the poster behind the intro veil
+      setState("sealed");
+      // in fallback, "open" = reveal buttons over the poster, centered
+      toggle = function () {
+        if (state === "sealed") { if (window.swMusic) window.swMusic.on(); setState("open"); sheetEl.style.left = "50%"; sheetEl.style.top = "58%"; sheetEl.style.opacity = "1"; sheetEl.style.pointerEvents = "auto"; fireConfetti(); }
+        else if (state === "open") { setState("sealed"); }
+      };
+      // Task 5's tap/btn listeners already delegate through this reassigned `toggle`
+      // via arrow-wrapper closures — no extra listeners are added here. Note that
+      // setState("open") still runs onState() → revealSheet(), whose scale clamp and
+      // focus-move apply in fallback mode too; only left/top are overridden below it.
+    }, 8000);
+    v.addEventListener("loadeddata", () => clearTimeout(bail), { once: true });
+
+    // ---- Buttons on the letter: cover-crop mapping -----------------------
+    function revealSheet() {
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const scale = Math.max(vw / CFG.frameW, vh / CFG.frameH);
+      const dw = CFG.frameW * scale, dh = CFG.frameH * scale;
+      const ox = (dw - vw) / 2, oy = (dh - vh) / 2;
+      let left = CFG.letter.x * dw - ox;
+      let top  = CFG.letter.y * dh - oy;
+      // clamp so the buttons can never land offscreen (e.g. after rotating the
+      // phone while open)
+      left = Math.min(vw * 0.88, Math.max(vw * 0.12, left));
+      top  = Math.min(vh * 0.88, Math.max(vh * 0.12, top));
+      sheetEl.style.left = left + "px";
+      sheetEl.style.top  = top + "px";
+      // Scale from the LETTER's rendered width, not the viewport (user
+      // report: buttons drift out of proportion across resolutions/zoom).
+      // The stack's CSS base width is 272px; target ~53% of the letter's
+      // on-screen width (letter.w × the cover-cropped frame width) — was
+      // 66%, trimmed 20% on user direction 2026-08-18. Floor 0.8 keeps the
+      // two-line .sheet-btn above the 44px tap-target minimum (see
+      // task-6-report.md) and deliberately wins over the 20% trim on small
+      // viewports; ceiling 1.36 (1.7 × 0.8) keeps 4K/large displays
+      // letter-proportional. Portrait CFG has no letter.w and keeps the
+      // legacy height-driven scale (its buttons sit on open sky, not a
+      // measured sheet).
+      const s = CFG.letter.w
+        ? Math.min(1.36, Math.max(0.8, (CFG.letter.w * dw * 0.53) / 272))
+        : Math.min(1.18, Math.max(0.92, (CFG.letter.h * dh) / 440));
+      sheetEl.style.setProperty("--s", s.toFixed(3));
+      sheetEl.style.opacity = "1";
+      sheetEl.style.pointerEvents = "auto";      // ONLY here does the overlay become tappable
+      // move focus to the first choice, but only when the reveal was triggered by the
+      // opener (tap layer or the sr-only button) — not on a resize reposition while
+      // already open, which would otherwise steal focus from wherever the user is.
+      if (document.activeElement === btn || document.activeElement === tap) {
+        sheetEl.querySelector("a").focus({ preventScroll: true });
+      }
+    }
+
+    // ---- Open / close (let: the Task 6 static-poster fallback reassigns it) ----
+    let toggle = function () {
+      if (!introDone) { endIntro(); return; }      // tap during the text: skip to the envelope
+      if (state === "sealed") {
+        if (window.swMusic) window.swMusic.on();   // the tap is a user gesture: music may start
+        setState("opening");
+        if (reduced) { v.currentTime = END(); setState("open"); fireConfetti(); return; }
+        playUntil(END(), () => { setState("open"); fireConfetti(); });
+      } else if (state === "open") {
+        setState("closing");
+        if (reduced) { v.currentTime = CFG.anchor; setState("sealed"); return; }
+        let last = performance.now();
+        const back = (now) => {
+          const dt = (now - last) / 1000; last = now;
+          v.currentTime = Math.max(CFG.anchor, v.currentTime - dt * 1.6);
+          if (v.currentTime <= CFG.anchor + EPS) { v.currentTime = CFG.anchor; setState("sealed"); return; }
+          requestAnimationFrame(back);
+        };
+        requestAnimationFrame(back);
+      }
+    };
+
+    // A tap on the envelope only OPENS it (or skips the intro text). Sealing
+    // back is the button's job alone — misclicks around the kids/adult choices
+    // were closing the letter and forcing the re-open wait (QA).
+    tap.addEventListener("click", () => { if (state !== "open") toggle(); });
+    btn.addEventListener("click", () => toggle());
+    if (/[?&]open/.test(location.search))        // QA shortcut, same as old page
+      v.addEventListener("loadeddata", () => setTimeout(() => { v.currentTime = CFG.anchor; setState("sealed"); toggle(); }, 300), { once: true });
+
+    // ---- In-page kids story: launching on the SAME page keeps the audio
+    // element gesture-unlocked, so the music switches to the kids track and
+    // plays through the story with zero extra taps (a navigation would let
+    // the browser re-mute everything).
+    // Tear the envelope down for real when a journey takes over: release the
+    // envelope video's decoder and remove the nodes — hidden layers with a
+    // parked video were still costing memory/compositing on older devices (QA).
+    function teardownEnvelope() {
+      try { v.pause(); v.removeAttribute("src"); v.load(); } catch (err) {}
+      [stage, document.querySelector(".ui"), sheetEl, cineEl,
+       document.getElementById("confetti"), loading].forEach(function (n) {
+        if (n && n.parentNode) n.parentNode.removeChild(n);
+      });
+      // The envelope itself carries no nav (user direction) — but the journey
+      // that replaces it should match the standalone pages, so the overlay
+      // header (logo + stacked menu) mounts the moment a journey takes over.
+      // Injected AFTER the launch's pushState so nav.js reads the right lang.
+      if (!document.querySelector(".gnav")) {
+        var nav = document.createElement("script");
+        nav.src = "nav.js?v=13";
+        nav.setAttribute("data-overlay", "");
+        document.body.appendChild(nav);
+      }
+    }
+
+    document.querySelector(".sheet-btn.kids").addEventListener("click", function (e) {
+      if (!window.mountTapWorld || !window.GYWBT_KIDS_CONFIG) return;  // fall back to story.html
+      e.preventDefault();
+      // Quiet first scene: silence the envelope strings WITHOUT recording a
+      // mute — the config's onScene hook starts the kids theme when scene 2
+      // arrives (the audio element stays gesture-unlocked from the seal tap).
+      if (window.swMusic && window.swMusic.hush) window.swMusic.hush();
+      try { history.pushState({ kids: 1 }, "", (lang === "es" ? "?lang=es" : "") + "#kids"); } catch (err) {}
+      teardownEnvelope();
+      var world = document.createElement("div");
+      world.id = "world";
+      document.body.appendChild(world);
+      mountTapWorld(world, GYWBT_KIDS_CONFIG(lang));
+    });
+
+    // ---- In-page adult journey: same trick as the kids story above — launch
+    // on the SAME page so the envelope tap's audio unlock carries into the
+    // journey. The adult engine (adult/tap-engine.js) isn't loaded by default
+    // (it's a different, heavier engine than the kids one already on this
+    // page), so it's fetched here, in-gesture, and only mounted once it
+    // arrives; a load failure falls back to a normal navigation.
+    document.querySelector(".sheet-btn.grown").addEventListener("click", function (e) {
+      if (!window.GYWBT_ADULT_CONFIG) return;  // fall back to adult/
+      e.preventDefault();
+      // Quiet first scene, same as the kids launch above: hush the strings and
+      // let the adult config's onScene hook start the adult theme (its own
+      // /adult/ track, a different file despite the shared filename) at scene 2.
+      if (window.swMusic && window.swMusic.hush) window.swMusic.hush();
+      try { history.pushState({ adult: 1 }, "", (lang === "es" ? "?lang=es" : "") + "#adult"); } catch (err) {}
+      teardownEnvelope();
+      var world = document.createElement("div");
+      world.id = "world";
+      document.body.appendChild(world);
+      var engine = document.createElement("script");
+      engine.src = "adult/tap-engine.js?v=40";
+      engine.onload = function () { mountTapWorld(world, GYWBT_ADULT_CONFIG(lang)); };
+      engine.onerror = function () { location.href = "adult/"; };
+      document.body.appendChild(engine);
+    });
+    window.addEventListener("popstate", function () { location.reload(); });
+
+    // ==== CONFETTI (verbatim from Assets/envelope/confetti-snippet.js) ====
+    const isMobile = window.matchMedia("(max-width: 760px), (pointer: coarse)").matches;
+
+    const confettiCanvas = document.getElementById("confetti");
+    const cctx = confettiCanvas.getContext("2d");
+    let cdpr = Math.min(window.devicePixelRatio, 2);
+    function sizeConfetti() {
+      cdpr = Math.min(window.devicePixelRatio, 2);
+      confettiCanvas.width = Math.floor(window.innerWidth * cdpr);
+      confettiCanvas.height = Math.floor(window.innerHeight * cdpr);
+      confettiCanvas.style.width = window.innerWidth + "px";
+      confettiCanvas.style.height = window.innerHeight + "px";
+    }
+    sizeConfetti();
+
+    const CONFETTI_COLORS = ["#f973ab", "#ff9ec7", "#e9b949", "#f4d06f", "#8fdcc0", "#c9a7f5", "#fff6fb", "#a23a2e"];
+    let confetti = [];
+    let confettiRAF = 0, confettiLast = 0;
+
+    function fireConfetti() {
+      const cw = window.innerWidth, chh = window.innerHeight;
+      const ox = cw * 0.5, oy = chh * 0.5;
+      const n = reduced ? 36 : (isMobile ? 90 : 170);
+      const vscale = reduced ? 0.5 : 1;
+      for (let i = 0; i < n; i++) {
+        const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.15;
+        const sp = (reduced ? 180 : 520) + Math.random() * (reduced ? 150 : 760);
+        confetti.push({
+          x: ox + (Math.random() - 0.5) * 60,
+          y: oy + (Math.random() - 0.5) * 30,
+          vx: Math.cos(ang) * sp * vscale,
+          vy: Math.sin(ang) * sp * vscale,
+          w: 6 + Math.random() * 6,
+          h: 9 + Math.random() * 9,
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 12,
+          tilt: Math.random() * Math.PI * 2,
+          vt: 4 + Math.random() * 6,
+          sway: 1 + Math.random() * 2,
+          phase: Math.random() * Math.PI * 2,
+          color: CONFETTI_COLORS[(Math.random() * CONFETTI_COLORS.length) | 0],
+          life: 0,
+          max: (reduced ? 1.6 : 2.6) + Math.random() * 1.2,
+          round: Math.random() < 0.18,
+        });
+      }
+      if (!confettiRAF) { confettiLast = performance.now(); confettiRAF = requestAnimationFrame(confettiStep); }
+    }
+
+    function confettiStep(now) {
+      let dt = (now - confettiLast) / 1000; confettiLast = now;
+      if (dt > 0.05) dt = 0.05;
+      const chh = window.innerHeight;
+      const grav = reduced ? 600 : 1500;
+      cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      cctx.save();
+      cctx.scale(cdpr, cdpr);
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.life += dt;
+        c.vy += grav * dt;
+        c.vx *= 0.99;
+        c.x += c.vx * dt + Math.sin(c.life * c.sway + c.phase) * 0.6;
+        c.y += c.vy * dt;
+        c.rot += c.vr * dt;
+        c.tilt += c.vt * dt;
+        if (c.life > c.max || c.y > chh + 60) { confetti.splice(i, 1); continue; }
+        const fade = c.life > c.max - 0.8 ? Math.max(0, (c.max - c.life) / 0.8) : 1;
+        cctx.save();
+        cctx.translate(c.x, c.y);
+        cctx.rotate(c.rot);
+        cctx.scale(1, Math.cos(c.tilt));
+        cctx.globalAlpha = fade;
+        cctx.fillStyle = c.color;
+        if (c.round) { cctx.beginPath(); cctx.arc(0, 0, c.w * 0.5, 0, Math.PI * 2); cctx.fill(); }
+        else { cctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); }
+        cctx.restore();
+      }
+      cctx.restore();
+      if (confetti.length) { confettiRAF = requestAnimationFrame(confettiStep); }
+      else { cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); confettiRAF = 0; }
+    }
+    // ======================================================================
+
+    window.addEventListener("resize", () => { sizeConfetti(); if (state === "open" && !fallbackMode) revealSheet(); });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+---
+# cPanel "Deploy HEAD Commit" copies each site folder into its web root.
+deployment:
+  tasks:
+    - export AHG=$HOME/public_html/officialahg.org
+    - export GYWBT=$HOME/public_html/gywbt.com
+    - /bin/mkdir -p $AHG $GYWBT
+    - /bin/cp -Rf ahg/. $AHG/
+    - /bin/cp -Rf gywbt/. $GYWBT/
