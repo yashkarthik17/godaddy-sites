@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Birthday Crasherz: The Series — Glad You Were Born Today</title>
-  <meta name="description" content="Birthday Crasherz, the animated web series from Starry &amp; the Crashers, is in development and coming soon. Watch the shorts and videos that exist today and read the Season One episode guide." />
+  <meta name="description" content="Birthday Crasherz, the animated web series from Starry &amp; the Crashers, is here. Watch the December episode, the trailers and the shorts, and read the Season One episode guide." />
   <!-- i18n guard: runs before body parses. Only touches the document when a
        Spanish visitor is detected (?lang=es); EN visitors never get this
        class, so EN rendering/behavior is unchanged. -->
@@ -22,12 +22,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
   <style>
-    /* Birthday Crasherz: The Series. A streaming-catalog layout: one billboard,
-       then rows of cards that scroll sideways. */
+    /* Birthday Crasherz: The Series. A streaming-app layout: a billboard with a
+       silent preview, an episode list, then rows of cards that scroll sideways.
+       Videos open in a full-screen player that remembers where you stopped. */
     :root {
-      --bg: #0B1226;
-      --panel: #141E3A;
-      --panel-2: #1D2B50;
+      --bg: #0B0C10;
+      --panel: #17181F;
+      --panel-2: #262833;
       --cream: #FFF9EE;
       --soft: #B9C0D6;
       --gold: #E6C46A;
@@ -60,8 +61,8 @@
     .bb__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; }
     .bb::before { content: ""; position: absolute; inset: 0; z-index: -1;
       background:
-        linear-gradient(90deg, rgba(11, 18, 38, .95) 0%, rgba(11, 18, 38, .78) 36%, rgba(11, 18, 38, .16) 70%, rgba(11, 18, 38, 0) 100%),
-        linear-gradient(0deg, var(--bg) 0%, rgba(11, 18, 38, 0) 36%); }
+        linear-gradient(90deg, rgba(11, 12, 16, .95) 0%, rgba(11, 12, 16, .78) 36%, rgba(11, 12, 16, .16) 70%, rgba(11, 12, 16, 0) 100%),
+        linear-gradient(0deg, var(--bg) 0%, rgba(11, 12, 16, 0) 36%); }
     .bb__in { width: 100%; max-width: 1400px; margin: 0 auto; padding: clamp(80px, 15vh, 150px) var(--gut) clamp(30px, 6vh, 64px); }
     .bb__in > * { max-width: 620px; }
     .bb h1 { margin: 6px 0 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.8rem, 7.6vw, 5.4rem); line-height: .95;
@@ -80,6 +81,17 @@
     .btn--more { background: rgba(255, 255, 255, .2); color: var(--cream); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
     .btn--more:hover { background: rgba(255, 255, 255, .32); }
 
+    .bb__vid { opacity: 0; object-position: 50% 50%; transition: opacity .9s ease; }
+    .bb__vid.is-on { opacity: 1; }
+    .bb__brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-display); font-weight: 800; font-size: .8rem;
+      letter-spacing: .3em; text-transform: uppercase; color: var(--cream); text-shadow: 0 2px 10px rgba(0, 0, 0, .6); }
+    .bb__brand svg { flex: none; width: 20px; height: 20px; color: var(--gold); }
+    .meta__new { color: #63D98A; font-weight: 800; }
+    .rate { display: inline-block; padding: 0 7px; border: 1px solid rgba(255, 255, 255, .6); border-radius: 3px; font-size: .84rem; line-height: 1.55; }
+    .bb__age { position: absolute; right: 0; bottom: clamp(56px, 13vh, 120px); padding: 7px 34px 7px 12px; border-left: 3px solid var(--cream);
+      background: rgba(34, 35, 42, .66); font-family: var(--font-display); font-weight: 700; font-size: .95rem; }
+    @media (max-width: 760px) { .bb__age { display: none; } }
+
     /* ---- rows ---- */
     .rows { max-width: 1400px; margin: 0 auto; }
     .row { padding-top: clamp(24px, 4.5vh, 44px); }
@@ -93,7 +105,7 @@
     .rail::-webkit-scrollbar { display: none; }
     .rail > * { flex: none; scroll-snap-align: start; }
     .rail__btn { position: absolute; top: 50%; z-index: 2; width: 46px; height: 46px; margin-top: -28px; border-radius: 50%; cursor: pointer;
-      border: 1px solid var(--line); background: rgba(11, 18, 38, .88); color: var(--cream); font: 700 1.5rem/1 var(--font-display);
+      border: 1px solid var(--line); background: rgba(11, 12, 16, .88); color: var(--cream); font: 700 1.5rem/1 var(--font-display);
       box-shadow: 0 8px 20px rgba(0, 0, 0, .5); transition: opacity .2s ease, background-color .15s ease; }
     .rail__btn:hover { background: var(--panel-2); }
     .rail__btn--l { left: 8px; }
@@ -127,16 +139,69 @@
       .rail--three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; overflow: visible; }
       .rail--three .tile { width: auto; }
     }
-    .tile__pic .pill--time { top: auto; left: auto; right: 12px; bottom: 12px; background: rgba(11, 18, 38, .86); color: var(--cream); }
-    .vp { width: min(1100px, 94vw); max-width: none; max-height: none; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px;
-      background: #000; color: var(--cream); box-shadow: 0 30px 80px rgba(0, 0, 0, .7); }
-    .vp::backdrop { background: rgba(4, 8, 20, .88); }
-    .vp__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 18px; background: var(--panel); }
-    .vp__title { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; line-height: 1.2; }
-    .vp__close { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--cream);
-      font: 700 1.6rem/1 var(--font-display); cursor: pointer; }
-    .vp__close:hover { background: var(--panel-2); }
-    .vp__video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100vh - 110px); background: #000; }
+    .tile__pic .pill--time { top: auto; left: auto; right: 12px; bottom: 12px; background: rgba(11, 12, 16, .86); color: var(--cream); }
+    .tile--cw { width: min(300px, 72vw); }
+    .tile--cw h3 { margin: 0; font-size: 1.05rem; }
+    .stamp--go { border-color: var(--gold); color: var(--gold); text-decoration: none; }
+    .stamp--go:hover { background: var(--gold); color: #141E3A; }
+
+    /* how far you got: a thin bar along the bottom of a picture */
+    .prog { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: none; height: 4px; background: rgba(255, 255, 255, .32); }
+    .prog.is-on { display: block; }
+    .prog i { display: block; width: 0; height: 100%; background: var(--pink); }
+
+    /* episodes: a numbered list, picture left, words right */
+    .season { padding: 5px 14px; border: 1px solid rgba(255, 255, 255, .42); border-radius: 6px; background: var(--panel);
+      font-family: var(--font-display); font-weight: 700; font-size: .95rem; }
+    .eplist { max-width: 1120px; margin: 12px 0 0; padding: 0 var(--gut); list-style: none; }
+    .eplist li { border-top: 1px solid var(--line); }
+    .eplist li:last-child { border-bottom: 1px solid var(--line); }
+    .eprow { display: grid; grid-template-columns: 44px minmax(150px, 250px) minmax(0, 1fr); align-items: center; gap: clamp(12px, 2vw, 24px);
+      padding: 18px clamp(6px, 1.5vw, 20px); border-radius: 8px; text-decoration: none; transition: background-color .15s ease; }
+    .eprow:hover, .eprow:focus-visible { background: var(--panel); }
+    .eprow__n { font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; text-align: center; color: var(--soft); }
+    .eprow__pic { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; }
+    .eprow__pic img { width: 100%; height: 100%; object-fit: cover; }
+    .eprow__pic .tile__play { left: 50%; top: 50%; bottom: auto; margin: -25px 0 0 -25px; opacity: 0; border: 2px solid #fff;
+      background: rgba(0, 0, 0, .55); color: #fff; transition: opacity .15s ease; }
+    .eprow:hover .tile__play, .eprow:focus-visible .tile__play { opacity: 1; }
+    @media (hover: none) { .eprow__pic .tile__play { opacity: 1; } }
+    .eprow__body { display: block; min-width: 0; }
+    .eprow__top { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+    .eprow h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; line-height: 1.2; }
+    .eprow__len { flex: none; font-family: var(--font-display); font-weight: 600; }
+    .eprow__k { display: block; margin-top: 3px; font-family: var(--font-display); font-weight: 700; font-size: .76rem; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--gold); }
+    .eprow p { margin: 6px 0 0; max-width: 70ch; color: var(--soft); font-size: .95rem; line-height: 1.5; }
+    @media (max-width: 640px) {
+      .eprow { grid-template-columns: minmax(112px, 40%) minmax(0, 1fr); align-items: start; }
+      .eprow__n { display: none; }
+      .eprow h3 { font-size: 1.05rem; }
+      .eprow p { font-size: .9rem; }
+    }
+
+    /* the player: the whole screen, a back arrow on top, "next episode" at the end */
+    .vp { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0;
+      border: 0; overflow: hidden; background: #000; color: #fff; }
+    .vp::backdrop { background: #000; }
+    .vp__video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+    .vp__bar { position: absolute; z-index: 2; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 12px;
+      padding: 12px clamp(10px, 3vw, 34px) 44px; background: linear-gradient(180deg, rgba(0, 0, 0, .82), rgba(0, 0, 0, 0));
+      pointer-events: none; transition: opacity .3s ease; }
+    .vp__bar > * { pointer-events: auto; }
+    .vp.is-idle .vp__bar { opacity: 0; }
+    .vp__close { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: transparent;
+      color: #fff; cursor: pointer; }
+    .vp__close svg { width: 30px; height: 30px; }
+    .vp__close:hover { background: rgba(255, 255, 255, .16); }
+    .vp__title { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.05rem, 2.2vw, 1.35rem); line-height: 1.2; }
+    .vp__sub { display: block; color: rgba(255, 255, 255, .78); font-size: .9rem; }
+    .vp__next { position: absolute; z-index: 2; right: clamp(12px, 4vw, 48px); bottom: clamp(84px, 15vh, 130px); display: inline-flex; align-items: center;
+      gap: 10px; min-height: 50px; padding: 10px 22px; border: 0; border-radius: 6px; background: #fff; color: #111; cursor: pointer;
+      font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; box-shadow: 0 8px 30px rgba(0, 0, 0, .6); }
+    .vp__next[hidden] { display: none; }
+    .vp__next svg { width: 18px; height: 18px; }
+    .vp__next:hover { background: var(--gold); }
 
     /* season one: episode cards */
     .ep { display: flex; flex-direction: column; width: min(300px, 76vw); border-radius: 12px; overflow: hidden; background: var(--panel);
@@ -146,11 +211,11 @@
     .ep__pic { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #fff; }
     .ep__pic img { position: absolute; right: 0; bottom: 0; width: auto; height: 100%; }
     .ep__pic::before { content: ""; position: absolute; inset: 0; z-index: 1; clip-path: polygon(0 0, 58% 0, 45% 100%, 0 100%);
-      background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 82%, #fff) 0%, var(--acc) 45%, color-mix(in srgb, var(--acc) 62%, #0B1226) 100%); }
+      background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 82%, #fff) 0%, var(--acc) 45%, color-mix(in srgb, var(--acc) 62%, #0B0C10) 100%); }
     .ep__no { position: absolute; z-index: 2; left: 12px; top: 0; font-family: var(--font-display); font-weight: 800; font-size: 4.2rem; line-height: 1.1;
       color: #fff; text-shadow: 0 3px 14px rgba(0, 0, 0, .45); }
     .ep__month { position: absolute; z-index: 2; left: 12px; bottom: 10px; display: inline-flex; align-items: center; gap: 8px; padding: 3px 11px 3px 9px;
-      border-radius: 999px; background: rgba(11, 18, 38, .82); font-family: var(--font-display); font-weight: 700; font-size: .85rem; }
+      border-radius: 999px; background: rgba(11, 12, 16, .82); font-family: var(--font-display); font-weight: 700; font-size: .85rem; }
     .gem { width: 10px; height: 10px; transform: rotate(45deg); border-radius: 2px; background: var(--stone); border: 1px solid rgba(255, 255, 255, .75); }
     .ep__body { display: flex; flex-direction: column; flex: 1; padding: 12px 14px 12px; }
     .ep__k { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-family: var(--font-display); font-weight: 700; font-size: .74rem;
@@ -206,13 +271,13 @@
 
     @media (max-width: 640px) {
       .bb { min-height: 0; }
-      .bb::before { background: linear-gradient(0deg, var(--bg) 0%, rgba(11, 18, 38, .9) 46%, rgba(11, 18, 38, .2) 100%); }
+      .bb::before { background: linear-gradient(0deg, var(--bg) 0%, rgba(11, 12, 16, .9) 46%, rgba(11, 12, 16, .2) 100%); }
       .bb__in { padding-top: 46vw; }
       .btn { flex: 1 1 auto; justify-content: center; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .tile, .tile__pic img, .ep, .cast__pic, .btn, .rail__btn { transition: none; }
+      .tile, .tile__pic img, .ep, .cast__pic, .btn, .rail__btn, .eprow, .bb__vid, .vp__bar { transition: none; }
       .candle__flame { animation: none; }
     }
   </style>
@@ -223,31 +288,123 @@
   <span class="star star--d"></span><span class="star star--e"></span><span class="star star--f"></span>
 
   <header class="bb">
-    <img class="bb__bg" src="assets/crash.webp" width="1600" height="1062" alt="" />
+    <img class="bb__bg" src="assets/vid/clips/birthday-bell.webp" width="1280" height="720" alt="" />
+    <video class="bb__bg bb__vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/vid/series/billboard.mp4"></video>
     <div class="bb__in">
-      <span class="kicker" data-i18n="hero_eyebrow">Starry &amp; the Crashers in</span>
+      <span class="bb__brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7-6.3-3.7-6.3 3.7 1.6-7-5.4-4.8 7.2-.7z" fill="currentColor"/></svg><span data-i18n="hero_brand">A GYWBT series</span></span>
       <h1>Birthday <em>Crasherz</em></h1>
       <ul class="meta">
-        <li><span class="pill" data-i18n="soon">Coming soon</span></li>
-        <li data-i18n="hero_kind">An animated web series</li>
+        <li class="meta__new" data-i18n="meta_new">New episode</li>
+        <li>2026</li>
+        <li><span class="rate" data-i18n="meta_rate">All ages</span></li>
         <li data-i18n="meta_season">Season 1</li>
-        <li data-i18n="meta_eps">12 episodes</li>
+        <li data-i18n="hero_kind">An animated web series</li>
       </ul>
       <p class="bb__premise" data-i18n="hero_premise">Starry and twelve Crashers find the birthdays nobody noticed, and crash every single one.</p>
-      <p class="bb__note" data-i18n="hero_status">The series is in development, with no premiere date yet. Two shorts and three videos are ready to watch today.</p>
+      <p class="bb__note" data-i18n="hero_status">Now playing: the December episode, in two parts. Eleven more months are on the way.</p>
       <div class="bb__actions">
-        <a class="btn btn--play" href="#watch"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg><span data-i18n="hero_cta1">Watch the shorts</span></a>
-        <a class="btn btn--more" href="#episodes"><span data-i18n="hero_cta2">See Season One</span></a>
+        <a class="btn btn--play" href="assets/vid/series/december-part-1.mp4" data-play="hero"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg><span id="hero-play">Play</span></a>
+        <a class="btn btn--more" href="#now"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5.2M10 5.9v.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span data-i18n="hero_cta2">More info</span></a>
       </div>
     </div>
+    <span class="bb__age" data-i18n="meta_rate">All ages</span>
   </header>
 
   <main class="rows">
 
+    <!-- ============ CONTINUE WATCHING (filled in by the player script; hidden until there is something) ============ -->
+    <section class="row" id="continue" hidden>
+      <div class="row__head"><h2 data-i18n="cont_h2">Continue watching</h2></div>
+      <div class="rail" id="continue-rail"></div>
+    </section>
+
+    <!-- ============ EPISODES ============ -->
+    <section class="row" id="now">
+      <div class="row__head"><h2 data-i18n="now_h2">Episodes</h2><span class="season" data-i18n="meta_season">Season 1</span><span class="pill pill--pink" data-i18n="vid_flag">New</span></div>
+      <ol class="eplist">
+        <li>
+          <a class="eprow" href="assets/vid/series/december-part-1.mp4" data-video="assets/vid/series/december-part-1.mp4" data-poster="assets/vid/series/december-part-1.webp" data-key="dec1" data-next="dec2">
+            <span class="eprow__n" aria-hidden="true">1</span>
+            <span class="eprow__pic">
+              <img src="assets/vid/series/december-part-1.webp" width="896" height="512" alt="A boy in a climbing harness clings to a climbing wall beside Turquoise, the tiger-stripe Crasher" data-i18n-alt="dec1_alt" />
+              <span class="tile__play" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg></span>
+            </span>
+            <span class="eprow__body">
+              <span class="eprow__top"><h3 data-i18n="dec1_h3">The Birthday Summit, Part 1</h3><span class="eprow__len">1:01</span></span>
+              <span class="eprow__k" data-i18n="dec_k">Episode 12 &middot; December</span>
+              <p data-i18n="dec1_p">A December birthday at the climbing gym, and the birthday boy is stuck halfway up the wall, too scared to go up or down. Then Turquoise arrives by zip line.</p>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="eprow" href="assets/vid/series/december-part-2.mp4" data-video="assets/vid/series/december-part-2.mp4" data-poster="assets/vid/series/december-part-2.webp" data-key="dec2">
+            <span class="eprow__n" aria-hidden="true">2</span>
+            <span class="eprow__pic">
+              <img src="assets/vid/series/december-part-2.webp" width="896" height="512" loading="lazy" alt="The boy reaches for a glowing hold on the climbing wall, with Turquoise and Sapphire climbing beside him" data-i18n-alt="dec2_alt" />
+              <span class="tile__play" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg></span>
+            </span>
+            <span class="eprow__body">
+              <span class="eprow__top"><h3 data-i18n="dec2_h3">The Birthday Summit, Part 2</h3><span class="eprow__len">1:33</span></span>
+              <span class="eprow__k" data-i18n="dec_k">Episode 12 &middot; December</span>
+              <p data-i18n="dec2_p">The Crasherz light a route of glowing holds. Up first, because everyone is waiting: all the way to the big red button at the top, and then the fast way down.</p>
+            </span>
+          </a>
+        </li>
+      </ol>
+      <p class="row__note" data-i18n="now_note">Eleven more months are on the way. The whole plan is in the <a href="#episodes">Season One guide</a>.</p>
+    </section>
+
+    <!-- ============ VIDEOS ============ -->
+    <section class="row" id="videos">
+      <div class="row__head"><h2 data-i18n="vid_h2">Trailers &amp; more</h2></div>
+      <p class="row__note" data-i18n="vid_note">Three short videos from the world of the Birthday Crasherz. Pick one and it plays right here.</p>
+      <div class="rail rail--three">
+            <a class="tile" href="assets/vid/clips/birthday-bell.mp4" data-video="assets/vid/clips/birthday-bell.mp4" data-poster="assets/vid/clips/birthday-bell.webp" data-key="bell">
+              <span class="tile__pic">
+                <img src="assets/vid/clips/birthday-bell.webp" width="1280" height="720" loading="lazy" alt="Inside Birthday Crasherz Headquarters, Starry stands under a golden bell with arms wide while all twelve Crashers look out of their painted doors" data-i18n-alt="vid1_alt" />
+                <span class="pill pill--time">1:00</span>
+                <span class="tile__play" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="tile__body">
+                <span class="kicker" data-i18n="vid1_tag">Roll call</span>
+                <h3 data-i18n="vid1_h3">The Birthday Bell</h3>
+                <p data-i18n="vid1_p">A golden note flies through the night to Headquarters and rings the bell. Starry calls all twelve out of their doors, one name at a time, and the wagon takes off.</p>
+                <span class="tile__go" data-i18n="vid_go">Play the video &rarr;</span>
+              </span>
+            </a>
+            <a class="tile" href="assets/vid/clips/the-crash.mp4" data-video="assets/vid/clips/the-crash.mp4" data-poster="assets/vid/clips/the-crash.webp" data-key="crash">
+              <span class="tile__pic">
+                <img src="assets/vid/clips/the-crash.webp" width="1280" height="720" loading="lazy" alt="A wagon marked Birthday Crasherz, packed with Crashers and balloons, rockets down a rainbow road through a land of candy" data-i18n-alt="vid2_alt" />
+                <span class="pill pill--time">1:17</span>
+                <span class="tile__play" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="tile__body">
+                <span class="kicker" data-i18n="vid2_tag">A party rescue</span>
+                <h3 data-i18n="vid2_h3">They&rsquo;re Singing It Again!</h3>
+                <p data-i18n="vid2_p">A sad little &ldquo;Happy Birthday&rdquo; reaches Headquarters. The Crasherz pile into the wagon, find a party where the cake has fallen, and turn the whole night around. Then everybody gets introduced.</p>
+                <span class="tile__go" data-i18n="vid_go">Play the video &rarr;</span>
+              </span>
+            </a>
+            <a class="tile" href="assets/vid/clips/surprise.mp4" data-video="assets/vid/clips/surprise.mp4" data-poster="assets/vid/clips/surprise.webp" data-key="surprise">
+              <span class="tile__pic">
+                <img src="assets/vid/clips/surprise.webp" width="1280" height="720" loading="lazy" alt="A living room full of balloons: a family claps around a cake that reads Glad You Were Born Today, with Starry and all twelve Crashers lined up in front" data-i18n-alt="vid3_alt" />
+                <span class="pill pill--time">1:23</span>
+                <span class="tile__play" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="tile__body">
+                <span class="kicker" data-i18n="vid3_tag">A party rescue, the other cut</span>
+                <h3 data-i18n="vid3_h3">Surprise!</h3>
+                <p data-i18n="vid3_p">The same rescue, told another way. The cake is ruined, the Crasherz disappear, the room goes quiet, and then: surprise!</p>
+                <span class="tile__go" data-i18n="vid_go">Play the video &rarr;</span>
+              </span>
+            </a>
+      </div>
+    </section>
+
     <!-- ============ WATCH NOW ============ -->
     <section class="row" id="watch">
-      <div class="row__head"><h2 data-i18n="watch_h2">Watch now</h2></div>
-      <p class="row__note" data-i18n="watch_note">The series is still on its way. These two shorts are already here: the first looks at the world of the Birthday Crasherz.</p>
+      <div class="row__head"><h2 data-i18n="watch_h2">Story shorts</h2></div>
+      <p class="row__note" data-i18n="watch_note">Two short stories from the same world: one for kids, one for grown-ups.</p>
       <div class="rail rail--two">
             <a class="tile" href="story.html">
               <span class="tile__pic">
@@ -278,57 +435,10 @@
       </div>
     </section>
 
-    <!-- ============ VIDEOS ============ -->
-    <section class="row" id="videos">
-      <div class="row__head"><h2 data-i18n="vid_h2">Videos</h2><span class="pill pill--pink" data-i18n="vid_flag">New</span></div>
-      <p class="row__note" data-i18n="vid_note">Three short videos from the world of the Birthday Crasherz. Pick one and it plays right here.</p>
-      <div class="rail rail--three">
-            <a class="tile" href="assets/vid/clips/birthday-bell.mp4" data-video="assets/vid/clips/birthday-bell.mp4" data-poster="assets/vid/clips/birthday-bell.webp">
-              <span class="tile__pic">
-                <img src="assets/vid/clips/birthday-bell.webp" width="1280" height="720" loading="lazy" alt="Inside Birthday Crasherz Headquarters, Starry stands under a golden bell with arms wide while all twelve Crashers look out of their painted doors" data-i18n-alt="vid1_alt" />
-                <span class="pill pill--time">1:00</span>
-                <span class="tile__play" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg></span>
-              </span>
-              <span class="tile__body">
-                <span class="kicker" data-i18n="vid1_tag">Roll call</span>
-                <h3 data-i18n="vid1_h3">The Birthday Bell</h3>
-                <p data-i18n="vid1_p">A golden note flies through the night to Headquarters and rings the bell. Starry calls all twelve out of their doors, one name at a time, and the wagon takes off.</p>
-                <span class="tile__go" data-i18n="vid_go">Play the video &rarr;</span>
-              </span>
-            </a>
-            <a class="tile" href="assets/vid/clips/the-crash.mp4" data-video="assets/vid/clips/the-crash.mp4" data-poster="assets/vid/clips/the-crash.webp">
-              <span class="tile__pic">
-                <img src="assets/vid/clips/the-crash.webp" width="1280" height="720" loading="lazy" alt="A wagon marked Birthday Crasherz, packed with Crashers and balloons, rockets down a rainbow road through a land of candy" data-i18n-alt="vid2_alt" />
-                <span class="pill pill--time">1:17</span>
-                <span class="tile__play" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg></span>
-              </span>
-              <span class="tile__body">
-                <span class="kicker" data-i18n="vid2_tag">A party rescue</span>
-                <h3 data-i18n="vid2_h3">They&rsquo;re Singing It Again!</h3>
-                <p data-i18n="vid2_p">A sad little &ldquo;Happy Birthday&rdquo; reaches Headquarters. The Crasherz pile into the wagon, find a party where the cake has fallen, and turn the whole night around. Then everybody gets introduced.</p>
-                <span class="tile__go" data-i18n="vid_go">Play the video &rarr;</span>
-              </span>
-            </a>
-            <a class="tile" href="assets/vid/clips/surprise.mp4" data-video="assets/vid/clips/surprise.mp4" data-poster="assets/vid/clips/surprise.webp">
-              <span class="tile__pic">
-                <img src="assets/vid/clips/surprise.webp" width="1280" height="720" loading="lazy" alt="A living room full of balloons: a family claps around a cake that reads Glad You Were Born Today, with Starry and all twelve Crashers lined up in front" data-i18n-alt="vid3_alt" />
-                <span class="pill pill--time">1:23</span>
-                <span class="tile__play" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg></span>
-              </span>
-              <span class="tile__body">
-                <span class="kicker" data-i18n="vid3_tag">A party rescue, the other cut</span>
-                <h3 data-i18n="vid3_h3">Surprise!</h3>
-                <p data-i18n="vid3_p">The same rescue, told another way. The cake is ruined, the Crasherz disappear, the room goes quiet, and then: surprise!</p>
-                <span class="tile__go" data-i18n="vid_go">Play the video &rarr;</span>
-              </span>
-            </a>
-      </div>
-    </section>
-
     <!-- ============ SEASON ONE ============ -->
     <section class="row" id="episodes">
-      <div class="row__head"><h2 data-i18n="ep_h2">Season One</h2><span class="pill" data-i18n="soon">Coming soon</span></div>
-      <p class="row__note" data-i18n="ep_note">Twelve episodes are planned: one for every month, each led by that month&rsquo;s Crasher. Find your birthday month. That episode is <i>yours</i>.</p>
+      <div class="row__head"><h2 data-i18n="ep_h2">Season One</h2><span class="pill" data-i18n="ep_flag">December is here</span></div>
+      <p class="row__note" data-i18n="ep_note">Twelve episodes are planned: one for every month, each led by that month&rsquo;s Crasher. December is here first. Find your birthday month. That episode is <i>yours</i>.</p>
       <div class="railwrap">
           <button class="rail__btn rail__btn--l" type="button" aria-label="Scroll back" data-i18n="rail_prev" data-i18n-attr="aria-label">&lsaquo;</button>
           <button class="rail__btn rail__btn--r" type="button" aria-label="Scroll forward" data-i18n="rail_next" data-i18n-attr="aria-label">&rsaquo;</button>
@@ -516,12 +626,12 @@
                 <span class="ep__month"><span class="gem" aria-hidden="true"></span><span data-i18n="m12">December</span></span>
               </div>
               <div class="ep__body">
-                <span class="ep__k"><span><span data-i18n="ep_label">Episode</span> 12</span><span class="pill pill--pink" data-i18n="finale_flag">Season finale</span></span>
-                <h3 data-i18n="ep12_title">The Pi&ntilde;ata Problem</h3>
-                <p data-i18n="ep12_p">Every kid at the party has had a swing. Twice. The pi&ntilde;ata has not even dented, patience is running out, and Turquoise has a guarantee to keep.</p>
+                <span class="ep__k"><span><span data-i18n="ep_label">Episode</span> 12</span><span class="pill pill--pink" data-i18n="now_flag">Now playing</span></span>
+                <h3 data-i18n="ep12_title">The Birthday Summit</h3>
+                <p data-i18n="ep12_p">A December birthday at the climbing gym. The birthday boy freezes halfway up the wall, and Turquoise has to find him a way to the top.</p>
                 <div class="ep__foot">
                   <a class="ep__lead" href="files.html#turquoise"><span data-i18n="ep12_lead">Led by <b>Turquoise</b></span></a>
-                  <span class="stamp" data-i18n="soon">Coming soon</span>
+                  <a class="stamp stamp--go" href="#now" data-play="dec1" data-i18n="watch_go">Watch now</a>
                 </div>
               </div>
             </li>
@@ -654,41 +764,149 @@
     });
   })();
   </script>
-  <!-- video player: the Videos tiles open it; without it they are plain links to the files -->
+  <!-- the player: every video on this page opens here; without it the tiles are plain links to the files -->
   <dialog class="vp" id="vp" aria-labelledby="vp-title">
     <div class="vp__bar">
-      <h2 class="vp__title" id="vp-title"></h2>
-      <button class="vp__close" type="button" aria-label="Close the video" data-i18n="vp_close" data-i18n-attr="aria-label">&times;</button>
+      <button class="vp__close" type="button" aria-label="Back to the series" data-i18n="vp_close" data-i18n-attr="aria-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div><h2 class="vp__title" id="vp-title"></h2><span class="vp__sub"></span></div>
     </div>
     <video class="vp__video" controls playsinline preload="none"></video>
+    <button class="vp__next" type="button" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg><span></span></button>
   </dialog>
   <script>
-  /* Videos row: a tile opens its video in the player. Closing stops it and lets go of the file. */
+  /* The player. A link with data-video opens its video full screen; data-play="key" opens another
+     link's video (the billboard's Play button, the December card, the Continue watching tiles).
+     Where you stopped is kept on this device (localStorage "gywbt_watch"), which drives the thin
+     progress bars, the Continue watching row, Resume, and "Next episode" (data-next). */
   (function () {
     var dlg = document.getElementById('vp');
     if (!dlg || !dlg.showModal) return;
-    var video = dlg.querySelector('video'), title = dlg.querySelector('.vp__title'), opener = null;
-    [].forEach.call(document.querySelectorAll('a[data-video]'), function (a) {
-      a.addEventListener('click', function (e) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-        e.preventDefault();
-        opener = a;
-        title.textContent = a.querySelector('h3').textContent;
-        video.poster = a.getAttribute('data-poster') || '';
-        video.src = a.getAttribute('data-video');
-        dlg.showModal();
-        var p = video.play();
-        if (p && p.catch) p.catch(function () {});
+    var ES = /[?&]lang=es/.test(location.search);
+    var T = ES ? { play: 'Reproducir', resume: 'Reanudar', next: 'Siguiente episodio', nextIn: 'Siguiente episodio en ' }
+               : { play: 'Play', resume: 'Resume', next: 'Next episode', nextIn: 'Next episode in ' };
+    var video = dlg.querySelector('video'), title = dlg.querySelector('.vp__title'), sub = dlg.querySelector('.vp__sub'),
+        nextBtn = dlg.querySelector('.vp__next'), nextLabel = nextBtn.querySelector('span'),
+        bb = document.querySelector('.bb__vid'), heroLabel = document.getElementById('hero-play'),
+        items = {}, opener = null, cur = null, timer = null, idle = null, lastSave = 0, bbOn = false;
+    [].forEach.call(document.querySelectorAll('a[data-video][data-key]'), function (a) { items[a.getAttribute('data-key')] = a; });
+
+    function load() { try { return JSON.parse(localStorage.getItem('gywbt_watch') || '{}') || {}; } catch (e) { return {}; } }
+    function save(o) { try { localStorage.setItem('gywbt_watch', JSON.stringify(o)); } catch (e) {} }
+    function frac(k) { var p = load()[k]; return p && p.d ? Math.min(1, p.t / p.d) : 0; }
+    function partway(k) { var f = frac(k); return f > .02 && f < .95; }
+    function heroKey() { return partway('dec2') || (frac('dec1') >= .95 && frac('dec2') < .95) ? 'dec2' : 'dec1'; }
+    function mark(done) {
+      if (!cur || !video.duration) return;
+      var o = load();
+      o[cur] = { t: done ? video.duration : video.currentTime, d: video.duration, at: Date.now() };
+      save(o);
+    }
+
+    function paint() {
+      var o = load(), list = [];
+      Object.keys(items).forEach(function (k) {
+        var pic = items[k].querySelector('.tile__pic, .eprow__pic'), bar = pic.querySelector('.prog');
+        if (!bar) { bar = document.createElement('span'); bar.className = 'prog'; bar.appendChild(document.createElement('i')); pic.appendChild(bar); }
+        bar.firstChild.style.width = Math.round(frac(k) * 100) + '%';
+        bar.classList.toggle('is-on', frac(k) > .02);
+        if (partway(k)) list.push(k);
       });
+      list.sort(function (a, b) { return o[b].at - o[a].at; });
+      var sec = document.getElementById('continue'), rail = document.getElementById('continue-rail');
+      rail.textContent = '';
+      list.forEach(function (k) {
+        var a = items[k], t = document.createElement('a');
+        t.className = 'tile tile--cw'; t.href = a.getAttribute('data-video'); t.setAttribute('data-play', k);
+        t.innerHTML = '<span class="tile__pic"><img alt="" loading="lazy" /><span class="tile__play" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg></span><span class="prog is-on"><i></i></span></span><span class="tile__body"><h3></h3></span>';
+        t.querySelector('img').src = a.getAttribute('data-poster');
+        t.querySelector('h3').textContent = a.querySelector('h3').textContent;
+        t.querySelector('i').style.width = Math.round(frac(k) * 100) + '%';
+        rail.appendChild(t);
+      });
+      sec.hidden = !list.length;
+      if (heroLabel) heroLabel.textContent = partway(heroKey()) ? T.resume : T.play;
+    }
+
+    function clearNext() { clearTimeout(timer); timer = null; nextBtn.hidden = true; }
+    function wake() {
+      dlg.classList.remove('is-idle'); clearTimeout(idle);
+      idle = setTimeout(function () { if (!video.paused) dlg.classList.add('is-idle'); }, 2600);
+    }
+    function open(key, from) {
+      var a = items[key]; if (!a) return;
+      if (cur) mark();
+      cur = key; if (from) opener = from;
+      clearNext();
+      title.textContent = a.querySelector('h3').textContent;
+      var k = a.querySelector('.eprow__k, .kicker'); sub.textContent = k ? k.textContent : '';
+      var p = load()[key], at = p && p.d && p.t > 4 && p.t < p.d - 6 ? p.t : 0;
+      video.poster = a.getAttribute('data-poster') || '';
+      video.src = a.getAttribute('data-video');
+      if (at) video.addEventListener('loadedmetadata', function once() {
+        video.removeEventListener('loadedmetadata', once);
+        try { video.currentTime = at; } catch (e) {}
+      });
+      if (!dlg.open) dlg.showModal();
+      if (bb) bb.pause();
+      var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+      wake();
+    }
+    function goNext() { var nx = cur && items[cur].getAttribute('data-next'); if (nx) open(nx); }
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[data-video], a[data-play]') : null;
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      var key = a.getAttribute('data-play') || a.getAttribute('data-key');
+      if (key === 'hero') key = heroKey();
+      if (!items[key]) return;
+      e.preventDefault();
+      open(key, a);
     });
+    video.addEventListener('timeupdate', function () {
+      if (!cur || !video.duration) return;
+      if (Date.now() - lastSave > 2000) { lastSave = Date.now(); mark(); }
+      if (timer || !items[cur].getAttribute('data-next')) return;
+      nextBtn.hidden = video.duration - video.currentTime > 8;
+      nextLabel.textContent = T.next;
+    });
+    video.addEventListener('ended', function () {
+      mark(true);
+      if (!cur || !items[cur].getAttribute('data-next')) return;
+      var n = 6;
+      nextBtn.hidden = false;
+      (function tick() {
+        nextLabel.textContent = T.nextIn + n;
+        if (n-- <= 0) { goNext(); return; }
+        timer = setTimeout(tick, 1000);
+      })();
+    });
+    video.addEventListener('pause', wake);
+    ['mousemove', 'touchstart', 'keydown'].forEach(function (ev) { dlg.addEventListener(ev, wake, { passive: true }); });
+    nextBtn.addEventListener('click', goNext);
     dlg.querySelector('.vp__close').addEventListener('click', function () { dlg.close(); });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', function () {
-      video.pause();
-      video.removeAttribute('src');
-      video.load();
-      if (opener) opener.focus();
+      if (!video.ended) mark();
+      clearNext(); clearTimeout(idle);
+      video.pause(); video.removeAttribute('src'); video.load();
+      cur = null;
+      paint();
+      if (bb && bbOn) { var pr = bb.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      if (opener && document.contains(opener)) opener.focus();
     });
+
+    /* the billboard preview: silent, looping, and only where motion and data are welcome */
+    if (bb && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && !(navigator.connection && navigator.connection.saveData)) {
+      bbOn = true;
+      bb.src = bb.getAttribute('data-src');
+      bb.addEventListener('playing', function () { bb.classList.add('is-on'); });
+      var first = bb.play(); if (first && first.catch) first.catch(function () {});
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+        if (dlg.open) return;
+        if (es[0].isIntersecting) { var pr = bb.play(); if (pr && pr.catch) pr.catch(function () {}); } else bb.pause();
+      }, { threshold: .2 }).observe(bb);
+    }
+
+    document.addEventListener('DOMContentLoaded', paint);   /* after the Spanish text, if any, is in place */
   })();
   </script>
   <script src="nav.js?v=19"></script>
@@ -713,17 +931,33 @@
       cast_starry: "La primera estrella",
       rail_prev: "Ver los anteriores",
       rail_next: "Ver los siguientes",
-      hero_status: "La serie está en desarrollo y todavía no tiene fecha de estreno. Hay dos cortos y tres videos listos para ver hoy.",
+      hero_status: "Ya disponible: el episodio de diciembre, en dos partes. Vienen once meses más en camino.",
       hero_cta1: "Mira los cortos",
-      hero_cta2: "Ver la Temporada Uno",
+      hero_cta2: "Más información",
       hero_art_alt: "Starry — una estrella dorada y sonriente con gorro de fiesta, sosteniendo globos y un regalo",
       badge: "No. 00 — la primera estrella",
 
-      vid_h2: "Videos",
+      hero_brand: "Una serie de GYWBT",
+      meta_new: "Episodio nuevo",
+      meta_rate: "Todas las edades",
+      cont_h2: "Seguir viendo",
+      now_h2: "Episodios",
+      now_note: "Vienen once meses más en camino. El plan completo está en la <a href=\"#episodes\">guía de la Temporada Uno</a>.",
+      now_flag: "Ya disponible",
+      ep_flag: "Diciembre ya llegó",
+      watch_go: "Ver ahora",
+      dec_k: "Episodio 12 &middot; Diciembre",
+      dec1_alt: "Un niño con arnés de escalada se aferra a una pared de escalar junto a Turquoise, el Crasher de rayas de tigre",
+      dec1_h3: "La Cumbre de Cumpleaños, parte 1",
+      dec1_p: "Un cumpleaños de diciembre en el gimnasio de escalada, y el cumpleañero está atorado a media pared, con demasiado miedo para subir o bajar. Entonces llega Turquoise en tirolesa.",
+      dec2_alt: "El niño alcanza una presa que brilla en la pared de escalar, con Turquoise y Sapphire escalando a su lado",
+      dec2_h3: "La Cumbre de Cumpleaños, parte 2",
+      dec2_p: "Los Crasherz iluminan una ruta de presas que brillan. Primero hacia arriba, porque todos están esperando: hasta el gran botón rojo de la cima, y después la bajada rápida.",
+      vid_h2: "Tráilers y más",
       vid_flag: "Nuevo",
       vid_note: "Tres videos cortos del mundo de los Birthday Crasherz. Elige uno y se reproduce aquí mismo.",
       vid_go: "Reproducir el video &rarr;",
-      vp_close: "Cerrar el video",
+      vp_close: "Volver a la serie",
       vid1_alt: "Dentro del Cuartel General de los Birthday Crasherz, Starry abre los brazos bajo una campana dorada mientras los doce Crashers se asoman por sus puertas pintadas",
       vid1_tag: "Pase de lista",
       vid1_h3: "La campana de cumpleaños",
@@ -738,8 +972,8 @@
       vid3_p: "El mismo rescate, contado de otra manera. El pastel se arruinó, los Crasherz desaparecen, la sala se queda en silencio, y entonces: ¡sorpresa!",
 
       watch_kicker: "En cartelera",
-      watch_h2: "Mira ahora",
-      watch_note: "La serie todavía viene en camino. Estos dos cortos ya están aquí: los primeros vistazos al mundo de los Birthday Crasherz.",
+      watch_h2: "Cortos",
+      watch_note: "Dos historias cortas del mismo mundo: una para niños y otra para grandes.",
       watch_flag: "Listo para ver",
       kids_alt: "Tres Crashers entran volando por una puerta abierta sobre estelas de serpentinas arcoíris mientras un niño salta de alegría junto a Starry y un pastel de cumpleaños, con confeti por todas partes",
       kids_tag: "La historia para niños",
@@ -753,7 +987,7 @@
       adult_go: "Mira la historia para grandes &rarr;",
 
       ep_h2: "Temporada Uno",
-      ep_note: "Hay doce episodios planeados: uno para cada mes, cada uno con el Crasher de ese mes al frente. Busca tu mes de cumpleaños. Ese episodio es <i>tuyo</i>.",
+      ep_note: "Hay doce episodios planeados: uno para cada mes, cada uno con el Crasher de ese mes al frente. Diciembre llegó primero. Busca tu mes de cumpleaños. Ese episodio es <i>tuyo</i>.",
       reel_label: "Ir a un episodio",
       ep_label: "Episodio",
       finale_flag: "Final de temporada",
@@ -808,8 +1042,8 @@
       ep11_title: "Extra de glaseado",
       ep11_p: "Se cae el pastel. Todo. Cada piso, con el glaseado hacia abajo, con los invitados ya en la puerta y Topaz con una sola espátula muy chiquita en la mano.",
       ep11_lead: "Con <b>Topaz</b> al frente",
-      ep12_title: "El problema de la piñata",
-      ep12_p: "Todos en la fiesta ya le pegaron. Dos veces. La piñata no tiene ni un rasguño, la paciencia se está acabando, y Turquoise tiene una garantía que cumplir.",
+      ep12_title: "La Cumbre de Cumpleaños",
+      ep12_p: "Un cumpleaños de diciembre en el gimnasio de escalada. El cumpleañero se queda paralizado a media pared, y Turquoise tiene que encontrarle un camino hasta la cima.",
       ep12_lead: "Con <b>Turquoise</b> al frente",
 
       special_kicker: "Después de la temporada &middot; un especial",
