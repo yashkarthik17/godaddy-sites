@@ -38,14 +38,14 @@
   var NAV_LABELS = {
     en: { home: "Home", store: "Party Store",
           hire: "Hire the Crew", mission: "Our Mission", crew: "The Crew", about: "What We Do",
-          world: "The World", series: "The Series", radio: "Radio",
+          world: "The World", series: "The Series", videos: "Videos", radio: "Radio",
           sLegend: "The Legend", sPad: "The Crash Pad", sFiles: "The Crasher Files", sBook: "The Handbook",
           trail: "The World, stop by stop",
           gMeet: "Meet the Crashers", gWatch: "Watch & listen", gParty: "Throw a party", gAbout: "About us",
           menu: "Menu", brandHome: "Glad You Were Born Today — home" },
     es: { home: "Inicio", store: "La Tienda de Fiestas",
           hire: "Contrata a la Tripulación", mission: "Nuestra Misión", crew: "La Tripulación", about: "Qué Hacemos",
-          world: "El Mundo", series: "La Serie", radio: "Radio",
+          world: "El Mundo", series: "La Serie", videos: "Videos", radio: "Radio",
           sLegend: "La Leyenda", sPad: "El Crash Pad", sFiles: "Los Expedientes Crasher", sBook: "El Manual",
           trail: "El Mundo, parada por parada",
           gMeet: "Conoce a los Crashers", gWatch: "Mira y escucha", gParty: "Arma una fiesta", gAbout: "Nosotros",
@@ -63,6 +63,8 @@
     { key: "crew", group: "meet",     label: T.crew,     href: adult + "crew.html",  match: file === "crew.html" },
     { key: "world", group: "meet",    label: T.world,    href: root + "world.html",  match: !inAdult && WORLD_PAGES.indexOf(file) >= 0 },
     { key: "series", group: "watch",   label: T.series,   href: root + "series.html", match: !inAdult && file === "series.html" },
+    // The short videos live in their own row on the series page.
+    { key: "videos", group: "watch",   label: T.videos,   href: root + "series.html#videos", match: false },
     // One radio per site: the kids' pages open radio.html (Kids Station), the
     // grown-ups' pages open adult/radio.html (Grown-Ups Station).
     { key: "radio", group: "watch",    label: T.radio,    href: "radio.html",         match: file === "radio.html" },
@@ -79,7 +81,8 @@
   // always greets in English.
   if (lang === 'es') LINKS.forEach(function (l) {
     if (l.key === 'home') return;   // the envelope ALWAYS greets in English
-    l.href += (l.href.indexOf('?') >= 0 ? '&' : '?') + 'lang=es';
+    var hash = l.href.indexOf('#'), frag = hash >= 0 ? l.href.slice(hash) : '', base = hash >= 0 ? l.href.slice(0, hash) : l.href;
+    l.href = base + (base.indexOf('?') >= 0 ? '&' : '?') + 'lang=es' + frag;   // ?lang goes before any #section
   });
   // Same forwarding for links in the page body (bands, cards, maps, links
   // built by page scripts): a Spanish visitor who taps through to another page
@@ -278,6 +281,8 @@
     document.addEventListener("click", function (e) {
       if (!panel.contains(e.target) && !burger.contains(e.target)) setOpen(false);
     });
+    // A menu link to a section of the page you are already on: close the menu so the section shows.
+    window.addEventListener("hashchange", function () { setOpen(false); });
     document.body.appendChild(panel);
     document.body.appendChild(burger);
   }
@@ -346,6 +351,8 @@
     document.addEventListener("click", function (e) {
       if (!panel.contains(e.target) && !burger.contains(e.target)) setOpen(false);
     });
+    // A menu link to a section of the page you are already on: close the menu so the section shows.
+    window.addEventListener("hashchange", function () { setOpen(false); });
 
     if (ON_STOP) buildTrail();
     document.body.insertBefore(panel, document.body.firstChild);

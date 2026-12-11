@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Birthday Crasherz: The Series — Glad You Were Born Today</title>
-  <meta name="description" content="Birthday Crasherz, the animated web series from Starry &amp; the Crashers, is in development and coming soon. Watch the two shorts that exist today and read the Season One episode guide." />
+  <meta name="description" content="Birthday Crasherz, the animated web series from Starry &amp; the Crashers, is in development and coming soon. Watch the shorts and videos that exist today and read the Season One episode guide." />
   <!-- i18n guard: runs before body parses. Only touches the document when a
        Spanish visitor is detected (?lang=es); EN visitors never get this
        class, so EN rendering/behavior is unchanged. -->
@@ -122,6 +122,22 @@
       .rail--two .tile { width: auto; }
     }
 
+    /* videos: three tiles that open the player */
+    @media (min-width: 980px) {
+      .rail--three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; overflow: visible; }
+      .rail--three .tile { width: auto; }
+    }
+    .tile__pic .pill--time { top: auto; left: auto; right: 12px; bottom: 12px; background: rgba(11, 18, 38, .86); color: var(--cream); }
+    .vp { width: min(1100px, 94vw); max-width: none; max-height: none; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px;
+      background: #000; color: var(--cream); box-shadow: 0 30px 80px rgba(0, 0, 0, .7); }
+    .vp::backdrop { background: rgba(4, 8, 20, .88); }
+    .vp__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 18px; background: var(--panel); }
+    .vp__title { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; line-height: 1.2; }
+    .vp__close { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--cream);
+      font: 700 1.6rem/1 var(--font-display); cursor: pointer; }
+    .vp__close:hover { background: var(--panel-2); }
+    .vp__video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100vh - 110px); background: #000; }
+
     /* season one: episode cards */
     .ep { display: flex; flex-direction: column; width: min(300px, 76vw); border-radius: 12px; overflow: hidden; background: var(--panel);
       border: 1px solid var(--line); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
@@ -218,7 +234,7 @@
         <li data-i18n="meta_eps">12 episodes</li>
       </ul>
       <p class="bb__premise" data-i18n="hero_premise">Starry and twelve Crashers find the birthdays nobody noticed, and crash every single one.</p>
-      <p class="bb__note" data-i18n="hero_status">The series is in development, with no premiere date yet. Two shorts are ready to watch today.</p>
+      <p class="bb__note" data-i18n="hero_status">The series is in development, with no premiere date yet. Two shorts and three videos are ready to watch today.</p>
       <div class="bb__actions">
         <a class="btn btn--play" href="#watch"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg><span data-i18n="hero_cta1">Watch the shorts</span></a>
         <a class="btn btn--more" href="#episodes"><span data-i18n="hero_cta2">See Season One</span></a>
@@ -262,6 +278,53 @@
       </div>
     </section>
 
+    <!-- ============ VIDEOS ============ -->
+    <section class="row" id="videos">
+      <div class="row__head"><h2 data-i18n="vid_h2">Videos</h2><span class="pill pill--pink" data-i18n="vid_flag">New</span></div>
+      <p class="row__note" data-i18n="vid_note">Three short videos from the world of the Birthday Crasherz. Pick one and it plays right here.</p>
+      <div class="rail rail--three">
+            <a class="tile" href="assets/vid/clips/birthday-bell.mp4" data-video="assets/vid/clips/birthday-bell.mp4" data-poster="assets/vid/clips/birthday-bell.webp">
+              <span class="tile__pic">
+                <img src="assets/vid/clips/birthday-bell.webp" width="1280" height="720" loading="lazy" alt="Inside Birthday Crasherz Headquarters, Starry stands under a golden bell with arms wide while all twelve Crashers look out of their painted doors" data-i18n-alt="vid1_alt" />
+                <span class="pill pill--time">1:00</span>
+                <span class="tile__play" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="tile__body">
+                <span class="kicker" data-i18n="vid1_tag">Roll call</span>
+                <h3 data-i18n="vid1_h3">The Birthday Bell</h3>
+                <p data-i18n="vid1_p">A golden note flies through the night to Headquarters and rings the bell. Starry calls all twelve out of their doors, one name at a time, and the wagon takes off.</p>
+                <span class="tile__go" data-i18n="vid_go">Play the video &rarr;</span>
+              </span>
+            </a>
+            <a class="tile" href="assets/vid/clips/the-crash.mp4" data-video="assets/vid/clips/the-crash.mp4" data-poster="assets/vid/clips/the-crash.webp">
+              <span class="tile__pic">
+                <img src="assets/vid/clips/the-crash.webp" width="1280" height="720" loading="lazy" alt="A wagon marked Birthday Crasherz, packed with Crashers and balloons, rockets down a rainbow road through a land of candy" data-i18n-alt="vid2_alt" />
+                <span class="pill pill--time">1:17</span>
+                <span class="tile__play" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="tile__body">
+                <span class="kicker" data-i18n="vid2_tag">A party rescue</span>
+                <h3 data-i18n="vid2_h3">They&rsquo;re Singing It Again!</h3>
+                <p data-i18n="vid2_p">A sad little &ldquo;Happy Birthday&rdquo; reaches Headquarters. The Crasherz pile into the wagon, find a party where the cake has fallen, and turn the whole night around. Then everybody gets introduced.</p>
+                <span class="tile__go" data-i18n="vid_go">Play the video &rarr;</span>
+              </span>
+            </a>
+            <a class="tile" href="assets/vid/clips/surprise.mp4" data-video="assets/vid/clips/surprise.mp4" data-poster="assets/vid/clips/surprise.webp">
+              <span class="tile__pic">
+                <img src="assets/vid/clips/surprise.webp" width="1280" height="720" loading="lazy" alt="A living room full of balloons: a family claps around a cake that reads Glad You Were Born Today, with Starry and all twelve Crashers lined up in front" data-i18n-alt="vid3_alt" />
+                <span class="pill pill--time">1:23</span>
+                <span class="tile__play" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg></span>
+              </span>
+              <span class="tile__body">
+                <span class="kicker" data-i18n="vid3_tag">A party rescue, the other cut</span>
+                <h3 data-i18n="vid3_h3">Surprise!</h3>
+                <p data-i18n="vid3_p">The same rescue, told another way. The cake is ruined, the Crasherz disappear, the room goes quiet, and then: surprise!</p>
+                <span class="tile__go" data-i18n="vid_go">Play the video &rarr;</span>
+              </span>
+            </a>
+      </div>
+    </section>
+
     <!-- ============ SEASON ONE ============ -->
     <section class="row" id="episodes">
       <div class="row__head"><h2 data-i18n="ep_h2">Season One</h2><span class="pill" data-i18n="soon">Coming soon</span></div>
@@ -272,23 +335,23 @@
           <ol class="rail">
             <li class="ep" id="ep1" style="--acc:#E8801C; --stone:#9B2242">
               <div class="ep__pic">
-                <img src="assets/characters/zig.webp" width="480" height="480" loading="lazy" alt="Zig — the orange zigzag Crasher with garnet eyes" data-i18n-alt="zig_alt" />
+                <img src="assets/characters/garnet.webp" width="480" height="480" loading="lazy" alt="Garnet — the orange zigzag Crasher with garnet eyes" data-i18n-alt="garnet_alt" />
                 <span class="ep__no" aria-hidden="true">01</span>
                 <span class="ep__month"><span class="gem" aria-hidden="true"></span><span data-i18n="m1">January</span></span>
               </div>
               <div class="ep__body">
                 <span class="ep__k"><span><span data-i18n="ep_label">Episode</span> 01</span></span>
                 <h3 data-i18n="ep1_title">First Through the Door</h3>
-                <p data-i18n="ep1_p">A birthday snowed in up to the windowsills, and not one guest can get through. Zig has never missed an arrival. Zig has also never met a snowdrift this tall.</p>
+                <p data-i18n="ep1_p">A birthday snowed in up to the windowsills, and not one guest can get through. Garnet has never missed an arrival. Garnet has also never met a snowdrift this tall.</p>
                 <div class="ep__foot">
-                  <a class="ep__lead" href="files.html#zig"><span data-i18n="ep1_lead">Led by <b>Zig</b></span></a>
+                  <a class="ep__lead" href="files.html#garnet"><span data-i18n="ep1_lead">Led by <b>Garnet</b></span></a>
                   <span class="stamp" data-i18n="soon">Coming soon</span>
                 </div>
               </div>
             </li>
             <li class="ep" id="ep2" style="--acc:#7EA6E8; --stone:#7B5EA7">
               <div class="ep__pic">
-                <img src="assets/characters/jewel.webp" width="480" height="480" loading="lazy" alt="Jewel — the blue diamond-pattern Crasher with amethyst eyes" data-i18n-alt="jewel_alt" />
+                <img src="assets/characters/amethyst.webp" width="480" height="480" loading="lazy" alt="Amethyst — the blue diamond-pattern Crasher with amethyst eyes" data-i18n-alt="amethyst_alt" />
                 <span class="ep__no" aria-hidden="true">02</span>
                 <span class="ep__month"><span class="gem" aria-hidden="true"></span><span data-i18n="m2">February</span></span>
               </div>
@@ -297,167 +360,167 @@
                 <h3 data-i18n="ep2_title">The Quietest Crash</h3>
                 <p data-i18n="ep2_p">The birthday kid is under the table with both hands over both ears. Balloons popping, horns, cheering: all of it is too much. And the Crasher on the way has <a href="crashpad.html#cannons">the loudest confetti cannon</a> on the deck.</p>
                 <div class="ep__foot">
-                  <a class="ep__lead" href="files.html#jewel"><span data-i18n="ep2_lead">Led by <b>Jewel</b></span></a>
+                  <a class="ep__lead" href="files.html#amethyst"><span data-i18n="ep2_lead">Led by <b>Amethyst</b></span></a>
                   <span class="stamp" data-i18n="soon">Coming soon</span>
                 </div>
               </div>
             </li>
-            <li class="ep" id="ep3" style="--acc:#D97E2F; --stone:#3AC5C9">
+            <li class="ep" id="ep3" style="--acc:#59C97B; --stone:#3AC5C9">
               <div class="ep__pic">
-                <img src="assets/characters/stripes.webp" width="480" height="480" loading="lazy" alt="Stripes — the tiger-stripe Crasher with aquamarine eyes" data-i18n-alt="stripes_alt" />
+                <img src="assets/characters/aquamarine.webp" width="480" height="480" loading="lazy" alt="Aquamarine — the green paint-splatter Crasher with aquamarine eyes" data-i18n-alt="aquamarine_alt" />
                 <span class="ep__no" aria-hidden="true">03</span>
                 <span class="ep__month"><span class="gem" aria-hidden="true"></span><span data-i18n="m3">March</span></span>
               </div>
               <div class="ep__body">
                 <span class="ep__k"><span><span data-i18n="ep_label">Episode</span> 03</span></span>
-                <h3 data-i18n="ep3_title">The Pi&ntilde;ata Problem</h3>
-                <p data-i18n="ep3_p">Every kid at the party has had a swing. Twice. The pi&ntilde;ata has not even dented, patience is running out, and Stripes has a guarantee to keep.</p>
+                <h3 data-i18n="ep3_title">Looks Loud, Hugs Quiet</h3>
+                <p data-i18n="ep3_p">The new kid in town has a birthday coming and knows no one to invite. One chair at the table, one name on the List. Aquamarine looks like the loudest Crasher of the Twelve, and is headed for the quietest party of the year.</p>
                 <div class="ep__foot">
-                  <a class="ep__lead" href="files.html#stripes"><span data-i18n="ep3_lead">Led by <b>Stripes</b></span></a>
+                  <a class="ep__lead" href="files.html#aquamarine"><span data-i18n="ep3_lead">Led by <b>Aquamarine</b></span></a>
                   <span class="stamp" data-i18n="soon">Coming soon</span>
                 </div>
               </div>
             </li>
             <li class="ep" id="ep4" style="--acc:#E86A7E; --stone:#A7D8E8">
               <div class="ep__pic">
-                <img src="assets/characters/minty.webp" width="480" height="480" loading="lazy" alt="Minty — the candy-stripe Crasher with diamond eyes" data-i18n-alt="minty_alt" />
+                <img src="assets/characters/diamond.webp" width="480" height="480" loading="lazy" alt="Diamond — the candy-stripe Crasher with diamond eyes" data-i18n-alt="diamond_alt" />
                 <span class="ep__no" aria-hidden="true">04</span>
                 <span class="ep__month"><span class="gem" aria-hidden="true"></span><span data-i18n="m4">April</span></span>
               </div>
               <div class="ep__body">
                 <span class="ep__k"><span><span data-i18n="ep_label">Episode</span> 04</span></span>
                 <h3 data-i18n="ep4_title">Nothing Leaves Un-Shined</h3>
-                <p data-i18n="ep4_p">April rain has turned a backyard party into one big mud puddle. The tablecloth is brown, the guests are brown, and the cake is thinking about it. Minty has never let anything leave un-shined.</p>
+                <p data-i18n="ep4_p">April rain has turned a backyard party into one big mud puddle. The tablecloth is brown, the guests are brown, and the cake is thinking about it. Diamond has never let anything leave un-shined.</p>
                 <div class="ep__foot">
-                  <a class="ep__lead" href="files.html#minty"><span data-i18n="ep4_lead">Led by <b>Minty</b></span></a>
+                  <a class="ep__lead" href="files.html#diamond"><span data-i18n="ep4_lead">Led by <b>Diamond</b></span></a>
                   <span class="stamp" data-i18n="soon">Coming soon</span>
                 </div>
               </div>
             </li>
             <li class="ep" id="ep5" style="--acc:#F09A2E; --stone:#2FAE66">
               <div class="ep__pic">
-                <img src="assets/characters/checkers.webp" width="480" height="480" loading="lazy" alt="Checkers — the orange checkered Crasher with emerald eyes" data-i18n-alt="checkers_alt" />
+                <img src="assets/characters/emerald.webp" width="480" height="480" loading="lazy" alt="Emerald — the orange checkered Crasher with emerald eyes" data-i18n-alt="emerald_alt" />
                 <span class="ep__no" aria-hidden="true">05</span>
                 <span class="ep__month"><span class="gem" aria-hidden="true"></span><span data-i18n="m5">May</span></span>
               </div>
               <div class="ep__body">
                 <span class="ep__k"><span><span data-i18n="ep_label">Episode</span> 05</span></span>
                 <h3 data-i18n="ep5_title">Any Floor Is a Dance Floor</h3>
-                <p data-i18n="ep5_p">The music is on and the floor is wide open. Every guest is stuck to the wall, waiting for somebody else to dance first. Checkers can turn any floor into a dance floor, but somebody has to step onto it.</p>
+                <p data-i18n="ep5_p">The music is on and the floor is wide open. Every guest is stuck to the wall, waiting for somebody else to dance first. Emerald can turn any floor into a dance floor, but somebody has to step onto it.</p>
                 <div class="ep__foot">
-                  <a class="ep__lead" href="files.html#checkers"><span data-i18n="ep5_lead">Led by <b>Checkers</b></span></a>
+                  <a class="ep__lead" href="files.html#emerald"><span data-i18n="ep5_lead">Led by <b>Emerald</b></span></a>
                   <span class="stamp" data-i18n="soon">Coming soon</span>
                 </div>
               </div>
             </li>
-            <li class="ep" id="ep6" style="--acc:#59C97B; --stone:#EFE7D6">
+            <li class="ep" id="ep6" style="--acc:#4A6CD4; --stone:#8A4FD0">
               <div class="ep__pic">
-                <img src="assets/characters/splat.webp" width="480" height="480" loading="lazy" alt="Splat — the green paint-splatter Crasher with pearl eyes" data-i18n-alt="splat_alt" />
+                <img src="assets/characters/alexandrite.webp" width="480" height="480" loading="lazy" alt="Alexandrite — the yellow and blue wavy Crasher with alexandrite eyes" data-i18n-alt="alexandrite_alt" />
                 <span class="ep__no" aria-hidden="true">06</span>
                 <span class="ep__month"><span class="gem" aria-hidden="true"></span><span data-i18n="m6">June</span></span>
               </div>
               <div class="ep__body">
                 <span class="ep__k"><span><span data-i18n="ep_label">Episode</span> 06</span></span>
-                <h3 data-i18n="ep6_title">Looks Loud, Hugs Quiet</h3>
-                <p data-i18n="ep6_p">The new kid in town has a birthday coming and knows no one to invite. One chair at the table, one name on the List. Splat looks like the loudest Crasher of the Twelve, and is headed for the quietest party of the year.</p>
+                <h3 data-i18n="ep6_title">Out Loud</h3>
+                <p data-i18n="ep6_p">A June birthday, lost again the week school lets out. Half the class has already left town, and the invitations came back unanswered. Alexandrite kicks off summer LOUD, and has one birthday to get heard first.</p>
                 <div class="ep__foot">
-                  <a class="ep__lead" href="files.html#splat"><span data-i18n="ep6_lead">Led by <b>Splat</b></span></a>
+                  <a class="ep__lead" href="files.html#alexandrite"><span data-i18n="ep6_lead">Led by <b>Alexandrite</b></span></a>
                   <span class="stamp" data-i18n="soon">Coming soon</span>
                 </div>
               </div>
             </li>
             <li class="ep" id="ep7" style="--acc:#D63B3B; --stone:#E0244B">
               <div class="ep__pic">
-                <img src="assets/characters/dot.webp" width="480" height="480" loading="lazy" alt="Dot — the red polka-dot Crasher with ruby eyes" data-i18n-alt="dot_alt" />
+                <img src="assets/characters/ruby.webp" width="480" height="480" loading="lazy" alt="Ruby — the red polka-dot Crasher with ruby eyes" data-i18n-alt="ruby_alt" />
                 <span class="ep__no" aria-hidden="true">07</span>
                 <span class="ep__month"><span class="gem" aria-hidden="true"></span><span data-i18n="m7">July</span></span>
               </div>
               <div class="ep__body">
                 <span class="ep__k"><span><span data-i18n="ep_label">Episode</span> 07</span></span>
-                <h3 data-i18n="ep7_title">Dot Is the Fireworks</h3>
-                <p data-i18n="ep7_p">One birthday was counting on the fireworks, and the fireworks have just been called off. No rockets, no sparkle, no boom. Dot runs the countdown on every crash, and this time it is counting down to nothing.</p>
+                <h3 data-i18n="ep7_title">Ruby Is the Fireworks</h3>
+                <p data-i18n="ep7_p">One birthday was counting on the fireworks, and the fireworks have just been called off. No rockets, no sparkle, no boom. Ruby runs the countdown on every crash, and this time it is counting down to nothing.</p>
                 <div class="ep__foot">
-                  <a class="ep__lead" href="files.html#dot"><span data-i18n="ep7_lead">Led by <b>Dot</b></span></a>
+                  <a class="ep__lead" href="files.html#ruby"><span data-i18n="ep7_lead">Led by <b>Ruby</b></span></a>
                   <span class="stamp" data-i18n="soon">Coming soon</span>
                 </div>
               </div>
             </li>
             <li class="ep" id="ep8" style="--acc:#8CC63E; --stone:#9FC131">
               <div class="ep__pic">
-                <img src="assets/characters/blossom.webp" width="480" height="480" loading="lazy" alt="Blossom — the lime flower Crasher with peridot eyes" data-i18n-alt="blossom_alt" />
+                <img src="assets/characters/peridot.webp" width="480" height="480" loading="lazy" alt="Peridot — the lime flower Crasher with peridot eyes" data-i18n-alt="peridot_alt" />
                 <span class="ep__no" aria-hidden="true">08</span>
                 <span class="ep__month"><span class="gem" aria-hidden="true"></span><span data-i18n="m8">August</span></span>
               </div>
               <div class="ep__body">
                 <span class="ep__k"><span><span data-i18n="ep_label">Episode</span> 08</span></span>
                 <h3 data-i18n="ep8_title">Sunlight in a Hoodie</h3>
-                <p data-i18n="ep8_p">A grandma says she is far too old for birthdays, thank you very much. No cake, no candles, no fuss. Blossom keeps the grandmas smiling, and has never been told no this politely.</p>
+                <p data-i18n="ep8_p">A grandma says she is far too old for birthdays, thank you very much. No cake, no candles, no fuss. Peridot keeps the grandmas smiling, and has never been told no this politely.</p>
                 <div class="ep__foot">
-                  <a class="ep__lead" href="files.html#blossom"><span data-i18n="ep8_lead">Led by <b>Blossom</b></span></a>
+                  <a class="ep__lead" href="files.html#peridot"><span data-i18n="ep8_lead">Led by <b>Peridot</b></span></a>
                   <span class="stamp" data-i18n="soon">Coming soon</span>
                 </div>
               </div>
             </li>
             <li class="ep" id="ep9" style="--acc:#2C3F9E; --stone:#2A4FB0">
               <div class="ep__pic">
-                <img src="assets/characters/cosmo.webp" width="480" height="480" loading="lazy" alt="Cosmo — the blue star-pattern Crasher with sapphire eyes" data-i18n-alt="cosmo_alt" />
+                <img src="assets/characters/sapphire.webp" width="480" height="480" loading="lazy" alt="Sapphire — the blue star-pattern Crasher with sapphire eyes" data-i18n-alt="sapphire_alt" />
                 <span class="ep__no" aria-hidden="true">09</span>
                 <span class="ep__month"><span class="gem" aria-hidden="true"></span><span data-i18n="m9">September</span></span>
               </div>
               <div class="ep__body">
                 <span class="ep__k"><span><span data-i18n="ep_label">Episode</span> 09</span></span>
                 <h3 data-i18n="ep9_title">Every Star by Name</h3>
-                <p data-i18n="ep9_p">It is an evening party, the candles are not lit yet, and the power goes out. Every lamp, every string of lights, the whole street. Cosmo is calm under cake pressure, but this is a great deal of dark.</p>
+                <p data-i18n="ep9_p">It is an evening party, the candles are not lit yet, and the power goes out. Every lamp, every string of lights, the whole street. Sapphire is calm under cake pressure, but this is a great deal of dark.</p>
                 <div class="ep__foot">
-                  <a class="ep__lead" href="files.html#cosmo"><span data-i18n="ep9_lead">Led by <b>Cosmo</b></span></a>
+                  <a class="ep__lead" href="files.html#sapphire"><span data-i18n="ep9_lead">Led by <b>Sapphire</b></span></a>
                   <span class="stamp" data-i18n="soon">Coming soon</span>
                 </div>
               </div>
             </li>
             <li class="ep" id="ep10" style="--acc:#62C4B8; --stone:#C77DBB">
               <div class="ep__pic">
-                <img src="assets/characters/swirl.webp" width="480" height="480" loading="lazy" alt="Swirl — the rainbow brushstroke Crasher with opal eyes" data-i18n-alt="swirl_alt" />
+                <img src="assets/characters/opal.webp" width="480" height="480" loading="lazy" alt="Opal — the rainbow brushstroke Crasher with opal eyes" data-i18n-alt="opal_alt" />
                 <span class="ep__no" aria-hidden="true">10</span>
                 <span class="ep__month"><span class="gem" aria-hidden="true"></span><span data-i18n="m10">October</span></span>
               </div>
               <div class="ep__body">
                 <span class="ep__k"><span><span data-i18n="ep_label">Episode</span> 10</span></span>
                 <h3 data-i18n="ep10_title">Every Color at Once</h3>
-                <p data-i18n="ep10_p">It is a picture-perfect day, and the birthday kid wants no pictures at all. Hands over face, back to the camera. Swirl is impossible to photograph badly, and has never met anyone who wanted a photo less.</p>
+                <p data-i18n="ep10_p">It is a picture-perfect day, and the birthday kid wants no pictures at all. Hands over face, back to the camera. Opal is impossible to photograph badly, and has never met anyone who wanted a photo less.</p>
                 <div class="ep__foot">
-                  <a class="ep__lead" href="files.html#swirl"><span data-i18n="ep10_lead">Led by <b>Swirl</b></span></a>
+                  <a class="ep__lead" href="files.html#opal"><span data-i18n="ep10_lead">Led by <b>Opal</b></span></a>
                   <span class="stamp" data-i18n="soon">Coming soon</span>
                 </div>
               </div>
             </li>
             <li class="ep" id="ep11" style="--acc:#F2A0B5; --stone:#E8A13A">
               <div class="ep__pic">
-                <img src="assets/characters/sprinkles.webp" width="480" height="480" loading="lazy" alt="Sprinkles — the confetti-sprinkle Crasher with topaz eyes" data-i18n-alt="sprinkles_alt" />
+                <img src="assets/characters/topaz.webp" width="480" height="480" loading="lazy" alt="Topaz — the confetti-sprinkle Crasher with topaz eyes" data-i18n-alt="topaz_alt" />
                 <span class="ep__no" aria-hidden="true">11</span>
                 <span class="ep__month"><span class="gem" aria-hidden="true"></span><span data-i18n="m11">November</span></span>
               </div>
               <div class="ep__body">
                 <span class="ep__k"><span><span data-i18n="ep_label">Episode</span> 11</span></span>
                 <h3 data-i18n="ep11_title">Extra Frosting</h3>
-                <p data-i18n="ep11_p">The cake falls. All of it. Every layer, frosting side down, with the guests already at the door and Sprinkles holding one very small spatula.</p>
+                <p data-i18n="ep11_p">The cake falls. All of it. Every layer, frosting side down, with the guests already at the door and Topaz holding one very small spatula.</p>
                 <div class="ep__foot">
-                  <a class="ep__lead" href="files.html#sprinkles"><span data-i18n="ep11_lead">Led by <b>Sprinkles</b></span></a>
+                  <a class="ep__lead" href="files.html#topaz"><span data-i18n="ep11_lead">Led by <b>Topaz</b></span></a>
                   <span class="stamp" data-i18n="soon">Coming soon</span>
                 </div>
               </div>
             </li>
-            <li class="ep" id="ep12" style="--acc:#4A6CD4; --stone:#1FB8C4">
+            <li class="ep" id="ep12" style="--acc:#D97E2F; --stone:#1FB8C4">
               <div class="ep__pic">
-                <img src="assets/characters/wave.webp" width="480" height="480" loading="lazy" alt="Wave — the yellow and blue wavy Crasher with turquoise eyes" data-i18n-alt="wave_alt" />
+                <img src="assets/characters/turquoise.webp" width="480" height="480" loading="lazy" alt="Turquoise — the tiger-stripe Crasher with turquoise eyes" data-i18n-alt="turquoise_alt" />
                 <span class="ep__no" aria-hidden="true">12</span>
                 <span class="ep__month"><span class="gem" aria-hidden="true"></span><span data-i18n="m12">December</span></span>
               </div>
               <div class="ep__body">
                 <span class="ep__k"><span><span data-i18n="ep_label">Episode</span> 12</span><span class="pill pill--pink" data-i18n="finale_flag">Season finale</span></span>
-                <h3 data-i18n="ep12_title">Out Loud</h3>
-                <p data-i18n="ep12_p">A December birthday, lost again under the holidays. The presents came in the wrong wrapping paper, and the candles are sharing a table with everything else. Wave closes the year out LOUD, and has one birthday to get heard first.</p>
+                <h3 data-i18n="ep12_title">The Pi&ntilde;ata Problem</h3>
+                <p data-i18n="ep12_p">Every kid at the party has had a swing. Twice. The pi&ntilde;ata has not even dented, patience is running out, and Turquoise has a guarantee to keep.</p>
                 <div class="ep__foot">
-                  <a class="ep__lead" href="files.html#wave"><span data-i18n="ep12_lead">Led by <b>Wave</b></span></a>
+                  <a class="ep__lead" href="files.html#turquoise"><span data-i18n="ep12_lead">Led by <b>Turquoise</b></span></a>
                   <span class="stamp" data-i18n="soon">Coming soon</span>
                 </div>
               </div>
@@ -474,18 +537,18 @@
           <button class="rail__btn rail__btn--r" type="button" aria-label="Scroll forward" data-i18n="rail_next" data-i18n-attr="aria-label">&rsaquo;</button>
           <ul class="rail">
             <li><a class="cast" href="files.html#starry" style="--acc:#E6C46A"><span class="cast__pic"><img loading="lazy" src="assets/characters/starry.webp" width="900" height="900" alt="" /></span><b>Starry</b><span data-i18n="cast_starry">The first star</span></a></li>
-            <li><a class="cast" href="files.html#zig" style="--acc:#E8801C"><span class="cast__pic"><img src="assets/characters/zig.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Zig</b><span data-i18n="m1">January</span></a></li>
-            <li><a class="cast" href="files.html#jewel" style="--acc:#7EA6E8"><span class="cast__pic"><img src="assets/characters/jewel.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Jewel</b><span data-i18n="m2">February</span></a></li>
-            <li><a class="cast" href="files.html#stripes" style="--acc:#D97E2F"><span class="cast__pic"><img src="assets/characters/stripes.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Stripes</b><span data-i18n="m3">March</span></a></li>
-            <li><a class="cast" href="files.html#minty" style="--acc:#E86A7E"><span class="cast__pic"><img src="assets/characters/minty.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Minty</b><span data-i18n="m4">April</span></a></li>
-            <li><a class="cast" href="files.html#checkers" style="--acc:#F09A2E"><span class="cast__pic"><img src="assets/characters/checkers.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Checkers</b><span data-i18n="m5">May</span></a></li>
-            <li><a class="cast" href="files.html#splat" style="--acc:#59C97B"><span class="cast__pic"><img src="assets/characters/splat.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Splat</b><span data-i18n="m6">June</span></a></li>
-            <li><a class="cast" href="files.html#dot" style="--acc:#D63B3B"><span class="cast__pic"><img src="assets/characters/dot.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Dot</b><span data-i18n="m7">July</span></a></li>
-            <li><a class="cast" href="files.html#blossom" style="--acc:#8CC63E"><span class="cast__pic"><img src="assets/characters/blossom.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Blossom</b><span data-i18n="m8">August</span></a></li>
-            <li><a class="cast" href="files.html#cosmo" style="--acc:#2C3F9E"><span class="cast__pic"><img src="assets/characters/cosmo.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Cosmo</b><span data-i18n="m9">September</span></a></li>
-            <li><a class="cast" href="files.html#swirl" style="--acc:#62C4B8"><span class="cast__pic"><img src="assets/characters/swirl.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Swirl</b><span data-i18n="m10">October</span></a></li>
-            <li><a class="cast" href="files.html#sprinkles" style="--acc:#F2A0B5"><span class="cast__pic"><img src="assets/characters/sprinkles.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Sprinkles</b><span data-i18n="m11">November</span></a></li>
-            <li><a class="cast" href="files.html#wave" style="--acc:#4A6CD4"><span class="cast__pic"><img src="assets/characters/wave.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Wave</b><span data-i18n="m12">December</span></a></li>
+            <li><a class="cast" href="files.html#garnet" style="--acc:#E8801C"><span class="cast__pic"><img src="assets/characters/garnet.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Garnet</b><span data-i18n="m1">January</span></a></li>
+            <li><a class="cast" href="files.html#amethyst" style="--acc:#7EA6E8"><span class="cast__pic"><img src="assets/characters/amethyst.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Amethyst</b><span data-i18n="m2">February</span></a></li>
+            <li><a class="cast" href="files.html#aquamarine" style="--acc:#59C97B"><span class="cast__pic"><img src="assets/characters/aquamarine.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Aquamarine</b><span data-i18n="m3">March</span></a></li>
+            <li><a class="cast" href="files.html#diamond" style="--acc:#E86A7E"><span class="cast__pic"><img src="assets/characters/diamond.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Diamond</b><span data-i18n="m4">April</span></a></li>
+            <li><a class="cast" href="files.html#emerald" style="--acc:#F09A2E"><span class="cast__pic"><img src="assets/characters/emerald.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Emerald</b><span data-i18n="m5">May</span></a></li>
+            <li><a class="cast" href="files.html#alexandrite" style="--acc:#4A6CD4"><span class="cast__pic"><img src="assets/characters/alexandrite.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Alexandrite</b><span data-i18n="m6">June</span></a></li>
+            <li><a class="cast" href="files.html#ruby" style="--acc:#D63B3B"><span class="cast__pic"><img src="assets/characters/ruby.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Ruby</b><span data-i18n="m7">July</span></a></li>
+            <li><a class="cast" href="files.html#peridot" style="--acc:#8CC63E"><span class="cast__pic"><img src="assets/characters/peridot.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Peridot</b><span data-i18n="m8">August</span></a></li>
+            <li><a class="cast" href="files.html#sapphire" style="--acc:#2C3F9E"><span class="cast__pic"><img src="assets/characters/sapphire.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Sapphire</b><span data-i18n="m9">September</span></a></li>
+            <li><a class="cast" href="files.html#opal" style="--acc:#62C4B8"><span class="cast__pic"><img src="assets/characters/opal.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Opal</b><span data-i18n="m10">October</span></a></li>
+            <li><a class="cast" href="files.html#topaz" style="--acc:#F2A0B5"><span class="cast__pic"><img src="assets/characters/topaz.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Topaz</b><span data-i18n="m11">November</span></a></li>
+            <li><a class="cast" href="files.html#turquoise" style="--acc:#D97E2F"><span class="cast__pic"><img src="assets/characters/turquoise.webp" width="480" height="480" loading="lazy" alt="" /></span><b>Turquoise</b><span data-i18n="m12">December</span></a></li>
           </ul>
       </div>
     </section>
@@ -591,7 +654,44 @@
     });
   })();
   </script>
-  <script src="nav.js?v=18"></script>
+  <!-- video player: the Videos tiles open it; without it they are plain links to the files -->
+  <dialog class="vp" id="vp" aria-labelledby="vp-title">
+    <div class="vp__bar">
+      <h2 class="vp__title" id="vp-title"></h2>
+      <button class="vp__close" type="button" aria-label="Close the video" data-i18n="vp_close" data-i18n-attr="aria-label">&times;</button>
+    </div>
+    <video class="vp__video" controls playsinline preload="none"></video>
+  </dialog>
+  <script>
+  /* Videos row: a tile opens its video in the player. Closing stops it and lets go of the file. */
+  (function () {
+    var dlg = document.getElementById('vp');
+    if (!dlg || !dlg.showModal) return;
+    var video = dlg.querySelector('video'), title = dlg.querySelector('.vp__title'), opener = null;
+    [].forEach.call(document.querySelectorAll('a[data-video]'), function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        opener = a;
+        title.textContent = a.querySelector('h3').textContent;
+        video.poster = a.getAttribute('data-poster') || '';
+        video.src = a.getAttribute('data-video');
+        dlg.showModal();
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      });
+    });
+    dlg.querySelector('.vp__close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      if (opener) opener.focus();
+    });
+  })();
+  </script>
+  <script src="nav.js?v=19"></script>
   <script>
   (function () {
     function gywbtLang() {
@@ -613,11 +713,29 @@
       cast_starry: "La primera estrella",
       rail_prev: "Ver los anteriores",
       rail_next: "Ver los siguientes",
-      hero_status: "La serie está en desarrollo y todavía no tiene fecha de estreno. Hay dos cortos listos para ver hoy.",
+      hero_status: "La serie está en desarrollo y todavía no tiene fecha de estreno. Hay dos cortos y tres videos listos para ver hoy.",
       hero_cta1: "Mira los cortos",
       hero_cta2: "Ver la Temporada Uno",
       hero_art_alt: "Starry — una estrella dorada y sonriente con gorro de fiesta, sosteniendo globos y un regalo",
       badge: "No. 00 — la primera estrella",
+
+      vid_h2: "Videos",
+      vid_flag: "Nuevo",
+      vid_note: "Tres videos cortos del mundo de los Birthday Crasherz. Elige uno y se reproduce aquí mismo.",
+      vid_go: "Reproducir el video &rarr;",
+      vp_close: "Cerrar el video",
+      vid1_alt: "Dentro del Cuartel General de los Birthday Crasherz, Starry abre los brazos bajo una campana dorada mientras los doce Crashers se asoman por sus puertas pintadas",
+      vid1_tag: "Pase de lista",
+      vid1_h3: "La campana de cumpleaños",
+      vid1_p: "Una nota dorada cruza la noche hasta el Cuartel General y hace sonar la campana. Starry llama a los doce por su nombre, uno por uno, y la carreta despega.",
+      vid2_alt: "Una carreta que dice Birthday Crasherz, llena de Crashers y globos, sale disparada por un camino arcoíris en una tierra de dulces",
+      vid2_tag: "Un rescate de fiesta",
+      vid2_h3: "¡Ya la están cantando otra vez!",
+      vid2_p: "Un “Feliz cumpleaños” muy triste llega al Cuartel General. Los Crasherz se suben a la carreta, encuentran una fiesta donde se cayó el pastel y le dan la vuelta a toda la noche. Después, las presentaciones.",
+      vid3_alt: "Una sala llena de globos: una familia aplaude alrededor de un pastel que dice Glad You Were Born Today, con Starry y los doce Crashers formados al frente",
+      vid3_tag: "Un rescate de fiesta, la otra versión",
+      vid3_h3: "¡Sorpresa!",
+      vid3_p: "El mismo rescate, contado de otra manera. El pastel se arruinó, los Crasherz desaparecen, la sala se queda en silencio, y entonces: ¡sorpresa!",
 
       watch_kicker: "En cartelera",
       watch_h2: "Mira ahora",
@@ -644,55 +762,55 @@
       m1: "Enero", m2: "Febrero", m3: "Marzo", m4: "Abril", m5: "Mayo", m6: "Junio",
       m7: "Julio", m8: "Agosto", m9: "Septiembre", m10: "Octubre", m11: "Noviembre", m12: "Diciembre",
 
-      zig_alt: "Zig — el Crasher naranja de zigzag con ojos de granate",
-      jewel_alt: "Jewel — el Crasher azul de rombos con ojos de amatista",
-      stripes_alt: "Stripes — el Crasher de rayas de tigre con ojos de aguamarina",
-      minty_alt: "Minty — el Crasher de rayas de caramelo con ojos de diamante",
-      checkers_alt: "Checkers — el Crasher naranja a cuadros con ojos de esmeralda",
-      splat_alt: "Splat — el Crasher verde de salpicaduras de pintura con ojos de perla",
-      dot_alt: "Dot — el Crasher rojo de lunares con ojos de rubí",
-      blossom_alt: "Blossom — el Crasher verde lima con flor con ojos de peridoto",
-      cosmo_alt: "Cosmo — el Crasher azul con patrón de estrellas y ojos de zafiro",
-      swirl_alt: "Swirl — el Crasher de pinceladas arcoíris con ojos de ópalo",
-      sprinkles_alt: "Sprinkles — el Crasher de chispas de confeti con ojos de topacio",
-      wave_alt: "Wave — el Crasher ondulado amarillo y azul con ojos de turquesa",
+      garnet_alt: "Garnet — el Crasher naranja de zigzag con ojos de granate",
+      amethyst_alt: "Amethyst — el Crasher azul de rombos con ojos de amatista",
+      turquoise_alt: "Turquoise — el Crasher de rayas de tigre con ojos de turquesa",
+      diamond_alt: "Diamond — el Crasher de rayas de caramelo con ojos de diamante",
+      emerald_alt: "Emerald — el Crasher naranja a cuadros con ojos de esmeralda",
+      aquamarine_alt: "Aquamarine — el Crasher verde de salpicaduras de pintura con ojos de aguamarina",
+      ruby_alt: "Ruby — el Crasher rojo de lunares con ojos de rubí",
+      peridot_alt: "Peridot — el Crasher verde lima con flor con ojos de peridoto",
+      sapphire_alt: "Sapphire — el Crasher azul con patrón de estrellas y ojos de zafiro",
+      opal_alt: "Opal — el Crasher de pinceladas arcoíris con ojos de ópalo",
+      topaz_alt: "Topaz — el Crasher de chispas de confeti con ojos de topacio",
+      alexandrite_alt: "Alexandrite — el Crasher ondulado amarillo y azul con ojos de alejandrita",
 
       ep1_title: "El primero en cruzar la puerta",
-      ep1_p: "Un cumpleaños con nieve hasta las ventanas, y ni un solo invitado logra llegar. Zig jamás se ha perdido una llegada. Zig tampoco había visto nunca un montón de nieve tan alto.",
-      ep1_lead: "Con <b>Zig</b> al frente",
+      ep1_p: "Un cumpleaños con nieve hasta las ventanas, y ni un solo invitado logra llegar. Garnet jamás se ha perdido una llegada. Garnet tampoco había visto nunca un montón de nieve tan alto.",
+      ep1_lead: "Con <b>Garnet</b> al frente",
       ep2_title: "El colado más silencioso",
       ep2_p: "Quien cumple años está debajo de la mesa, con las dos manos sobre las dos orejas. Globos que revientan, cornetas, gritos: todo es demasiado. Y el Crasher que viene en camino tiene <a href=\"crashpad.html#cannons\">el cañón de confeti más ruidoso</a> de toda la cubierta.",
-      ep2_lead: "Con <b>Jewel</b> al frente",
-      ep3_title: "El problema de la piñata",
-      ep3_p: "Todos en la fiesta ya le pegaron. Dos veces. La piñata no tiene ni un rasguño, la paciencia se está acabando, y Stripes tiene una garantía que cumplir.",
-      ep3_lead: "Con <b>Stripes</b> al frente",
+      ep2_lead: "Con <b>Amethyst</b> al frente",
+      ep3_title: "Se ve ruidoso, abraza calladito",
+      ep3_p: "Alguien acaba de mudarse al pueblo, ya casi cumple años y no conoce a nadie a quien invitar. Una silla en la mesa, un nombre en la Lista. Aquamarine parece el Crasher más ruidoso de los Doce, y va rumbo a la fiesta más callada del año.",
+      ep3_lead: "Con <b>Aquamarine</b> al frente",
       ep4_title: "Nada se queda sin brillar",
-      ep4_p: "La lluvia de abril convirtió una fiesta de patio en un solo charco de lodo. El mantel está marrón, los invitados están marrones, y el pastel lo está pensando. Minty jamás ha dejado que algo se quede sin brillar.",
-      ep4_lead: "Con <b>Minty</b> al frente",
+      ep4_p: "La lluvia de abril convirtió una fiesta de patio en un solo charco de lodo. El mantel está marrón, los invitados están marrones, y el pastel lo está pensando. Diamond jamás ha dejado que algo se quede sin brillar.",
+      ep4_lead: "Con <b>Diamond</b> al frente",
       ep5_title: "Cualquier piso es pista de baile",
-      ep5_p: "La música está puesta y la pista está libre. Todos los invitados están pegados a la pared, esperando a que alguien más baile primero. Checkers convierte cualquier piso en pista de baile, pero alguien tiene que pisarla.",
-      ep5_lead: "Con <b>Checkers</b> al frente",
-      ep6_title: "Se ve ruidoso, abraza calladito",
-      ep6_p: "Alguien acaba de mudarse al pueblo, ya casi cumple años y no conoce a nadie a quien invitar. Una silla en la mesa, un nombre en la Lista. Splat parece el Crasher más ruidoso de los Doce, y va rumbo a la fiesta más callada del año.",
-      ep6_lead: "Con <b>Splat</b> al frente",
-      ep7_title: "Dot es los fuegos artificiales",
-      ep7_p: "Un cumpleaños contaba con los fuegos artificiales, y los acaban de cancelar. Ni cohetes, ni chispas, ni pum. Dot lleva la cuenta regresiva de cada colado, y esta vez la cuenta no llega a nada.",
-      ep7_lead: "Con <b>Dot</b> al frente",
+      ep5_p: "La música está puesta y la pista está libre. Todos los invitados están pegados a la pared, esperando a que alguien más baile primero. Emerald convierte cualquier piso en pista de baile, pero alguien tiene que pisarla.",
+      ep5_lead: "Con <b>Emerald</b> al frente",
+      ep6_title: "A todo volumen",
+      ep6_p: "Un cumpleaños de junio, perdido otra vez la semana en que se acaban las clases. Medio salón ya salió de vacaciones, y las invitaciones volvieron sin respuesta. Alexandrite arranca el verano A TODO VOLUMEN, y antes tiene un cumpleaños que hacer escuchar.",
+      ep6_lead: "Con <b>Alexandrite</b> al frente",
+      ep7_title: "Ruby es los fuegos artificiales",
+      ep7_p: "Un cumpleaños contaba con los fuegos artificiales, y los acaban de cancelar. Ni cohetes, ni chispas, ni pum. Ruby lleva la cuenta regresiva de cada colado, y esta vez la cuenta no llega a nada.",
+      ep7_lead: "Con <b>Ruby</b> al frente",
       ep8_title: "Rayo de sol con sudadera",
-      ep8_p: "Una abuela dice que ya está demasiado grande para cumpleaños, muchas gracias. Ni pastel, ni velas, ni alboroto. Blossom mantiene sonriendo a las abuelas, y nunca le habían dicho que no con tanta amabilidad.",
-      ep8_lead: "Con <b>Blossom</b> al frente",
+      ep8_p: "Una abuela dice que ya está demasiado grande para cumpleaños, muchas gracias. Ni pastel, ni velas, ni alboroto. Peridot mantiene sonriendo a las abuelas, y nunca le habían dicho que no con tanta amabilidad.",
+      ep8_lead: "Con <b>Peridot</b> al frente",
       ep9_title: "Cada estrella por su nombre",
-      ep9_p: "Es una fiesta de noche, las velas aún no están encendidas, y se va la luz. Cada lámpara, cada guirnalda de luces, la calle entera. Cosmo mantiene la calma bajo la presión del pastel, pero esto es muchísima oscuridad.",
-      ep9_lead: "Con <b>Cosmo</b> al frente",
+      ep9_p: "Es una fiesta de noche, las velas aún no están encendidas, y se va la luz. Cada lámpara, cada guirnalda de luces, la calle entera. Sapphire mantiene la calma bajo la presión del pastel, pero esto es muchísima oscuridad.",
+      ep9_lead: "Con <b>Sapphire</b> al frente",
       ep10_title: "Todos los colores a la vez",
-      ep10_p: "Es un día perfecto para fotos, y quien cumple años no quiere ni una sola. Manos en la cara, de espaldas a la cámara. Con Swirl es imposible que una foto salga mal, y Swirl nunca había conocido a alguien con menos ganas de una.",
-      ep10_lead: "Con <b>Swirl</b> al frente",
+      ep10_p: "Es un día perfecto para fotos, y quien cumple años no quiere ni una sola. Manos en la cara, de espaldas a la cámara. Con Opal es imposible que una foto salga mal, y Opal nunca había conocido a alguien con menos ganas de una.",
+      ep10_lead: "Con <b>Opal</b> al frente",
       ep11_title: "Extra de glaseado",
-      ep11_p: "Se cae el pastel. Todo. Cada piso, con el glaseado hacia abajo, con los invitados ya en la puerta y Sprinkles con una sola espátula muy chiquita en la mano.",
-      ep11_lead: "Con <b>Sprinkles</b> al frente",
-      ep12_title: "A todo volumen",
-      ep12_p: "Un cumpleaños de diciembre, perdido otra vez entre las fiestas. Los regalos llegaron con la envoltura equivocada, y las velas comparten mesa con todo lo demás. Wave cierra el año A TODO VOLUMEN, y antes tiene un cumpleaños que hacer escuchar.",
-      ep12_lead: "Con <b>Wave</b> al frente",
+      ep11_p: "Se cae el pastel. Todo. Cada piso, con el glaseado hacia abajo, con los invitados ya en la puerta y Topaz con una sola espátula muy chiquita en la mano.",
+      ep11_lead: "Con <b>Topaz</b> al frente",
+      ep12_title: "El problema de la piñata",
+      ep12_p: "Todos en la fiesta ya le pegaron. Dos veces. La piñata no tiene ni un rasguño, la paciencia se está acabando, y Turquoise tiene una garantía que cumplir.",
+      ep12_lead: "Con <b>Turquoise</b> al frente",
 
       special_kicker: "Después de la temporada &middot; un especial",
       special_h2: "La primera vela",
