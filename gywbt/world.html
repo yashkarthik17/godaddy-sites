@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The World of the Birthday Crasherz — Glad You Were Born Today</title>
+  <meta name="description" content="An atlas of a small world above the clouds: the legend of Starry, the Crash Pad, the Crasher Files, the Crasher Handbook and the Birthday Crasherz series. Pick a stop and come in." />
+  <!-- i18n guard: runs before body parses. Only touches the document when a
+       Spanish visitor is detected (?lang=es); EN visitors never get this
+       class, so EN rendering/behavior is unchanged. -->
+  <script>
+  (function () {
+    function gywbtLang() {
+      var m = /[?&]lang=(en|es)/.exec(location.search);
+  if (m) return m[1];
+  return 'en';   // no stored preference (user direction): explicit ?lang= only
+    }
+    if (gywbtLang() === 'es') document.documentElement.classList.add('sw-i18n-pending');
+    // Arriving from the story's swipe ending: the page rises in instead of popping up.
+    try {
+      if (sessionStorage.getItem('gywbt-arrive')) {
+        sessionStorage.removeItem('gywbt-arrive');
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.documentElement.classList.add('arrive');
+        document.addEventListener('animationend', function done(e) {
+          if (e.target !== document.body) return;
+          document.documentElement.classList.remove('arrive');
+          document.removeEventListener('animationend', done);
+        });
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #5BB8F0;
+      --ink: #1D2B50;
+      --ink-soft: #3E5580;
+      --ink-sky: #243357;          /* body text straight on the sky: passes AA on --bg */
+      --pink: #E84A9B;
+      --pink-deep: #C4307F;        /* pink that carries white text */
+      --berry: #8D3C79;            /* small pink labels on paper */
+      --yellow: #FFC93C;
+      --purple: #8B5CF6;
+      --card: #FFFFFF;
+      --gold: #C9A227;
+      --gold-deep: #B8862E;
+      --ivory: #FFFDF6;
+      --paper-deep: #F8F0DC;
+      --night: #1D2B50;
+      --night-deep: #141E3A;
+      --cream: #FFF9EE;
+      --cream-soft: #c9c4d8;
+      --gold-night: #e6c46a;
+      --font-display: "Baloo 2", ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+      --font-royal: "Cormorant Garamond", Georgia, serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    @keyframes arriveIn { from { opacity: 0; transform: translateY(56px); } to { opacity: 1; transform: none; } }
+    html.arrive body { animation: arriveIn .8s cubic-bezier(.22, .8, .3, 1) both; }
+    @media (prefers-reduced-motion: reduce) { html.arrive body { animation: none; } }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+    html { scroll-padding-top: 76px; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    img { max-width: 100%; }
+    /* i18n: hides only the elements being swapped (visibility, not display,
+       so nothing reflows) for the instant between paint and the swap script
+       running at the end of body — EN visitors never carry this class. */
+    .sw-i18n-pending [data-i18n] { visibility: hidden; }
+    /* .hero__art carries data-i18n for its CSS badge text; keep Starry visible. */
+    .sw-i18n-pending .hero__art img { visibility: visible; }
+    .sw-i18n-pending .hero__art::after { visibility: hidden; }
+
+    .sky {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(60% 42% at 74% 12%, color-mix(in srgb, var(--yellow) 20%, transparent), transparent 70%),
+        radial-gradient(46% 34% at 22% 60%, color-mix(in srgb, #fff 40%, transparent), transparent 70%),
+        linear-gradient(178deg, color-mix(in srgb, var(--pink) 10%, var(--bg)) 0%, var(--bg) 55%, color-mix(in srgb, var(--purple) 10%, var(--bg)) 100%);
+    }
+    .cloud { position: fixed; z-index: 0; pointer-events: none; border-radius: 50%;
+             background: radial-gradient(closest-side, rgba(255,255,255,.8), rgba(255,255,255,0));
+             filter: blur(2px); animation: cloud-drift 48s linear infinite; }
+    .cloud--a { width: 42vw; height: 15vh; left: -6vw; top: 12vh; }
+    .cloud--b { width: 34vw; height: 12vh; left: 66vw; top: 44vh; animation-delay: -20s; animation-duration: 58s; }
+    .cloud--c { width: 28vw; height: 10vh; left: 24vw; top: 78vh; animation-delay: -36s; animation-duration: 66s; }
+    @keyframes cloud-drift { 0% { transform: translateX(0); } 50% { transform: translateX(5vw); } 100% { transform: translateX(0); } }
+    @media (prefers-reduced-motion: reduce) { .cloud { animation: none; } }
+
+    .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
+
+    /* two-tone focus ring: reads on sky, on paper and on the night inset */
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+
+    /* ---- hero: Starry at the front of the atlas ---- */
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 340px); align-items: center;
+            gap: clamp(18px, 4vw, 44px); padding: clamp(24px, 5vh, 64px) 0 clamp(18px, 3vh, 36px); }
+    @media (max-width: 700px) { .hero { grid-template-columns: 1fr; } .hero__art { order: -1; max-width: 230px; margin: 0 auto; } }
+    .hero__eyebrow { font-family: var(--font-display); font-weight: 700; font-size: .8rem;
+                     letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 80%, var(--pink)); }
+    .hero__eyebrow::before { content: ""; display: inline-block; width: 9px; height: 9px; margin: 0 10px 1px 2px;
+                             transform: rotate(45deg); background: linear-gradient(165deg, #f4dd97, var(--gold-deep)); }
+    .hero h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em;
+               font-size: clamp(2.2rem, 6vw, 3.7rem); line-height: 1.02; margin: 12px 0 0; }
+    .hero__rule { width: 128px; height: 2px; margin: 18px 0 0; border: 0;
+                  background: linear-gradient(90deg, var(--gold), transparent); }
+    .hero p { margin: 16px 0 0; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.55;
+              color: var(--ink-sky); max-width: 50ch; }
+    .hero p.hero__lead { font-family: var(--font-royal); font-weight: 600; font-size: clamp(1.3rem, 2.3vw, 1.6rem);
+                         line-height: 1.32; color: var(--ink); max-width: 34ch; }
+    .hero p.hero__quote { font-family: var(--font-royal); font-style: italic; font-size: 1.15rem; color: var(--ink); }
+    .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; border-radius: 999px;
+           text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+           color: #fff; background: var(--ink);
+           box-shadow: 0 8px 20px color-mix(in srgb, var(--ink) 26%, transparent);
+           transition: transform .16s ease; }
+    .btn--light { color: var(--ink); background: #fff; }
+    .btn:hover { transform: translateY(-2px); }
+    .hero__art { position: relative; }
+    .hero__art img { width: 100%; height: auto; display: block;
+                     filter: drop-shadow(0 18px 30px color-mix(in srgb, var(--ink) 30%, transparent));
+                     animation: bob 5.5s ease-in-out infinite; }
+    .hero__art::after { content: attr(data-badge); position: absolute; left: 50%; bottom: -10px;
+                        transform: translateX(-50%); white-space: nowrap;
+                        font-family: var(--font-display); font-weight: 700; font-size: .75rem;
+                        letter-spacing: .14em; text-transform: uppercase; color: #fff;
+                        background: var(--ink); padding: 7px 16px; border-radius: 999px;
+                        border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent); }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+    /* ---- section headings (as crashers.html) ---- */
+    .sect { display: flex; align-items: center; gap: 14px; margin: clamp(22px, 4vh, 44px) 0 6px; }
+    .sect h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.3rem, 2.6vw, 1.8rem); margin: 0; }
+    .sect::after { content: ""; flex: 1; height: 2px;
+                   background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 60%, transparent), transparent); }
+    .sect__note { margin: 0 0 8px; color: var(--ink-sky); font-size: .98rem; line-height: 1.5; max-width: 62ch; }
+
+    /* ---- the map sheet: one big page of the atlas ---- */
+    .sheet { --gap: clamp(56px, 8vw, 96px);
+             position: relative; margin-top: 16px; padding: clamp(20px, 4.2vw, 46px);
+             border-radius: 28px;
+             background:
+               radial-gradient(38% 20% at 88% 3%, color-mix(in srgb, var(--yellow) 22%, transparent), transparent 72%),
+               radial-gradient(34% 16% at 8% 52%, rgba(255,255,255,.9), transparent 72%),
+               linear-gradient(rgba(29,43,80,.05) 1px, transparent 1px) 0 0 / 100% 64px,
+               linear-gradient(90deg, rgba(29,43,80,.05) 1px, transparent 1px) 0 0 / 64px 100%,
+               linear-gradient(180deg, var(--ivory), var(--paper-deep));
+             box-shadow: 0 18px 44px color-mix(in srgb, var(--ink) 22%, transparent); }
+    .sheet::before { content: ""; position: absolute; inset: 8px; border-radius: 21px; pointer-events: none;
+                     border: 1px solid color-mix(in srgb, var(--gold) 48%, transparent); }
+
+    /* the key: "start here", five pins on a dotted line */
+    .key { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+           gap: 6px 20px; padding-bottom: clamp(20px, 3vw, 30px); margin-bottom: clamp(30px, 5vw, 54px);
+           border-bottom: 2px dashed color-mix(in srgb, var(--gold) 55%, transparent); }
+    .key__label { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.25rem, 2.4vw, 1.55rem); line-height: 1.1; }
+    .key__note { margin: 4px 0 0; font-family: var(--font-royal); font-style: italic; font-weight: 500;
+                 font-size: 1.12rem; line-height: 1.35; color: var(--ink-soft); }
+    .compass { width: clamp(52px, 8vw, 76px); height: auto; display: block; transform: rotate(-12deg); }
+    .key__path { grid-column: 1 / -1; list-style: none; margin: 12px 0 0; padding: 0;
+                 display: flex; align-items: center; }
+    .key__path li { display: flex; align-items: center; flex: 1 1 auto; min-width: 0; }
+    .key__path li:last-child { flex: 0 0 auto; }
+    .key__path li:not(:last-child)::after { content: ""; flex: 1; min-width: 10px; margin: 0 8px;
+                                           border-top: 4px dotted var(--pink); }
+    .key__path a { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 5px 16px 5px 6px;
+                   border-radius: 999px; background: #fff; text-decoration: none; color: var(--ink);
+                   border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+                   font-family: var(--font-display); font-weight: 700; font-size: .95rem; white-space: nowrap;
+                   box-shadow: 0 4px 10px color-mix(in srgb, var(--ink) 10%, transparent);
+                   transition: transform .16s ease; }
+    .key__path a:hover { transform: translateY(-2px); }
+    .num { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+           font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; line-height: 1; color: var(--ink);
+           background: linear-gradient(165deg, #f8e6a8, #e3bf52 60%, var(--gold-deep)); }
+    @media (max-width: 900px) {
+      .key__path { flex-wrap: wrap; gap: 8px; }
+      .key__path li, .key__path li:last-child { flex: 0 0 auto; }
+      .key__path li:not(:last-child)::after { display: none; }
+    }
+
+    /* the trail: five stops, joined by a dotted route */
+    .trail { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); }
+    .stop { position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+            gap: clamp(22px, 4.4vw, 54px); align-items: center; }
+    .stop:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+    .stop:nth-child(even) .plate { order: 2; }
+
+    .route { position: absolute; left: 0; top: 100%; width: 100%; height: var(--gap);
+             overflow: visible; pointer-events: none; }
+    .route path { fill: none; stroke: var(--pink); stroke-width: 5; stroke-linecap: round;
+                  stroke-dasharray: 0.1 13; vector-effect: non-scaling-stroke; }
+    .stop:nth-child(even) .route { transform: scaleX(-1); }
+
+    .plate { --tilt: -1.6deg; position: relative; margin: 0; padding: 10px 10px 0; background: #fff; border-radius: 16px;
+             transform: rotate(var(--tilt));
+             box-shadow: 0 14px 34px color-mix(in srgb, var(--ink) 24%, transparent),
+                         0 0 0 1px color-mix(in srgb, var(--gold) 32%, transparent);
+             transition: transform .3s ease; }
+    .stop:nth-child(even) .plate { --tilt: 1.6deg; }
+    .stop:hover .plate { transform: rotate(0deg) translateY(-4px); }
+    .plate__art { position: relative; aspect-ratio: 3 / 2; border-radius: 9px; overflow: hidden; background: #d6ebfa; }
+    .plate__art > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .plate figcaption { padding: 9px 8px 12px; text-align: center; font-family: var(--font-royal); font-style: italic;
+                        font-weight: 500; font-size: 1.1rem; line-height: 1.25; color: var(--ink-soft); }
+    .pin { position: absolute; z-index: 2; top: -15px; left: -13px; display: grid; place-items: center;
+           width: 46px; height: 46px; border-radius: 50%; border: 3px solid #fff;
+           font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; line-height: 1; color: var(--ink);
+           background: linear-gradient(165deg, #f8e6a8, #e3bf52 60%, var(--gold-deep));
+           box-shadow: 0 6px 14px color-mix(in srgb, var(--ink) 30%, transparent); }
+
+    /* stop 3's picture: three files fanned out on a folder */
+    .plate__art--files { background:
+        linear-gradient(180deg, rgba(255,255,255,.35), transparent 40%),
+        repeating-linear-gradient(0deg, transparent 0 21px, rgba(29,43,80,.07) 21px 22px),
+        linear-gradient(160deg, #F7E2A9, #E7C672); }
+    .plate__art--files::before { content: ""; position: absolute; left: 0; top: 0; width: 34%; height: 9%;
+                                 border-radius: 0 0 12px 0; background: color-mix(in srgb, var(--gold-deep) 55%, #F7E2A9); }
+    .fcard { position: absolute; width: 36%; padding: 2.4% 2.4% 0; background: #fff; border-radius: 9px;
+             box-shadow: 0 8px 18px color-mix(in srgb, var(--ink) 28%, transparent); }
+    .fcard__pic { display: block; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #e9e9ec; }
+    .fcard__pic img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.16); }
+    .fcard__no { display: block; padding: 3px 0 5px; text-align: center; font-family: var(--font-display);
+                 font-weight: 800; font-size: clamp(.68rem, 1.5vw, .85rem); letter-spacing: .08em; color: var(--ink); }
+    .fcard--a { left: 5%;  top: 17%; transform: rotate(-8deg); }
+    .fcard--b { left: 32%; top: 8%;  transform: rotate(2deg); z-index: 1; }
+    .fcard--c { left: 59%; top: 18%; transform: rotate(9deg); }
+
+    .stop__body { min-width: 0; }
+    .stop__kick { margin: 0; font-family: var(--font-royal); font-style: italic; font-weight: 500;
+                  font-size: 1.12rem; line-height: 1.3; color: var(--ink-soft); }
+    .stop__kick b { margin-right: 6px; font-family: var(--font-display); font-style: normal; font-weight: 800;
+                    font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--berry); }
+    .stop h3 { margin: 6px 0 0; font-family: var(--font-display); font-weight: 800; letter-spacing: -.005em;
+               font-size: clamp(1.55rem, 3.2vw, 2.15rem); line-height: 1.08; }
+    .stop__body > p:not(.stop__kick):not(.chips__label) { margin: 10px 0 0; font-size: 1.03rem; line-height: 1.6;
+                                                           color: var(--ink-soft); max-width: 48ch; }
+    .chips__label { margin: 14px 0 0; font-family: var(--font-display); font-weight: 700; font-size: .8rem;
+                    letter-spacing: .14em; text-transform: uppercase; color: var(--berry); }
+    .chips { position: relative; z-index: 2; list-style: none; margin: 14px 0 0; padding: 0;
+             display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips__label + .chips { margin-top: 8px; }
+    .chips a { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 14px;
+               border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none;
+               border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+               font-family: var(--font-display); font-weight: 600; font-size: .88rem; line-height: 1.15; }
+    .chips a:hover { border-color: var(--ink); }
+    .chips a b { font-weight: 800; }
+    .gem { width: 13px; height: 13px; border-radius: 50%; flex: none;
+           background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.85) 0 16%, transparent 42%),
+                       radial-gradient(circle at 55% 62%, var(--stone, var(--gold)), color-mix(in srgb, var(--stone, var(--gold)) 48%, #000));
+           box-shadow: 0 0 7px color-mix(in srgb, var(--stone, var(--gold)) 65%, transparent),
+                       inset 0 0 2px rgba(255,255,255,.6); }
+    .go { display: inline-flex; align-items: center; min-height: 48px; margin-top: 18px; padding: 12px 24px;
+          border-radius: 999px; text-decoration: none; font-family: var(--font-display); font-weight: 700;
+          font-size: 1rem; color: #fff; background: var(--ink); }
+    /* the whole stop is one big tap target; chips sit above it */
+    .go::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 22px; }
+
+    /* stop 5 is an inset: the map turns to night for the series */
+    .stop--night { padding: clamp(18px, 3.4vw, 34px); border-radius: 24px; color: var(--cream);
+                   border: 1px solid color-mix(in srgb, var(--gold-night) 40%, transparent);
+                   background:
+                     radial-gradient(2px 2px at 12% 22%, rgba(255,255,255,.7), transparent 60%),
+                     radial-gradient(2px 2px at 34% 78%, rgba(255,255,255,.5), transparent 60%),
+                     radial-gradient(2px 2px at 58% 14%, rgba(255,255,255,.6), transparent 60%),
+                     radial-gradient(2px 2px at 82% 64%, rgba(255,255,255,.55), transparent 60%),
+                     radial-gradient(2px 2px at 92% 20%, rgba(255,255,255,.45), transparent 60%),
+                     radial-gradient(52% 60% at 80% 0%, color-mix(in srgb, var(--gold-night) 16%, transparent), transparent 70%),
+                     linear-gradient(178deg, var(--night), var(--night-deep));
+                   box-shadow: 0 16px 36px color-mix(in srgb, var(--ink) 30%, transparent); }
+    .stop--night .stop__kick { color: var(--cream-soft); }
+    .stop--night .stop__kick b { color: var(--gold-night); }
+    .stop--night .stop__body > p:not(.stop__kick):not(.chips__label) { color: var(--cream-soft); }
+    .stop--night .chips a { color: var(--cream); background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.3); }
+    .stop--night .chips a:hover { border-color: var(--gold-night); }
+    .stop--night .go { color: var(--night); background: var(--gold-night); }
+    .stop--night a:focus-visible { outline-color: var(--gold-night); box-shadow: 0 0 0 3px var(--night-deep); }
+
+    @media (max-width: 760px) {
+      .stop, .stop:nth-child(even) { grid-template-columns: 1fr; gap: 22px; }
+      .stop:nth-child(even) .plate { order: 0; }
+      .route { display: none; }
+      .stop:not(:last-child)::after { content: ""; position: absolute; left: 50%; top: calc(100% + 12px);
+                                      height: calc(var(--gap) - 24px); border-left: 5px dotted var(--pink);
+                                      transform: translateX(-50%); }
+      .plate { max-width: 460px; margin-inline: auto; width: 100%; }
+    }
+
+    /* ---- already on the map: five postcards ---- */
+    .cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(14px, 2.2vw, 22px);
+             padding: clamp(10px, 2vh, 22px) 0 10px; }
+    .pc { position: relative; grid-column: span 2; display: flex; flex-direction: column; overflow: hidden;
+          background: var(--card); border-radius: 22px;
+          box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 18%, transparent);
+          transition: transform .25s ease, box-shadow .25s ease; }
+    .pc--wide { grid-column: span 3; }
+    .pc:hover { transform: translateY(-4px); box-shadow: 0 16px 38px color-mix(in srgb, var(--ink) 26%, transparent); }
+    .pc__pic { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #cfe6f7; }
+    .pc--wide .pc__pic { aspect-ratio: 16 / 9; }
+    .pc__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pc__play { position: absolute; left: 14px; bottom: 14px; width: 46px; height: 46px; border-radius: 50%;
+                background: rgba(255,253,246,.94); box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+    .pc__play::before { content: ""; position: absolute; left: 18px; top: 13px;
+                        border-style: solid; border-width: 10px 0 10px 16px;
+                        border-color: transparent transparent transparent var(--ink); }
+    .pc__body { flex: 1; display: flex; flex-direction: column; padding: 16px 20px 20px;
+                background: linear-gradient(180deg, var(--ivory), var(--paper-deep));
+                border-top: 3px solid color-mix(in srgb, var(--gold) 55%, #fff); }
+    .pc__kick { font-family: var(--font-display); font-weight: 700; font-size: .74rem; letter-spacing: .15em;
+                text-transform: uppercase; color: var(--berry); }
+    .pc h3 { margin: 4px 0 0; font-family: var(--font-display); font-weight: 800; font-size: 1.32rem; line-height: 1.14; }
+    .pc p { margin: 8px 0 0; font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
+    .pc__go { align-self: flex-start; margin-top: auto; padding-top: 14px; color: var(--ink);
+              font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+              text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gold) 80%, transparent);
+              text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .pc__go::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+    @media (max-width: 860px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .pc, .pc--wide { grid-column: span 1; }
+      .pc:last-child { grid-column: 1 / -1; }
+      .pc:last-child .pc__pic { aspect-ratio: 16 / 7; }
+    }
+    @media (max-width: 560px) {
+      .cards { grid-template-columns: 1fr; }
+      .pc:last-child { grid-column: auto; }
+      .pc:last-child .pc__pic { aspect-ratio: 16 / 10; }
+    }
+
+    /* ---- closing band + footer (as crashers.html) ---- */
+    .band { margin: clamp(30px, 6vh, 64px) 0 0; background: color-mix(in srgb, #fff 72%, transparent);
+            border: 1px solid color-mix(in srgb, var(--pink) 16%, transparent); backdrop-filter: blur(8px);
+            border-radius: 26px; padding: clamp(24px, 4vw, 44px);
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .band h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); margin: 0; }
+    .band p { margin: 8px 0 0; color: var(--ink-soft); max-width: 46ch; line-height: 1.5; }
+    .band__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .band a { text-decoration: none; font-weight: 600; color: #fff; background: var(--ink);
+              padding: 13px 24px; border-radius: 999px; white-space: nowrap; }
+    .band a.alt { background: var(--pink-deep); }
+
+    footer { position: relative; z-index: 1; text-align: center; padding: clamp(30px, 6vh, 60px) 18px 34px;
+             color: color-mix(in srgb, var(--ink) 66%, var(--ink-soft)); font-size: .85rem; }
+    footer b { font-family: var(--font-display); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero__art img { animation: none; }
+      .btn, .btn:hover, .key__path a, .key__path a:hover, .pc, .pc:hover { transform: none; transition: none; }
+      .plate { transition: none; }
+      .stop:hover .plate { transform: rotate(var(--tilt)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky"></div>
+  <span class="cloud cloud--a"></span><span class="cloud cloud--b"></span><span class="cloud cloud--c"></span>
+
+  <div class="wrap">
+
+    <header class="hero">
+      <div>
+        <span class="hero__eyebrow" data-i18n="hero_eyebrow">An atlas of a small world</span>
+        <h1 data-i18n="hero_h1">The World of the Birthday Crasherz</h1>
+        <hr class="hero__rule" />
+        <p class="hero__lead" data-i18n="hero_lead">Long ago, a small golden star set a table on a cloud, lit one candle, and waited. Nobody came. Nobody yet knew what a birthday was.</p>
+        <p data-i18n="hero_p">So <b>Starry</b> sang a song, built a clubhouse shaped like a star, and found twelve
+           friends who all made the same promise: no birthday alone, ever. This is the world
+           they made. It is small, it floats, and there is confetti in most of it. Come in.</p>
+        <p class="hero__quote" data-i18n="hero_quote">&ldquo;Let&rsquo;s GO!&rdquo; — Starry, every single time</p>
+        <div class="hero__cta">
+          <a class="btn" href="legend.html" data-i18n="hero_cta1">Begin with the legend</a>
+          <a class="btn btn--light" href="#map" data-i18n="hero_cta2">Unfold the map</a>
+        </div>
+      </div>
+      <div class="hero__art" data-badge="No. 00 — the first star" data-i18n="badge" data-i18n-attr="data-badge">
+        <img src="assets/characters/starry.webp" width="900" height="900" alt="Starry — a smiling golden star in a party hat, holding balloons and a gift" data-i18n-alt="hero_art_alt" />
+      </div>
+    </header>
+
+    <main>
+      <div class="sect" id="map"><h2 data-i18n="map_h2">The map</h2></div>
+      <p class="sect__note" data-i18n="map_note">Five stops and one dotted line. Follow it from the first candle to the first episode.</p>
+
+      <div class="sheet">
+
+        <nav class="key" aria-labelledby="key-label">
+          <div>
+            <p class="key__label" id="key-label" data-i18n="key_label">Start here</p>
+            <p class="key__note" data-i18n="key_note">Best read in this order. Or wander off. Nobody is checking.</p>
+          </div>
+          <svg class="compass" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <circle cx="50" cy="50" r="46" fill="#FFFDF6" stroke="#C9A227" stroke-width="1.6" />
+            <circle cx="50" cy="50" r="38" fill="none" stroke="#C9A227" stroke-width="1.2" stroke-dasharray="1 5" />
+            <polygon points="50,24 55,45 76,50 55,55 50,76 45,55 24,50 45,45" fill="#E9D49A" transform="rotate(45 50 50)" />
+            <polygon points="50,7 57,43 93,50 57,57 50,93 43,57 7,50 43,43" fill="#1D2B50" />
+            <polygon points="50,7 57,43 50,50 43,43" fill="#E84A9B" />
+            <circle cx="50" cy="50" r="4.5" fill="#FFC93C" stroke="#FFFFFF" stroke-width="1.5" />
+          </svg>
+          <ol class="key__path">
+            <li><a href="legend.html"><span class="num" aria-hidden="true">1</span><span data-i18n="key_1">The Legend</span></a></li>
+            <li><a href="crashpad.html"><span class="num" aria-hidden="true">2</span><span data-i18n="key_2">The Crash Pad</span></a></li>
+            <li><a href="files.html"><span class="num" aria-hidden="true">3</span><span data-i18n="key_3">The Files</span></a></li>
+            <li><a href="handbook.html"><span class="num" aria-hidden="true">4</span><span data-i18n="key_4">The Handbook</span></a></li>
+            <li><a href="series.html"><span class="num" aria-hidden="true">5</span><span data-i18n="key_5">The Series</span></a></li>
+          </ol>
+        </nav>
+
+        <ol class="trail">
+
+          <li class="stop">
+            <figure class="plate">
+              <span class="pin" aria-hidden="true">1</span>
+              <div class="plate__art"><img src="adult/assets/sendoff.webp" width="1920" height="1080" alt="A ribbon of golden music notes rises from Starry’s party hat into a night sky full of stars, while people below reach up and wave" data-i18n-alt="s1_alt" loading="lazy" decoding="async" /></div>
+              <figcaption data-i18n="s1_cap">The song is a promise.</figcaption>
+            </figure>
+            <div class="stop__body">
+              <p class="stop__kick" data-i18n="s1_kick"><b>Stop 1</b> Long ago, on a cloud</p>
+              <h3 data-i18n="s1_h3">The Legend of Starry</h3>
+              <p data-i18n="s1_p">One star. One candle. A party nobody came to. Here is the whole story in six short chapters, from the empty table to the very first &ldquo;Let&rsquo;s GO!&rdquo;</p>
+              <ul class="chips">
+                <li><a href="legend.html#ch1" data-i18n="s1_c1">The first birthday</a></li>
+                <li><a href="legend.html#ch2" data-i18n="s1_c2">The song</a></li>
+                <li><a href="legend.html#ch4" data-i18n="s1_c3">The Twelve</a></li>
+              </ul>
+              <a class="go" href="legend.html" data-i18n="s1_go">Read the legend &rarr;</a>
+            </div>
+            <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M24 4 C24 60 76 40 76 96" /></svg>
+          </li>
+
+          <li class="stop">
+            <figure class="plate">
+              <span class="pin" aria-hidden="true">2</span>
+              <div class="plate__art"><img src="assets/crashpad.webp" width="1600" height="1062" alt="The Crash Pad: a golden star-shaped clubhouse sitting on a cloud. Starry looks through a telescope from the balcony while three Crashers roll out a confetti cannon" data-i18n-alt="s2_alt" loading="lazy" decoding="async" /></div>
+              <figcaption data-i18n="s2_cap">Home. You can see it from anywhere.</figcaption>
+            </figure>
+            <div class="stop__body">
+              <p class="stop__kick" data-i18n="s2_kick"><b>Stop 2</b> High above the clouds</p>
+              <h3 data-i18n="s2_h3">Inside the Crash Pad</h3>
+              <p data-i18n="s2_p">A clubhouse shaped like a star, so it can be seen from anywhere. Walk through it room by room: the party radar, the confetti cannons, the kitchen with the cake tower, and the lookout where one candle is always kept lit.</p>
+              <ul class="chips">
+                <li><a href="crashpad.html#radar" data-i18n="s2_c1">The Radar Room</a></li>
+                <li><a href="crashpad.html#cannons" data-i18n="s2_c2">The Cannon Deck</a></li>
+                <li><a href="crashpad.html#cake" data-i18n="s2_c3">The Cake Lab</a></li>
+                <li><a href="crashpad.html#lookout" data-i18n="s2_c4">Starry&rsquo;s Lookout</a></li>
+              </ul>
+              <a class="go" href="crashpad.html" data-i18n="s2_go">Tour the Crash Pad &rarr;</a>
+            </div>
+            <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M24 4 C24 60 76 40 76 96" /></svg>
+          </li>
+
+          <li class="stop">
+            <figure class="plate">
+              <span class="pin" aria-hidden="true">3</span>
+              <div class="plate__art plate__art--files">
+                <span class="fcard fcard--a"><span class="fcard__pic"><img src="assets/characters/stripes.webp" width="480" height="480" alt="Stripes — the tiger-stripe Crasher with aquamarine eyes" data-i18n-alt="stripes_alt" loading="lazy" decoding="async" /></span><span class="fcard__no" aria-hidden="true">No. 03</span></span>
+                <span class="fcard fcard--b"><span class="fcard__pic"><img src="assets/characters/cosmo.webp" width="480" height="480" alt="Cosmo — the blue star-pattern Crasher with sapphire eyes" data-i18n-alt="cosmo_alt" loading="lazy" decoding="async" /></span><span class="fcard__no" aria-hidden="true">No. 09</span></span>
+                <span class="fcard fcard--c"><span class="fcard__pic"><img src="assets/characters/dot.webp" width="480" height="480" alt="Dot — the red polka-dot Crasher with ruby eyes" data-i18n-alt="dot_alt" loading="lazy" decoding="async" /></span><span class="fcard__no" aria-hidden="true">No. 07</span></span>
+              </div>
+              <figcaption data-i18n="s3_cap">Thirteen files. Zero boring ones.</figcaption>
+            </figure>
+            <div class="stop__body">
+              <p class="stop__kick" data-i18n="s3_kick"><b>Stop 3</b> One file each</p>
+              <h3 data-i18n="s3_h3">The Crasher Files</h3>
+              <p data-i18n="s3_p">A full file on Starry and every one of the Twelve: their month, their birthstone, their job, their signature move. Find your birthday month. That Crasher is <i>yours</i>.</p>
+              <p class="chips__label" id="months-label" data-i18n="s3_find">Find your month</p>
+              <ul class="chips" aria-labelledby="months-label">
+                <li><a href="files.html#starry"><span class="gem" style="--stone:#FFC93C" aria-hidden="true"></span>No. 00 <b>Starry</b></a></li>
+                <li><a href="files.html#zig"><span class="gem" style="--stone:#9B2242" aria-hidden="true"></span><span data-i18n="m01">Jan</span> <b>Zig</b></a></li>
+                <li><a href="files.html#jewel"><span class="gem" style="--stone:#7B5EA7" aria-hidden="true"></span><span data-i18n="m02">Feb</span> <b>Jewel</b></a></li>
+                <li><a href="files.html#stripes"><span class="gem" style="--stone:#3AC5C9" aria-hidden="true"></span><span data-i18n="m03">Mar</span> <b>Stripes</b></a></li>
+                <li><a href="files.html#minty"><span class="gem" style="--stone:#A7D8E8" aria-hidden="true"></span><span data-i18n="m04">Apr</span> <b>Minty</b></a></li>
+                <li><a href="files.html#checkers"><span class="gem" style="--stone:#2FAE66" aria-hidden="true"></span><span data-i18n="m05">May</span> <b>Checkers</b></a></li>
+                <li><a href="files.html#splat"><span class="gem" style="--stone:#EFE7D6" aria-hidden="true"></span><span data-i18n="m06">Jun</span> <b>Splat</b></a></li>
+                <li><a href="files.html#dot"><span class="gem" style="--stone:#E0244B" aria-hidden="true"></span><span data-i18n="m07">Jul</span> <b>Dot</b></a></li>
+                <li><a href="files.html#blossom"><span class="gem" style="--stone:#9FC131" aria-hidden="true"></span><span data-i18n="m08">Aug</span> <b>Blossom</b></a></li>
+                <li><a href="files.html#cosmo"><span class="gem" style="--stone:#2A4FB0" aria-hidden="true"></span><span data-i18n="m09">Sep</span> <b>Cosmo</b></a></li>
+                <li><a href="files.html#swirl"><span class="gem" style="--stone:#C77DBB" aria-hidden="true"></span><span data-i18n="m10">Oct</span> <b>Swirl</b></a></li>
+                <li><a href="files.html#sprinkles"><span class="gem" style="--stone:#E8A13A" aria-hidden="true"></span><span data-i18n="m11">Nov</span> <b>Sprinkles</b></a></li>
+                <li><a href="files.html#wave"><span class="gem" style="--stone:#1FB8C4" aria-hidden="true"></span><span data-i18n="m12">Dec</span> <b>Wave</b></a></li>
+              </ul>
+              <a class="go" href="files.html" data-i18n="s3_go">Open the files &rarr;</a>
+            </div>
+            <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M24 4 C24 60 76 40 76 96" /></svg>
+          </li>
+
+          <li class="stop">
+            <figure class="plate">
+              <span class="pin" aria-hidden="true">4</span>
+              <div class="plate__art"><img src="assets/crash.webp" width="1600" height="1062" alt="The crash: three Crashers fly in through a cottage door on rainbow streamer trails, confetti fills the room, and a birthday kid leaps for joy beside Starry and a candle-lit cake" data-i18n-alt="s4_alt" loading="lazy" decoding="async" /></div>
+              <figcaption data-i18n="s4_cap">A crash, about four seconds in.</figcaption>
+            </figure>
+            <div class="stop__body">
+              <p class="stop__kick" data-i18n="s4_kick"><b>Stop 4</b> Know the Code</p>
+              <h3 data-i18n="s4_h3">The Crasher Handbook</h3>
+              <p data-i18n="s4_p">How do you turn a beige party into a real birthday? There are rules. Eight of them. Plus a crash taken apart step by step, every word a Crasher uses, and the questions kids always ask.</p>
+              <ul class="chips">
+                <li><a href="handbook.html#code" data-i18n="s4_c1">The Crasher Code</a></li>
+                <li><a href="handbook.html#crash" data-i18n="s4_c2">Anatomy of a crash</a></li>
+                <li><a href="handbook.html#glossary" data-i18n="s4_c3">The glossary</a></li>
+                <li><a href="handbook.html#questions" data-i18n="s4_c4">Questions kids ask</a></li>
+              </ul>
+              <a class="go" href="handbook.html" data-i18n="s4_go">Open the handbook &rarr;</a>
+            </div>
+            <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M24 4 C24 60 76 40 76 96" /></svg>
+          </li>
+
+          <li class="stop stop--night">
+            <figure class="plate">
+              <span class="pin" aria-hidden="true">5</span>
+              <div class="plate__art"><img src="adult/assets/goodnight.webp" width="1920" height="1080" alt="The Crash Pad sails through a starry night sky on a small cloud, trailing gold sparks. Starry waves from the balcony and three Crashers wave from the cloud" data-i18n-alt="s5_alt" loading="lazy" decoding="async" /></div>
+              <figcaption data-i18n="s5_cap">Until the next birthday.</figcaption>
+            </figure>
+            <div class="stop__body">
+              <p class="stop__kick" data-i18n="s5_kick"><b>Stop 5</b> Coming soon</p>
+              <h3 data-i18n="s5_h3">Birthday Crasherz: The Series</h3>
+              <p data-i18n="s5_p">An animated web series is in development. Season One is planned as twelve episodes, one for every month, each led by that month&rsquo;s Crasher. Read the episode guide, and watch the two shorts that are ready today.</p>
+              <ul class="chips">
+                <li><a href="series.html#watch" data-i18n="s5_c1">Watch now</a></li>
+                <li><a href="series.html#episodes" data-i18n="s5_c2">The episode guide</a></li>
+              </ul>
+              <a class="go" href="series.html" data-i18n="s5_go">See the series &rarr;</a>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="sect"><h2 data-i18n="more_h2">Already on the map</h2></div>
+      <p class="sect__note" data-i18n="more_note">These corners were here before anyone drew the map. Two stories to watch, one crew to meet, and two things to do with your hands.</p>
+
+      <div class="cards">
+
+        <article class="pc pc--wide">
+          <div class="pc__pic">
+            <img src="assets/beige.webp" width="1600" height="1062" alt="A tiny cottage in a forest of giant trees and spotted mushrooms. Through its window, a child sits alone with a birthday cake and two balloons" data-i18n-alt="a_alt" loading="lazy" decoding="async" />
+            <span class="pc__play" aria-hidden="true"></span>
+          </div>
+          <div class="pc__body">
+            <span class="pc__kick" data-i18n="a_kick">The kids&rsquo; story</span>
+            <h3 data-i18n="a_h3">A Birthday Nobody Noticed</h3>
+            <p data-i18n="a_p">A little house in the woods. The candles are lit, the cake is ready, and the room is much too quiet. Then, way up high, a radar lights up.</p>
+            <a class="pc__go" href="story.html" data-i18n="a_go">Watch the crash &rarr;</a>
+          </div>
+        </article>
+
+        <article class="pc pc--wide">
+          <div class="pc__pic">
+            <img src="adult/assets/patio.webp" width="1920" height="1080" alt="A backyard at sunset. Grown-ups laugh and clap around a cake with lit candles, while Starry and three Crashers peek over the table" data-i18n-alt="b_alt" loading="lazy" decoding="async" />
+            <span class="pc__play" aria-hidden="true"></span>
+          </div>
+          <div class="pc__body">
+            <span class="pc__kick" data-i18n="b_kick">The grown-ups&rsquo; story</span>
+            <h3 data-i18n="b_h3">Grown-ups Get Birthdays Too</h3>
+            <p data-i18n="b_p">A quiet backyard. Good cake. An ordinary night. Then one small cloud clears the fence. Twenty, thirty, fifty: the magic shows up all the same.</p>
+            <a class="pc__go" href="adult/index.html" data-i18n="b_go">Watch the grown-ups&rsquo; story &rarr;</a>
+          </div>
+        </article>
+
+        <article class="pc">
+          <div class="pc__pic">
+            <img src="assets/finale.webp" width="1600" height="1062" alt="Starry stands with arms wide open in a garden hung with flags, lanterns and balloons. Three Crashers and a birthday kid in a party hat wave hello" data-i18n-alt="c_alt" loading="lazy" decoding="async" />
+          </div>
+          <div class="pc__body">
+            <span class="pc__kick" data-i18n="c_kick">The crew</span>
+            <h3 data-i18n="c_h3">Meet Starry &amp; the Crashers</h3>
+            <p data-i18n="c_p">Thirteen friends on one page. Starry, plus one Crasher for every month of the year, with birthstone eyes to prove it.</p>
+            <a class="pc__go" href="crashers.html" data-i18n="c_go">Meet the crew &rarr;</a>
+          </div>
+        </article>
+
+        <article class="pc">
+          <div class="pc__pic">
+            <img src="assets/glowup.webp" width="1600" height="1062" alt="A party room after the glow-up: balloon arches, a towering rainbow cake, a disco ball and a checkered dance floor, where Starry, three Crashers and a birthday kid are dancing" data-i18n-alt="d_alt" loading="lazy" decoding="async" />
+          </div>
+          <div class="pc__body">
+            <span class="pc__kick" data-i18n="d_kick">The game room</span>
+            <h3 data-i18n="d_h3">Play with the Crashers</h3>
+            <p data-i18n="d_p">Two tiny games, zero boring bits. Match the Crashers from memory, then pop birthday balloons against the clock. The golden one is worth extra.</p>
+            <a class="pc__go" href="games.html" data-i18n="d_go">Play a game &rarr;</a>
+          </div>
+        </article>
+
+        <article class="pc">
+          <div class="pc__pic">
+            <img src="assets/envelope-poster.webp" width="1920" height="1080" alt="A cream envelope with a red wax seal floats above a sea of clouds. The Crash Pad peeks over the top of it, and far below a party is laid out on a green lawn" data-i18n-alt="e_alt" loading="lazy" decoding="async" />
+          </div>
+          <div class="pc__body">
+            <span class="pc__kick" data-i18n="e_kick">The card studio</span>
+            <h3 data-i18n="e_h3">Make Someone&rsquo;s Birthday Card</h3>
+            <p data-i18n="e_p">Pick a Crasher, choose a background, write your wish, and download your card. Somebody is about to feel very remembered.</p>
+            <a class="pc__go" href="cards.html" data-i18n="e_go">Make a card &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <section class="band">
+      <div>
+        <h2 data-i18n="band_h2">First stop: one candle and an empty table.</h2>
+        <p data-i18n="band_p">Every map needs a place to begin. This one begins long ago, on a cloud, with a small star who waited.</p>
+      </div>
+      <div class="band__actions">
+        <a href="legend.html" data-i18n="band_link1">Read the legend</a>
+        <a class="alt" href="#map" data-i18n="band_link2">Back up to the map</a>
+      </div>
+    </section>
+  </div>
+
+  <footer data-i18n="footer">&copy; 2026 <b>Glad You Were Born Today</b> &middot; From Starry &amp; the Crashers</footer>
+
+  <script src="nav.js?v=18"></script>
+  <script>
+  (function () {
+    function gywbtLang() {
+      var m = /[?&]lang=(en|es)/.exec(location.search);
+  if (m) return m[1];
+  return 'en';   // no stored preference (user direction): explicit ?lang= only
+    }
+    if (gywbtLang() !== 'es') { document.documentElement.classList.remove('sw-i18n-pending'); return; }
+
+    var ES = {
+      title: "El Mundo de los Birthday Crasherz — Glad You Were Born Today",
+      hero_eyebrow: "El atlas de un mundo pequeñito",
+      hero_h1: "El Mundo de los Birthday Crasherz",
+      hero_lead: "Hace mucho tiempo, una pequeña estrella dorada puso una mesa sobre una nube, encendió una vela y esperó. No llegó nadie. Todavía nadie sabía qué era un cumpleaños.",
+      hero_p: "Así que <b>Starry</b> cantó una canción, construyó un club con forma de estrella y encontró a doce amigos que hicieron la misma promesa: ningún cumpleaños solo, jamás. Este es el mundo que crearon. Es pequeño, flota y tiene confeti en casi todos sus rincones. Pasa.",
+      hero_quote: "“¡VAMOS!” — Starry, todas las veces",
+      hero_cta1: "Empieza por la leyenda",
+      hero_cta2: "Despliega el mapa",
+      hero_art_alt: "Starry — una estrella dorada y sonriente con gorro de fiesta, sosteniendo globos y un regalo",
+      badge: "No. 00 — la primera estrella",
+
+      map_h2: "El mapa",
+      map_note: "Cinco paradas y una línea de puntos. Síguela desde la primera vela hasta el primer episodio.",
+      key_label: "Empieza aquí",
+      key_note: "Se disfruta más en este orden. O piérdete por ahí. Nadie está vigilando.",
+      key_1: "La Leyenda",
+      key_2: "El Crash Pad",
+      key_3: "Los Expedientes",
+      key_4: "El Manual",
+      key_5: "La Serie",
+
+      s1_alt: "Una cinta de notas musicales doradas sube desde el gorro de fiesta de Starry hacia un cielo nocturno lleno de estrellas, mientras la gente abajo levanta las manos y saluda",
+      s1_cap: "La canción es una promesa.",
+      s1_kick: "<b>Parada 1</b> Hace mucho, sobre una nube",
+      s1_h3: "La Leyenda de Starry",
+      s1_p: "Una estrella. Una vela. Una fiesta a la que no llegó nadie. Aquí está la historia completa en seis capítulos cortitos, desde la mesa vacía hasta el primerísimo “¡VAMOS!”",
+      s1_c1: "El primer cumpleaños",
+      s1_c2: "La canción",
+      s1_c3: "Los Doce",
+      s1_go: "Lee la leyenda &rarr;",
+
+      s2_alt: "El Crash Pad: un club dorado con forma de estrella posado sobre una nube. Starry mira por un telescopio desde el balcón mientras tres Crashers empujan un cañón de confeti",
+      s2_cap: "Casa. Se ve desde cualquier lugar.",
+      s2_kick: "<b>Parada 2</b> Muy por encima de las nubes",
+      s2_h3: "Dentro del Crash Pad",
+      s2_p: "Un club con forma de estrella, para que se vea desde cualquier lugar. Recórrelo cuarto por cuarto: el radar de fiestas, los cañones de confeti, la cocina de la torre de pastel y el mirador donde siempre hay una vela encendida.",
+      s2_c1: "La Sala del Radar",
+      s2_c2: "La Cubierta de Cañones",
+      s2_c3: "El Laboratorio de Pasteles",
+      s2_c4: "El Mirador de Starry",
+      s2_go: "Recorre el Crash Pad &rarr;",
+
+      stripes_alt: "Stripes — el Crasher de rayas de tigre con ojos de aguamarina",
+      cosmo_alt: "Cosmo — el Crasher azul con patrón de estrellas y ojos de zafiro",
+      dot_alt: "Dot — el Crasher rojo de lunares con ojos de rubí",
+      s3_cap: "Trece expedientes. Ninguno aburrido.",
+      s3_kick: "<b>Parada 3</b> Un expediente por cabeza",
+      s3_h3: "Los Expedientes Crasher",
+      s3_p: "Un expediente completo de Starry y de cada uno de los Doce: su mes, su piedra de nacimiento, su trabajo y su movimiento estrella. Busca tu mes de cumpleaños. Ese Crasher es <i>tuyo</i>.",
+      s3_find: "Busca tu mes",
+      m01: "Ene", m02: "Feb", m03: "Mar", m04: "Abr", m05: "May", m06: "Jun",
+      m07: "Jul", m08: "Ago", m09: "Sep", m10: "Oct", m11: "Nov", m12: "Dic",
+      s3_go: "Abre los expedientes &rarr;",
+
+      s4_alt: "El colado: tres Crashers entran volando por la puerta de una cabaña sobre estelas de serpentinas arcoíris, el confeti llena el cuarto y el cumpleañero salta de alegría junto a Starry y un pastel con las velas encendidas",
+      s4_cap: "Un colado, a los cuatro segundos.",
+      s4_kick: "<b>Parada 4</b> Apréndete el Código",
+      s4_h3: "El Manual de los Crashers",
+      s4_p: "¿Cómo se convierte una fiesta beige en un cumpleaños de verdad? Hay reglas. Ocho. Además, un colado explicado paso a paso, todas las palabras que usa un Crasher y las preguntas que siempre hacen los niños.",
+      s4_c1: "El Código Crasher",
+      s4_c2: "Anatomía de un colado",
+      s4_c3: "El glosario",
+      s4_c4: "Preguntas que hacen los niños",
+      s4_go: "Abre el manual &rarr;",
+
+      s5_alt: "El Crash Pad navega por un cielo nocturno estrellado sobre una pequeña nube, dejando una estela de chispas doradas. Starry saluda desde el balcón y tres Crashers saludan desde la nube",
+      s5_cap: "Hasta el próximo cumpleaños.",
+      s5_kick: "<b>Parada 5</b> Muy pronto",
+      s5_h3: "Birthday Crasherz: La Serie",
+      s5_p: "Hay una serie web animada en desarrollo. La Temporada Uno está planeada con doce episodios, uno por cada mes, cada uno a cargo del Crasher de ese mes. Lee la guía de episodios y mira los dos cortos que ya están listos hoy.",
+      s5_c1: "Mira ahora",
+      s5_c2: "La guía de episodios",
+      s5_go: "Conoce la serie &rarr;",
+
+      more_h2: "Ya estaban en el mapa",
+      more_note: "Estos rincones ya existían antes de que alguien dibujara el mapa. Dos historias para ver, una tripulación por conocer y dos cosas para hacer con las manos.",
+
+      a_alt: "Una cabañita en un bosque de árboles gigantes y hongos de lunares. Por la ventana se ve a un niño sentado a solas con un pastel de cumpleaños y dos globos",
+      a_kick: "La historia para niños",
+      a_h3: "Un cumpleaños que nadie notó",
+      a_p: "Una casita en el bosque. Las velas están encendidas, el pastel está listo y el salón está demasiado callado. Entonces, allá en lo alto, se enciende un radar.",
+      a_go: "Ver la fiesta colada &rarr;",
+
+      b_alt: "Un patio al atardecer. Los adultos ríen y aplauden alrededor de un pastel con las velas encendidas, mientras Starry y tres Crashers se asoman por encima de la mesa",
+      b_kick: "La historia para grandes",
+      b_h3: "Los grandes también cumplen años",
+      b_p: "Un patio tranquilo. Buen pastel. Una noche cualquiera. Entonces una pequeña nube salta la cerca. Veinte, treinta, cincuenta: la magia llega igual.",
+      b_go: "Ver la historia para grandes &rarr;",
+
+      c_alt: "Starry abre los brazos de par en par en un jardín adornado con banderines, faroles y globos. Tres Crashers y el cumpleañero, con gorro de fiesta, saludan",
+      c_kick: "La tripulación",
+      c_h3: "Conoce a Starry y a los Crashers",
+      c_p: "Trece amigos en una sola página. Starry y un Crasher para cada mes del año, con ojos de piedra de nacimiento para comprobarlo.",
+      c_go: "Conoce a la tripulación &rarr;",
+
+      d_alt: "Un salón de fiesta ya transformado: arcos de globos, un pastel altísimo de colores, una bola de disco y una pista de baile a cuadros donde bailan Starry, tres Crashers y el cumpleañero",
+      d_kick: "El cuarto de juegos",
+      d_h3: "Juega con los Crashers",
+      d_p: "Dos jueguitos y cero partes aburridas. Encuentra las parejas de Crashers de memoria y luego revienta globos de cumpleaños contra reloj. El dorado vale extra.",
+      d_go: "Juega una partida &rarr;",
+
+      e_alt: "Un sobre color crema con sello de cera roja flota sobre un mar de nubes. El Crash Pad se asoma por arriba, y muy abajo hay una fiesta montada sobre un prado verde",
+      e_kick: "El estudio de tarjetas",
+      e_h3: "Haz una tarjeta de cumpleaños",
+      e_p: "Elige un Crasher, escoge un fondo, escribe tu deseo y descarga tu tarjeta. Alguien está por sentirse muy recordado.",
+      e_go: "Haz una tarjeta &rarr;",
+
+      band_h2: "Primera parada: una vela y una mesa vacía.",
+      band_p: "Todo mapa necesita un punto de partida. Este empieza hace mucho tiempo, sobre una nube, con una pequeña estrella que esperó.",
+      band_link1: "Lee la leyenda",
+      band_link2: "Volver al mapa",
+      footer: "&copy; 2026 <b>Glad You Were Born Today</b> &middot; De parte de Starry y los Crashers"
+    };
+
+    document.title = ES.title;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (!(key in ES)) return;
+      var attr = el.getAttribute('data-i18n-attr');
+      if (attr) el.setAttribute(attr, ES[key]); else el.innerHTML = ES[key];
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-alt');
+      if (key in ES) el.setAttribute('alt', ES[key]);
+    });
+    document.documentElement.classList.remove('sw-i18n-pending');
+  })();
+  </script>
+</body>
+</html>

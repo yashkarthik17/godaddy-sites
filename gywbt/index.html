@@ -201,9 +201,9 @@
   <div class="loading" id="loading">Folding the paper…</div>
 
   <script src="music.js?v=26" data-once data-gesture-only data-src="assets/audio/envelope.m4a?v=1"></script>
-  <script src="tap-engine.js?v=36"></script>
-  <script src="story-config.js?v=35"></script>
-  <script src="adult-config.js?v=50"></script>
+  <script src="tap-engine.js?v=37"></script>
+  <script src="story-config.js?v=37"></script>
+  <script src="adult-config.js?v=52"></script>
   <script>
   // Desktop warm-start: preload BOTH full journeys while the visitor is at
   // the envelope — but POLITELY (user report: "the website freezes
@@ -559,7 +559,7 @@
       // Injected AFTER the launch's pushState so nav.js reads the right lang.
       if (!document.querySelector(".gnav")) {
         var nav = document.createElement("script");
-        nav.src = "nav.js?v=13";
+        nav.src = "nav.js?v=18";
         nav.setAttribute("data-overlay", "");
         document.body.appendChild(nav);
       }
@@ -599,7 +599,7 @@
       world.id = "world";
       document.body.appendChild(world);
       var engine = document.createElement("script");
-      engine.src = "adult/tap-engine.js?v=40";
+      engine.src = "adult/tap-engine.js?v=41";
       engine.onload = function () { mountTapWorld(world, GYWBT_ADULT_CONFIG(lang)); };
       engine.onerror = function () { location.href = "adult/"; };
       document.body.appendChild(engine);

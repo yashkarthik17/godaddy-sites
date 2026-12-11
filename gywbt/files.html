@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Crasher Files — Glad You Were Born Today</title>
+  <meta name="description" content="A full file on Starry and each of the twelve Crashers: their month, birthstone, job on the crew, signature move, where to find them in the Crash Pad, and the one thing each is secretly not good at." />
+  <!-- i18n guard: runs before body parses. Only touches the document when a
+       Spanish visitor is detected (?lang=es); EN visitors never get this
+       class, so EN rendering/behavior is unchanged. -->
+  <script>
+  (function () {
+    function gywbtLang() {
+      var m = /[?&]lang=(en|es)/.exec(location.search);
+  if (m) return m[1];
+  return 'en';   // no stored preference (user direction): explicit ?lang= only
+    }
+    if (gywbtLang() === 'es') document.documentElement.classList.add('sw-i18n-pending');
+  })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #5BB8F0;
+      --ink: #1D2B50;
+      --ink-soft: #3E5580;
+      --pink: #E84A9B;
+      --yellow: #FFC93C;
+      --purple: #8B5CF6;
+      --card: #FFFFFF;
+      --gold: #C9A227;
+      --gold-deep: #B8862E;
+      --ivory: #FFFDF6;
+      --font-display: "Baloo 2", ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+      --font-royal: "Cormorant Garamond", Georgia, serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+    /* i18n: hides only the elements being swapped (visibility, not display,
+       so nothing reflows) for the instant between paint and the swap script
+       running at the end of body. EN visitors never carry this class. */
+    .sw-i18n-pending [data-i18n] { visibility: hidden; }
+
+    .sky {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(60% 42% at 74% 12%, color-mix(in srgb, var(--yellow) 20%, transparent), transparent 70%),
+        radial-gradient(46% 34% at 22% 60%, color-mix(in srgb, #fff 40%, transparent), transparent 70%),
+        linear-gradient(178deg, color-mix(in srgb, var(--pink) 10%, var(--bg)) 0%, var(--bg) 55%, color-mix(in srgb, var(--purple) 10%, var(--bg)) 100%);
+    }
+    .cloud { position: fixed; z-index: 0; pointer-events: none; border-radius: 50%;
+             background: radial-gradient(closest-side, rgba(255,255,255,.8), rgba(255,255,255,0));
+             filter: blur(2px); animation: cloud-drift 48s linear infinite; }
+    .cloud--a { width: 42vw; height: 15vh; left: -6vw; top: 12vh; }
+    .cloud--b { width: 34vw; height: 12vh; left: 66vw; top: 44vh; animation-delay: -20s; animation-duration: 58s; }
+    .cloud--c { width: 28vw; height: 10vh; left: 24vw; top: 78vh; animation-delay: -36s; animation-duration: 66s; }
+    @keyframes cloud-drift { 0% { transform: translateX(0); } 50% { transform: translateX(5vw); } 100% { transform: translateX(0); } }
+
+    .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
+    .icons { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px;
+                      box-shadow: 0 0 0 3px var(--yellow); border-radius: 6px; }
+
+    /* ---- hero: the cover of the dossier ---- */
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); align-items: center;
+            gap: clamp(18px, 4vw, 44px); padding: clamp(24px, 5vh, 64px) 0 clamp(18px, 3vh, 36px); }
+    @media (max-width: 700px) { .hero { grid-template-columns: 1fr; } .hero__art { order: -1; } }
+    .hero__eyebrow { font-family: var(--font-display); font-weight: 700; font-size: .8rem;
+                     letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 78%, var(--pink)); }
+    .hero h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em;
+               font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.02; margin: 12px 0 0; }
+    .hero__rule { width: 128px; height: 2px; margin: 18px 0 0; border: 0;
+                  background: linear-gradient(90deg, var(--gold), transparent); }
+    .hero p { margin: 16px 0 0; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.55;
+              color: color-mix(in srgb, var(--ink) 86%, var(--ink-soft)); max-width: 50ch; }
+    .hero .hero__quote { font-family: var(--font-royal); font-style: italic; font-size: 1.25rem; color: var(--ink); }
+
+    .dossier { position: relative; width: min(100%, 310px); aspect-ratio: 5 / 4; margin: 0 auto; }
+    .dossier__back, .dossier__cover { position: absolute; inset: 14% 5% 6% 5%; border-radius: 14px; }
+    .dossier__back--a { background: color-mix(in srgb, var(--pink) 50%, #fff); transform: rotate(7deg); }
+    .dossier__back--b { background: color-mix(in srgb, var(--purple) 42%, #fff); transform: rotate(-9deg); }
+    .dossier__cover { border-top-left-radius: 0; transform: rotate(-2deg);
+                      background: linear-gradient(172deg, #FFF4D2, #F5DE9D);
+                      box-shadow: 0 16px 30px color-mix(in srgb, var(--ink) 28%, transparent);
+                      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+    .dossier__cover::before { content: "No. 00 – 12"; position: absolute; left: 0; bottom: 100%;
+                              padding: 7px 18px 3px; border-radius: 12px 12px 0 0; background: #FFF4D2;
+                              font-family: var(--font-display); font-weight: 700; font-size: .8rem;
+                              letter-spacing: .14em; color: var(--ink); }
+    .dossier__star { width: 46px; height: 46px; color: var(--yellow);
+                     filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--gold-deep) 60%, transparent)); }
+    .dossier__gems { display: grid; grid-template-columns: repeat(6, 22px); gap: 10px 12px; }
+    .dossier__gems .gem { width: 22px; height: 22px; }
+    .dossier .stamp { position: absolute; right: 0; bottom: 3%; margin: 0; transform: rotate(-11deg);
+                      font-size: 1rem; max-width: none; line-height: 1.1;
+                      color: color-mix(in srgb, var(--pink) 72%, var(--ink)); background: var(--ivory); }
+
+    /* ---- shared bits ---- */
+    .gem { display: inline-block; width: 13px; height: 13px; border-radius: 50%; flex: none;
+           background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.85) 0 16%, transparent 42%),
+                       radial-gradient(circle at 55% 62%, var(--stone, var(--gold)), color-mix(in srgb, var(--stone, var(--gold)) 48%, #000));
+           box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent),
+                       0 0 7px color-mix(in srgb, var(--stone, var(--gold)) 65%, transparent),
+                       inset 0 0 2px rgba(255,255,255,.6); }
+    .stamp { display: inline-block; max-width: 100%; padding: 6px 13px 3px; text-align: center;
+             font-family: var(--font-display); font-weight: 800; font-size: .86rem; line-height: 1.15;
+             letter-spacing: .1em; text-transform: uppercase;
+             color: var(--acc-ink, var(--ink)); background: color-mix(in srgb, var(--ivory) 88%, transparent);
+             border: 3px solid currentColor; border-radius: 10px;
+             outline: 1px solid currentColor; outline-offset: 2px; }
+
+    .sect { display: flex; align-items: center; gap: 14px; margin: clamp(26px, 5vh, 52px) 0 6px; }
+    .sect h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.3rem, 2.6vw, 1.8rem); margin: 0; }
+    .sect::after { content: ""; flex: 1; height: 2px;
+                   background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 60%, transparent), transparent); }
+    .sect__note { margin: 0 0 8px; color: var(--ink); font-size: 1rem; line-height: 1.5; max-width: 68ch; }
+    .sect__note a { color: var(--ink); font-weight: 600; text-decoration: underline;
+                    text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+    /* ---- find your month: twelve birthstones ---- */
+    .months { list-style: none; margin: 14px 0 0; padding: 0;
+              display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(8px, 1.4vw, 14px); }
+    @media (max-width: 700px) { .months { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 420px) { .months { grid-template-columns: repeat(3, 1fr); } }
+    .months a { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px;
+                height: 100%; padding: 14px 6px 11px; border-radius: 18px; text-align: center;
+                text-decoration: none; color: var(--ink);
+                background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 30%, #fff), #fff 72%);
+                border: 2px solid #fff;
+                box-shadow: 0 8px 20px color-mix(in srgb, var(--ink) 16%, transparent);
+                transition: transform .2s ease, box-shadow .2s ease; }
+    .months a:hover { transform: translateY(-3px); box-shadow: 0 12px 26px color-mix(in srgb, var(--ink) 24%, transparent); }
+    .months .gem { width: 34px; height: 34px; margin-bottom: 6px; }
+    .months b { font-family: var(--font-display); font-weight: 700; font-size: .95rem; line-height: 1.15; }
+    .months i { font-family: var(--font-royal); font-weight: 600; font-style: italic; font-size: 1rem;
+                line-height: 1.15; color: var(--ink-soft); }
+    .months a.is-duty { border-color: var(--gold); }
+    .months__now { margin-top: 5px; padding: 2px 9px 0; border-radius: 999px; background: var(--ink); color: #fff;
+                   font-family: var(--font-display); font-weight: 700; font-size: .66rem;
+                   letter-spacing: .08em; text-transform: uppercase; }
+
+    /* ---- a file ---- */
+    .file { --acc: var(--pink); --acc-ink: color-mix(in srgb, var(--acc) 42%, var(--ink));
+            display: flex; flex-direction: column; align-items: flex-start;
+            margin: clamp(26px, 5vh, 46px) 0 0; scroll-margin-top: 76px; }
+    .file--flip { align-items: flex-end; }
+    .file__tab { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 10px;
+                 margin: 0 22px; padding: 8px 18px 4px; border-radius: 14px 14px 0 0;
+                 background: color-mix(in srgb, var(--acc) 38%, #fff); color: var(--ink);
+                 font-family: var(--font-display); font-weight: 700; font-size: .86rem;
+                 letter-spacing: .14em; text-transform: uppercase; }
+    .file__duty { padding: 2px 10px 0; border-radius: 999px; background: var(--ink); color: #fff;
+                  font-size: .68rem; letter-spacing: .08em; }
+    .file__sheet { align-self: stretch; display: grid; grid-template-columns: minmax(200px, 272px) minmax(0, 1fr);
+                   border-radius: 22px; overflow: hidden; overflow: clip; border-top: 6px solid var(--acc);
+                   background: linear-gradient(180deg, var(--ivory), #FBF3DE);
+                   box-shadow: 0 12px 34px color-mix(in srgb, var(--ink) 20%, transparent); }
+    .file--flip .file__sheet { grid-template-columns: minmax(0, 1fr) minmax(200px, 272px); }
+    .file--flip .file__main { order: 1; }
+    .file--flip .file__photo { order: 2; }
+    .file__ep { order: 3; }
+    .file:target .file__sheet { box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--acc),
+                                0 16px 40px color-mix(in srgb, var(--ink) 26%, transparent); }
+
+    .file__photo { padding: 30px 22px 26px;
+                   background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 30%, #fff),
+                                                       color-mix(in srgb, var(--acc) 8%, var(--ivory))); }
+    /* the portrait keeps you company down the length of the file */
+    .file__who { position: sticky; top: 82px; display: flex; flex-direction: column; align-items: center; }
+    .file__pic { width: min(100%, 212px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #fff;
+                 border: 4px solid #fff;
+                 box-shadow: 0 0 0 4px var(--acc), 0 14px 26px color-mix(in srgb, var(--acc) 40%, transparent); }
+    .file__pic img { width: 100%; height: 100%; object-fit: cover; display: block;
+                     transform: scale(1.14); transform-origin: 50% 42%; }
+    .file__pic--free { width: min(100%, 236px); border-radius: 0; overflow: visible; background: none;
+                       border: 0; box-shadow: none; }
+    .file__pic--free img { object-fit: contain; transform: none;
+                           filter: drop-shadow(0 14px 22px color-mix(in srgb, var(--ink) 28%, transparent)); }
+    .file__photo .stamp { position: relative; z-index: 1; max-width: 228px; margin-top: -16px; transform: rotate(-7deg); }
+    .file--flip .file__photo .stamp { transform: rotate(6deg); }
+    .file__pic--free + .stamp { margin-top: 4px; }
+
+    .file__main { padding: clamp(20px, 3vw, 34px) clamp(18px, 3.4vw, 38px) clamp(22px, 3vw, 34px); min-width: 0; }
+    .file h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.01em;
+               font-size: clamp(2rem, 4.6vw, 2.7rem); line-height: 1; margin: 0; }
+    .file__line { margin: 6px 0 0; font-family: var(--font-royal); font-style: italic; font-weight: 500;
+                  font-size: clamp(1.2rem, 2.2vw, 1.4rem); line-height: 1.25; color: var(--ink-soft); }
+    .file__line b { font-style: normal; font-family: var(--font-display); font-size: .82em; color: var(--ink); }
+
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; margin: 16px 0 0;
+             border-top: 2px solid color-mix(in srgb, var(--acc) 55%, transparent); }
+    .facts > div { padding: 10px 0 9px; border-bottom: 1px dashed color-mix(in srgb, var(--gold) 55%, transparent); }
+    .facts > .wide { grid-column: 1 / -1; display: grid; grid-template-columns: 10.5em minmax(0, 1fr); gap: 4px 16px; }
+    .facts dt { font-family: var(--font-display); font-weight: 700; font-size: .74rem; line-height: 1.5;
+                letter-spacing: .12em; text-transform: uppercase; color: var(--acc-ink); padding-top: 3px; }
+    .facts dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink); }
+    .facts dd b { font-family: var(--font-display); font-weight: 700; font-size: 1.04em; }
+    .facts dd .gem, .facts dd .starlet { margin-right: 8px; vertical-align: -1px; }
+    .starlet { width: 15px; height: 15px; color: var(--gold); }
+    .facts a { color: var(--ink); font-weight: 600; text-decoration: underline;
+               text-decoration-color: var(--acc-ink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    @media (max-width: 560px) { .facts > .wide { display: block; } }
+    @media (max-width: 480px) { .facts { grid-template-columns: 1fr; } }
+
+    .file__about { margin: 18px 0 0; font-size: 1.05rem; line-height: 1.65;
+                   color: color-mix(in srgb, var(--ink) 90%, var(--ink-soft)); max-width: 62ch; }
+
+    .file__note { position: relative; margin: 22px 0 0; padding: 16px 20px 15px 50px; max-width: 34rem;
+                  background: #FFF4BF; border-radius: 3px 14px 14px 14px; transform: rotate(-.7deg);
+                  box-shadow: 0 6px 14px color-mix(in srgb, var(--ink) 13%, transparent); }
+    .file--flip .file__note { transform: rotate(.6deg); }
+    .file__note svg { position: absolute; left: 14px; top: -13px; width: 22px; height: 46px; color: var(--ink-soft); }
+    .file__note h4 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: .74rem;
+                     letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+    .file__note p { margin: 3px 0 0; font-family: var(--font-royal); font-weight: 600; font-size: 1.24rem;
+                    line-height: 1.32; color: var(--ink); }
+
+    .file__ep { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+                gap: 14px; padding: 16px clamp(18px, 3.4vw, 38px) 17px; text-decoration: none;
+                background: var(--ink); color: #fff;
+                border-top: 3px dashed color-mix(in srgb, var(--acc) 70%, #fff); }
+    .file__ep small { display: block; font-family: var(--font-display); font-weight: 700; font-size: .74rem;
+                      letter-spacing: .14em; text-transform: uppercase; color: #FFD76A; }
+    .file__ep b { display: block; margin-top: 1px; font-family: var(--font-display); font-weight: 700;
+                  font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.2; }
+    .file__ep i { display: block; margin-top: 3px; font-style: normal; font-size: .95rem; line-height: 1.45; color: #D9DFEE; }
+    .file__ep svg { width: 42px; height: 42px; padding: 10px; border-radius: 50%; flex: none;
+                    background: color-mix(in srgb, #fff 14%, transparent); color: #fff; transition: transform .2s ease; }
+    .file__ep:hover svg { transform: translateX(4px); }
+    .file__ep:focus-visible { border-radius: 0 0 22px 22px; outline-offset: -6px; outline-color: var(--yellow); box-shadow: none; }
+
+    @media (max-width: 900px) {
+      .file__sheet, .file--flip .file__sheet { grid-template-columns: 1fr; }
+      .file--flip .file__photo { order: 0; }
+      .file__photo { padding: 24px 18px 18px; }
+      .file__who { position: static; }
+      .file__pic { width: 176px; }
+      .file__pic--free { width: 200px; }
+    }
+
+    /* ---- closing band, footer, floating jump ---- */
+    .band { margin: clamp(34px, 6vh, 64px) 0 0; background: color-mix(in srgb, #fff 72%, transparent);
+            border: 1px solid color-mix(in srgb, var(--pink) 16%, transparent); backdrop-filter: blur(8px);
+            border-radius: 26px; padding: clamp(24px, 4vw, 44px);
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .band h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); margin: 0; }
+    .band p { margin: 8px 0 0; color: var(--ink); max-width: 46ch; line-height: 1.5; }
+    .band__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .band a { text-decoration: none; font-weight: 600; color: #fff; background: var(--ink);
+              padding: 13px 24px; border-radius: 999px; }
+    .band a.alt { color: var(--ink); background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
+    .band a:focus-visible { border-radius: 999px; }
+
+    .jump { position: fixed; z-index: 5; right: max(14px, env(safe-area-inset-right));
+            bottom: max(14px, env(safe-area-inset-bottom));
+            display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px 9px 12px; border-radius: 999px;
+            text-decoration: none; background: var(--ink); color: #fff;
+            font-family: var(--font-display); font-weight: 700; font-size: .9rem;
+            box-shadow: 0 8px 22px color-mix(in srgb, var(--ink) 40%, transparent);
+            transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    .jump .gem { --stone: var(--yellow); width: 16px; height: 16px; }
+    .jump.is-hidden { opacity: 0; visibility: hidden; transform: translateY(8px); }
+    .jump:focus-visible { border-radius: 999px; }
+
+    footer { position: relative; z-index: 1; text-align: center; padding: clamp(30px, 6vh, 60px) 18px 74px;
+             color: color-mix(in srgb, var(--ink) 80%, var(--ink-soft)); font-size: .85rem; }
+    footer b { font-family: var(--font-display); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cloud { animation: none; }
+      .months a, .months a:hover, .file__ep svg, .file__ep:hover svg, .jump { transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky"></div>
+  <span class="cloud cloud--a"></span><span class="cloud cloud--b"></span><span class="cloud cloud--c"></span>
+
+  <svg class="icons" aria-hidden="true" focusable="false">
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.7 5.9 21l1.2-6.8-5-4.8 6.9-.9z"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 22 46"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M7 14v19a4 4 0 0 0 8 0V9a6 6 0 0 0-12 0v25a8 8 0 0 0 16 0V14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  </svg>
+
+  <div class="wrap">
+
+    <header class="hero">
+      <div>
+        <span class="hero__eyebrow" data-i18n="hero_eyebrow">Crash Pad records</span>
+        <h1 data-i18n="hero_h1">The Crasher Files</h1>
+        <hr class="hero__rule" />
+        <p data-i18n="hero_p">Thirteen files: one for <b>Starry</b> and one for each of the Twelve. What they do
+           on a crash. What they always bring. Where to find them in the Crash Pad. And the one
+           thing each of them is secretly not good at.</p>
+        <p class="hero__quote" data-i18n="hero_quote">None of this is secret. Read every word.</p>
+      </div>
+      <div class="hero__art">
+        <div class="dossier">
+          <span class="dossier__back dossier__back--a" aria-hidden="true"></span>
+          <span class="dossier__back dossier__back--b" aria-hidden="true"></span>
+          <div class="dossier__cover" aria-hidden="true">
+            <svg class="dossier__star"><use href="#i-star" /></svg>
+            <div class="dossier__gems">
+              <span class="gem" style="--stone:#9B2242"></span><span class="gem" style="--stone:#7B5EA7"></span>
+              <span class="gem" style="--stone:#3AC5C9"></span><span class="gem" style="--stone:#A7D8E8"></span>
+              <span class="gem" style="--stone:#2FAE66"></span><span class="gem" style="--stone:#EFE7D6"></span>
+              <span class="gem" style="--stone:#E0244B"></span><span class="gem" style="--stone:#9FC131"></span>
+              <span class="gem" style="--stone:#2A4FB0"></span><span class="gem" style="--stone:#C77DBB"></span>
+              <span class="gem" style="--stone:#E8A13A"></span><span class="gem" style="--stone:#1FB8C4"></span>
+            </div>
+          </div>
+          <p class="stamp" data-i18n="hero_stamp">Not secret</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+
+      <nav aria-labelledby="months-h">
+        <div class="sect" id="months"><h2 id="months-h" data-i18n="months_h2">Find your month</h2></div>
+        <p class="sect__note" data-i18n="months_note">Tap the month you were born. That Crasher is <i>yours</i>.</p>
+        <ol class="months">
+          <li style="--acc:#E8801C; --stone:#9B2242"><a href="#zig"><span class="gem" aria-hidden="true"></span><b data-i18n="m_jan">January</b><i>Zig</i></a></li>
+          <li style="--acc:#7EA6E8; --stone:#7B5EA7"><a href="#jewel"><span class="gem" aria-hidden="true"></span><b data-i18n="m_feb">February</b><i>Jewel</i></a></li>
+          <li style="--acc:#D97E2F; --stone:#3AC5C9"><a href="#stripes"><span class="gem" aria-hidden="true"></span><b data-i18n="m_mar">March</b><i>Stripes</i></a></li>
+          <li style="--acc:#E86A7E; --stone:#A7D8E8"><a href="#minty"><span class="gem" aria-hidden="true"></span><b data-i18n="m_apr">April</b><i>Minty</i></a></li>
+          <li style="--acc:#F09A2E; --stone:#2FAE66"><a href="#checkers"><span class="gem" aria-hidden="true"></span><b data-i18n="m_may">May</b><i>Checkers</i></a></li>
+          <li style="--acc:#59C97B; --stone:#EFE7D6"><a href="#splat"><span class="gem" aria-hidden="true"></span><b data-i18n="m_jun">June</b><i>Splat</i></a></li>
+          <li style="--acc:#D63B3B; --stone:#E0244B"><a href="#dot"><span class="gem" aria-hidden="true"></span><b data-i18n="m_jul">July</b><i>Dot</i></a></li>
+          <li style="--acc:#8CC63E; --stone:#9FC131"><a href="#blossom"><span class="gem" aria-hidden="true"></span><b data-i18n="m_aug">August</b><i>Blossom</i></a></li>
+          <li style="--acc:#2C3F9E; --stone:#2A4FB0"><a href="#cosmo"><span class="gem" aria-hidden="true"></span><b data-i18n="m_sep">September</b><i>Cosmo</i></a></li>
+          <li style="--acc:#62C4B8; --stone:#C77DBB"><a href="#swirl"><span class="gem" aria-hidden="true"></span><b data-i18n="m_oct">October</b><i>Swirl</i></a></li>
+          <li style="--acc:#F2A0B5; --stone:#E8A13A"><a href="#sprinkles"><span class="gem" aria-hidden="true"></span><b data-i18n="m_nov">November</b><i>Sprinkles</i></a></li>
+          <li style="--acc:#4A6CD4; --stone:#1FB8C4"><a href="#wave"><span class="gem" aria-hidden="true"></span><b data-i18n="m_dec">December</b><i>Wave</i></a></li>
+        </ol>
+      </nav>
+
+      <!-- ============ No. 00 ============ -->
+      <div class="sect"><h2 data-i18n="founder_h2">First, the founder</h2></div>
+      <p class="sect__note" data-i18n="founder_note">Every other file in this drawer exists because of this one.</p>
+
+      <article class="file file--starry" id="starry" style="--acc:#FFC93C">
+        <div class="file__tab"><span><span data-i18n="l_file">File</span> No. 00</span></div>
+        <div class="file__sheet">
+          <div class="file__photo">
+            <div class="file__who">
+              <div class="file__pic file__pic--free"><img src="assets/characters/starry.webp" width="900" height="900" alt="Starry, a smiling golden star in a polka-dot party hat, holding three balloons in one hand and a wrapped gift in the other" data-i18n-alt="starry_alt" loading="lazy" decoding="async" /></div>
+              <span class="stamp" data-i18n="starry_stamp">Let&rsquo;s GO!</span>
+            </div>
+          </div>
+          <div class="file__main">
+            <h3>Starry</h3>
+            <p class="file__line" data-i18n="starry_line">&ldquo;Let&rsquo;s GO!&rdquo; Every single time.</p>
+            <dl class="facts">
+              <div><dt data-i18n="l_month">Month</dt><dd data-i18n="starry_month">All twelve. Starry has not missed a birthday since the first.</dd></div>
+              <div><dt data-i18n="l_stone">Birthstone</dt><dd><svg class="starlet" aria-hidden="true"><use href="#i-star" /></svg><span data-i18n="starry_stone">None. The first star does its own shining.</span></dd></div>
+              <div class="wide"><dt data-i18n="l_job">Job on the crew</dt><dd data-i18n="starry_job">Founder. The first star. Calls every crash.</dd></div>
+              <div class="wide"><dt data-i18n="l_move">Signature move</dt><dd data-i18n="starry_move"><b>The Call.</b> The party radar lights up, and Starry says two words: &ldquo;Let&rsquo;s GO!&rdquo; Every single time.</dd></div>
+              <div class="wide"><dt data-i18n="l_brings">Always brings</dt><dd data-i18n="starry_brings">Three balloons, one wrapped gift, and the song.</dd></div>
+              <div class="wide"><dt data-i18n="l_found">Usually found</dt><dd data-i18n="starry_found"><a href="crashpad.html#radar">The Radar Room</a>, most of the day. At the end of every day, <a href="crashpad.html#lookout">Starry&rsquo;s Lookout</a>, beside the candle that is kept lit.</dd></div>
+            </dl>
+            <p class="file__about" data-i18n="starry_about">Starry threw the very first birthday party, and nobody came. Starry could have blown out the candle and gone home. Starry wrote a song instead, built a clubhouse in the clouds, and found twelve friends who all made the same promise: no birthday alone, ever. On a crash, Starry spots the person at the edge of the room before anyone else does. Starry remembers an empty table. And one small thing: nobody on the crew has ever seen Starry without the polka-dot party hat. Nobody has asked.</p>
+            <div class="file__note">
+              <svg aria-hidden="true"><use href="#i-clip" /></svg>
+              <h4 data-i18n="l_secret">Secretly not good at</h4>
+              <p data-i18n="starry_secret">Waiting. Starry waited once, for a very long time, at a table on a cloud. These days Starry can manage about three seconds, and Dot has to count them out loud.</p>
+            </div>
+          </div>
+          <a class="file__ep" href="series.html#special">
+            <span><small data-i18n="l_special">After the season: the special</small><b data-i18n="special_title">The First Candle</b><i data-i18n="starry_ep">The birthday nobody came to finally gets its guests.</i></span>
+            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ============ The Twelve ============ -->
+      <div class="sect"><h2 data-i18n="twelve_h2">The Twelve, in month order</h2></div>
+      <p class="sect__note" data-i18n="twelve_note">Each of the Twelve has a room behind their own door in the <a href="crashpad.html#calendar">Calendar Hall</a>, set with their birthstone. That is where they keep their things. These files tell you where they actually are.</p>
+
+      <!-- No. 01 -->
+      <article class="file" id="zig" style="--acc:#E8801C; --stone:#9B2242">
+        <div class="file__tab"><span><span data-i18n="l_file">File</span> No. 01</span></div>
+        <div class="file__sheet">
+          <div class="file__photo">
+            <div class="file__who">
+              <div class="file__pic"><img src="assets/characters/zig.webp" width="480" height="480" alt="Zig, round-faced and smiling, in an orange hooded suit with yellow and dark-red zigzags, deep red garnet eyes, a striped party hat and arms open wide" data-i18n-alt="zig_alt" loading="lazy" decoding="async" /></div>
+              <span class="stamp" data-i18n="zig_stamp">Never RSVP&rsquo;d</span>
+            </div>
+          </div>
+          <div class="file__main">
+            <h3>Zig</h3>
+            <p class="file__line" data-i18n="zig_line">First through the door every year, even in the snow.</p>
+            <dl class="facts">
+              <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_jan">January</dd></div>
+              <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="zig_stone">Garnet</span></dd></div>
+              <div class="wide"><dt data-i18n="l_job">Job on the crew</dt><dd data-i18n="zig_job">Door-crash lead. Handles arrivals.</dd></div>
+              <div class="wide"><dt data-i18n="l_move">Signature move</dt><dd data-i18n="zig_move"><b>The Door Fling.</b> &ldquo;3&hellip; 2&hellip; 1&hellip;&rdquo; and the doors fly open. Zig is already through them.</dd></div>
+              <div class="wide"><dt data-i18n="l_brings">Always brings</dt><dd data-i18n="zig_brings">The loose end of the very first streamer. Somebody has to carry it in.</dd></div>
+              <div class="wide"><dt data-i18n="l_found">Usually found</dt><dd data-i18n="zig_found"><a href="crashpad.html#dock">The Cloud Dock</a>, with one foot already on the cloud. Zig is first out.</dd></div>
+            </dl>
+            <p class="file__about" data-i18n="zig_about">Zig was the first friend to follow the song up to the Crash Pad, in January, in the snow, and has been first at everything since. First onto the cloud. First through the door. First to shout the birthday person&rsquo;s name. Zig has never once sent an RSVP. Zig just arrives. Here is the part people do not expect: Zig remembers every door. Screen doors, garage doors, tent flaps, one blanket fort. Zig says they all count.</p>
+            <div class="file__note">
+              <svg aria-hidden="true"><use href="#i-clip" /></svg>
+              <h4 data-i18n="l_secret">Secretly not good at</h4>
+              <p data-i18n="zig_secret">Leaving. Zig is the fastest one in and the slowest one out. Wave, who is always last back to the cloud, has learned to check behind the cake table first.</p>
+            </div>
+          </div>
+          <a class="file__ep" href="series.html#ep1">
+            <span><small data-i18n="l_ep1">Leads Episode 1</small><b data-i18n="ep1_title">First Through the Door</b><i data-i18n="zig_ep">A birthday snowed in so deep that no guest can reach it. Zig has never missed an arrival.</i></span>
+            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- No. 02 -->
+      <article class="file file--flip" id="jewel" style="--acc:#7EA6E8; --stone:#7B5EA7">
+        <div class="file__tab"><span><span data-i18n="l_file">File</span> No. 02</span></div>
+        <div class="file__sheet">
+          <div class="file__photo">
+            <div class="file__who">
+              <div class="file__pic"><img src="assets/characters/jewel.webp" width="480" height="480" alt="Jewel, smiling, in a light-blue hooded suit patterned with purple diamonds, sparkling purple amethyst eyes, a striped party hat and arms open wide" data-i18n-alt="jewel_alt" loading="lazy" decoding="async" /></div>
+              <span class="stamp" data-i18n="jewel_stamp">Shy guests first</span>
+            </div>
+          </div>
+          <div class="file__main">
+            <h3>Jewel</h3>
+            <p class="file__line" data-i18n="jewel_line">Soft heart. Loudest confetti cannon.</p>
+            <dl class="facts">
+              <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_feb">February</dd></div>
+              <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="jewel_stone">Amethyst</span></dd></div>
+              <div class="wide"><dt data-i18n="l_job">Job on the crew</dt><dd data-i18n="jewel_job">Heart of the crew. Personally assigned to every shy guest.</dd></div>
+              <div class="wide"><dt data-i18n="l_move">Signature move</dt><dd data-i18n="jewel_move"><b>The Sit-Beside.</b> Jewel does not ask a shy guest to come out. Jewel goes and sits where they are.</dd></div>
+              <div class="wide"><dt data-i18n="l_brings">Always brings</dt><dd data-i18n="jewel_brings">The loudest cannon on the deck, and a whisper. Jewel always tells the shy ones exactly when it will go off.</dd></div>
+              <div class="wide"><dt data-i18n="l_found">Usually found</dt><dd data-i18n="jewel_found"><a href="crashpad.html#cannons">The Cannon Deck</a>, polishing the big one.</dd></div>
+            </dl>
+            <p class="file__about" data-i18n="jewel_about">Jewel owns the loudest confetti cannon on the deck and has the softest heart on the crew, and sees nothing odd about that. At every crash, Jewel looks for one guest first: the one by the wall, or behind a grown-up&rsquo;s leg, or under the table. Jewel never pulls anyone into the middle. Jewel keeps them company until they feel like coming. The surprise is the voice. Jewel speaks so softly that the whole crew has learned to lean in.</p>
+            <div class="file__note">
+              <svg aria-hidden="true"><use href="#i-clip" /></svg>
+              <h4 data-i18n="l_secret">Secretly not good at</h4>
+              <p data-i18n="jewel_secret">Keeping a surprise. Jewel cannot bear anyone being startled, so Jewel warns everybody about everything. &ldquo;The cake is coming. It has candles. There will be singing.&rdquo;</p>
+            </div>
+          </div>
+          <a class="file__ep" href="series.html#ep2">
+            <span><small data-i18n="l_ep2">Leads Episode 2</small><b data-i18n="ep2_title">The Quietest Crash</b><i data-i18n="jewel_ep">A birthday kid who hides from loud things, and the Crasher with the loudest cannon on the deck.</i></span>
+            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- No. 03 -->
+      <article class="file" id="stripes" style="--acc:#D97E2F; --stone:#3AC5C9">
+        <div class="file__tab"><span><span data-i18n="l_file">File</span> No. 03</span></div>
+        <div class="file__sheet">
+          <div class="file__photo">
+            <div class="file__who">
+              <div class="file__pic"><img src="assets/characters/stripes.webp" width="480" height="480" alt="Stripes, smiling, in an orange tiger-striped hooded suit, bright blue aquamarine eyes, a striped party hat and arms open wide" data-i18n-alt="stripes_alt" loading="lazy" decoding="async" /></div>
+              <span class="stamp" data-i18n="stripes_stamp">Results guaranteed</span>
+            </div>
+          </div>
+          <div class="file__main">
+            <h3>Stripes</h3>
+            <p class="file__line" data-i18n="stripes_line">Pounces on pi&ntilde;atas. Purrs at cake.</p>
+            <dl class="facts">
+              <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_mar">March</dd></div>
+              <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="stripes_stone">Aquamarine</span></dd></div>
+              <div class="wide"><dt data-i18n="l_job">Job on the crew</dt><dd data-i18n="stripes_job">Games and organized chaos. Pi&ntilde;ata results guaranteed.</dd></div>
+              <div class="wide"><dt data-i18n="l_move">Signature move</dt><dd data-i18n="stripes_move"><b>The Pounce.</b> A crouch, a wiggle, a leap. No pi&ntilde;ata has beaten it. Yet.</dd></div>
+              <div class="wide"><dt data-i18n="l_brings">Always brings</dt><dd data-i18n="stripes_brings">A pi&ntilde;ata, a spare pi&ntilde;ata, and the rules to every party game there is. Stripes follows most of them.</dd></div>
+              <div class="wide"><dt data-i18n="l_found">Usually found</dt><dd data-i18n="stripes_found">Officially: <a href="crashpad.html#workshop">the Glow-Up Workshop</a>, filling pi&ntilde;atas. Really: the doorway of <a href="crashpad.html#cake">the Cake Lab</a>, purring.</dd></div>
+            </dl>
+            <p class="file__about" data-i18n="stripes_about">Stripes runs the games, which mostly means Stripes runs. Musical chairs, freeze dance, three-legged races, and the pi&ntilde;ata saved for last. Stripes calls it organized chaos and can point to the organized part if you ask: everybody gets a turn, and the littlest goes first. Then the cake comes out, and the wildest Crasher at the party goes perfectly still. That low rumble you can hear is Stripes.</p>
+            <div class="file__note">
+              <svg aria-hidden="true"><use href="#i-clip" /></svg>
+              <h4 data-i18n="l_secret">Secretly not good at</h4>
+              <p data-i18n="stripes_secret">Hide-and-seek. Stripes is a brilliant hider for about ten seconds. Then the purring starts.</p>
+            </div>
+          </div>
+          <a class="file__ep" href="series.html#ep3">
+            <span><small data-i18n="l_ep3">Leads Episode 3</small><b data-i18n="ep3_title">The Pi&ntilde;ata Problem</b><i data-i18n="stripes_ep">A pi&ntilde;ata that will not break and a party running out of patience.</i></span>
+            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- No. 04 -->
+      <article class="file file--flip" id="minty" style="--acc:#E86A7E; --stone:#A7D8E8">
+        <div class="file__tab"><span><span data-i18n="l_file">File</span> No. 04</span></div>
+        <div class="file__sheet">
+          <div class="file__photo">
+            <div class="file__who">
+              <div class="file__pic"><img src="assets/characters/minty.webp" width="480" height="480" alt="Minty, smiling, in a hooded suit of red and pale-blue candy stripes, clear diamond eyes, a striped party hat and arms open wide" data-i18n-alt="minty_alt" loading="lazy" decoding="async" /></div>
+              <span class="stamp" data-i18n="minty_stamp">Shine checked</span>
+            </div>
+          </div>
+          <div class="file__main">
+            <h3>Minty</h3>
+            <p class="file__line" data-i18n="minty_line">The sharpest sparkle in any room.</p>
+            <dl class="facts">
+              <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_apr">April</dd></div>
+              <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="minty_stone">Diamond</span></dd></div>
+              <div class="wide"><dt data-i18n="l_job">Job on the crew</dt><dd data-i18n="minty_job">Table styling and sparkle logistics. Nothing leaves un-shined.</dd></div>
+              <div class="wide"><dt data-i18n="l_move">Signature move</dt><dd data-i18n="minty_move"><b>The Snap.</b> One flick of the tablecloth and it lands flat, corners square, not a cup spilled.</dd></div>
+              <div class="wide"><dt data-i18n="l_brings">Always brings</dt><dd data-i18n="minty_brings">A polishing cloth, and more sparkle than the job needs. Minty calls the extra &ldquo;logistics.&rdquo;</dd></div>
+              <div class="wide"><dt data-i18n="l_found">Usually found</dt><dd data-i18n="minty_found"><a href="crashpad.html#workshop">The Glow-Up Workshop</a>, at the sparkle bench, holding a spoon up to the light.</dd></div>
+            </dl>
+            <p class="file__about" data-i18n="minty_about">Minty sees the smudge. The one on the cake knife, the one on the balloon, the one on your glasses. Minty is not being fussy. Minty thinks the birthday person should look around the room and find everything shining back at them. So the forks get lined up, and the cups get turned until they catch the light. Stand close and you will hear humming. It is always the same song. You know the one.</p>
+            <div class="file__note">
+              <svg aria-hidden="true"><use href="#i-clip" /></svg>
+              <h4 data-i18n="l_secret">Secretly not good at</h4>
+              <p data-i18n="minty_secret">Leaving a puddle alone. Minty knows a puddle cannot be polished. Minty has tried anyway. Twice.</p>
+            </div>
+          </div>
+          <a class="file__ep" href="series.html#ep4">
+            <span><small data-i18n="l_ep4">Leads Episode 4</small><b data-i18n="ep4_title">Nothing Leaves Un-Shined</b><i data-i18n="minty_ep">April rain, a backyard party turned to mud, and sparkle logistics pushed to the limit.</i></span>
+            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- No. 05 -->
+      <article class="file" id="checkers" style="--acc:#F09A2E; --stone:#2FAE66">
+        <div class="file__tab"><span><span data-i18n="l_file">File</span> No. 05</span></div>
+        <div class="file__sheet">
+          <div class="file__photo">
+            <div class="file__who">
+              <div class="file__pic"><img src="assets/characters/checkers.webp" width="480" height="480" alt="Checkers, smiling, in an orange checkered hooded suit, green emerald eyes, a striped party hat and arms open wide" data-i18n-alt="checkers_alt" loading="lazy" decoding="async" /></div>
+              <span class="stamp" data-i18n="checkers_stamp">Always on beat</span>
+            </div>
+          </div>
+          <div class="file__main">
+            <h3>Checkers</h3>
+            <p class="file__line" data-i18n="checkers_line">Turns any floor into a dance floor.</p>
+            <dl class="facts">
+              <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_may">May</dd></div>
+              <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="checkers_stone">Emerald</span></dd></div>
+              <div class="wide"><dt data-i18n="l_job">Job on the crew</dt><dd data-i18n="checkers_job">Dance floor operations. Has never been off-beat.</dd></div>
+              <div class="wide"><dt data-i18n="l_move">Signature move</dt><dd data-i18n="checkers_move"><b>The Roll-Out.</b> One push and the dance floor unrolls across the carpet, the grass, the driveway. Any floor will do.</dd></div>
+              <div class="wide"><dt data-i18n="l_brings">Always brings</dt><dd data-i18n="checkers_brings">The dance floor, rolled up and ready. And a beat. Checkers can find one in a dripping tap.</dd></div>
+              <div class="wide"><dt data-i18n="l_found">Usually found</dt><dd data-i18n="checkers_found"><a href="crashpad.html#workshop">The Glow-Up Workshop</a>, next to the rolled-up dance floor, feet already going.</dd></div>
+            </dl>
+            <p class="file__about" data-i18n="checkers_about">Checkers has never been off-beat. Not once. Checkers walks on the beat, eats cake on the beat, and has been caught brushing teeth on the beat. On a crash, Checkers never tells anyone to dance. Checkers just starts, small, one foot, then a shoulder, and waits. Somebody always gives in. It is usually an uncle.</p>
+            <div class="file__note">
+              <svg aria-hidden="true"><use href="#i-clip" /></svg>
+              <h4 data-i18n="l_secret">Secretly not good at</h4>
+              <p data-i18n="checkers_secret">Standing still. Checkers is the blurry one in every group photo. Swirl has stopped asking.</p>
+            </div>
+          </div>
+          <a class="file__ep" href="series.html#ep5">
+            <span><small data-i18n="l_ep5">Leads Episode 5</small><b data-i18n="ep5_title">Any Floor Is a Dance Floor</b><i data-i18n="checkers_ep">A party where nobody will dance first.</i></span>
+            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- No. 06 -->
+      <article class="file file--flip" id="splat" style="--acc:#59C97B; --stone:#EFE7D6">
+        <div class="file__tab"><span><span data-i18n="l_file">File</span> No. 06</span></div>
+        <div class="file__sheet">
+          <div class="file__photo">
+            <div class="file__who">
+              <div class="file__pic"><img src="assets/characters/splat.webp" width="480" height="480" alt="Splat, smiling, in a green hooded suit splashed with pink, purple and blue paint, pale pearl eyes, a striped party hat and arms open wide" data-i18n-alt="splat_alt" loading="lazy" decoding="async" /></div>
+              <span class="stamp" data-i18n="splat_stamp">Splash zone</span>
+            </div>
+          </div>
+          <div class="file__main">
+            <h3>Splat</h3>
+            <p class="file__line" data-i18n="splat_line">Looks loud, hugs quiet.</p>
+            <dl class="facts">
+              <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_jun">June</dd></div>
+              <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="splat_stone">Pearl</span></dd></div>
+              <div class="wide"><dt data-i18n="l_job">Job on the crew</dt><dd data-i18n="splat_job">D&eacute;cor splash zone.</dd></div>
+              <div class="wide"><dt data-i18n="l_move">Signature move</dt><dd data-i18n="splat_move"><b>The Splash.</b> One sweep of an arm, and a beige wall stops being beige.</dd></div>
+              <div class="wide"><dt data-i18n="l_brings">Always brings</dt><dd data-i18n="splat_brings">Armfuls of decorations in colors that do not match. Splat says matching is a beige idea.</dd></div>
+              <div class="wide"><dt data-i18n="l_found">Usually found</dt><dd data-i18n="splat_found"><a href="crashpad.html#workshop">The Glow-Up Workshop</a>, in the splash zone. There is a line on the floor. Stand behind it.</dd></div>
+            </dl>
+            <p class="file__about" data-i18n="splat_about">From across the room, Splat is the loudest thing you have ever seen. Up close, Splat is the quietest of the Twelve. Splat decorates in big, fast, happy sweeps, then goes to stand beside whoever is standing alone. No speech. Just company and, after a while, a hug that says the rest. One thing you might not guess: Splat always asks first. A small nod is all it takes.</p>
+            <div class="file__note">
+              <svg aria-hidden="true"><use href="#i-clip" /></svg>
+              <h4 data-i18n="l_secret">Secretly not good at</h4>
+              <p data-i18n="splat_secret">Coloring inside the lines. Splat has heard of the lines.</p>
+            </div>
+          </div>
+          <a class="file__ep" href="series.html#ep6">
+            <span><small data-i18n="l_ep6">Leads Episode 6</small><b data-i18n="ep6_title">Looks Loud, Hugs Quiet</b><i data-i18n="splat_ep">The new kid in town has a birthday and knows no one to invite.</i></span>
+            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- No. 07 -->
+      <article class="file" id="dot" style="--acc:#D63B3B; --stone:#E0244B">
+        <div class="file__tab"><span><span data-i18n="l_file">File</span> No. 07</span></div>
+        <div class="file__sheet">
+          <div class="file__photo">
+            <div class="file__who">
+              <div class="file__pic"><img src="assets/characters/dot.webp" width="480" height="480" alt="Dot, smiling, in a white hooded suit with big red polka dots, red ruby eyes, a striped party hat and arms open wide" data-i18n-alt="dot_alt" loading="lazy" decoding="async" /></div>
+              <span class="stamp">3 &middot; 2 &middot; 1</span>
+            </div>
+          </div>
+          <div class="file__main">
+            <h3>Dot</h3>
+            <p class="file__line" data-i18n="dot_line">Brings the fireworks. <i>Is</i> the fireworks.</p>
+            <dl class="facts">
+              <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_jul">July</dd></div>
+              <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="dot_stone">Ruby</span></dd></div>
+              <div class="wide"><dt data-i18n="l_job">Job on the crew</dt><dd data-i18n="dot_job">Big moments: candles, countdowns, confetti storms.</dd></div>
+              <div class="wide"><dt data-i18n="l_move">Signature move</dt><dd data-i18n="dot_move"><b>The Countdown.</b> &ldquo;3&hellip; 2&hellip; 1&hellip;&rdquo; Dot says it. The cannons answer.</dd></div>
+              <div class="wide"><dt data-i18n="l_brings">Always brings</dt><dd data-i18n="dot_brings">Birthday candles. Extra birthday candles. A few more, to be safe.</dd></div>
+              <div class="wide"><dt data-i18n="l_found">Usually found</dt><dd data-i18n="dot_found"><a href="crashpad.html#cannons">The Cannon Deck</a>, running the countdown. Dot practices even when nothing is being launched.</dd></div>
+            </dl>
+            <p class="file__about" data-i18n="dot_about">Every birthday has one big moment, and Dot is in charge of it. The lights go down. The candles come in. Everybody breathes in at once. Dot can feel that moment coming the way some people can smell rain, and makes sure the confetti lands exactly on time. But ask Dot for a favorite part and it is not the bang. It is the quiet second just before, when every face in the room is turned toward one person.</p>
+            <div class="file__note">
+              <svg aria-hidden="true"><use href="#i-clip" /></svg>
+              <h4 data-i18n="l_secret">Secretly not good at</h4>
+              <p data-i18n="dot_secret">Counting up. From three down to one, Dot is the best there is. From one up to three, it gets wobbly.</p>
+            </div>
+          </div>
+          <a class="file__ep" href="series.html#ep7">
+            <span><small data-i18n="l_ep7">Leads Episode 7</small><b data-i18n="ep7_title">Dot Is the Fireworks</b><i data-i18n="dot_ep">The fireworks are called off, on a birthday that was counting on them.</i></span>
+            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- No. 08 -->
+      <article class="file file--flip" id="blossom" style="--acc:#8CC63E; --stone:#9FC131">
+        <div class="file__tab"><span><span data-i18n="l_file">File</span> No. 08</span></div>
+        <div class="file__sheet">
+          <div class="file__photo">
+            <div class="file__who">
+              <div class="file__pic"><img src="assets/characters/blossom.webp" width="480" height="480" alt="Blossom, smiling, in a lime-green hooded suit covered in red flowers with yellow centers, green peridot eyes, a striped party hat and arms open wide" data-i18n-alt="blossom_alt" loading="lazy" decoding="async" /></div>
+              <span class="stamp" data-i18n="blossom_stamp">Grandma approved</span>
+            </div>
+          </div>
+          <div class="file__main">
+            <h3>Blossom</h3>
+            <p class="file__line" data-i18n="blossom_line">Sunlight in a hoodie.</p>
+            <dl class="facts">
+              <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_aug">August</dd></div>
+              <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="blossom_stone">Peridot</span></dd></div>
+              <div class="wide"><dt data-i18n="l_job">Job on the crew</dt><dd data-i18n="blossom_job">Keeps the little guests, and the grandmas, smiling.</dd></div>
+              <div class="wide"><dt data-i18n="l_move">Signature move</dt><dd data-i18n="blossom_move"><b>Eye Level.</b> Blossom kneels down for the smallest guest and pulls up a chair beside the oldest. Nobody gets talked to from above.</dd></div>
+              <div class="wide"><dt data-i18n="l_brings">Always brings</dt><dd data-i18n="blossom_brings">Flowers. One for every grandma, one for every stroller, and a spare, because somebody&rsquo;s great-aunt always turns up.</dd></div>
+              <div class="wide"><dt data-i18n="l_found">Usually found</dt><dd data-i18n="blossom_found"><a href="crashpad.html#calendar">The Calendar Hall</a>, beside the List, looking up today&rsquo;s youngest name and today&rsquo;s oldest.</dd></div>
+            </dl>
+            <p class="file__about" data-i18n="blossom_about">Blossom is warm the way a sunny doorstep is warm. Babies stop fussing. Grandpas start the long version of the story, and Blossom listens to all of it. While the others work the cannons and the cake, Blossom is at the edges of the party, with the guest who is too little for the games and the guest who says they are too old for them. Blossom laughs at the same grandpa joke every year as if it were brand new. Blossom means it, too.</p>
+            <div class="file__note">
+              <svg aria-hidden="true"><use href="#i-clip" /></svg>
+              <h4 data-i18n="l_secret">Secretly not good at</h4>
+              <p data-i18n="blossom_secret">Knitting. Eleven grandmas have tried to teach Blossom. The scarf is now very long, and it is not really a scarf.</p>
+            </div>
+          </div>
+          <a class="file__ep" href="series.html#ep8">
+            <span><small data-i18n="l_ep8">Leads Episode 8</small><b data-i18n="ep8_title">Sunlight in a Hoodie</b><i data-i18n="blossom_ep">A grandma who says she is too old for birthdays.</i></span>
+            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- No. 09 -->
+      <article class="file" id="cosmo" style="--acc:#2C3F9E; --stone:#2A4FB0">
+        <div class="file__tab"><span><span data-i18n="l_file">File</span> No. 09</span></div>
+        <div class="file__sheet">
+          <div class="file__photo">
+            <div class="file__who">
+              <div class="file__pic"><img src="assets/characters/cosmo.webp" width="480" height="480" alt="Cosmo, smiling, in a deep-blue hooded suit scattered with light-blue stars, blue sapphire eyes and arms open wide" data-i18n-alt="cosmo_alt" loading="lazy" decoding="async" /></div>
+              <span class="stamp" data-i18n="cosmo_stamp">Calm, always</span>
+            </div>
+          </div>
+          <div class="file__main">
+            <h3>Cosmo</h3>
+            <p class="file__line" data-i18n="cosmo_line">Cool, deep, dependable. Knows every star by name.</p>
+            <dl class="facts">
+              <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_sep">September</dd></div>
+              <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="cosmo_stone">Sapphire</span></dd></div>
+              <div class="wide"><dt data-i18n="l_job">Job on the crew</dt><dd data-i18n="cosmo_job">Evening parties and lighting. Calm under cake pressure.</dd></div>
+              <div class="wide"><dt data-i18n="l_move">Signature move</dt><dd data-i18n="cosmo_move"><b>Lights Low.</b> Cosmo dims the room one notch at a time, until the candles are the brightest thing in it.</dd></div>
+              <div class="wide"><dt data-i18n="l_brings">Always brings</dt><dd data-i18n="cosmo_brings">String lights, a lantern, and a star chart, in case someone asks what that bright one is. Someone always asks.</dd></div>
+              <div class="wide"><dt data-i18n="l_found">Usually found</dt><dd data-i18n="cosmo_found"><a href="crashpad.html#lookout">Starry&rsquo;s Lookout</a>, keeping the star charts.</dd></div>
+            </dl>
+            <p class="file__about" data-i18n="cosmo_about">When the cake wobbles, everybody looks at Cosmo, and Cosmo is already holding the plate. Cosmo does not hurry and does not shout. Cosmo runs the evening parties, the ones with lanterns in the trees and sleepy cousins on the couch. Cosmo knows every star by name and will happily point out which one was overhead the night you were born. Before bed, Cosmo says goodnight to them. All of them. It takes a while.</p>
+            <div class="file__note">
+              <svg aria-hidden="true"><use href="#i-clip" /></svg>
+              <h4 data-i18n="l_secret">Secretly not good at</h4>
+              <p data-i18n="cosmo_secret">Mornings. Cosmo is an evening Crasher. Before noon, every question gets the same answer: &ldquo;Mm.&rdquo;</p>
+            </div>
+          </div>
+          <a class="file__ep" href="series.html#ep9">
+            <span><small data-i18n="l_ep9">Leads Episode 9</small><b data-i18n="ep9_title">Every Star by Name</b><i data-i18n="cosmo_ep">The power goes out at an evening party.</i></span>
+            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- No. 10 -->
+      <article class="file file--flip" id="swirl" style="--acc:#62C4B8; --stone:#C77DBB">
+        <div class="file__tab"><span><span data-i18n="l_file">File</span> No. 10</span></div>
+        <div class="file__sheet">
+          <div class="file__photo">
+            <div class="file__who">
+              <div class="file__pic"><img src="assets/characters/swirl.webp" width="480" height="480" alt="Swirl, smiling, in a hooded suit of rainbow brushstrokes, shimmering opal eyes, a striped party hat and arms open wide" data-i18n-alt="swirl_alt" loading="lazy" decoding="async" /></div>
+              <span class="stamp" data-i18n="swirl_stamp">No bad photos</span>
+            </div>
+          </div>
+          <div class="file__main">
+            <h3>Swirl</h3>
+            <p class="file__line" data-i18n="swirl_line">Every color at once, all the time.</p>
+            <dl class="facts">
+              <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_oct">October</dd></div>
+              <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="swirl_stone">Opal</span></dd></div>
+              <div class="wide"><dt data-i18n="l_job">Job on the crew</dt><dd data-i18n="swirl_job">Photo moments. Impossible to photograph badly.</dd></div>
+              <div class="wide"><dt data-i18n="l_move">Signature move</dt><dd data-i18n="swirl_move"><b>The Picture Nobody Posed For.</b> Swirl waits until you have forgotten the camera is there. Click.</dd></div>
+              <div class="wide"><dt data-i18n="l_brings">Always brings</dt><dd data-i18n="swirl_brings">A camera, and the patience not to use it yet.</dd></div>
+              <div class="wide"><dt data-i18n="l_found">Usually found</dt><dd data-i18n="swirl_found"><a href="crashpad.html#dock">The Cloud Dock</a>, at the wall of pictures, pinning up the newest ones. Nobody posed for any of them.</dd></div>
+            </dl>
+            <p class="file__about" data-i18n="swirl_about">Swirl is every color at once, all the time, and sees no reason to calm down about it. Swirl&rsquo;s job is the photo moments, and Swirl has one rule: nobody has to say cheese. The best picture of a birthday is the one where you are laughing at something else. Swirl is impossible to photograph badly and believes that is true of everybody, then proves it. Swirl has never thrown a picture away. Not the blurry ones. Especially not the blurry ones.</p>
+            <div class="file__note">
+              <svg aria-hidden="true"><use href="#i-clip" /></svg>
+              <h4 data-i18n="l_secret">Secretly not good at</h4>
+              <p data-i18n="swirl_secret">Choosing. One balloon color, one ice cream flavor, one seat. Swirl would like all of them, please.</p>
+            </div>
+          </div>
+          <a class="file__ep" href="series.html#ep10">
+            <span><small data-i18n="l_ep10">Leads Episode 10</small><b data-i18n="ep10_title">Every Color at Once</b><i data-i18n="swirl_ep">A kid who hates having their picture taken, on picture-perfect day.</i></span>
+            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- No. 11 -->
+      <article class="file" id="sprinkles" style="--acc:#F2A0B5; --stone:#E8A13A">
+        <div class="file__tab"><span><span data-i18n="l_file">File</span> No. 11</span></div>
+        <div class="file__sheet">
+          <div class="file__photo">
+            <div class="file__who">
+              <div class="file__pic"><img src="assets/characters/sprinkles.webp" width="480" height="480" alt="Sprinkles, smiling, in a pink hooded suit covered in confetti sprinkles, golden topaz eyes, a striped party hat and arms open wide" data-i18n-alt="sprinkles_alt" loading="lazy" decoding="async" /></div>
+              <span class="stamp" data-i18n="sprinkles_stamp">Extra frosting</span>
+            </div>
+          </div>
+          <div class="file__main">
+            <h3>Sprinkles</h3>
+            <p class="file__line" data-i18n="sprinkles_line">Warmth before the cold, with extra frosting.</p>
+            <dl class="facts">
+              <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_nov">November</dd></div>
+              <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="sprinkles_stone">Topaz</span></dd></div>
+              <div class="wide"><dt data-i18n="l_job">Job on the crew</dt><dd data-i18n="sprinkles_job">Cake service. Cocoa-season specialist.</dd></div>
+              <div class="wide"><dt data-i18n="l_move">Signature move</dt><dd data-i18n="sprinkles_move"><b>The Cake Tower.</b> Layer on layer on layer, carried through the door without a wobble.</dd></div>
+              <div class="wide"><dt data-i18n="l_brings">Always brings</dt><dd data-i18n="sprinkles_brings">The cake, a jar of sprinkles for emergencies and, from the first cold day, a pot of cocoa.</dd></div>
+              <div class="wide"><dt data-i18n="l_found">Usually found</dt><dd data-i18n="sprinkles_found"><a href="crashpad.html#cake">The Cake Lab</a>, building the cake tower. If you can smell cocoa, it is cold out.</dd></div>
+            </dl>
+            <p class="file__about" data-i18n="sprinkles_about">Standing next to Sprinkles feels like standing next to an oven with something good in it. Sprinkles bakes every cake for exactly one person and adds extra frosting, because nobody has ever sent frosting back. When the cold months come, the cocoa goes on and stays on. And here is a thing about Sprinkles: the first slice always goes to the birthday person. Sprinkles gets the crumbs off the knife, and says they are the best part.</p>
+            <div class="file__note">
+              <svg aria-hidden="true"><use href="#i-clip" /></svg>
+              <h4 data-i18n="l_secret">Secretly not good at</h4>
+              <p data-i18n="sprinkles_secret">Small slices. Ask Sprinkles for &ldquo;just a sliver&rdquo; and see what arrives.</p>
+            </div>
+          </div>
+          <a class="file__ep" href="series.html#ep11">
+            <span><small data-i18n="l_ep11">Leads Episode 11</small><b data-i18n="ep11_title">Extra Frosting</b><i data-i18n="sprinkles_ep">The cake falls. All of it.</i></span>
+            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- No. 12 -->
+      <article class="file file--flip" id="wave" style="--acc:#4A6CD4; --stone:#1FB8C4">
+        <div class="file__tab"><span><span data-i18n="l_file">File</span> No. 12</span></div>
+        <div class="file__sheet">
+          <div class="file__photo">
+            <div class="file__who">
+              <div class="file__pic"><img src="assets/characters/wave.webp" width="480" height="480" alt="Wave, smiling, in a hooded suit of rippling yellow, blue and white waves, big gem eyes, a striped party hat and arms open wide" data-i18n-alt="wave_alt" loading="lazy" decoding="async" /></div>
+              <span class="stamp" data-i18n="wave_stamp">Loud</span>
+            </div>
+          </div>
+          <div class="file__main">
+            <h3>Wave</h3>
+            <p class="file__line" data-i18n="wave_line">Closes the year out <b>LOUD</b>.</p>
+            <dl class="facts">
+              <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_dec">December</dd></div>
+              <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="wave_stone">Turquoise</span></dd></div>
+              <div class="wide"><dt data-i18n="l_job">Job on the crew</dt><dd data-i18n="wave_job">Grand finales and send-offs.</dd></div>
+              <div class="wide"><dt data-i18n="l_move">Signature move</dt><dd data-i18n="wave_move"><b>The Long Wave.</b> Wave waves until the lawn goes dark. Then a little longer.</dd></div>
+              <div class="wide"><dt data-i18n="l_brings">Always brings</dt><dd data-i18n="wave_brings">The tail end of the last streamer. Zig carries the first one in. Wave trails the last one home.</dd></div>
+              <div class="wide"><dt data-i18n="l_found">Usually found</dt><dd data-i18n="wave_found"><a href="crashpad.html#dock">The Cloud Dock</a>, last one back in, still waving at something.</dd></div>
+            </dl>
+            <p class="file__about" data-i18n="wave_about">December birthdays get lost. They get wrapped in holiday paper. They get one present &ldquo;for both.&rdquo; Wave takes that personally. So Wave is LOUD, loud enough that a December birthday gets its own cheer, its own cake and its own day. Wave also runs every send-off, all year long. When the crew climbs back onto the cloud, Wave is the one still turned around, waving. And Wave does not stop at the party. Wave waves the whole way home: at porch lights, at parked cars, at one very surprised cat.</p>
+            <div class="file__note">
+              <svg aria-hidden="true"><use href="#i-clip" /></svg>
+              <h4 data-i18n="l_secret">Secretly not good at</h4>
+              <p data-i18n="wave_secret">Indoor voices. Wave has been shown the indoor voice. Wave thinks it is broken.</p>
+            </div>
+          </div>
+          <a class="file__ep" href="series.html#ep12">
+            <span><small data-i18n="l_ep12">Leads Episode 12</small><b data-i18n="ep12_title">Out Loud</b><i data-i18n="wave_ep">A December birthday, lost again under the holidays. Season finale.</i></span>
+            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+      </article>
+
+    </main>
+
+    <section class="band">
+      <div>
+        <h2 data-i18n="band_h2">You know the crew. Now learn the Code.</h2>
+        <p data-i18n="band_p">Eight rules, one promise, and how a crash goes, step by step. It is all in the handbook.</p>
+      </div>
+      <div class="band__actions">
+        <a href="handbook.html" data-i18n="band_next">Next: The Crasher Handbook</a>
+        <a class="alt" href="world.html" data-i18n="band_world">Back to the World</a>
+      </div>
+    </section>
+  </div>
+
+  <a class="jump" href="#months"><span class="gem" aria-hidden="true"></span><span data-i18n="jump">Find your month</span></a>
+
+  <footer data-i18n="footer">&copy; 2026 <b>Glad You Were Born Today</b> &middot; From Starry &amp; the Crashers</footer>
+
+  <script src="nav.js?v=18"></script>
+  <script>
+  /* Small page niceties. Both are optional: without this script the page
+     reads the same, the jump button is simply always visible. */
+  (function () {
+    var es = /[?&]lang=es/.test(location.search);
+    var order = ['zig', 'jewel', 'stripes', 'minty', 'checkers', 'splat',
+                 'dot', 'blossom', 'cosmo', 'swirl', 'sprinkles', 'wave'];
+
+    // Each Crasher works the birthdays of their own month: flag who is on now.
+    var id = order[new Date().getMonth()];
+    var file = document.getElementById(id);
+    var chip = document.querySelector('.months a[href="#' + id + '"]');
+    if (file) {
+      var duty = document.createElement('span');
+      duty.className = 'file__duty';
+      duty.textContent = es ? 'De turno este mes' : 'On duty this month';
+      file.querySelector('.file__tab').appendChild(duty);
+    }
+    if (chip) {
+      var now = document.createElement('span');
+      now.className = 'months__now';
+      now.textContent = es ? 'Este mes' : 'This month';
+      chip.classList.add('is-duty');
+      chip.appendChild(now);
+    }
+
+    // The jump button only shows once the month strip has scrolled away.
+    var jump = document.querySelector('.jump');
+    var strip = document.querySelector('.months');
+    if (jump && strip) {
+      var queued = false;
+      var place = function () {
+        queued = false;
+        jump.classList.toggle('is-hidden', strip.getBoundingClientRect().bottom > 0);
+      };
+      var ask = function () {
+        if (queued) return;
+        queued = true;
+        (window.requestAnimationFrame || window.setTimeout)(place);
+      };
+      window.addEventListener('scroll', ask, { passive: true });
+      window.addEventListener('resize', ask);
+      place();
+    }
+  })();
+  </script>
+  <script>
+  (function () {
+    function gywbtLang() {
+      var m = /[?&]lang=(en|es)/.exec(location.search);
+  if (m) return m[1];
+  return 'en';   // no stored preference (user direction): explicit ?lang= only
+    }
+    if (gywbtLang() !== 'es') { document.documentElement.classList.remove('sw-i18n-pending'); return; }
+
+    var ES = {
+      title: "Los Expedientes Crasher — Glad You Were Born Today",
+      hero_eyebrow: "Archivo del Crash Pad",
+      hero_h1: "Los Expedientes Crasher",
+      hero_p: "Trece expedientes: uno de <b>Starry</b> y uno por cada uno de los Doce. Qué hacen cuando se cuelan en un cumpleaños. Qué traen siempre. Dónde encontrarlos en el Crash Pad. Y esa única cosa que, en secreto, a cada quien no le sale nada bien.",
+      hero_quote: "Nada de esto es secreto. Lee cada palabra.",
+      hero_stamp: "No es secreto",
+      months_h2: "Busca tu mes",
+      months_note: "Toca el mes en que naciste. Ese Crasher es <i>tuyo</i>.",
+      m_jan: "Enero", m_feb: "Febrero", m_mar: "Marzo", m_apr: "Abril",
+      m_may: "Mayo", m_jun: "Junio", m_jul: "Julio", m_aug: "Agosto",
+      m_sep: "Septiembre", m_oct: "Octubre", m_nov: "Noviembre", m_dec: "Diciembre",
+      founder_h2: "Primero, quien lo empezó todo",
+      founder_note: "Todos los demás expedientes de este cajón existen gracias a este.",
+      twelve_h2: "Los Doce, mes por mes",
+      twelve_note: "Cada uno de los Doce tiene un cuarto detrás de su propia puerta en el <a href=\"crashpad.html#calendar\">Salón del Calendario</a>, marcada con su piedra de nacimiento. Ahí guardan sus cosas. Estos expedientes te dicen dónde andan de verdad.",
+
+      l_file: "Expediente",
+      l_month: "Mes",
+      l_stone: "Piedra de nacimiento",
+      l_job: "Trabajo en la tripulación",
+      l_move: "Movimiento estrella",
+      l_brings: "Siempre trae",
+      l_found: "Suele estar en",
+      l_secret: "En secreto, no le sale bien",
+      l_special: "Después de la temporada: el especial",
+      l_ep1: "Protagoniza el episodio 1", l_ep2: "Protagoniza el episodio 2",
+      l_ep3: "Protagoniza el episodio 3", l_ep4: "Protagoniza el episodio 4",
+      l_ep5: "Protagoniza el episodio 5", l_ep6: "Protagoniza el episodio 6",
+      l_ep7: "Protagoniza el episodio 7", l_ep8: "Protagoniza el episodio 8",
+      l_ep9: "Protagoniza el episodio 9", l_ep10: "Protagoniza el episodio 10",
+      l_ep11: "Protagoniza el episodio 11", l_ep12: "Protagoniza el episodio 12",
+
+      starry_alt: "Starry, una estrella dorada y sonriente con gorro de fiesta de lunares, con tres globos en una mano y un regalo envuelto en la otra",
+      starry_stamp: "¡VAMOS!",
+      starry_line: "“¡VAMOS!” Todas las veces.",
+      starry_month: "Los doce. Starry no se ha perdido un cumpleaños desde el primero.",
+      starry_stone: "Ninguna. La primera estrella brilla por su cuenta.",
+      starry_job: "Fundó la tripulación. La primera estrella. Anuncia cada colado.",
+      starry_move: "<b>El Aviso.</b> El radar de fiestas se enciende y Starry dice una sola palabra: “¡VAMOS!” Todas las veces.",
+      starry_brings: "Tres globos, un regalo envuelto y la canción.",
+      starry_found: "<a href=\"crashpad.html#radar\">La Sala del Radar</a>, casi todo el día. Al final de cada día, <a href=\"crashpad.html#lookout\">el Mirador de Starry</a>, junto a la vela que siempre está encendida.",
+      starry_about: "Starry organizó la primerísima fiesta de cumpleaños, y no llegó nadie. Starry pudo haber apagado la vela y volver a casa. En vez de eso escribió una canción, construyó un club en las nubes y encontró a doce amigos que hicieron la misma promesa: ningún cumpleaños solo, jamás. En cada colado, Starry ve antes que nadie a quien se quedó en la orilla del salón. Starry se acuerda de una mesa vacía. Y un detallito: nadie de la tripulación ha visto a Starry sin el gorro de lunares. Nadie ha preguntado.",
+      starry_secret: "Esperar. Starry esperó una vez, muchísimo tiempo, en una mesa sobre una nube. Hoy aguanta unos tres segundos, y Dot tiene que contarlos en voz alta.",
+      special_title: "La primera vela",
+      starry_ep: "El cumpleaños al que no llegó nadie por fin recibe a sus invitados.",
+
+      zig_alt: "Zig, de cara redonda y sonriente, con traje naranja de capucha con zigzags amarillos y rojo oscuro, ojos de granate rojo profundo, gorro de fiesta a rayas y los brazos abiertos",
+      zig_stamp: "Jamás confirmó",
+      zig_line: "El primero en cruzar la puerta cada año, hasta con nieve.",
+      zig_stone: "Granate",
+      zig_job: "Líder de la entrada. Se encarga de las llegadas.",
+      zig_move: "<b>El Portazo.</b> “3… 2… 1…” y las puertas se abren de golpe. Zig ya las cruzó.",
+      zig_brings: "La punta suelta de la primerísima serpentina. Alguien tiene que meterla.",
+      zig_found: "<a href=\"crashpad.html#dock\">El Muelle de Nubes</a>, con un pie ya sobre la nube. Zig sale antes que nadie.",
+      zig_about: "Zig fue el primer amigo que siguió la canción hasta el Crash Pad, en enero, entre la nieve, y desde entonces llega primero a todo. Primero a la nube. Primero por la puerta. Primero en gritar el nombre de quien cumple años. Zig jamás ha confirmado asistencia. Zig simplemente llega. Y esto casi nadie se lo espera: Zig se acuerda de todas las puertas. Puertas de mosquitero, puertas de garaje, cierres de carpa, un fuerte de cobijas. Zig dice que todas cuentan.",
+      zig_secret: "Irse. Zig es quien más rápido entra y quien más lento sale. Wave, que siempre vuelve a la nube al final, ya aprendió a buscar primero detrás de la mesa del pastel.",
+      ep1_title: "El primero en cruzar la puerta",
+      zig_ep: "Un cumpleaños tan enterrado en la nieve que ningún invitado puede llegar. Zig jamás ha faltado a una llegada.",
+
+      jewel_alt: "Jewel, sonriente, con traje azul claro de capucha con rombos morados, ojos de amatista morada y brillante, gorro de fiesta a rayas y los brazos abiertos",
+      jewel_stamp: "Tímidos primero",
+      jewel_line: "Corazón blandito. El cañón de confeti más ruidoso.",
+      jewel_stone: "Amatista",
+      jewel_job: "El corazón de la tripulación. Cada invitado tímido queda personalmente a su cargo.",
+      jewel_move: "<b>Sentarse al Lado.</b> Jewel no le pide a un invitado tímido que salga. Jewel va y se sienta donde está.",
+      jewel_brings: "El cañón más ruidoso de la cubierta, y un susurro. Jewel siempre les avisa a los tímidos exactamente cuándo va a tronar.",
+      jewel_found: "<a href=\"crashpad.html#cannons\">La Cubierta de Cañones</a>, sacándole brillo al grande.",
+      jewel_about: "Jewel tiene el cañón de confeti más ruidoso de la cubierta y el corazón más blandito de la tripulación, y no le ve nada de raro. En cada colado, Jewel busca primero a un invitado: el que está junto a la pared, o detrás de la pierna de un adulto, o debajo de la mesa. Jewel nunca jala a nadie al centro. Jewel hace compañía hasta que den ganas de salir. La sorpresa es la voz. Jewel habla tan bajito que toda la tripulación aprendió a acercarse para escuchar.",
+      jewel_secret: "Guardar una sorpresa. Jewel no soporta que alguien se asuste, así que le avisa de todo a todo el mundo. “Ya viene el pastel. Tiene velas. Van a cantar.”",
+      ep2_title: "El colado más silencioso",
+      jewel_ep: "Alguien que cumple años y se esconde de todo lo ruidoso, y el Crasher con el cañón más ruidoso de la cubierta.",
+
+      stripes_alt: "Stripes, sonriente, con traje naranja de capucha con rayas de tigre, ojos de aguamarina azul brillante, gorro de fiesta a rayas y los brazos abiertos",
+      stripes_stamp: "Resultados garantizados",
+      stripes_line: "Se lanza sobre las piñatas. Ronronea frente al pastel.",
+      stripes_stone: "Aguamarina",
+      stripes_job: "Juegos y caos organizado. Resultados de piñata garantizados.",
+      stripes_move: "<b>El Salto.</b> Se agacha, se menea, brinca. Ninguna piñata le ha ganado. Todavía.",
+      stripes_brings: "Una piñata, una piñata de repuesto y las reglas de todos los juegos de fiesta que existen. Stripes sigue casi todas.",
+      stripes_found: "Oficialmente: <a href=\"crashpad.html#workshop\">el Taller de la Transformación</a>, rellenando piñatas. En realidad: la puerta del <a href=\"crashpad.html#cake\">Laboratorio de Pasteles</a>, ronroneando.",
+      stripes_about: "Stripes dirige los juegos, lo que casi siempre significa que Stripes corre. Las sillas musicales, las estatuas, carreras de tres pies, y la piñata hasta el final. Stripes lo llama caos organizado y, si preguntas, te señala la parte organizada: a todos les toca turno, y empieza el más chiquito. Luego sale el pastel, y el Crasher más alborotado de la fiesta se queda completamente quieto. Ese ronroneo bajito que se oye es Stripes.",
+      stripes_secret: "Las escondidas. Stripes se esconde de maravilla unos diez segundos. Luego empieza el ronroneo.",
+      ep3_title: "El problema de la piñata",
+      stripes_ep: "Una piñata que no se rompe y una fiesta a la que se le acaba la paciencia.",
+
+      minty_alt: "Minty, sonriente, con traje de capucha a rayas de caramelo rojas y azul pálido, ojos de diamante transparente, gorro de fiesta a rayas y los brazos abiertos",
+      minty_stamp: "Brillo revisado",
+      minty_line: "El brillo más filoso de cualquier salón.",
+      minty_stone: "Diamante",
+      minty_job: "Estilismo de mesas y logística de brillo. Nada se queda sin brillar.",
+      minty_move: "<b>El Chasquido.</b> Una sacudida al mantel y cae liso, con las esquinas derechitas y ni un vaso derramado.",
+      minty_brings: "Un trapo para pulir, y más brillo del que hace falta. Al sobrante, Minty le dice “logística”.",
+      minty_found: "<a href=\"crashpad.html#workshop\">El Taller de la Transformación</a>, en la mesa del brillo, mirando una cuchara a contraluz.",
+      minty_about: "Minty ve la mancha. La del cuchillo del pastel, la del globo, la de tus lentes. No es por fastidiar. Minty piensa que quien cumple años debería mirar alrededor y encontrar que todo le devuelve el brillo. Así que los tenedores quedan en fila, y los vasos giran hasta atrapar la luz. Acércate y vas a oír un tarareo. Siempre es la misma canción. Ya sabes cuál.",
+      minty_secret: "Dejar en paz un charco. Minty sabe que un charco no se puede pulir. Minty lo ha intentado de todos modos. Dos veces.",
+      ep4_title: "Nada se queda sin brillar",
+      minty_ep: "Lluvia de abril, una fiesta de patio convertida en lodo, y la logística de brillo llevada al límite.",
+
+      checkers_alt: "Checkers, sonriente, con traje naranja de capucha a cuadros, ojos de esmeralda verde, gorro de fiesta a rayas y los brazos abiertos",
+      checkers_stamp: "Siempre a ritmo",
+      checkers_line: "Convierte cualquier piso en pista de baile.",
+      checkers_stone: "Esmeralda",
+      checkers_job: "Operaciones de pista de baile. Jamás ha perdido el ritmo.",
+      checkers_move: "<b>El Despliegue.</b> Un empujón y la pista de baile se desenrolla sobre la alfombra, el pasto, la entrada del garaje. Cualquier piso sirve.",
+      checkers_brings: "La pista de baile, enrollada y lista. Y un ritmo. Checkers lo encuentra hasta en una llave que gotea.",
+      checkers_found: "<a href=\"crashpad.html#workshop\">El Taller de la Transformación</a>, junto a la pista de baile enrollada, con los pies ya en marcha.",
+      checkers_about: "Checkers jamás ha perdido el ritmo. Ni una vez. Checkers camina a ritmo, come pastel a ritmo, y ya le cacharon cepillándose los dientes a ritmo. En un colado, Checkers nunca le dice a nadie que baile. Checkers solo empieza, chiquito, un pie, luego un hombro, y espera. Siempre hay alguien que se rinde. Casi siempre es un tío.",
+      checkers_secret: "Quedarse sin moverse. Checkers es la mancha borrosa de todas las fotos de grupo. Swirl ya ni lo pide.",
+      ep5_title: "Cualquier piso es pista de baile",
+      checkers_ep: "Una fiesta donde nadie quiere bailar primero.",
+
+      splat_alt: "Splat, sonriente, con traje verde de capucha salpicado de pintura rosa, morada y azul, ojos pálidos de perla, gorro de fiesta a rayas y los brazos abiertos",
+      splat_stamp: "Zona de salpicaduras",
+      splat_line: "Se ve ruidoso, abraza calladito.",
+      splat_stone: "Perla",
+      splat_job: "Zona de salpicaduras decorativas.",
+      splat_move: "<b>La Salpicada.</b> Un brazo que barre el aire, y una pared beige deja de ser beige.",
+      splat_brings: "Brazadas de adornos en colores que no combinan. Splat dice que combinar es una idea beige.",
+      splat_found: "<a href=\"crashpad.html#workshop\">El Taller de la Transformación</a>, en la zona de salpicaduras. Hay una raya en el piso. Quédate detrás.",
+      splat_about: "Desde el otro lado del salón, Splat es lo más ruidoso que has visto en tu vida. De cerca, Splat es lo más callado de los Doce. Splat decora con brochazos grandes, rápidos y felices, y luego va a pararse junto a quien esté solo. Sin discurso. Solo compañía y, al rato, un abrazo que dice lo demás. Algo que quizá no adivinas: Splat siempre pregunta primero. Con asentir tantito basta.",
+      splat_secret: "Colorear sin salirse de la raya. Splat ha oído hablar de la raya.",
+      ep6_title: "Se ve ruidoso, abraza calladito",
+      splat_ep: "Alguien acaba de llegar al pueblo, cumple años y no conoce a nadie a quien invitar.",
+
+      dot_alt: "Dot, sonriente, con traje blanco de capucha con grandes lunares rojos, ojos de rubí rojo, gorro de fiesta a rayas y los brazos abiertos",
+      dot_line: "Trae los fuegos artificiales. <i>Son</i> los fuegos artificiales.",
+      dot_stone: "Rubí",
+      dot_job: "Los grandes momentos: velas, cuentas regresivas, tormentas de confeti.",
+      dot_move: "<b>La Cuenta Regresiva.</b> “3… 2… 1…” Dot lo dice. Los cañones contestan.",
+      dot_brings: "Velitas de cumpleaños. Velitas extra. Unas cuantas más, por si acaso.",
+      dot_found: "<a href=\"crashpad.html#cannons\">La Cubierta de Cañones</a>, llevando la cuenta regresiva. Dot practica aunque no se vaya a lanzar nada.",
+      dot_about: "Todo cumpleaños tiene un gran momento, y ese le toca a Dot. Se apagan las luces. Entran las velas. Todos toman aire al mismo tiempo. Dot siente venir ese momento como hay quien huele la lluvia, y se asegura de que el confeti caiga justo a tiempo. Pero pregúntale a Dot cuál es su parte favorita y no es el estallido. Es el segundo de silencio justo antes, cuando todas las caras del salón miran a una sola persona.",
+      dot_secret: "Contar hacia arriba. Del tres al uno, nadie le gana a Dot. Del uno al tres, la cosa se tambalea.",
+      ep7_title: "Dot es los fuegos artificiales",
+      dot_ep: "Se cancelan los fuegos artificiales, justo en un cumpleaños que contaba con ellos.",
+
+      blossom_alt: "Blossom, sonriente, con traje verde lima de capucha cubierto de flores rojas con centro amarillo, ojos de peridoto verde, gorro de fiesta a rayas y los brazos abiertos",
+      blossom_stamp: "Aprobado por abuelas",
+      blossom_line: "Rayo de sol con sudadera.",
+      blossom_stone: "Peridoto",
+      blossom_job: "Mantiene sonriendo a los invitados pequeños, y a las abuelas.",
+      blossom_move: "<b>A la Altura de los Ojos.</b> Blossom se arrodilla frente al invitado más chiquito y acerca una silla junto al más grande. A nadie se le habla desde arriba.",
+      blossom_brings: "Flores. Una para cada abuela, una para cada carriola y una de repuesto, porque siempre aparece la tía abuela de alguien.",
+      blossom_found: "<a href=\"crashpad.html#calendar\">El Salón del Calendario</a>, junto a la Lista, buscando el nombre más joven de hoy y el más viejito.",
+      blossom_about: "Blossom es calidez de la buena, como un escalón donde pega el sol. Los bebés dejan de llorar. Los abuelos empiezan la versión larga de la historia, y Blossom la escucha completa. Mientras los demás se ocupan de los cañones y del pastel, Blossom anda por las orillas de la fiesta, con el invitado demasiado chiquito para los juegos y con el que dice que ya no tiene edad para eso. Blossom se ríe del mismo chiste del abuelo cada año como si fuera nuevecito. Y la risa es de verdad.",
+      blossom_secret: "Tejer. Once abuelas han intentado enseñarle a Blossom. La bufanda ya está larguísima, y la verdad no es una bufanda.",
+      ep8_title: "Rayo de sol con sudadera",
+      blossom_ep: "Una abuela que dice que ya está muy grande para los cumpleaños.",
+
+      cosmo_alt: "Cosmo, sonriente, con traje azul profundo de capucha salpicado de estrellas azul claro, ojos de zafiro azul y los brazos abiertos",
+      cosmo_stamp: "Siempre en calma",
+      cosmo_line: "Tranquilo, profundo, confiable. Conoce cada estrella por su nombre.",
+      cosmo_stone: "Zafiro",
+      cosmo_job: "Fiestas nocturnas e iluminación. Tranquilo bajo la presión del pastel.",
+      cosmo_move: "<b>Luces Bajitas.</b> Cosmo baja la luz del salón poquito a poco, hasta que las velas son lo más brillante que hay.",
+      cosmo_brings: "Tiras de luces, un farolito y un mapa de estrellas, por si alguien pregunta cuál es esa tan brillante. Siempre alguien pregunta.",
+      cosmo_found: "<a href=\"crashpad.html#lookout\">El Mirador de Starry</a>, cuidando los mapas de estrellas.",
+      cosmo_about: "Cuando el pastel se tambalea, todos voltean a ver a Cosmo, y Cosmo ya está sosteniendo el plato. Cosmo no se apura y no grita. Cosmo se encarga de las fiestas de noche, las de farolitos en los árboles y primos dormidos en el sillón. Cosmo conoce cada estrella por su nombre y con gusto te señala cuál estaba allá arriba la noche en que naciste. Antes de dormir, Cosmo les da las buenas noches. A todas. Se tarda un rato.",
+      cosmo_secret: "Las mañanas. Cosmo es un Crasher de noche. Antes del mediodía, toda pregunta recibe la misma respuesta: “Mm.”",
+      ep9_title: "Cada estrella por su nombre",
+      cosmo_ep: "Se va la luz en una fiesta de noche.",
+
+      swirl_alt: "Swirl, sonriente, con traje de capucha de pinceladas arcoíris, ojos de ópalo tornasolado, gorro de fiesta a rayas y los brazos abiertos",
+      swirl_stamp: "Cero fotos malas",
+      swirl_line: "Todos los colores a la vez, todo el tiempo.",
+      swirl_stone: "Ópalo",
+      swirl_job: "Momentos fotográficos. Imposible salir mal en una foto.",
+      swirl_move: "<b>La Foto para la que Nadie Posó.</b> Swirl espera a que se te olvide que hay una cámara. Clic.",
+      swirl_brings: "Una cámara, y la paciencia para no usarla todavía.",
+      swirl_found: "<a href=\"crashpad.html#dock\">El Muelle de Nubes</a>, frente a la pared de fotos, colgando las más nuevas. Nadie posó para ninguna.",
+      swirl_about: "Swirl es todos los colores a la vez, todo el tiempo, y no ve por qué habría que calmarse. A Swirl le tocan los momentos fotográficos, y tiene una sola regla: nadie tiene que decir “whisky”. La mejor foto de un cumpleaños es esa donde te estás riendo de otra cosa. Es imposible que Swirl salga mal en una foto, y Swirl cree que eso le pasa a todo el mundo, y luego lo demuestra. Swirl jamás ha tirado una foto. Ni las borrosas. Las borrosas, menos.",
+      swirl_secret: "Escoger. Un color de globo, un sabor de helado, un asiento. Swirl quisiera todos, por favor.",
+      ep10_title: "Todos los colores a la vez",
+      swirl_ep: "Alguien que odia que le tomen fotos, justo en el día de la foto perfecta.",
+
+      sprinkles_alt: "Sprinkles, sonriente, con traje rosa de capucha cubierto de chispas de confeti, ojos de topacio dorado, gorro de fiesta a rayas y los brazos abiertos",
+      sprinkles_stamp: "Extra de glaseado",
+      sprinkles_line: "Calidez antes del frío, con extra de glaseado.",
+      sprinkles_stone: "Topacio",
+      sprinkles_job: "Servicio de pastel. Especialista en temporada de chocolate caliente.",
+      sprinkles_move: "<b>La Torre de Pastel.</b> Piso sobre piso sobre piso, y cruza la puerta sin tambalearse.",
+      sprinkles_brings: "El pastel, un frasco de chispas para emergencias y, desde el primer día de frío, una olla de chocolate caliente.",
+      sprinkles_found: "<a href=\"crashpad.html#cake\">El Laboratorio de Pasteles</a>, armando la torre de pastel. Si huele a chocolate caliente, es que afuera hace frío.",
+      sprinkles_about: "Pararse junto a Sprinkles es como pararse junto a un horno con algo rico adentro. Sprinkles hornea cada pastel para una sola persona y le pone extra de glaseado, porque nadie ha devuelto glaseado jamás. Cuando llegan los meses de frío, el chocolate caliente se pone al fuego y ahí se queda. Y algo sobre Sprinkles: la primera rebanada siempre es para quien cumple años. A Sprinkles le tocan las migajas del cuchillo, y dice que son la mejor parte.",
+      sprinkles_secret: "Las rebanadas chiquitas. Pídele a Sprinkles “nomás una probadita” y a ver qué llega.",
+      ep11_title: "Extra de glaseado",
+      sprinkles_ep: "Se cae el pastel. Todo.",
+
+      wave_alt: "Wave, sonriente, con traje de capucha de ondas amarillas, azules y blancas, grandes ojos de gema, gorro de fiesta a rayas y los brazos abiertos",
+      wave_stamp: "A todo volumen",
+      wave_line: "Cierra el año <b>A TODO VOLUMEN</b>.",
+      wave_stone: "Turquesa",
+      wave_job: "Grandes finales y despedidas.",
+      wave_move: "<b>El Adiós Largo.</b> Wave dice adiós con la mano hasta que el jardín queda a oscuras. Y luego un ratito más.",
+      wave_brings: "La cola de la última serpentina. Zig mete la primera. Wave se lleva la última de regreso a casa.",
+      wave_found: "<a href=\"crashpad.html#dock\">El Muelle de Nubes</a>: siempre vuelve al final, y todavía le está diciendo adiós a algo.",
+      wave_about: "Los cumpleaños de diciembre se pierden. Los envuelven en papel de las fiestas. Les toca un solo regalo “por los dos”. Wave se lo toma personal. Por eso Wave va A TODO VOLUMEN: tanto, que un cumpleaños de diciembre recibe su propia ovación, su propio pastel y su propio día. Wave también se encarga de cada despedida, todo el año. Cuando la tripulación se sube de vuelta a la nube, Wave es quien sigue mirando hacia atrás, diciendo adiós. Y Wave no para en la fiesta. Saluda todo el camino a casa: a las luces de los porches, a los coches estacionados, a un gato muy sorprendido.",
+      wave_secret: "La voz de adentro. A Wave ya le enseñaron la voz de adentro. Wave cree que está descompuesta.",
+      ep12_title: "A todo volumen",
+      wave_ep: "Un cumpleaños de diciembre, perdido otra vez bajo las fiestas. Final de temporada.",
+
+      band_h2: "Ya conoces a la tripulación. Ahora aprende el Código.",
+      band_p: "Ocho reglas, una promesa, y cómo va un colado, paso a paso. Todo está en el manual.",
+      band_next: "Sigue: El Manual Crasher",
+      band_world: "Volver al Mundo",
+      jump: "Busca tu mes",
+      footer: "&copy; 2026 <b>Glad You Were Born Today</b> &middot; De parte de Starry y los Crashers"
+    };
+
+    document.title = ES.title;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (!(key in ES)) return;
+      var attr = el.getAttribute('data-i18n-attr');
+      if (attr) el.setAttribute(attr, ES[key]); else el.innerHTML = ES[key];
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-alt');
+      if (key in ES) el.setAttribute('alt', ES[key]);
+    });
+    document.documentElement.classList.remove('sw-i18n-pending');
+  })();
+  </script>
+</body>
+</html>

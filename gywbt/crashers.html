@@ -121,7 +121,7 @@
     @media (max-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 430px) { .grid { grid-template-columns: 1fr; } }
 
-    .pcard { background: var(--card); border-radius: 22px; overflow: hidden; text-align: center;
+    .pcard { display: flex; flex-direction: column; background: var(--card); border-radius: 22px; overflow: hidden; text-align: center;
              box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 18%, transparent);
              transition: transform .25s ease, box-shadow .25s ease; }
     .pcard:hover { transform: translateY(-4px); box-shadow: 0 16px 38px color-mix(in srgb, var(--ink) 26%, transparent); }
@@ -134,7 +134,7 @@
                   box-shadow: 0 8px 20px color-mix(in srgb, var(--acc, var(--pink)) 38%, transparent),
                               inset 0 0 0 3px #fff; background: #fff; }
     .pcard__pic img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.09); }
-    .pcard__body { position: relative; padding: 14px 18px 18px;
+    .pcard__body { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; padding: 14px 18px 12px;
                    background: linear-gradient(180deg, var(--ivory), #F8F0DC); }
     .pcard__body::before { content: ""; position: absolute; inset: 6px; border-radius: 12px;
                            border: 1px solid color-mix(in srgb, var(--gold) 38%, transparent); pointer-events: none; }
@@ -147,6 +147,10 @@
            box-shadow: 0 0 7px color-mix(in srgb, var(--stone, var(--gold)) 65%, transparent),
                        inset 0 0 2px rgba(255,255,255,.6); }
     .pcard p { margin: 9px 0 0; font-size: .9rem; line-height: 1.45; color: var(--ink-soft); }
+    .pcard__go { position: relative; display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; padding-top: 4px;
+                 font-family: var(--font-display); font-weight: 700; font-size: .92rem; color: var(--ink); text-underline-offset: 3px; }
+    .pcard__go:hover { color: var(--pink-deep, #C2277A); }
+    .pcard__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     .band { margin: clamp(30px, 6vh, 64px) 0 0; background: color-mix(in srgb, #fff 72%, transparent);
             border: 1px solid color-mix(in srgb, var(--pink) 16%, transparent); backdrop-filter: blur(8px);
@@ -206,6 +210,7 @@
           <h3>Zig</h3>
           <div class="pcard__month" data-i18n="zig_month"><span class="gem" aria-hidden="true"></span>January &middot; Garnet</div>
           <p data-i18n="zig_p">First through the door every year — even in the snow.</p>
+          <a class="pcard__go" href="files.html#zig"><span data-i18n="file_go">Open the file</span><span class="pcard__name">: Zig</span>&nbsp;&rarr;</a>
         </div>
       </article>
 
@@ -215,6 +220,7 @@
           <h3>Jewel</h3>
           <div class="pcard__month" data-i18n="jewel_month"><span class="gem" aria-hidden="true"></span>February &middot; Amethyst</div>
           <p data-i18n="jewel_p">Soft heart. Loudest confetti cannon.</p>
+          <a class="pcard__go" href="files.html#jewel"><span data-i18n="file_go">Open the file</span><span class="pcard__name">: Jewel</span>&nbsp;&rarr;</a>
         </div>
       </article>
 
@@ -224,6 +230,7 @@
           <h3>Stripes</h3>
           <div class="pcard__month" data-i18n="stripes_month"><span class="gem" aria-hidden="true"></span>March &middot; Aquamarine</div>
           <p data-i18n="stripes_p">Pounces on pi&ntilde;atas. Purrs at cake.</p>
+          <a class="pcard__go" href="files.html#stripes"><span data-i18n="file_go">Open the file</span><span class="pcard__name">: Stripes</span>&nbsp;&rarr;</a>
         </div>
       </article>
 
@@ -233,6 +240,7 @@
           <h3>Minty</h3>
           <div class="pcard__month" data-i18n="minty_month"><span class="gem" aria-hidden="true"></span>April &middot; Diamond</div>
           <p data-i18n="minty_p">The sharpest sparkle in any room.</p>
+          <a class="pcard__go" href="files.html#minty"><span data-i18n="file_go">Open the file</span><span class="pcard__name">: Minty</span>&nbsp;&rarr;</a>
         </div>
       </article>
 
@@ -242,6 +250,7 @@
           <h3>Checkers</h3>
           <div class="pcard__month" data-i18n="checkers_month"><span class="gem" aria-hidden="true"></span>May &middot; Emerald</div>
           <p data-i18n="checkers_p">Turns any floor into a dance floor.</p>
+          <a class="pcard__go" href="files.html#checkers"><span data-i18n="file_go">Open the file</span><span class="pcard__name">: Checkers</span>&nbsp;&rarr;</a>
         </div>
       </article>
 
@@ -251,6 +260,7 @@
           <h3>Splat</h3>
           <div class="pcard__month" data-i18n="splat_month"><span class="gem" aria-hidden="true"></span>June &middot; Pearl</div>
           <p data-i18n="splat_p">Looks loud, hugs quiet.</p>
+          <a class="pcard__go" href="files.html#splat"><span data-i18n="file_go">Open the file</span><span class="pcard__name">: Splat</span>&nbsp;&rarr;</a>
         </div>
       </article>
 
@@ -260,6 +270,7 @@
           <h3>Dot</h3>
           <div class="pcard__month" data-i18n="dot_month"><span class="gem" aria-hidden="true"></span>July &middot; Ruby</div>
           <p data-i18n="dot_p">Brings the fireworks. <i>Is</i> the fireworks.</p>
+          <a class="pcard__go" href="files.html#dot"><span data-i18n="file_go">Open the file</span><span class="pcard__name">: Dot</span>&nbsp;&rarr;</a>
         </div>
       </article>
 
@@ -269,6 +280,7 @@
           <h3>Blossom</h3>
           <div class="pcard__month" data-i18n="blossom_month"><span class="gem" aria-hidden="true"></span>August &middot; Peridot</div>
           <p data-i18n="blossom_p">Sunlight in a hoodie.</p>
+          <a class="pcard__go" href="files.html#blossom"><span data-i18n="file_go">Open the file</span><span class="pcard__name">: Blossom</span>&nbsp;&rarr;</a>
         </div>
       </article>
 
@@ -278,6 +290,7 @@
           <h3>Cosmo</h3>
           <div class="pcard__month" data-i18n="cosmo_month"><span class="gem" aria-hidden="true"></span>September &middot; Sapphire</div>
           <p data-i18n="cosmo_p">Cool, deep, dependable — knows every star by name.</p>
+          <a class="pcard__go" href="files.html#cosmo"><span data-i18n="file_go">Open the file</span><span class="pcard__name">: Cosmo</span>&nbsp;&rarr;</a>
         </div>
       </article>
 
@@ -287,6 +300,7 @@
           <h3>Swirl</h3>
           <div class="pcard__month" data-i18n="swirl_month"><span class="gem" aria-hidden="true"></span>October &middot; Opal</div>
           <p data-i18n="swirl_p">Every color at once, all the time.</p>
+          <a class="pcard__go" href="files.html#swirl"><span data-i18n="file_go">Open the file</span><span class="pcard__name">: Swirl</span>&nbsp;&rarr;</a>
         </div>
       </article>
 
@@ -296,6 +310,7 @@
           <h3>Sprinkles</h3>
           <div class="pcard__month" data-i18n="sprinkles_month"><span class="gem" aria-hidden="true"></span>November &middot; Topaz</div>
           <p data-i18n="sprinkles_p">Warmth before the cold — with extra frosting.</p>
+          <a class="pcard__go" href="files.html#sprinkles"><span data-i18n="file_go">Open the file</span><span class="pcard__name">: Sprinkles</span>&nbsp;&rarr;</a>
         </div>
       </article>
 
@@ -305,6 +320,7 @@
           <h3>Wave</h3>
           <div class="pcard__month" data-i18n="wave_month"><span class="gem" aria-hidden="true"></span>December &middot; Turquoise</div>
           <p data-i18n="wave_p">Closes the year out <b>LOUD</b>.</p>
+          <a class="pcard__go" href="files.html#wave"><span data-i18n="file_go">Open the file</span><span class="pcard__name">: Wave</span>&nbsp;&rarr;</a>
         </div>
       </article>
     </main>
@@ -316,13 +332,15 @@
       </div>
       <div class="band__actions">
         <a href="story.html" data-i18n="band_link">Watch the crash</a>
+        <a class="alt" href="files.html" data-i18n="band_link_files">Open the Crasher Files</a>
+        <a class="alt" href="world.html" data-i18n="band_link_world">Explore the world</a>
       </div>
     </section>
   </div>
 
   <footer data-i18n="footer">&copy; 2026 <b>Glad You Were Born Today</b> &middot; From Starry &amp; the Crashers</footer>
 
-  <script src="nav.js?v=13"></script>
+  <script src="nav.js?v=18"></script>
   <script>
   (function () {
     function gywbtLang() {
@@ -343,6 +361,7 @@
       twelve_h2: "Los Doce",
       twelve_note: "Busca tu mes de cumpleaños — ese Crasher es <i>tuyo</i>.",
       zig_alt: "Zig — el Crasher naranja de zigzag con ojos de granate",
+      file_go: "Abrir el expediente",
       zig_month: "<span class=\"gem\" aria-hidden=\"true\"></span>Enero &middot; Granate",
       zig_p: "El primero en cruzar la puerta cada año — hasta con nieve.",
       jewel_alt: "Jewel — el Crasher azul de rombos con ojos de amatista",
@@ -381,6 +400,8 @@
       band_h2: "Encuéntralos en la historia.",
       band_p: "Algunos de los Doce ya están en la gran fiesta colada — desliza la historia y descubre a cuáles reconoces.",
       band_link: "Ver la fiesta colada",
+      band_link_files: "Abre los Expedientes Crasher",
+      band_link_world: "Explora el mundo",
       footer: "&copy; 2026 <b>Glad You Were Born Today</b> &middot; De parte de Starry y los Crashers"
     };
 

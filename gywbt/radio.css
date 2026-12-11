@@ -1,0 +1,617 @@
+:root {
+  --bg: #5BB8F0;
+  --ink: #1D2B50;
+  --ink-soft: #3E5580;
+  --page-ink: #1D2B50;       /* text that sits straight on the sky */
+  --pink: #E84A9B;
+  --pink-deep: #C2277A;
+  --yellow: #FFC93C;
+  --purple: #8B5CF6;
+  --gold: #C9A227;
+  --gold-deep: #B8862E;
+  --gold-lite: #E6C46A;
+  --ivory: #FFFDF6;
+  --line: color-mix(in srgb, var(--gold) 38%, transparent);
+  --font-display: "Baloo 2", ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+  --font-royal: "Cormorant Garamond", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+}
+/* The Grown-Ups band turns the sky to night. */
+html[data-band="adults"] { --bg: #16204A; --page-ink: #FFF9EE; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); transition: background-color .6s ease; }
+.sw-i18n-pending [data-i18n] { visibility: hidden; }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+      clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+.sky { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 42% at 74% 12%, color-mix(in srgb, var(--yellow) 20%, transparent), transparent 70%),
+    radial-gradient(46% 34% at 22% 60%, color-mix(in srgb, #fff 34%, transparent), transparent 70%),
+    linear-gradient(178deg, color-mix(in srgb, var(--pink) 10%, var(--bg)) 0%, var(--bg) 55%, color-mix(in srgb, var(--purple) 10%, var(--bg)) 100%); }
+html[data-band="adults"] .sky {
+  background:
+    radial-gradient(50% 36% at 76% 10%, color-mix(in srgb, var(--pink) 26%, transparent), transparent 70%),
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1.5px 1.5px at 31% 62%, #fff, transparent),
+    radial-gradient(2px 2px at 58% 28%, #fff, transparent), radial-gradient(1.5px 1.5px at 84% 54%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 44% 86%, #fff, transparent), radial-gradient(2px 2px at 92% 82%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 6% 78%, #fff, transparent), radial-gradient(1.5px 1.5px at 68% 72%, #fff, transparent),
+    linear-gradient(178deg, #1B2757 0%, var(--bg) 55%, #261B5A 100%); }
+
+.wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
+a:focus-visible, button:focus-visible, summary:focus-visible, [role="slider"]:focus-visible {
+  outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--yellow); border-radius: 6px; }
+
+/* ---- hero ---- */
+.hero { padding: clamp(14px, 2.5vh, 28px) 0 0; color: var(--page-ink); max-width: 860px; margin: 0 auto; text-align: center; transition: color .6s ease; }
+.hero h1 { margin: 0; font-family: var(--font-display); font-weight: 800; letter-spacing: -.01em; font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.05; }
+.hero__by { display: inline-block; margin-left: .35em; font-size: .4em; font-weight: 700; letter-spacing: .01em; line-height: 1.2; vertical-align: middle; }
+.hero__tag { margin: 6px 0 0; font-family: var(--font-royal); font-style: italic; font-weight: 600; font-size: clamp(1.3rem, 2.8vw, 1.7rem); line-height: 1.2; }
+@media (max-width: 640px) { .hero__by { display: block; margin: 4px 0 0; font-size: .46em; } }
+
+/* ================= THE RADIO ================= */
+.radio { --glow: #FFC93C; --glow-soft: rgba(255, 201, 60, .4);
+  position: relative; max-width: 860px; margin: 84px auto 0;
+  padding: clamp(14px, 2.6vw, 28px); border-radius: clamp(26px, 4vw, 40px);
+  background: linear-gradient(168deg, #35498C 0%, #1D2B50 46%, #131C3A 100%);
+  box-shadow: 0 0 0 2px var(--gold-lite), 0 0 0 9px #18233F, 0 0 0 11px rgba(230, 196, 106, .55),
+              0 36px 60px -18px rgba(13, 20, 44, .7), inset 0 2px 0 rgba(255, 255, 255, .18);
+  -webkit-user-select: none; user-select: none; }
+html[data-band="adults"] .radio { --glow: #FF8FD0; --glow-soft: rgba(255, 143, 208, .42); }
+.radio button:focus-visible, .radio [role="slider"]:focus-visible { outline-color: #fff; }
+.radio__foot { position: absolute; bottom: -27px; width: 76px; height: 17px; background: #10172F; border-radius: 0 0 14px 14px; }
+.radio__foot--l { left: 11%; } .radio__foot--r { right: 11%; }
+.radio__antenna { position: absolute; right: 14%; bottom: 100%; margin-bottom: 9px; width: 5px; height: 50px; border-radius: 3px;
+  background: linear-gradient(90deg, #f7f1df, #9a927d); transform: rotate(13deg); transform-origin: bottom center; }
+.radio__antenna::after { content: "★"; position: absolute; left: 50%; top: -24px; transform: translateX(-50%) rotate(-13deg);
+  font-size: 26px; line-height: 1; color: #C9B98A; transition: color .5s, text-shadow .5s; }
+.radio[data-power="on"] .radio__antenna::after { color: var(--yellow); text-shadow: 0 0 16px rgba(255, 201, 60, .9); }
+.radio[data-onair="yes"] .radio__antenna::after { animation: twinkle 1.1s ease-in-out infinite; }
+@keyframes twinkle { 50% { text-shadow: 0 0 30px rgba(255, 201, 60, 1), 0 0 6px #fff; } }
+
+/* dial glass */
+.dial { position: relative; overflow: hidden; border-radius: 18px; padding: 10px 14px; color: var(--glow);
+  background: radial-gradient(120% 140% at 50% 0%, #1a2146 0%, #0B1024 62%);
+  box-shadow: inset 0 0 0 2px #060916, inset 0 6px 18px rgba(0, 0, 0, .7), 0 0 0 3px var(--gold), 0 3px 0 4px rgba(255, 255, 255, .08); }
+.dial::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .11) 0%, rgba(255, 255, 255, 0) 32%); }
+.dial__lit { transition: opacity .5s ease, filter .5s ease; text-shadow: 0 0 12px var(--glow-soft); }
+.radio[data-power="off"] .dial__lit { opacity: .34; filter: saturate(.3); }
+.dial__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dial__band { font-family: var(--font-display); font-weight: 700; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 640px) { .dial__band { font-size: .7rem; letter-spacing: .1em; } .lamps { gap: 8px; } }
+.lamps { display: flex; align-items: center; gap: 12px; }
+.vu { display: flex; align-items: flex-end; gap: 3px; height: 16px; }
+.vu i { width: 4px; height: 100%; border-radius: 1px; background: currentColor; opacity: .18; transform-origin: bottom; }
+.vu i:nth-child(1) { height: 30%; } .vu i:nth-child(2) { height: 40%; } .vu i:nth-child(3) { height: 50%; } .vu i:nth-child(4) { height: 60%; }
+.vu i:nth-child(5) { height: 70%; } .vu i:nth-child(6) { height: 80%; } .vu i:nth-child(7) { height: 90%; }
+.vu i.on { opacity: 1; box-shadow: 0 0 6px var(--glow-soft); }
+.onair { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-weight: 700; font-size: .68rem;
+  letter-spacing: .16em; text-transform: uppercase; opacity: .35; white-space: nowrap; }
+.onair::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #7a2a22; }
+.radio[data-onair="yes"] .onair { opacity: 1; color: #FF7A66; text-shadow: 0 0 10px rgba(255, 90, 60, .7); }
+.radio[data-onair="yes"] .onair::before { background: #FF5A3C; box-shadow: 0 0 10px #FF5A3C; }
+.dial__mid { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 24px); margin-top: 4px; }
+.dial__freq { flex: none; display: flex; align-items: baseline; gap: 6px; font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(1.9rem, 4.6vw, 2.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.dial__freq span { font-size: .9rem; font-weight: 700; letter-spacing: .12em; }
+/* the song that is on, right on the tuning screen */
+.dial__now { flex: 1; min-width: 0; min-height: 72px; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
+.dial__now.pop { animation: dialpop .3s ease-out; }
+@keyframes dialpop { from { opacity: 0; transform: translateY(8px); } }
+.dial__kicker { flex: 1; min-width: 0; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; opacity: .9;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dial__now b { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.1rem, 2.4vw, 1.35rem); line-height: 1.15;
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.dial__by { font-family: var(--font-display); font-weight: 700; font-size: .86rem; color: #fff; text-shadow: none;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dial__note { margin: 1px 0 0; font-size: .8rem; line-height: 1.35; color: #D7E0EE; text-shadow: none;
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+/* player row at the bottom of the screen (stays bright when the radio is off, to say so) */
+.dial__deck { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; min-height: 46px;
+  margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, .1); }
+.dial__deck .deckp { flex: 1 1 250px; }
+.dial__deck .tv__links { flex: 1 1 230px; }
+.tv__off { display: none; flex: 1; margin: 0; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: .82rem;
+  letter-spacing: .1em; text-transform: uppercase; color: #8FA3BF; }
+.radio[data-power="off"] .tv__off { display: block; }
+.deckp { display: flex; align-items: center; gap: 10px; padding: 4px 12px 4px 4px; border-radius: 999px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.deckp__play { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; font-size: .95rem; line-height: 1;
+  background: var(--glow); color: var(--ink); box-shadow: 0 0 14px var(--glow-soft); }
+.deckp__bar { flex: 1; height: 6px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, .16); }
+.deckp__bar i { display: block; width: 0; height: 100%; background: var(--glow); }
+.deckp__time { font-family: var(--font-display); font-weight: 700; font-size: .82rem; color: var(--glow); font-variant-numeric: tabular-nums; }
+.tv__links { margin: 0; font-size: .78rem; line-height: 1.5; color: #9FB2CC; }
+.tv__links a { margin-left: 8px; color: var(--glow); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.tv__links a:hover { text-decoration: underline; }
+.tv__btn { font-family: var(--font-display); font-weight: 700; font-size: .9rem; color: var(--ink); background: var(--glow);
+  border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px; cursor: pointer; box-shadow: 0 0 14px var(--glow-soft); }
+.tv__status { flex: 1 1 200px; margin: 0; font-size: .78rem; line-height: 1.4; color: #9FB2CC; }
+.tv__status:empty { display: none; }
+@media (max-width: 640px) {
+  .dial__mid { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .dial__now { min-height: 96px; width: 100%; justify-content: flex-start; }
+  .dial__now b { -webkit-line-clamp: 2; }
+  .dial__note { -webkit-line-clamp: 2; }
+  .dial__kicker { display: none; }
+  .dial__deck { min-height: 96px; align-content: flex-start; }
+  .deckp__play { width: 44px; height: 44px; }
+}
+.scale { position: relative; margin: 6px 10px 0; height: 46px; cursor: pointer; touch-action: manipulation; }
+.scale__segs { position: absolute; left: 0; right: 0; top: 0; height: 7px; border-radius: 4px; overflow: hidden; background: rgba(255, 255, 255, .08); }
+.scale__segs i { position: absolute; top: 0; bottom: 0; }
+.scale__ticks { --n: 34; position: absolute; left: 0; right: 0; top: 11px; height: 11px; opacity: .8;
+  background: linear-gradient(90deg, currentColor 0 1px, transparent 1px) 0 0 / calc((100% - 1px) / (var(--n) - 1)) 100%; }
+.scale__nums { position: absolute; left: 0; right: 0; top: 27px; height: 18px; font-family: var(--font-display); font-weight: 700; font-size: .72rem; }
+.scale__nums span { position: absolute; transform: translateX(-50%); }
+.scale__needle { --p: 0; position: absolute; top: -5px; bottom: 2px; left: calc(var(--p) * 100%); width: 3px; margin-left: -1.5px; border-radius: 2px;
+  background: #FF5A3C; box-shadow: 0 0 10px rgba(255, 90, 60, .9); transition: left .2s cubic-bezier(.3, 1.3, .5, 1); }
+.scale__needle::before { content: ""; position: absolute; left: 50%; top: -3px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #FF5A3C; }
+.radio[data-power="off"] .scale__needle { box-shadow: none; }
+
+/* deck: speaker + controls */
+.deck { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(14px, 2.4vw, 26px); margin-top: clamp(16px, 2.6vw, 26px); }
+.grille { position: relative; min-height: 190px; border-radius: 18px;
+  background: radial-gradient(circle, #121a36 0 2.3px, transparent 2.8px) 0 0 / 11px 11px, linear-gradient(160deg, #F6EBCB, #DFCB98);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, .45), 0 0 0 2px var(--gold); }
+.grille__badge { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); white-space: nowrap;
+  background: linear-gradient(165deg, #f4dd97, var(--gold-deep)); color: var(--ink); font-family: var(--font-display); font-weight: 800;
+  font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; box-shadow: 0 2px 4px rgba(0, 0, 0, .35); }
+.panel { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.knobs { display: flex; align-items: flex-start; justify-content: space-around; gap: 6px; padding-top: 22px; }
+.knobwrap { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.knobwrap--side { margin-top: 26px; }
+.knob { --size: clamp(70px, 19vw, 92px); --rot: 0deg; position: relative; flex: none; width: var(--size); height: var(--size);
+  padding: 9px; border-radius: 50%; touch-action: none; cursor: grab; }
+.knob--lg { --size: clamp(112px, 30vw, 150px); padding: 11px;
+  background: repeating-conic-gradient(from -1deg, var(--gold-lite) 0 2deg, transparent 2deg 18deg); }
+.knob--vol::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(from 224deg, var(--gold-lite) 0 2deg, transparent 2deg 27deg);
+  -webkit-mask: conic-gradient(from 222deg, #000 0 276deg, transparent 276deg); mask: conic-gradient(from 222deg, #000 0 276deg, transparent 276deg); }
+.knob.is-grab { cursor: grabbing; }
+.knob__cap { position: relative; width: 100%; height: 100%; border-radius: 50%; transform: rotate(var(--rot));
+  background: conic-gradient(#f6f1e4, #b3ab97, #fdfaf0, #a39b88, #f6f1e4, #b3ab97, #fdfaf0, #a39b88, #f6f1e4);
+  box-shadow: 0 7px 14px rgba(0, 0, 0, .55), inset 0 0 0 3px rgba(255, 255, 255, .35), inset 0 -4px 8px rgba(0, 0, 0, .25);
+  transition: transform .16s ease-out; }
+.knob.is-grab .knob__cap { transition: none; }
+.knob__cap::before { content: ""; position: absolute; inset: 17%; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #ddd6c3 60%, #a9a18d);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, .8), 0 1px 4px rgba(0, 0, 0, .45); }
+.knob__cap::after { content: ""; position: absolute; left: 50%; top: 5%; width: 6px; height: 25%; margin-left: -3px; border-radius: 3px;
+  background: var(--pink-deep); box-shadow: 0 0 0 1px rgba(255, 255, 255, .6); }
+.knob__mark { --a: 0deg; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px; text-align: center;
+  font-family: var(--font-display); font-weight: 700; font-size: .66rem; line-height: 18px; color: #AEB8D6; pointer-events: none;
+  transform: rotate(var(--a)) translateY(calc(var(--size) / -2 - 7px)) rotate(calc(var(--a) * -1)); }
+.knob__mark.on { color: var(--glow); text-shadow: 0 0 8px var(--glow-soft); }
+.knob__label { font-family: var(--font-display); font-weight: 700; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: #F4E3B0; text-align: center; }
+.knob__read { font-family: var(--font-display); font-weight: 700; font-size: .8rem; line-height: 1.15; min-height: 1.15em; color: var(--glow); text-align: center; }
+/* genre selector: push-buttons, each with a lamp in its genre's color */
+.gsel { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.gsel__keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.gsel__key { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 5px 12px 5px 9px; border-radius: 9px; cursor: pointer;
+  border: 1px solid rgba(244, 227, 176, .3); background: linear-gradient(180deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .03)); color: #F4E3B0;
+  font-family: var(--font-display); font-weight: 700; font-size: .8rem; line-height: 1; white-space: nowrap; box-shadow: 0 3px 0 rgba(0, 0, 0, .38);
+  transition: transform .08s ease, box-shadow .08s ease, border-color .15s ease; }
+.gsel__key i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--c) 62%, #141C40); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .45); }
+.gsel__key:hover { border-color: rgba(244, 227, 176, .7); }
+.gsel__key.on { transform: translateY(2px); border-color: var(--c); color: #fff; background: color-mix(in srgb, var(--c) 20%, transparent);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .38), inset 0 2px 6px rgba(0, 0, 0, .45); }
+.radio[data-power="on"] .gsel__key.on i { background: var(--c); box-shadow: 0 0 8px var(--c); }
+@media (max-width: 640px) { .gsel__key { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .gsel__key { transition: none; } }
+.keys { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+.key { font-family: var(--font-display); font-weight: 700; font-size: .84rem; color: var(--ink); cursor: pointer; border: 0; border-radius: 10px;
+  padding: 10px 14px; min-height: 44px; background: linear-gradient(#FFFDF6, #E9DFC3); box-shadow: 0 4px 0 #9C8E66, 0 7px 10px rgba(0, 0, 0, .35); }
+.key:active { transform: translateY(3px); box-shadow: 0 1px 0 #9C8E66; }
+.power { flex: none; width: 50px; height: 50px; border-radius: 50%; border: 0; cursor: pointer; color: #fff; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #ff8d7a, #C8341F 70%); box-shadow: 0 4px 0 #6d1a0e, 0 7px 10px rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(255, 255, 255, .3); }
+.power:active { transform: translateY(3px); box-shadow: 0 1px 0 #6d1a0e; }
+.power[aria-pressed="true"] { background: radial-gradient(circle at 35% 30%, #a8f5c4, #1E9E57 70%); box-shadow: 0 4px 0 #0f5a30, 0 0 18px rgba(80, 230, 140, .65), inset 0 0 0 2px rgba(255, 255, 255, .3); }
+.power svg { width: 22px; height: 22px; }
+@media (max-width: 640px) {
+  .deck { grid-template-columns: 1fr; }
+  .grille { order: 2; min-height: 78px; }
+}
+.howto { max-width: 860px; margin: 46px auto 0; text-align: center; color: var(--page-ink); font-family: var(--font-royal); font-style: italic;
+  font-size: 1.14rem; line-height: 1.4; transition: color .6s ease; }
+
+/* ================= THE SONG LIST (under the radio) ================= */
+.songs { max-width: 860px; margin: 40px auto 0; padding: clamp(18px, 3.2vw, 32px); border-radius: 26px; background: var(--ivory); color: var(--ink);
+  border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(29, 43, 80, .2); }
+.songs__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; }
+.songs h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.15; }
+.songs__count { font-family: var(--font-display); font-weight: 700; font-size: .92rem; color: var(--ink-soft); }
+.songs__hint { margin: 4px 0 0; font-size: .95rem; line-height: 1.45; color: var(--ink-soft); }
+.sgroup { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+.sgroup__h { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.12rem; line-height: 1.2; }
+.sgroup__h i { flex: none; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(29, 43, 80, .28); }
+.sgroup__n { margin-left: auto; min-width: 28px; padding: 1px 9px; border-radius: 999px; text-align: center; font-size: .8rem; font-weight: 700;
+  color: var(--ink-soft); background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.sgroup__p { margin: 3px 0 0 24px; font-size: .88rem; line-height: 1.45; color: var(--ink-soft); }
+.sgroup__list { list-style: none; margin: 10px 0 0; padding: 0; columns: 2 300px; column-gap: 22px; }
+.sgroup__list li { break-inside: avoid; }
+.song { display: grid; grid-template-columns: 3.1em 1fr; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 10px;
+  border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.song:hover { background: color-mix(in srgb, var(--yellow) 24%, transparent); }
+.song__f { font-family: var(--font-display); font-weight: 700; font-size: .84rem; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.song__w { min-width: 0; }
+.song__t { display: block; font-weight: 700; font-size: .98rem; line-height: 1.25; }
+.song__a { display: block; font-size: .85rem; line-height: 1.3; color: var(--ink-soft); }
+.song.is-on { background: color-mix(in srgb, var(--yellow) 55%, var(--ivory)); }
+.song.is-on .song__f { color: var(--pink-deep); }
+.song.is-on .song__f::before { content: "\266A  "; }
+.song--off { cursor: default; }
+.song--off:hover { background: none; }
+.song--off .song__t, .song--off .song__f { color: var(--ink-soft); font-weight: 600; }
+.songs__more { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: .93rem; }
+.songs__more a { color: var(--pink-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.songs__more a:hover { color: var(--ink); }
+
+footer { position: relative; z-index: 1; text-align: center; padding: clamp(30px, 6vh, 60px) 18px 34px; color: var(--page-ink); font-size: .85rem; transition: color .6s ease; }
+footer b { font-family: var(--font-display); }
+
+@media (prefers-reduced-motion: reduce) {
+  html, body, .hero, .howto, footer, .knob__cap, .scale__needle, .dial__lit { transition: none; }
+  .radio[data-onair="yes"] .radio__antenna::after, .dial__now.pop { animation: none; }
+}
+.radio .knob:focus-visible { border-radius: 50%; }
+
+/* ================= STARLIGHT LOOK =================
+   The radio as a midnight-blue enamel object with gold trim, tuned to the night sky.
+   Depth comes from layered rims, inner shading, a visible underside and a light pool
+   below it. Motion is all loops: it floats, stars twinkle, stardust leaves the antenna
+   star, the screen shimmers, the pearl knobs breathe. The moving pieces (.sky i,
+   .dust, .dial__fx, .radio__ground) are added by radio.js. */
+:root, html[data-band="adults"] { --bg: #0C1136; --page-ink: #F3EEFF; }
+.sky, html[data-band="adults"] .sky {
+  background:
+    radial-gradient(60% 45% at 72% 6%, rgba(120, 110, 255, .36), transparent 70%),
+    radial-gradient(50% 40% at 12% 72%, rgba(60, 200, 220, .17), transparent 70%),
+    linear-gradient(180deg, #080C2A 0%, #151450 58%, #2A1A66 100%); }
+html[data-band="adults"] .sky {
+  background:
+    radial-gradient(60% 45% at 72% 6%, rgba(255, 120, 200, .26), transparent 70%),
+    radial-gradient(50% 40% at 12% 72%, rgba(130, 110, 255, .2), transparent 70%),
+    linear-gradient(180deg, #0A0A28 0%, #1A1248 58%, #33185C 100%); }
+.sky i { position: absolute; width: var(--s, 2px); height: var(--s, 2px); border-radius: 50%; background: #fff; opacity: .8;
+  box-shadow: 0 0 6px 1px rgba(190, 210, 255, .8); animation: starTwinkle var(--d, 4s) ease-in-out var(--o, 0s) infinite; }
+.sky b { position: absolute; left: 6%; top: 10%; width: 140px; height: 2px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, transparent, #fff); animation: shoot 12s ease-in 4s infinite; }
+@keyframes starTwinkle { 0%, 100% { opacity: .22; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes shoot { 0% { opacity: 0; transform: translate(0, 0) rotate(18deg); } 2% { opacity: 1; } 8% { opacity: 0; transform: translate(560px, 182px) rotate(18deg); } 100% { opacity: 0; transform: translate(560px, 182px) rotate(18deg); } }
+
+/* body: rounded enamel, a gold rim, a studded outer lip, a second gold line, then the underside */
+.radio { --rr: clamp(26px, 4vw, 40px); --glow: #A8F4FF; --glow-soft: rgba(120, 230, 255, .55);
+  margin-top: 118px; border-radius: var(--rr);
+  background:
+    radial-gradient(120% 58% at 50% -8%, rgba(170, 185, 255, .6) 0%, rgba(170, 185, 255, 0) 56%),
+    linear-gradient(168deg, #3C41B2 0%, #242676 40%, #14154A 78%, #0D0E36 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, .5), inset 0 -12px 24px rgba(4, 5, 30, .78),
+    inset 12px 0 24px -14px rgba(170, 185, 255, .3), inset -12px 0 24px -14px rgba(4, 5, 30, .65),
+    0 0 0 2px #FBE9B0, 0 0 0 5px #C9A23A, 0 0 0 7px #7A5A12,
+    0 0 0 19px #191A5A, 0 0 0 21px #F4DE9C, 0 0 0 23px #8A6A1C,
+    0 16px 0 21px #07082A,
+    0 0 90px 24px rgba(120, 140, 255, .42), 0 70px 70px -6px rgba(2, 3, 20, .9);
+  animation: floaty 7s ease-in-out infinite; will-change: transform; }
+.radio::before { content: ""; position: absolute; inset: -19px; padding: 12px; border-radius: calc(var(--rr) + 19px); pointer-events: none;
+  background:
+    radial-gradient(circle, #FBE9B0 0 1.5px, rgba(251, 233, 176, 0) 2.1px) 0 0 / 26px 12px round,
+    radial-gradient(circle, #CFE0FF 0 1.3px, rgba(207, 224, 255, 0) 1.9px) 0 0 / 12px 26px round;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: rimGlint 3.6s ease-in-out infinite; }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-.25deg); } 50% { transform: translateY(-9px) rotate(.25deg); } }
+@keyframes rimGlint { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+.radio__foot { bottom: -58px; height: 22px; background: #04051C; }
+.radio__ground { position: relative; height: 0; pointer-events: none; }
+.radio__ground::before { content: ""; position: absolute; left: 10%; right: 10%; top: 44px; height: 46px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(130, 150, 255, .6), rgba(130, 150, 255, 0)); filter: blur(8px); animation: ground 7s ease-in-out infinite; }
+@keyframes ground { 0%, 100% { transform: scaleX(1); opacity: .95; } 50% { transform: scaleX(.86); opacity: .55; } }
+.howto { margin-top: 112px; }
+
+/* antenna: a gold rod on a ball joint, with a star that sheds stardust while the radio is on */
+.radio__antenna { height: 56px; margin-bottom: 22px; width: 6px; background: linear-gradient(90deg, #FFF3C4, #D9AE55 45%, #8A6A1C); box-shadow: 0 0 6px rgba(255, 220, 120, .35); }
+.radio__antenna::before { content: ""; position: absolute; left: 50%; bottom: -9px; width: 18px; height: 13px; margin-left: -9px; border-radius: 7px 7px 3px 3px;
+  background: linear-gradient(90deg, #FFF3C4, #D9AE55 50%, #7A5A12); }
+.radio__antenna::after { font-size: 40px; top: -38px; color: #E9D9A6; }
+.radio[data-power="on"] .radio__antenna::after { color: #FFE27A; text-shadow: 0 0 18px #FFD54A, 0 0 44px rgba(255, 220, 120, .95), 0 0 90px rgba(160, 180, 255, .9);
+  animation: starPulse 2.4s ease-in-out infinite; }
+.radio[data-onair="yes"] .radio__antenna::after { animation: starPulse 1.1s ease-in-out infinite; }
+@keyframes starPulse { 0%, 100% { transform: translateX(-50%) rotate(-13deg) scale(1); } 50% { transform: translateX(-50%) rotate(-7deg) scale(1.14); text-shadow: 0 0 26px #FFE27A, 0 0 60px rgba(255, 230, 150, 1), 0 0 110px rgba(170, 190, 255, 1); } }
+.dust { position: absolute; left: 50%; top: -20px; width: 0; height: 0; transform: rotate(-13deg); pointer-events: none; }
+.dust i { position: absolute; left: 0; top: 0; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%;
+  background: #FFE9A8; box-shadow: 0 0 7px 2px rgba(255, 220, 120, .9); opacity: 0; }
+.dust i:nth-child(3n) { border-radius: 0; box-shadow: none; filter: drop-shadow(0 0 4px rgba(255, 230, 150, 1)); background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.radio[data-power="on"] .dust i { animation: dust var(--t) linear var(--o) infinite; }
+@keyframes dust { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 8% { opacity: 1; }
+  50% { transform: translate(calc(var(--dx) * .5), calc(var(--dy) * .5 - 26px)) scale(.8); opacity: .9; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+
+/* screen: recessed glass in a gold bezel; northern lights and drifting notes behind the words */
+.dial { background: linear-gradient(180deg, #131A4A, #070A22);
+  box-shadow: inset 0 0 0 2px #05071A, inset 0 12px 24px rgba(0, 0, 0, .85), inset 0 -2px 0 rgba(255, 255, 255, .09),
+              0 0 0 2px #FBE9B0, 0 0 0 5px #C9A23A, 0 0 0 7px #7A5A12, 0 3px 0 8px rgba(255, 255, 255, .1), 0 0 36px 4px var(--glow-soft); }
+.dial::before { content: ""; position: absolute; inset: -40% -20%; pointer-events: none; opacity: 0; transition: opacity .8s ease; filter: blur(22px);
+  background: radial-gradient(40% 55% at 18% 40%, rgba(60, 230, 200, .55), transparent 70%), radial-gradient(45% 60% at 80% 35%, rgba(180, 110, 255, .6), transparent 70%),
+              radial-gradient(35% 50% at 50% 80%, rgba(90, 150, 255, .45), transparent 70%);
+  animation: aurora 13s ease-in-out infinite alternate; }
+.radio[data-power="on"] .dial::before { opacity: .85; }
+.dial::after { z-index: 2;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, 0) 32%),
+              linear-gradient(105deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, .17) 50%, rgba(255, 255, 255, 0) 58%) -120% 0 / 60% 100% no-repeat;
+  animation: glint 7.5s ease-in-out infinite; }
+.dial__lit, .dial__deck { position: relative; z-index: 1; }
+.dial__fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.dial__fx i { position: absolute; font-style: normal; line-height: 1; color: var(--glow); text-shadow: 0 0 8px var(--glow-soft); opacity: 0; }
+.radio[data-power="on"] .dial__fx i { animation: mote var(--t) linear var(--o) infinite; }
+@keyframes aurora { 0% { transform: translate(-6%, 3%) rotate(-4deg) scale(1); } 50% { transform: translate(5%, -4%) rotate(3deg) scale(1.12); } 100% { transform: translate(-3%, 5%) rotate(-2deg) scale(1.04); } }
+@keyframes glint { 0%, 55% { background-position: 0 0, -120% 0; } 85%, 100% { background-position: 0 0, 260% 0; } }
+@keyframes mote { 0% { transform: translate(0, 8px) scale(.8) rotate(-8deg); opacity: 0; } 15%, 80% { opacity: .34; } 100% { transform: translate(var(--dx), -12px) scale(1.15) rotate(10deg); opacity: 0; } }
+
+/* speaker: a domed gold plate with star-shaped holes; it thumps while a song plays */
+.grille { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='15'%3E%3Cpath d='M8 2.2l1.6 3.4 3.7.4-2.8 2.5.8 3.6L8 10.3l-3.3 1.8.8-3.6L2.7 6l3.7-.4z' fill='%2312133E'/%3E%3C/svg%3E") 3px 4px / 16px 15px,
+              radial-gradient(120% 95% at 28% 16%, #FFF8D6 0%, #F3D684 34%, #CB9C30 76%, #8A6A1C 100%);
+  box-shadow: inset 0 3px 3px rgba(255, 255, 255, .7), inset 0 -12px 20px rgba(90, 60, 5, .55), inset 10px 0 18px -10px rgba(255, 255, 255, .5),
+              0 0 0 2px #FBE9B0, 0 0 0 4px #7A5A12, 0 8px 14px rgba(2, 3, 20, .6); overflow: hidden; }
+.grille::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .5) 50%, rgba(255, 255, 255, 0) 62%) 130% 0 / 260% 100% no-repeat; animation: sheen 6s ease-in-out infinite; }
+.radio[data-onair="yes"] .grille { animation: thump .5s ease-in-out infinite alternate; }
+@keyframes sheen { 0%, 40% { background-position: 130% 0; } 80%, 100% { background-position: -40% 0; } }
+@keyframes thump { from { transform: scale(1); } to { transform: scale(1.014); filter: brightness(1.06); } }
+
+/* knobs: pearls. The light on them stays put while the pearl turns underneath. */
+.knob { filter: drop-shadow(0 10px 9px rgba(2, 3, 20, .6)); }
+.knob--lg::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 0deg, rgba(168, 244, 255, 0) 0 18deg, rgba(168, 244, 255, .95) 26deg, rgba(168, 244, 255, 0) 34deg 108deg, rgba(255, 233, 168, .95) 116deg, rgba(255, 233, 168, 0) 124deg 198deg,
+              rgba(168, 244, 255, .95) 206deg, rgba(168, 244, 255, 0) 214deg 288deg, rgba(255, 233, 168, .95) 296deg, rgba(255, 233, 168, 0) 304deg);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  animation: orbit 11s linear infinite; }
+.knob__cap { background: conic-gradient(from 30deg, #F4EEFF, #CFEFFF, #FFF1D8, #E2D6FF, #D2F4F0, #FFE3F2, #F4EEFF);
+  box-shadow: 0 0 0 3px #FBE9B0, 0 0 0 5px #8A6A1C, 0 0 26px 6px var(--glow-soft); animation: halo 3.2s ease-in-out infinite; }
+.knob__cap::before { inset: 0; background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .55), rgba(190, 196, 255, .2) 55%, rgba(70, 78, 170, .5) 100%); box-shadow: none; }
+.knob__cap::after { top: 6%; width: 6px; height: 22%; background: linear-gradient(#FFF3C4, #D9AE55); box-shadow: 0 0 6px rgba(255, 220, 120, .9), 0 0 0 1px rgba(90, 60, 10, .55); }
+.knob::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .98) 0%, rgba(255, 255, 255, .4) 15%, rgba(255, 255, 255, 0) 38%),
+              radial-gradient(circle at 72% 82%, rgba(20, 24, 100, .5), rgba(20, 24, 100, 0) 58%); }
+.knob--lg::after { inset: 11px; }
+.radio[data-power="off"] .knob__cap { animation: none; box-shadow: 0 0 0 3px #FBE9B0, 0 0 0 5px #8A6A1C, 0 0 12px 2px rgba(120, 140, 255, .3); }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes halo { 0%, 100% { box-shadow: 0 0 0 3px #FBE9B0, 0 0 0 5px #8A6A1C, 0 0 18px 3px var(--glow-soft); } 50% { box-shadow: 0 0 0 3px #FBE9B0, 0 0 0 5px #8A6A1C, 0 0 34px 10px var(--glow-soft); } }
+
+/* buttons: raised, glossy, with a small jewel for the lamp */
+.gsel__key { border-color: rgba(251, 233, 176, .5); background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .05) 48%, rgba(0, 0, 30, .3));
+  box-shadow: 0 4px 0 #080929, 0 7px 10px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .4); }
+.gsel__key i { width: 11px; height: 11px; background: radial-gradient(circle at 34% 28%, #fff, var(--c) 46%, color-mix(in srgb, var(--c) 52%, #000)); box-shadow: 0 0 0 1.5px rgba(251, 233, 176, .75); }
+.gsel__key.on { transform: translateY(3px); box-shadow: 0 1px 0 #080929, inset 0 2px 8px rgba(0, 0, 0, .55), 0 0 16px color-mix(in srgb, var(--c) 55%, transparent); }
+.radio[data-power="on"] .gsel__key.on i { background: radial-gradient(circle at 34% 28%, #fff, var(--c) 46%, color-mix(in srgb, var(--c) 52%, #000)); animation: lamp 1.8s ease-in-out infinite; }
+@keyframes lamp { 0%, 100% { box-shadow: 0 0 0 1.5px rgba(251, 233, 176, .75), 0 0 6px var(--c); } 50% { box-shadow: 0 0 0 1.5px rgba(251, 233, 176, .75), 0 0 14px 3px var(--c); } }
+.key { background: linear-gradient(180deg, #FFFFFF, #E8E4FF 55%, #BFC3EE); box-shadow: 0 5px 0 #4B529C, 0 10px 12px rgba(0, 0, 0, .45), inset 0 1px 0 #fff; }
+.key:active { box-shadow: 0 2px 0 #4B529C; }
+.power { box-shadow: 0 5px 0 #6d1a0e, 0 10px 12px rgba(0, 0, 0, .45), inset 0 2px 3px rgba(255, 255, 255, .55), inset 0 -4px 6px rgba(80, 10, 0, .5); }
+.power[aria-pressed="true"] { animation: powerGlow 2.4s ease-in-out infinite; }
+@keyframes powerGlow { 0%, 100% { box-shadow: 0 5px 0 #0f5a30, 0 0 14px rgba(80, 230, 140, .6), inset 0 2px 3px rgba(255, 255, 255, .55); } 50% { box-shadow: 0 5px 0 #0f5a30, 0 0 28px 4px rgba(80, 230, 140, .9), inset 0 2px 3px rgba(255, 255, 255, .55); } }
+@media (max-width: 640px) { .radio { margin-top: 108px; margin-left: 8px; margin-right: 8px; } }
+@media (prefers-reduced-motion: reduce) {
+  .radio, .radio::before, .radio__ground::before, .sky i, .sky b, .dial::before, .dial::after, .grille, .grille::after, .knob--lg::before, .knob__cap,
+  .radio__antenna::after, .gsel__key.on i, .power[aria-pressed="true"] { animation: none !important; }
+  .dust, .dial__fx { display: none; }
+}
+
+/* ---- Starlight, round two: lower and wider, colours that drift inside the body, more stars ---- */
+/* The body colour lives in ::after so it can slide through blue, violet, teal and magenta;
+   .radio__stars (added by radio.js) twinkles on top of it, under the controls. */
+.radio { background: #1B1C66; isolation: isolate; }
+.radio::after { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; pointer-events: none;
+  background:
+    radial-gradient(120% 58% at 50% -8%, rgba(200, 210, 255, .55) 0%, rgba(200, 210, 255, 0) 56%) 0 0 / 100% 100% no-repeat,
+    linear-gradient(115deg, #2A2FA8 0%, #5B2BB5 14%, #1C6FC0 28%, #7A2CB0 42%, #2440B8 56%, #A8329A 70%, #1E5FB4 84%, #2A2FA8 100%) 0% 50% / 500% 100%;
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, .5), inset 0 -12px 24px rgba(4, 5, 30, .8),
+              inset 12px 0 24px -14px rgba(190, 200, 255, .32), inset -12px 0 24px -14px rgba(4, 5, 30, .65);
+  animation: nebula 26s ease-in-out infinite alternate; }
+@keyframes nebula { from { background-position: 0 0, 0% 50%; } to { background-position: 0 0, 100% 50%; } }
+.radio__stars { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.radio__stars i { position: absolute; width: var(--s, 2px); height: var(--s, 2px); border-radius: 50%; background: #fff; opacity: .8;
+  box-shadow: 0 0 6px 1px rgba(210, 225, 255, .85); animation: starTwinkle var(--d, 4s) ease-in-out var(--o, 0s) infinite; }
+.radio__stars i.sp, .sky i.sp { border-radius: 0; box-shadow: none; background: #FFF6D8; filter: drop-shadow(0 0 4px rgba(255, 240, 190, .95));
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.dial::before { animation: aurora 13s ease-in-out infinite alternate, auroraHue 10s ease-in-out infinite alternate; }
+@keyframes auroraHue { from { filter: blur(22px) hue-rotate(-45deg); } to { filter: blur(22px) hue-rotate(45deg); } }
+.dial__fx em { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; box-shadow: 0 0 5px 1px var(--glow-soft); opacity: 0; }
+.radio[data-power="on"] .dial__fx em { animation: starTwinkle var(--d) ease-in-out var(--o) infinite; }
+.radio__ground::before { animation: ground 7s ease-in-out infinite, groundHue 8s ease-in-out infinite alternate; }
+@keyframes groundHue { from { filter: blur(8px) hue-rotate(-32deg); } to { filter: blur(8px) hue-rotate(60deg); } }
+
+/* smaller knobs and a shorter speaker everywhere */
+.knob { --size: clamp(62px, 17vw, 84px); }
+.knob--lg { --size: clamp(92px, 26vw, 128px); }
+.knobs { padding-top: 14px; }
+.knobwrap--side { margin-top: 20px; }
+.grille { min-height: 150px; }
+/* wide screens: speaker | knobs | genre and keys, side by side, so the radio is a wide box */
+@media (min-width: 900px) {
+  .deck { grid-template-columns: minmax(0, .46fr) minmax(0, 1.54fr); }
+  .panel { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "knobs gsel" "knobs keys"; align-items: center; gap: 14px 28px; }
+  .knobs { grid-area: knobs; gap: 24px; padding-top: 6px; }
+  .gsel { grid-area: gsel; align-self: end; }
+  .keys { grid-area: keys; align-self: start; }
+}
+/* phones: one tight stack. Station and song share a row, the genres are one row you can slide. */
+@media (max-width: 640px) {
+  .dial { padding: 8px 12px; }
+  .dial__mid { flex-direction: row; align-items: center; gap: 12px; }
+  .dial__freq { font-size: 1.7rem; }
+  .dial__freq span { font-size: .7rem; }
+  .dial__now { min-height: 58px; width: auto; justify-content: center; }
+  .dial__now b { -webkit-line-clamp: 1; font-size: 1.02rem; }
+  .dial__note { -webkit-line-clamp: 1; }
+  .scale { height: 42px; }
+  .dial__deck { min-height: 50px; gap: 4px 10px; align-content: center; }
+  .dial__deck .deckp { flex: 1 1 100px; }
+  .dial__deck .tv__links { flex: 0 0 auto; font-size: .72rem; }
+  .deckp__time { display: none; }
+  .tv__links #clipNote { display: none; }
+  .tv__links a:first-of-type { margin-left: 0; }
+  .tv__status { flex: 1 1 100%; }
+  .deck { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+  .panel { gap: 10px; min-width: 0; }
+  .gsel { min-width: 0; }
+  .knobs { padding-top: 8px; justify-content: center; gap: 30px; }
+  .knobwrap--side { margin-top: 12px; }
+  .gsel { align-items: stretch; gap: 4px; }
+  .gsel .knob__label { align-self: center; }
+  .gsel__keys { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .gsel__keys::-webkit-scrollbar { display: none; }
+  .gsel__key { flex: none; }
+  .grille { min-height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radio::after, .radio__stars i, .dial__fx em { animation: none !important; }
+}
+
+/* ---- Starlight, round three: condensed. On phones the speaker sits beside the knobs, like a pocket radio. ---- */
+.radio { padding: clamp(12px, 2.2vw, 22px); }
+.deck { margin-top: clamp(12px, 2vw, 20px); }
+.dial__now { min-height: 62px; }
+@media (min-width: 900px) {
+  .radio { max-width: 820px; }
+  .knobs { gap: 20px; }
+  .panel { gap: 12px 22px; }
+}
+@media (max-width: 640px) {
+  .panel { display: contents; }
+  .deck { grid-template-columns: 84px minmax(0, 1fr); grid-template-areas: "grille knobs" "gsel gsel" "keys keys"; gap: 10px 12px; align-items: stretch; }
+  .grille { grid-area: grille; order: 0; min-height: 0; }
+  .grille__badge { display: none; }
+  .knobs { grid-area: knobs; padding-top: 6px; gap: 14px; justify-content: space-evenly; }
+  .gsel { grid-area: gsel; }
+  .keys { grid-area: keys; }
+  .knob__read, .gsel .knob__label, .dial__note { display: none; }
+  .knobwrap--side { margin-top: 10px; }
+  .dial__now { min-height: 44px; }
+  .scale { height: 40px; }
+  .dial__deck { min-height: 48px; margin-top: 4px; padding-top: 4px; }
+}
+
+/* ---- Starlight, round four: no gold. The body is an animated galaxy skin: colour that flows
+   and shifts hue, a star field drifting through it, and a slow light sweep. Trim is dark steel
+   with one neon edge. Speeds are set to read as alive, not busy. ---- */
+.radio { background: #0E1040;
+  box-shadow: 0 0 0 3px #080920, 0 0 0 14px #0B0C28, 0 0 0 16px #2B2F6A, 0 0 0 18px #05061A,
+              0 14px 0 17px #04051A,
+              0 0 80px 20px rgba(110, 120, 255, .45), 0 64px 64px -6px rgba(2, 3, 20, .9); }
+/* the neon edge (this was the studded gold lip) */
+.radio::before { inset: -11px; padding: 5px; border-radius: calc(var(--rr) + 11px);
+  background: linear-gradient(110deg, #35E0FF, #6F6BFF, #C04BFF, #FF4FD8, #6F6BFF, #35E0FF) 0% 50% / 300% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 1; animation: rimFlow 7s ease-in-out infinite alternate; }
+@keyframes rimFlow { to { background-position: 100% 50%; } }
+/* the skin itself */
+.radio::after {
+  background:
+    radial-gradient(120% 58% at 50% -8%, rgba(210, 220, 255, .38) 0%, rgba(210, 220, 255, 0) 56%) 0 0 / 100% 100% no-repeat,
+    linear-gradient(115deg, #1B2BD8 0%, #7A1FD6 12%, #00B7E8 25%, #D11FB4 38%, #2A1AA8 50%, #00C2C9 62%, #8A2BE2 75%, #FF3FA4 88%, #1B2BD8 100%) 0% 50% / 420% 420%;
+  animation: skinFlow 11s ease-in-out infinite alternate, skinHue 8s ease-in-out infinite alternate; }
+@keyframes skinFlow { from { background-position: 0 0, 0% 30%; } to { background-position: 0 0, 100% 70%; } }
+/* the hue swings inside blues, violets and pinks; a full turn would pass through orange and yellow */
+@keyframes skinHue { from { filter: hue-rotate(-32deg); } to { filter: hue-rotate(30deg); } }
+/* stars inside the skin: two tiled fields sliding at different speeds, plus the twinkling ones from radio.js */
+.radio__stars {
+  background:
+    radial-gradient(1.3px 1.3px at 22px 34px, #fff, rgba(255, 255, 255, 0)) 0 0 / 120px 120px,
+    radial-gradient(1px 1px at 84px 70px, #CFE0FF, rgba(207, 224, 255, 0)) 0 0 / 120px 120px,
+    radial-gradient(1.5px 1.5px at 56px 102px, #fff, rgba(255, 255, 255, 0)) 0 0 / 120px 120px,
+    radial-gradient(2px 2px at 40px 150px, #fff, rgba(255, 255, 255, 0)) 0 0 / 190px 190px,
+    radial-gradient(1.6px 1.6px at 150px 60px, #E6D8FF, rgba(230, 216, 255, 0)) 0 0 / 190px 190px;
+  animation: starDrift 22s linear infinite; }
+@keyframes starDrift { to { background-position: -240px 120px, -240px 120px, -240px 120px, -190px 190px, -190px 190px; } }
+.radio__stars::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, .2) 50%, rgba(255, 255, 255, 0) 58%) -60% 0 / 50% 100% no-repeat;
+  animation: skinSweep 6.5s ease-in-out infinite; }
+@keyframes skinSweep { 0%, 35% { background-position: -60% 0; } 75%, 100% { background-position: 260% 0; } }
+.radio__stars i.sp, .sky i.sp { background: #EEF4FF; filter: drop-shadow(0 0 4px rgba(190, 215, 255, .95)); }
+
+/* trim: dark steel in place of gold */
+.dial { box-shadow: inset 0 0 0 2px #05071A, inset 0 12px 24px rgba(0, 0, 0, .85), inset 0 -2px 0 rgba(255, 255, 255, .09),
+                    0 0 0 2px #080920, 0 0 0 4px #5A64B0, 0 0 0 6px #080920, 0 3px 0 7px rgba(255, 255, 255, .1), 0 0 36px 4px var(--glow-soft); }
+.grille { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='15'%3E%3Cpath d='M8 2.2l1.6 3.4 3.7.4-2.8 2.5.8 3.6L8 10.3l-3.3 1.8.8-3.6L2.7 6l3.7-.4z' fill='%23E4ECFF'/%3E%3C/svg%3E") 3px 4px / 16px 15px, linear-gradient(160deg, rgba(8, 9, 30, .78), rgba(8, 9, 30, .5));
+  box-shadow: inset 0 3px 12px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(170, 190, 255, .25), 0 0 0 2px #080920, 0 0 0 4px #5A64B0, 0 8px 14px rgba(2, 3, 20, .6); }
+.grille::after { mix-blend-mode: normal; opacity: .5; }
+.grille__badge { background: rgba(10, 11, 30, .85); color: #EAF0FF; box-shadow: 0 0 0 1px rgba(170, 190, 255, .5); }
+.radio__antenna { background: linear-gradient(90deg, #F4F6FF, #A9B2DC 45%, #4A5090); box-shadow: 0 0 6px rgba(160, 190, 255, .4); }
+.radio__antenna::before { background: linear-gradient(90deg, #F4F6FF, #A9B2DC 50%, #3A4080); }
+.radio__antenna::after { color: #C9D3F5; }
+.radio[data-power="on"] .radio__antenna::after { color: #fff; text-shadow: 0 0 16px #7FD8FF, 0 0 40px #A07BFF, 0 0 86px #FF6FE0; }
+@keyframes starPulse { 0%, 100% { transform: translateX(-50%) rotate(-13deg) scale(1); } 50% { transform: translateX(-50%) rotate(-7deg) scale(1.14); text-shadow: 0 0 24px #BDEBFF, 0 0 58px #B79BFF, 0 0 110px #FF8FE8; } }
+.dust i { background: #DFF3FF; box-shadow: 0 0 7px 2px rgba(127, 216, 255, .9); }
+.dust i:nth-child(3n+1) { background: #E9DEFF; box-shadow: 0 0 7px 2px rgba(160, 123, 255, .9); }
+.dust i:nth-child(3n) { background: #fff; box-shadow: none; filter: drop-shadow(0 0 4px rgba(255, 143, 232, 1)); }
+.knob--lg { background: repeating-conic-gradient(from -1deg, #C9D4FF 0 2deg, transparent 2deg 18deg); }
+.knob--vol::before { background: repeating-conic-gradient(from 224deg, #C9D4FF 0 2deg, transparent 2deg 27deg); }
+.knob--lg::before {
+  background: conic-gradient(from 0deg, rgba(127, 216, 255, 0) 0 18deg, rgba(127, 216, 255, .95) 26deg, rgba(127, 216, 255, 0) 34deg 108deg, rgba(255, 111, 224, .95) 116deg, rgba(255, 111, 224, 0) 124deg 198deg,
+              rgba(160, 123, 255, .95) 206deg, rgba(160, 123, 255, 0) 214deg 288deg, rgba(127, 216, 255, .95) 296deg, rgba(127, 216, 255, 0) 304deg); }
+.knob__cap { box-shadow: 0 0 0 3px #E6EBFF, 0 0 0 5px #3A4080, 0 0 26px 6px var(--glow-soft); }
+.knob__cap::after { background: linear-gradient(#fff, #A8C8FF); box-shadow: 0 0 6px rgba(150, 200, 255, .9), 0 0 0 1px rgba(20, 30, 90, .55); }
+.radio[data-power="off"] .knob__cap { box-shadow: 0 0 0 3px #E6EBFF, 0 0 0 5px #3A4080, 0 0 12px 2px rgba(120, 140, 255, .3); }
+@keyframes halo { 0%, 100% { box-shadow: 0 0 0 3px #E6EBFF, 0 0 0 5px #3A4080, 0 0 18px 3px var(--glow-soft); } 50% { box-shadow: 0 0 0 3px #E6EBFF, 0 0 0 5px #3A4080, 0 0 34px 10px var(--glow-soft); } }
+.knob__label { color: #D5DEFF; }
+.gsel__key { color: #E6ECFF; border-color: rgba(170, 190, 255, .45); }
+.gsel__key:hover { border-color: rgba(200, 215, 255, .85); }
+.gsel__key i { box-shadow: 0 0 0 1.5px rgba(220, 230, 255, .8); }
+@keyframes lamp { 0%, 100% { box-shadow: 0 0 0 1.5px rgba(220, 230, 255, .8), 0 0 6px var(--c); } 50% { box-shadow: 0 0 0 1.5px rgba(220, 230, 255, .8), 0 0 14px 3px var(--c); } }
+@media (prefers-reduced-motion: reduce) {
+  .radio::before, .radio::after, .radio__stars, .radio__stars::after { animation: none !important; }
+}
+
+/* ---- genre drop-down (replaces the row of genre buttons) ---- */
+.gdrop { position: relative; display: inline-flex; align-items: center; max-width: 100%; }
+.gdrop__lamp { position: absolute; left: 13px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 34% 28%, #fff, var(--c, #fff) 46%, color-mix(in srgb, var(--c, #fff) 52%, #000));
+  box-shadow: 0 0 0 1.5px rgba(220, 230, 255, .8), 0 0 6px var(--c, #fff); }
+.radio[data-power="on"] .gdrop__lamp { animation: lamp 1.8s ease-in-out infinite; }
+.gdrop__sel { -webkit-appearance: none; appearance: none; max-width: 100%; min-height: 44px; padding: 8px 40px 8px 35px; border-radius: 12px; cursor: pointer;
+  font-family: var(--font-display); font-weight: 700; font-size: .92rem; line-height: 1.2; color: #E6ECFF; text-overflow: ellipsis;
+  border: 1px solid rgba(170, 190, 255, .5);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%23E6ECFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 13px center / 14px 9px no-repeat,
+              linear-gradient(180deg, rgba(40, 46, 120, .92), rgba(16, 18, 62, .92));
+  box-shadow: 0 4px 0 #080929, 0 7px 10px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.gdrop__sel:hover { border-color: rgba(200, 215, 255, .9); }
+.gdrop__sel option { color: #1D2B50; background: #fff; font-weight: 600; }
+.gsel__keys { flex-wrap: wrap; overflow: visible; padding: 0; }
+@media (max-width: 640px) {
+  .gdrop, .gdrop__sel { width: 100%; }
+  .gsel__keys { padding: 0 0 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .gdrop__lamp { animation: none !important; } }
+
+/* ---- Starlight, round five: no speaker panel; a bigger, brighter antenna star ---- */
+.deck { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  .deck { grid-template-columns: minmax(0, 1fr); }
+  .panel { grid-template-columns: auto minmax(0, 330px); justify-content: center; gap: 12px 56px; }
+}
+@media (max-width: 640px) {
+  .deck { grid-template-columns: minmax(0, 1fr); grid-template-areas: "knobs" "gsel" "keys"; }
+  .knobs { gap: 34px; justify-content: center; }
+}
+.radio__antenna { height: 60px; }
+.radio__antenna::after { font-size: 64px; top: -60px; color: #fff; text-shadow: 0 0 10px #fff, 0 0 26px #9FE4FF, 0 0 60px #A07BFF;
+  animation: starPulse 3s ease-in-out infinite; }
+.radio[data-power="on"] .radio__antenna::after { color: #fff; text-shadow: 0 0 12px #fff, 0 0 30px #9FE4FF, 0 0 70px #A07BFF, 0 0 120px #FF6FE0; }
+@keyframes starPulse { 0%, 100% { transform: translateX(-50%) rotate(-13deg) scale(1); }
+  50% { transform: translateX(-50%) rotate(-7deg) scale(1.16); text-shadow: 0 0 16px #fff, 0 0 40px #CFF1FF, 0 0 86px #B79BFF, 0 0 140px #FF8FE8; } }
+.dust { top: -30px; }
+.dust::before { content: ""; position: absolute; left: -52px; top: -52px; width: 104px; height: 104px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .6), rgba(160, 205, 255, .28) 45%, rgba(160, 205, 255, 0) 72%); animation: starHalo 3s ease-in-out infinite; }
+@keyframes starHalo { 0%, 100% { transform: scale(.85); opacity: .7; } 50% { transform: scale(1.2); opacity: 1; } }
+@media (max-width: 640px) {
+  .radio { margin-top: 124px; }
+  .radio__antenna::after { font-size: 54px; top: -50px; }
+  .dust::before { left: -38px; top: -38px; width: 76px; height: 76px; }
+}
+.wrap { overflow-x: clip; }      /* the star's glow and the stardust may reach past the page edge; they must not widen the page */
+@media (prefers-reduced-motion: reduce) { .dust { display: block; } .dust i { display: none; } .dust::before { animation: none !important; } }

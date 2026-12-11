@@ -49,6 +49,8 @@ var GYWBT_KIDS_STRINGS = {
       body: 'Not the cake. Not the presents. You. That’s the whole party.',
       exploreLabel: 'Explore the world',
       again: 'Play again',
+      swipeTouch: 'Swipe up to continue',
+      swipeMouse: 'Scroll to continue',
       storeLink: 'Party Store',
       crewLink: 'The Crew',
     },
@@ -85,6 +87,8 @@ var GYWBT_KIDS_STRINGS = {
       body: 'No es el pastel. No son los regalos. Eres tú. Esa es toda la fiesta.',
       exploreLabel: 'Explora el mundo',
       again: 'Verlo de nuevo',
+      swipeTouch: 'Desliza hacia arriba para continuar',
+      swipeMouse: 'Desplázate para continuar',
       storeLink: 'La Tienda de Fiestas',
       crewLink: 'La Tripulación',
     },
@@ -288,11 +292,12 @@ function GYWBT_KIDS_CONFIG(lang) {
         title: T.finale.title,
         body: T.finale.body,
         tags: [],
-        // End screen: ONLY Play again (user direction 2026-08-18 — the
-        // store/crew links came off; the nav bar handles navigation).
-        explore: { label: T.finale.exploreLabel, links: [
-          { label: T.finale.again, href: '#top' },
-        ] },
+        // No end button: the last frame shows "swipe up to continue", and the
+        // swipe slides the story away into the World page (user direction
+        // 2026-12-06; it replaced Play again). The Spanish story opens the
+        // Spanish World.
+        explore: { label: T.finale.exploreLabel, links: [],
+                   swipe: { href: 'world.html' + (lang === 'es' ? '?lang=es' : ''), touch: T.finale.swipeTouch, mouse: T.finale.swipeMouse } },
       },
     ],
     connectors: [

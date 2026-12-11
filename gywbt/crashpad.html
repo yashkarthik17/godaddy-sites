@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Inside the Crash Pad — Glad You Were Born Today</title>
+  <meta name="description" content="A room-by-room tour of the Crash Pad, the star-shaped clubhouse in the clouds: the Radar Room, the Calendar Hall, the Cannon Deck, the Cake Lab, the Glow-Up Workshop, the Cloud Dock and Starry's Lookout." />
+  <!-- i18n guard: runs before body parses. Only touches the document when a
+       Spanish visitor is detected (?lang=es); EN visitors never get this class,
+       so EN rendering/behavior is unchanged. Same mechanism as crashers.html. -->
+  <script>
+  (function () {
+    function gywbtLang() {
+      var m = /[?&]lang=(en|es)/.exec(location.search);
+      if (m) return m[1];
+      return 'en';   // no stored preference: explicit ?lang= only
+    }
+    if (gywbtLang() === 'es') document.documentElement.classList.add('sw-i18n-pending');
+  })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #5BB8F0;
+      --ink: #1D2B50;
+      --ink-soft: #3E5580;
+      --pink: #E84A9B;
+      --yellow: #FFC93C;
+      --purple: #8B5CF6;
+      --card: #FFFFFF;
+      --gold: #C9A227;
+      --gold-deep: #B8862E;
+      --ivory: #FFFDF6;
+      --font-display: "Baloo 2", ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+      --font-royal: "Cormorant Garamond", Georgia, serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+    /* i18n: hides only the elements being swapped for the instant between
+       paint and the swap script at the end of body. EN visitors never carry
+       this class. */
+    .sw-i18n-pending [data-i18n] { visibility: hidden; }
+
+    .sky {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(60% 42% at 74% 12%, color-mix(in srgb, var(--yellow) 20%, transparent), transparent 70%),
+        radial-gradient(46% 34% at 22% 60%, color-mix(in srgb, #fff 40%, transparent), transparent 70%),
+        linear-gradient(178deg, color-mix(in srgb, var(--pink) 10%, var(--bg)) 0%, var(--bg) 55%, color-mix(in srgb, var(--purple) 10%, var(--bg)) 100%);
+    }
+    .cloud { position: fixed; z-index: 0; pointer-events: none; border-radius: 50%;
+             background: radial-gradient(closest-side, rgba(255,255,255,.8), rgba(255,255,255,0));
+             filter: blur(2px); animation: cloud-drift 48s linear infinite; }
+    .cloud--a { width: 42vw; height: 15vh; left: -6vw; top: 12vh; }
+    .cloud--b { width: 34vw; height: 12vh; left: 66vw; top: 44vh; animation-delay: -20s; animation-duration: 58s; }
+    .cloud--c { width: 28vw; height: 10vh; left: 24vw; top: 78vh; animation-delay: -36s; animation-duration: 66s; }
+    @keyframes cloud-drift { 0% { transform: translateX(0); } 50% { transform: translateX(5vw); } 100% { transform: translateX(0); } }
+    @media (prefers-reduced-motion: reduce) { .cloud { animation: none; } }
+
+    .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
+
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+    /* in-page jumps land below the fixed menu bar that nav.js injects */
+    #map, .room { scroll-margin-top: 76px; }
+
+    /* ---- hero: the picture from outside ---- */
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center;
+            gap: clamp(20px, 4vw, 48px); padding: clamp(24px, 5vh, 64px) 0 clamp(18px, 3vh, 36px); }
+    @media (max-width: 800px) { .hero { grid-template-columns: 1fr; } }
+    .hero__eyebrow { font-family: var(--font-display); font-weight: 700; font-size: .8rem;
+                     letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 86%, var(--pink)); }
+    .hero h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em;
+               font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.02; margin: 12px 0 0; }
+    .hero__rule { width: 128px; height: 2px; margin: 18px 0 0; border: 0;
+                  background: linear-gradient(90deg, var(--gold), transparent); }
+    .hero p { margin: 16px 0 0; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.55; max-width: 48ch; }
+    .hero .hero__quote { font-family: var(--font-royal); font-style: italic; font-weight: 600; font-size: 1.25rem; }
+    .hero__art { margin: 0; position: relative; justify-self: center; width: 100%; max-width: 560px; }
+    .hero__art img { display: block; width: 100%; height: auto; border-radius: 20px;
+                     border: 8px solid #fff; background: #fff; transform: rotate(1.4deg);
+                     box-shadow: 0 18px 36px color-mix(in srgb, var(--ink) 32%, transparent); }
+    .hero__art figcaption { position: relative; z-index: 1; width: max-content; max-width: 92%; margin: -16px auto 0;
+                            font-family: var(--font-display); font-weight: 700; font-size: .75rem;
+                            letter-spacing: .14em; text-transform: uppercase; color: #fff; text-align: center;
+                            background: var(--ink); padding: 7px 16px; border-radius: 999px;
+                            border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent); }
+
+    /* ---- section headings ---- */
+    .sect { display: flex; align-items: center; gap: 14px; margin: clamp(26px, 5vh, 52px) 0 6px; }
+    .sect h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.3rem, 2.6vw, 1.8rem); margin: 0; }
+    .sect::after { content: ""; flex: 1; height: 2px;
+                   background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 60%, transparent), transparent); }
+    .sect__note { margin: 0 0 14px; font-size: 1rem; line-height: 1.5; max-width: 60ch; }
+
+    /* ---- the map ---- */
+    .mapwrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(16px, 3vw, 34px); align-items: center; }
+    @media (max-width: 860px) { .mapwrap { grid-template-columns: 1fr; } }
+    .mapcard { position: relative; margin: 0; padding: clamp(8px, 2vw, 20px); border-radius: 26px;
+               background-color: var(--ivory);
+               background-image: radial-gradient(color-mix(in srgb, var(--ink) 13%, transparent) 1px, transparent 1.5px);
+               background-size: 16px 16px;
+               box-shadow: 0 12px 34px color-mix(in srgb, var(--ink) 22%, transparent); }
+    .mapcard::before { content: ""; position: absolute; inset: 6px; border-radius: 20px; pointer-events: none;
+                       border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
+    .map { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; overflow: visible; }
+    .map text { font-family: var(--font-display); fill: var(--ink); }
+    .map .ml { font-weight: 800; font-size: 13.5px; }
+    .map .ml--in { fill: #fff; font-size: 12px; }
+    .map .ml--door { font-weight: 700; font-size: 12px; fill: var(--ink-soft); }
+    .map .bn { font-weight: 800; font-size: 10.5px; fill: #fff; }
+    .map .shape { stroke: var(--ivory); stroke-width: 3; stroke-linejoin: round; transition: filter .15s ease; }
+    .map a { cursor: pointer; outline: none; }
+    .map a:hover .shape { filter: brightness(1.07) saturate(1.15); }
+    .map a:focus-visible .shape { stroke: var(--ink); stroke-width: 4.5; }
+    .map a:hover .ml, .map a:focus-visible .ml { text-decoration: underline; }
+    .mapcard__foot { position: relative; margin: 4px 8px 6px; font-size: .9rem; line-height: 1.45; color: var(--ink-soft); text-align: center; }
+
+    .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+    .legend a { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 12px;
+                min-height: 54px; padding: 8px 16px 8px 10px; border-radius: 16px; text-decoration: none; color: var(--ink);
+                background: var(--card); border-left: 8px solid var(--acc, var(--gold));
+                box-shadow: 0 6px 16px color-mix(in srgb, var(--ink) 14%, transparent);
+                transition: transform .2s ease; }
+    .legend a:hover { transform: translateX(4px); }
+    @media (prefers-reduced-motion: reduce) { .legend a, .legend a:hover { transform: none; transition: none; } }
+    .legend__n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+                 background: var(--ink); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; }
+    .legend b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.08rem; line-height: 1.2; }
+    .legend span span { display: block; font-size: .9rem; line-height: 1.35; color: var(--ink-soft); }
+
+    /* ---- room by room ---- */
+    .rooms { display: grid; gap: clamp(18px, 3vw, 30px); padding-top: 10px; }
+    .room { display: grid; grid-template-columns: minmax(200px, 270px) minmax(0, 1fr);
+            background: var(--card); border-radius: 26px; overflow: hidden;
+            box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 18%, transparent); }
+    .room:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(200px, 270px); }
+    .room:nth-child(even) .room__fig { order: 2; }
+    @media (max-width: 720px) {
+      .room, .room:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+      .room:nth-child(even) .room__fig { order: 0; }
+    }
+    .room:target { outline: 4px solid var(--yellow); outline-offset: 4px; }
+    .room__fig { margin: 0; padding: clamp(18px, 3vw, 26px); display: flex; flex-direction: column;
+                 align-items: center; justify-content: center; gap: 14px;
+                 background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 26%, #fff), color-mix(in srgb, var(--acc) 10%, #fff)); }
+    .room__fig svg { display: block; width: 100%; max-width: 200px; height: auto; }
+    @media (max-width: 720px) { .room__fig svg { max-width: 168px; } }
+    .room__fig figcaption { font-family: var(--font-royal); font-style: italic; font-weight: 600; font-size: 1.08rem;
+                            line-height: 1.3; text-align: center; color: var(--ink); max-width: 24ch; }
+    .room__body { position: relative; padding: clamp(20px, 3.4vw, 34px);
+                  background: linear-gradient(180deg, var(--ivory), #F8F0DC); }
+    .room__tag { display: inline-block; font-family: var(--font-display); font-weight: 700; font-size: .76rem;
+                 letter-spacing: .12em; text-transform: uppercase; color: var(--ink);
+                 background: color-mix(in srgb, var(--acc) 26%, #fff); padding: 5px 12px; border-radius: 999px; }
+    .room h3 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 3vw, 1.9rem);
+               line-height: 1.1; margin: 10px 0 0; }
+    .room__body > p { margin: 10px 0 0; font-size: 1.02rem; line-height: 1.6; max-width: 62ch; }
+    .prose a { color: var(--ink); font-weight: 700; text-decoration: underline;
+               text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .prose a:hover { text-decoration-color: var(--ink); }
+
+    .facts { margin: 16px 0 0; display: grid; gap: 9px; max-width: 62ch; }
+    .facts div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px; align-items: baseline; }
+    .facts dt { font-family: var(--font-display); font-weight: 700; font-size: .76rem; letter-spacing: .1em;
+                text-transform: uppercase; color: var(--ink-soft); }
+    .facts dd { margin: 0; font-size: .97rem; line-height: 1.5; }
+    @media (max-width: 460px) { .facts div { grid-template-columns: minmax(0, 1fr); gap: 1px; } }
+
+    .secret { margin: 18px 0 0; max-width: 62ch; border-radius: 16px;
+              border: 2px dashed color-mix(in srgb, var(--gold) 80%, transparent);
+              background: color-mix(in srgb, var(--yellow) 16%, #fff); }
+    .secret summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 16px;
+                      cursor: pointer; list-style: none; border-radius: 14px;
+                      font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
+    .secret summary::-webkit-details-marker { display: none; }
+    .secret summary::after { content: "+"; margin-left: auto; font-size: 1.5rem; line-height: 1; }
+    .secret[open] summary::after { content: "\2212"; }
+    .secret p { margin: 0; padding: 0 16px 14px; font-size: 1rem; line-height: 1.55; }
+    .gem { width: 13px; height: 13px; border-radius: 50%; flex: none; display: inline-block;
+           background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.85) 0 16%, transparent 42%),
+                       radial-gradient(circle at 55% 62%, var(--stone, var(--gold)), color-mix(in srgb, var(--stone, var(--gold)) 48%, #000));
+           box-shadow: 0 0 7px color-mix(in srgb, var(--stone, var(--gold)) 65%, transparent),
+                       inset 0 0 2px rgba(255,255,255,.6); }
+    .room__back { display: inline-block; margin-top: 16px; font-family: var(--font-display); font-weight: 700;
+                  font-size: .9rem; color: var(--ink); text-underline-offset: 3px; }
+
+    .doors { margin: 20px 0 0; padding: 16px 16px 14px; max-width: 62ch; border-radius: 16px; background: #fff;
+             border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); }
+    .doors h4 { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; margin: 0; }
+    .doors p { margin: 4px 0 0; font-size: .93rem; line-height: 1.45; color: var(--ink-soft); }
+    .doors ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px 12px; }
+    .doors li { display: flex; align-items: center; gap: 9px; }
+    .doors__who { display: grid; min-width: 0; }
+    .doors__who > span { font-family: var(--font-display); font-weight: 700; font-size: .72rem; letter-spacing: .08em;
+                         text-transform: uppercase; color: var(--ink-soft); line-height: 1.2; }
+    .doors__who a { font-size: 1.02rem; padding: 3px 0 6px; }
+
+    /* little motions inside the emblems */
+    .sweep { transform-origin: 80px 80px; animation: sweep 7s linear infinite; }
+    @keyframes sweep { to { transform: rotate(360deg); } }
+    .blip { transform-origin: 118px 72px; animation: blip 2.4s ease-out infinite; }
+    @keyframes blip { 0% { transform: scale(.55); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
+    .flame { transform-origin: 80px 84px; animation: flick 2.2s ease-in-out infinite; }
+    @keyframes flick { 0%, 100% { transform: scale(1, 1); } 40% { transform: scale(.94, 1.06); } 70% { transform: scale(1.04, .96); } }
+    @media (prefers-reduced-motion: reduce) { .sweep, .blip, .flame { animation: none; } }
+
+    /* ---- when the radar lights up ---- */
+    .panel { background: color-mix(in srgb, #fff 80%, transparent); backdrop-filter: blur(8px);
+             border: 1px solid color-mix(in srgb, var(--pink) 16%, transparent);
+             border-radius: 26px; padding: clamp(22px, 4vw, 40px); }
+    .drill { list-style: none; margin: 0; padding: 0; counter-reset: d; max-width: 64ch; }
+    .drill li { counter-increment: d; position: relative; padding: 4px 0 20px 54px; font-size: 1.02rem; line-height: 1.5; }
+    .drill li::before { content: counter(d); position: absolute; left: 0; top: 0; width: 36px; height: 36px;
+                        border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff;
+                        font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; }
+    .drill li::after { content: ""; position: absolute; left: 16px; top: 40px; bottom: 4px;
+                       border-left: 3px dashed color-mix(in srgb, var(--pink) 75%, transparent); }
+    .drill li:last-child { padding-bottom: 4px; }
+    .drill li:last-child::after { display: none; }
+    .panel__foot { margin: 18px 0 0; font-size: 1rem; line-height: 1.5; max-width: 64ch; }
+
+    .band { margin: clamp(30px, 6vh, 64px) 0 0; background: color-mix(in srgb, #fff 72%, transparent);
+            border: 1px solid color-mix(in srgb, var(--pink) 16%, transparent); backdrop-filter: blur(8px);
+            border-radius: 26px; padding: clamp(24px, 4vw, 44px);
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .band h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; margin: 0; }
+    .band p { margin: 8px 0 0; color: var(--ink-soft); max-width: 46ch; line-height: 1.5; }
+    .band__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .band__actions a { text-decoration: none; font-weight: 600; color: #fff; background: var(--ink);
+                       padding: 13px 24px; border-radius: 999px; }
+    .band__actions a.alt { background: #C2307C; }
+
+    footer { position: relative; z-index: 1; text-align: center; padding: clamp(30px, 6vh, 60px) 18px 34px;
+             color: color-mix(in srgb, var(--ink) 66%, var(--ink-soft)); font-size: .85rem; }
+    footer b { font-family: var(--font-display); }
+  </style>
+</head>
+<body>
+  <div class="sky"></div>
+  <span class="cloud cloud--a"></span><span class="cloud cloud--b"></span><span class="cloud cloud--c"></span>
+
+  <div class="wrap">
+
+    <header class="hero">
+      <div>
+        <span class="hero__eyebrow" data-i18n="hero_eyebrow">The clubhouse tour</span>
+        <h1 data-i18n="hero_h1">Inside the Crash Pad</h1>
+        <hr class="hero__rule" />
+        <p data-i18n="hero_p">High above the clouds there is a clubhouse shaped like a star. You have seen it
+           from the outside. Hardly anybody gets to see the inside. Wipe your feet on the cloud
+           and come in: seven rooms, one map, and a few secrets the Crashers said we could tell you.</p>
+        <p class="hero__quote" data-i18n="hero_quote">&ldquo;Come in. It&rsquo;s always somebody&rsquo;s birthday.&rdquo; — what they say at the front door</p>
+      </div>
+      <figure class="hero__art">
+        <img src="assets/crashpad.webp" width="1600" height="1062" decoding="async"
+             alt="The Crash Pad from outside: a golden star-shaped clubhouse sitting on a cloud, with a spotted party hat on its roof. Starry looks through a brass telescope on the balcony while Zig, Jewel and Splat roll out a purple confetti cannon."
+             data-i18n-alt="hero_alt" />
+        <figcaption data-i18n="hero_cap">The Crash Pad, from outside</figcaption>
+      </figure>
+    </header>
+
+    <main>
+
+      <!-- ============ THE MAP ============ -->
+      <section id="map" aria-labelledby="map-h2">
+        <div class="sect"><h2 id="map-h2" data-i18n="map_h2">The map</h2></div>
+        <p class="sect__note" data-i18n="map_note">Tap a room to go there. The Crash Pad is a star with five points and a round hall in the middle.</p>
+
+        <div class="mapwrap">
+          <figure class="mapcard">
+            <svg class="map" viewBox="8 6 344 362" xmlns="http://www.w3.org/2000/svg" role="group"
+                 aria-label="Map of the Crash Pad. Seven rooms, and each one is a link."
+                 data-i18n="map_aria" data-i18n-attr="aria-label">
+
+              <!-- the cloud it sits in, and the small cloud moored at the dock -->
+              <g aria-hidden="true">
+                <g fill="#DDEFFC">
+                  <circle cx="58" cy="324" r="24" /><circle cx="96" cy="336" r="28" /><circle cx="140" cy="331" r="30" />
+                  <circle cx="180" cy="338" r="28" /><circle cx="222" cy="331" r="30" /><circle cx="264" cy="336" r="28" />
+                  <circle cx="302" cy="324" r="24" /><rect x="58" y="330" width="244" height="34" rx="17" />
+                </g>
+                <path d="M66 256q18 9 37 2" fill="none" stroke="#B8862E" stroke-width="1.8" stroke-dasharray="3 3" stroke-linecap="round" />
+                <path d="M30 262a9 9 0 0 1 4-17a13 13 0 0 1 25-3a10 10 0 0 1 7 20z" fill="#fff" stroke="#3E5580" stroke-width="1.5" stroke-linejoin="round" />
+                <!-- the star itself -->
+                <polygon points="180,46 222.3,137.8 322.7,149.6 248.5,218.2 268.2,317.4 180,268 91.8,317.4 111.5,218.2 37.3,149.6 137.7,137.8"
+                         fill="#C9A227" stroke="#C9A227" stroke-width="14" stroke-linejoin="round" />
+              </g>
+
+              <!-- 1 · Radar Room (centre, upstairs) -->
+              <a href="#radar" aria-label="The Radar Room" data-i18n="r1_h3" data-i18n-attr="aria-label">
+                <circle class="shape" cx="180" cy="196" r="33" fill="#1D2B50" />
+                <g aria-hidden="true">
+                  <circle cx="180" cy="196" r="24" fill="none" stroke="#7FB6E8" stroke-opacity=".5" stroke-width="1" />
+                  <circle cx="200" cy="180" r="5.4" fill="none" stroke="#D9C7A3" stroke-opacity=".7" stroke-width="1.2" />
+                  <circle cx="200" cy="180" r="2.8" fill="#D9C7A3" />
+                  <circle cx="160" cy="180" r="2.2" fill="#E84A9B" /><circle cx="159" cy="216" r="2.2" fill="#FFC93C" />
+                  <circle cx="200" cy="216" r="2.2" fill="#59C97B" />
+                  <circle cx="180" cy="177" r="7.5" fill="#FFC93C" />
+                  <text class="bn" x="180" y="180.8" text-anchor="middle" style="fill:#1D2B50">1</text>
+                </g>
+                <text class="ml ml--in" text-anchor="middle"><tspan x="180" y="198" data-i18n="map_radar_a">Radar</tspan><tspan x="180" y="211" data-i18n="map_radar_b">Room</tspan></text>
+              </a>
+
+              <!-- 2 · Calendar Hall (the ring, downstairs) -->
+              <a href="#calendar" aria-label="The Calendar Hall" data-i18n="r2_h3" data-i18n-attr="aria-label">
+                <path class="shape" fill="#FFF1C4" fill-rule="evenodd"
+                      d="M124 196a56 56 0 1 0 112 0a56 56 0 1 0-112 0ZM147 196a33 33 0 1 0 66 0a33 33 0 1 0-66 0Z" />
+                <g aria-hidden="true" stroke="#fff" stroke-width="1">
+                  <circle cx="202.3" cy="157.5" r="4.4" fill="#9B2242" /><circle cx="218.5" cy="173.8" r="4.4" fill="#7B5EA7" />
+                  <circle cx="224.5" cy="196" r="4.4" fill="#3AC5C9" /><circle cx="218.5" cy="218.3" r="4.4" fill="#A7D8E8" />
+                  <circle cx="202.3" cy="234.5" r="4.4" fill="#2FAE66" /><circle cx="180" cy="240.5" r="4.4" fill="#EFE7D6" stroke="#B8862E" />
+                  <circle cx="157.8" cy="234.5" r="4.4" fill="#E0244B" /><circle cx="141.5" cy="218.3" r="4.4" fill="#9FC131" />
+                  <circle cx="135.5" cy="196" r="4.4" fill="#2A4FB0" /><circle cx="141.5" cy="173.8" r="4.4" fill="#C77DBB" />
+                  <circle cx="157.7" cy="157.5" r="4.4" fill="#E8A13A" /><circle cx="180" cy="151.5" r="4.4" fill="#1FB8C4" />
+                </g>
+                <g aria-hidden="true">
+                  <circle cx="278" cy="225" r="8.5" fill="#1D2B50" />
+                  <text class="bn" x="278" y="228.8" text-anchor="middle">2</text>
+                </g>
+                <text class="ml"><tspan x="270" y="249" data-i18n="map_cal_a">Calendar</tspan><tspan x="270" y="263" data-i18n="map_cal_b">Hall</tspan></text>
+              </a>
+
+              <!-- 3 · Cannon Deck (lower right point) -->
+              <a href="#cannons" aria-label="The Cannon Deck" data-i18n="r3_h3" data-i18n-attr="aria-label">
+                <path class="shape" fill="#DCCEFF" d="M268.2 317.4L180 268L180 252A56 56 0 0 0 233.3 213.3L248.5 218.2Z" />
+                <g aria-hidden="true">
+                  <g transform="translate(231 266) rotate(-30)" stroke="#1D2B50" stroke-width="1.4">
+                    <rect x="-14" y="-7" width="26" height="14" rx="5" fill="#8B5CF6" />
+                    <rect x="9" y="-9" width="6" height="18" rx="2" fill="#FFC93C" />
+                  </g>
+                  <circle cx="226" cy="277" r="5.5" fill="#B8862E" stroke="#1D2B50" stroke-width="1.4" />
+                  <circle cx="248" cy="250" r="1.8" fill="#E84A9B" /><circle cx="251" cy="256" r="1.8" fill="#FFC93C" /><circle cx="244" cy="243" r="1.8" fill="#59C97B" />
+                  <circle cx="252.4" cy="295.3" r="8.5" fill="#1D2B50" />
+                  <text class="bn" x="252.4" y="299.1" text-anchor="middle">3</text>
+                </g>
+                <text class="ml" text-anchor="middle"><tspan x="262" y="343" data-i18n="map_can_a">Cannon</tspan><tspan x="262" y="358" data-i18n="map_can_b">Deck</tspan></text>
+              </a>
+
+              <!-- 4 · Cake Lab (upper left point) -->
+              <a href="#cake" aria-label="The Cake Lab" data-i18n="r4_h3" data-i18n-attr="aria-label">
+                <path class="shape" fill="#FFD3DF" d="M37.3 149.6L137.7 137.8L147.1 150.7A56 56 0 0 0 126.7 213.3L111.5 218.2Z" />
+                <g aria-hidden="true">
+                  <g stroke="#1D2B50" stroke-width="1.4" stroke-linejoin="round">
+                    <rect x="88" y="174" width="28" height="10" rx="2" fill="#F2A0B5" />
+                    <rect x="93" y="165" width="18" height="9" rx="2" fill="#fff" />
+                    <rect x="97.5" y="157" width="9" height="8" rx="2" fill="#FFC93C" />
+                    <path d="M102 157v-5" fill="none" stroke-linecap="round" />
+                  </g>
+                  <circle cx="102" cy="150" r="2" fill="#F47B20" />
+                  <circle cx="64" cy="158.3" r="8.5" fill="#1D2B50" />
+                  <text class="bn" x="64" y="162.1" text-anchor="middle">4</text>
+                </g>
+                <text class="ml"><tspan x="12" y="104" data-i18n="map_cake_a">Cake</tspan><tspan x="12" y="119" data-i18n="map_cake_b">Lab</tspan></text>
+              </a>
+
+              <!-- 5 · Glow-Up Workshop (upper right point) -->
+              <a href="#workshop" aria-label="The Glow-Up Workshop" data-i18n="r5_h3" data-i18n-attr="aria-label">
+                <path class="shape" fill="#C9F0DC" d="M322.7 149.6L248.5 218.2L233.3 213.3A56 56 0 0 0 212.9 150.7L222.3 137.8Z" />
+                <g aria-hidden="true">
+                  <g stroke="#1D2B50" stroke-width="1.2">
+                    <circle cx="251" cy="180" r="5.6" fill="#E84A9B" /><circle cx="254" cy="169" r="5.6" fill="#FFC93C" />
+                    <circle cx="263" cy="162" r="5.6" fill="#8B5CF6" /><circle cx="274" cy="164" r="5.6" fill="#59C97B" />
+                    <circle cx="280" cy="173" r="5.6" fill="#1FB8C4" />
+                  </g>
+                  <circle cx="296" cy="158.3" r="8.5" fill="#1D2B50" />
+                  <text class="bn" x="296" y="162.1" text-anchor="middle">5</text>
+                </g>
+                <text class="ml" text-anchor="end"><tspan x="348" y="104" data-i18n="map_ws_a">Glow-Up</tspan><tspan x="348" y="119" data-i18n="map_ws_b">Workshop</tspan></text>
+              </a>
+
+              <!-- 6 · Cloud Dock (lower left point) -->
+              <a href="#dock" aria-label="The Cloud Dock" data-i18n="r6_h3" data-i18n-attr="aria-label">
+                <path class="shape" fill="#CFEBFF" d="M91.8 317.4L111.5 218.2L126.7 213.3A56 56 0 0 0 180 252L180 268Z" />
+                <g aria-hidden="true">
+                  <path d="M118 278a7 7 0 0 1 2-13a10 10 0 0 1 19-2a8 8 0 0 1 6 15z" fill="#fff" stroke="#1D2B50" stroke-width="1.4" stroke-linejoin="round" />
+                  <circle cx="107.6" cy="295.3" r="8.5" fill="#1D2B50" />
+                  <text class="bn" x="107.6" y="299.1" text-anchor="middle">6</text>
+                </g>
+                <text class="ml" text-anchor="middle"><tspan x="98" y="343" data-i18n="map_dock_a">Cloud</tspan><tspan x="98" y="358" data-i18n="map_dock_b">Dock</tspan></text>
+              </a>
+
+              <!-- 7 · Starry's Lookout (top point) -->
+              <a href="#lookout" aria-label="Starry's Lookout" data-i18n="r7_h3" data-i18n-attr="aria-label">
+                <path class="shape" fill="#FFE28A" d="M180 46L222.3 137.8L212.9 150.7A56 56 0 0 0 147.1 150.7L137.7 137.8Z" />
+                <g aria-hidden="true">
+                  <rect x="176" y="106" width="8" height="17" rx="2" fill="#fff" stroke="#1D2B50" stroke-width="1.4" />
+                  <path d="M180 92c4 5 5 8 0 12c-5-4-4-7 0-12z" fill="#F47B20" stroke="#1D2B50" stroke-width="1" stroke-linejoin="round" />
+                  <path d="M170 124h20" stroke="#1D2B50" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="180" cy="74" r="8.5" fill="#1D2B50" />
+                  <text class="bn" x="180" y="77.8" text-anchor="middle">7</text>
+                </g>
+                <text class="ml" x="180" y="27" text-anchor="middle" data-i18n="map_lookout">Starry&rsquo;s Lookout</text>
+              </a>
+
+              <!-- the front door, at the bottom notch -->
+              <g pointer-events="none">
+                <path aria-hidden="true" d="M269 222.5L240 214.6" fill="none" stroke="#1D2B50" stroke-width="1.4" stroke-dasharray="2 3" stroke-linecap="round" />
+                <circle aria-hidden="true" cx="237.5" cy="214" r="2.4" fill="#1D2B50" />
+                <path aria-hidden="true" d="M174 270v-8a6 6 0 0 1 12 0v8z" fill="#8A6420" stroke="#1D2B50" stroke-width="1.4" stroke-linejoin="round" />
+                <path aria-hidden="true" d="M180 290v-10m-4 4l4-5l4 5" fill="none" stroke="#3E5580" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <text class="ml ml--door" x="180" y="304" text-anchor="middle" data-i18n="map_door">Front door</text>
+              </g>
+            </svg>
+            <figcaption class="mapcard__foot" data-i18n="map_foot">The middle has two floors. The Calendar Hall is downstairs, just inside the front door. The Radar Room is upstairs, right above it.</figcaption>
+          </figure>
+
+          <ol class="legend">
+            <li><a href="#radar" style="--acc:#1D2B50"><span class="legend__n" aria-hidden="true">1</span><span><b data-i18n="r1_h3">The Radar Room</b><span data-i18n="lg1">Where every birthday shows up.</span></span></a></li>
+            <li><a href="#calendar" style="--acc:#C9A227"><span class="legend__n" aria-hidden="true">2</span><span><b data-i18n="r2_h3">The Calendar Hall</b><span data-i18n="lg2">Twelve doors and one very big book.</span></span></a></li>
+            <li><a href="#cannons" style="--acc:#8B5CF6"><span class="legend__n" aria-hidden="true">3</span><span><b data-i18n="r3_h3">The Cannon Deck</b><span data-i18n="lg3">Confetti, loaded and ready.</span></span></a></li>
+            <li><a href="#cake" style="--acc:#E84A9B"><span class="legend__n" aria-hidden="true">4</span><span><b data-i18n="r4_h3">The Cake Lab</b><span data-i18n="lg4">Home of the cake tower.</span></span></a></li>
+            <li><a href="#workshop" style="--acc:#2FAE66"><span class="legend__n" aria-hidden="true">5</span><span><b data-i18n="r5_h3">The Glow-Up Workshop</b><span data-i18n="lg5">Where a glow-up gets built.</span></span></a></li>
+            <li><a href="#dock" style="--acc:#2E8FD6"><span class="legend__n" aria-hidden="true">6</span><span><b data-i18n="r6_h3">The Cloud Dock</b><span data-i18n="lg6">Where the small cloud is tied up.</span></span></a></li>
+            <li><a href="#lookout" style="--acc:#FFC93C"><span class="legend__n" aria-hidden="true">7</span><span><b data-i18n="r7_h3">Starry&rsquo;s Lookout</b><span data-i18n="lg7">One candle, always lit.</span></span></a></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ ROOM BY ROOM ============ -->
+      <div class="sect"><h2 data-i18n="rooms_h2">Room by room</h2></div>
+      <p class="sect__note" data-i18n="rooms_note">Every room has a secret. Tap the dotted box to hear it. Don&rsquo;t tell the cloud.</p>
+
+      <div class="rooms">
+
+        <!-- 1 · RADAR -->
+        <article class="room" id="radar" style="--acc:#2C3F9E">
+          <figure class="room__fig">
+            <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+              <circle cx="80" cy="80" r="74" fill="#1D2B50" stroke="#C9A227" stroke-width="5" />
+              <g fill="none" stroke="#7FB6E8" stroke-opacity=".45" stroke-width="1.2">
+                <circle cx="80" cy="80" r="54" /><circle cx="80" cy="80" r="36" /><circle cx="80" cy="80" r="18" />
+                <path d="M80 10v140M10 80h140" />
+              </g>
+              <g class="sweep">
+                <path d="M80 80L80 10A70 70 0 0 1 129.5 30.5Z" fill="#FFC93C" fill-opacity=".26" />
+                <path d="M80 80V10" stroke="#FFC93C" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <circle cx="52" cy="50" r="4.2" fill="#E84A9B" /><circle cx="110" cy="108" r="4.2" fill="#59C97B" />
+              <circle cx="58" cy="114" r="4.2" fill="#A78BFA" /><circle cx="100" cy="42" r="4.2" fill="#1FB8C4" />
+              <circle cx="36" cy="88" r="4.2" fill="#FFC93C" /><circle cx="92" cy="130" r="4.2" fill="#F2A0B5" />
+              <circle cx="72" cy="70" r="3.4" fill="#F09A2E" />
+              <circle class="blip" cx="118" cy="72" r="10" fill="none" stroke="#E6D5B0" stroke-width="2" />
+              <circle cx="118" cy="72" r="5.6" fill="#E6D5B0" />
+            </svg>
+            <figcaption data-i18n="r1_cap">Bright dots are birthdays in full swing. The beige one needs the crew.</figcaption>
+          </figure>
+          <div class="room__body prose">
+            <span class="room__tag" data-i18n="r1_tag">Room 1 &middot; the middle, upstairs</span>
+            <h3 data-i18n="r1_h3">The Radar Room</h3>
+            <p data-i18n="r1_p">This is the heart of the Crash Pad. The party radar is a wide, glowing map, and every birthday happening today is a dot of light on it. Most dots twinkle in bright colors. But a birthday nobody noticed shows up <b>beige</b>. When one does, the whole room lights up, and <a href="files.html#starry">Starry</a> calls it: &ldquo;Let&rsquo;s GO!&rdquo;</p>
+            <dl class="facts">
+              <div><dt data-i18n="lbl_who">Usually here</dt><dd data-i18n="r1_who">Starry, most of all. And every month, that month&rsquo;s Crasher takes a turn on watch.</dd></div>
+              <div><dt data-i18n="lbl_sound">Sounds like</dt><dd data-i18n="r1_sound">A low hum, and a soft <i>ping</i> every time a birthday begins.</dd></div>
+              <div><dt data-i18n="lbl_out">From outside</dt><dd data-i18n="r1_out">The spotted party hat on the roof is the radar&rsquo;s ear. The brass telescope on the balcony is for finding the right front door.</dd></div>
+            </dl>
+            <details class="secret">
+              <summary><span class="gem" aria-hidden="true"></span><span data-i18n="secret_sum">Psst. Tap for a secret.</span></summary>
+              <p data-i18n="r1_secret">The radar has never been switched off. Nobody is sure it even has an off switch. Nobody has looked very hard.</p>
+            </details>
+            <a class="room__back" href="#map" data-i18n="back_map">Back to the map</a>
+          </div>
+        </article>
+
+        <!-- 2 · CALENDAR -->
+        <article class="room" id="calendar" style="--acc:#C9A227">
+          <figure class="room__fig">
+            <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+              <circle cx="80" cy="80" r="76" fill="#FFFDF6" stroke="#C9A227" stroke-width="3" />
+              <circle cx="80" cy="80" r="40" fill="none" stroke="#C9A227" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="2 5" />
+              <g stroke="#1D2B50" stroke-width="1.3" stroke-linejoin="round">
+                <g transform="rotate(30 80 80)"><path d="M72 34V20a8 8 0 0 1 16 0V34Z" fill="#B8862E" /><circle cx="80" cy="22" r="3.8" fill="#9B2242" stroke="#fff" /></g>
+                <g transform="rotate(60 80 80)"><path d="M72 34V20a8 8 0 0 1 16 0V34Z" fill="#B8862E" /><circle cx="80" cy="22" r="3.8" fill="#7B5EA7" stroke="#fff" /></g>
+                <g transform="rotate(90 80 80)"><path d="M72 34V20a8 8 0 0 1 16 0V34Z" fill="#B8862E" /><circle cx="80" cy="22" r="3.8" fill="#3AC5C9" stroke="#fff" /></g>
+                <g transform="rotate(120 80 80)"><path d="M72 34V20a8 8 0 0 1 16 0V34Z" fill="#B8862E" /><circle cx="80" cy="22" r="3.8" fill="#A7D8E8" stroke="#fff" /></g>
+                <g transform="rotate(150 80 80)"><path d="M72 34V20a8 8 0 0 1 16 0V34Z" fill="#B8862E" /><circle cx="80" cy="22" r="3.8" fill="#2FAE66" stroke="#fff" /></g>
+                <g transform="rotate(180 80 80)"><path d="M72 34V20a8 8 0 0 1 16 0V34Z" fill="#B8862E" /><circle cx="80" cy="22" r="3.8" fill="#EFE7D6" stroke="#fff" /></g>
+                <g transform="rotate(210 80 80)"><path d="M72 34V20a8 8 0 0 1 16 0V34Z" fill="#B8862E" /><circle cx="80" cy="22" r="3.8" fill="#E0244B" stroke="#fff" /></g>
+                <g transform="rotate(240 80 80)"><path d="M72 34V20a8 8 0 0 1 16 0V34Z" fill="#B8862E" /><circle cx="80" cy="22" r="3.8" fill="#9FC131" stroke="#fff" /></g>
+                <g transform="rotate(270 80 80)"><path d="M72 34V20a8 8 0 0 1 16 0V34Z" fill="#B8862E" /><circle cx="80" cy="22" r="3.8" fill="#2A4FB0" stroke="#fff" /></g>
+                <g transform="rotate(300 80 80)"><path d="M72 34V20a8 8 0 0 1 16 0V34Z" fill="#B8862E" /><circle cx="80" cy="22" r="3.8" fill="#C77DBB" stroke="#fff" /></g>
+                <g transform="rotate(330 80 80)"><path d="M72 34V20a8 8 0 0 1 16 0V34Z" fill="#B8862E" /><circle cx="80" cy="22" r="3.8" fill="#E8A13A" stroke="#fff" /></g>
+                <g><path d="M72 34V20a8 8 0 0 1 16 0V34Z" fill="#B8862E" /><circle cx="80" cy="22" r="3.8" fill="#1FB8C4" stroke="#fff" /></g>
+              </g>
+              <!-- the List, on its stand -->
+              <path d="M80 90v14M69 106h22" fill="none" stroke="#B8862E" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M57 70q11.5-6 23 0q11.5-6 23 0v20q-11.5-6-23 0q-11.5-6-23 0z" fill="#fff" stroke="#1D2B50" stroke-width="1.7" stroke-linejoin="round" />
+              <path d="M80 70v20M63 76q6-2 11 0M63 82q6-2 11 0M86 76q6-2 11 0M86 82q6-2 11 0" fill="none" stroke="#1D2B50" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+            <figcaption data-i18n="r2_cap">Twelve doors, set like a clock. January is at one o&rsquo;clock. December is at twelve.</figcaption>
+          </figure>
+          <div class="room__body prose">
+            <span class="room__tag" data-i18n="r2_tag">Room 2 &middot; the middle, downstairs</span>
+            <h3 data-i18n="r2_h3">The Calendar Hall</h3>
+            <p data-i18n="r2_p">Walk in the front door and you are standing in it: a round hall with twelve doors in a ring, one for every month. They are set out like the numbers on a clock, and each door has its month&rsquo;s birthstone set right in the middle. Behind every door is that Crasher&rsquo;s room. In the center of the hall stands <b>the List</b>, the book with every birthday in it. Yours is in there. The Crashers never forget a date.</p>
+            <dl class="facts">
+              <div><dt data-i18n="lbl_who">Usually here</dt><dd data-i18n="r2_who">Everybody, sooner or later. <a href="files.html#blossom">Blossom</a> says good morning to all twelve doors, Blossom&rsquo;s own included.</dd></div>
+              <div><dt data-i18n="lbl_sound">Sounds like</dt><dd data-i18n="r2_sound">Twelve doors, twelve different creaks. <a href="files.html#checkers">Checkers</a>&rsquo; door is the only one that creaks on the beat.</dd></div>
+              <div><dt data-i18n="lbl_smell">Smells like</dt><dd data-i18n="r2_smell">Old paper, like a library. That&rsquo;s the List.</dd></div>
+            </dl>
+            <div class="doors">
+              <h4 data-i18n="doors_h4">Find your door</h4>
+              <p data-i18n="doors_note">Find your birthday month. That Crasher is yours, and that is their door.</p>
+              <ol>
+                <li><span class="gem" style="--stone:#9B2242" aria-hidden="true"></span><span class="doors__who"><span data-i18n="m1">January</span><a href="files.html#zig">Zig</a></span></li>
+                <li><span class="gem" style="--stone:#7B5EA7" aria-hidden="true"></span><span class="doors__who"><span data-i18n="m2">February</span><a href="files.html#jewel">Jewel</a></span></li>
+                <li><span class="gem" style="--stone:#3AC5C9" aria-hidden="true"></span><span class="doors__who"><span data-i18n="m3">March</span><a href="files.html#stripes">Stripes</a></span></li>
+                <li><span class="gem" style="--stone:#A7D8E8" aria-hidden="true"></span><span class="doors__who"><span data-i18n="m4">April</span><a href="files.html#minty">Minty</a></span></li>
+                <li><span class="gem" style="--stone:#2FAE66" aria-hidden="true"></span><span class="doors__who"><span data-i18n="m5">May</span><a href="files.html#checkers">Checkers</a></span></li>
+                <li><span class="gem" style="--stone:#EFE7D6" aria-hidden="true"></span><span class="doors__who"><span data-i18n="m6">June</span><a href="files.html#splat">Splat</a></span></li>
+                <li><span class="gem" style="--stone:#E0244B" aria-hidden="true"></span><span class="doors__who"><span data-i18n="m7">July</span><a href="files.html#dot">Dot</a></span></li>
+                <li><span class="gem" style="--stone:#9FC131" aria-hidden="true"></span><span class="doors__who"><span data-i18n="m8">August</span><a href="files.html#blossom">Blossom</a></span></li>
+                <li><span class="gem" style="--stone:#2A4FB0" aria-hidden="true"></span><span class="doors__who"><span data-i18n="m9">September</span><a href="files.html#cosmo">Cosmo</a></span></li>
+                <li><span class="gem" style="--stone:#C77DBB" aria-hidden="true"></span><span class="doors__who"><span data-i18n="m10">October</span><a href="files.html#swirl">Swirl</a></span></li>
+                <li><span class="gem" style="--stone:#E8A13A" aria-hidden="true"></span><span class="doors__who"><span data-i18n="m11">November</span><a href="files.html#sprinkles">Sprinkles</a></span></li>
+                <li><span class="gem" style="--stone:#1FB8C4" aria-hidden="true"></span><span class="doors__who"><span data-i18n="m12">December</span><a href="files.html#wave">Wave</a></span></li>
+              </ol>
+            </div>
+            <details class="secret">
+              <summary><span class="gem" aria-hidden="true"></span><span data-i18n="secret_sum">Psst. Tap for a secret.</span></summary>
+              <p data-i18n="r2_secret">On your birthday, the stone on your month&rsquo;s door glows a little brighter. All day long.</p>
+            </details>
+            <a class="room__back" href="#map" data-i18n="back_map">Back to the map</a>
+          </div>
+        </article>
+
+        <!-- 3 · CANNONS -->
+        <article class="room" id="cannons" style="--acc:#8B5CF6">
+          <figure class="room__fig">
+            <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+              <text x="14" y="38" font-family="'Baloo 2', ui-rounded, system-ui, sans-serif" font-weight="800" font-size="22" fill="#5B34C9">3&hellip; 2&hellip; 1&hellip;</text>
+              <!-- confetti -->
+              <g>
+                <rect x="122" y="62" width="7" height="7" rx="1.5" fill="#E84A9B" transform="rotate(18 125 65)" />
+                <rect x="136" y="50" width="7" height="7" rx="1.5" fill="#FFC93C" transform="rotate(-24 139 53)" />
+                <rect x="130" y="80" width="6" height="6" rx="1.5" fill="#59C97B" transform="rotate(40 133 83)" />
+                <rect x="144" y="68" width="6" height="6" rx="1.5" fill="#1FB8C4" transform="rotate(12 147 71)" />
+                <rect x="118" y="46" width="6" height="6" rx="1.5" fill="#8B5CF6" transform="rotate(-30 121 49)" />
+                <circle cx="150" cy="44" r="3.4" fill="#E84A9B" /><circle cx="141" cy="92" r="3" fill="#FFC93C" />
+                <circle cx="128" cy="34" r="3" fill="#59C97B" /><circle cx="150" cy="86" r="2.6" fill="#F09A2E" />
+              </g>
+              <!-- cart and wheels -->
+              <rect x="26" y="118" width="84" height="12" rx="4" fill="#B8862E" stroke="#1D2B50" stroke-width="2" />
+              <!-- barrel -->
+              <g transform="rotate(-24 70 100)" stroke="#1D2B50" stroke-width="2.2" stroke-linejoin="round">
+                <rect x="30" y="80" width="80" height="40" rx="15" fill="#8B5CF6" />
+                <rect x="101" y="74" width="14" height="52" rx="5" fill="#FFC93C" />
+                <path d="M52 100l2.4 5 5.500.8-4 3.900.9 5.5-4.8-2.6-4.8 2.600.9-5.5-4-3.9 5.5-.8z" fill="#FFC93C" stroke-width="1" transform="translate(0 -6)" />
+              </g>
+              <g stroke="#1D2B50" stroke-width="2">
+                <circle cx="44" cy="134" r="12" fill="#8A6420" /><circle cx="44" cy="134" r="3.5" fill="#F4DD97" />
+                <circle cx="92" cy="134" r="12" fill="#8A6420" /><circle cx="92" cy="134" r="3.5" fill="#F4DD97" />
+              </g>
+            </svg>
+            <figcaption data-i18n="r3_cap">Loaded to the top. Dot counts: three, two, one.</figcaption>
+          </figure>
+          <div class="room__body prose">
+            <span class="room__tag" data-i18n="r3_tag">Room 3 &middot; the lower right point</span>
+            <h3 data-i18n="r3_h3">The Cannon Deck</h3>
+            <p data-i18n="r3_p">A whole row of confetti cannons, each on its own little wooden cart so it can be rolled out fast, and each packed to the top with paper in every color. <a href="files.html#jewel">Jewel</a>&rsquo;s cannon is the loudest one on the deck. <a href="files.html#dot">Dot</a> runs the countdown, and nothing fires until Dot gets to one.</p>
+            <dl class="facts">
+              <div><dt data-i18n="lbl_who">Usually here</dt><dd data-i18n="r3_who">Jewel and Dot. And <a href="files.html#wave">Wave</a>, who always saves one cannon for the very end.</dd></div>
+              <div><dt data-i18n="lbl_sound">Sounds like</dt><dd data-i18n="r3_sound">Quiet. Quiet. Quiet. <b>BOOM.</b> Then a lot of giggling.</dd></div>
+              <div><dt data-i18n="lbl_smell">Smells like</dt><dd data-i18n="r3_smell">Fresh paper, like a brand-new coloring book.</dd></div>
+              <div><dt data-i18n="lbl_out">From outside</dt><dd data-i18n="r3_out">In the picture at the top of this page, <a href="files.html#zig">Zig</a>, Jewel and <a href="files.html#splat">Splat</a> are rolling the purple one out onto the cloud.</dd></div>
+            </dl>
+            <details class="secret">
+              <summary><span class="gem" aria-hidden="true"></span><span data-i18n="secret_sum">Psst. Tap for a secret.</span></summary>
+              <p data-i18n="r3_secret">Before the loudest cannon on the deck goes off, Jewel always whispers &ldquo;Ready?&rdquo; to the shyest guest first.</p>
+            </details>
+            <a class="room__back" href="#map" data-i18n="back_map">Back to the map</a>
+          </div>
+        </article>
+
+        <!-- 4 · CAKE -->
+        <article class="room" id="cake" style="--acc:#E84A9B">
+          <figure class="room__fig">
+            <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+              <!-- ladder -->
+              <g fill="none" stroke="#8A6420" stroke-width="3" stroke-linecap="round">
+                <path d="M130 146L112 52M146 146L128 52" />
+                <path d="M128 132h15M125 116h15M122 100h15M119 84h15M116 68h15" stroke-width="2.4" />
+              </g>
+              <ellipse cx="72" cy="146" rx="56" ry="6" fill="#fff" stroke="#1D2B50" stroke-width="1.8" />
+              <g stroke="#1D2B50" stroke-width="2" stroke-linejoin="round">
+                <rect x="24" y="116" width="96" height="28" rx="6" fill="#F2A0B5" />
+                <rect x="35" y="92" width="74" height="24" rx="6" fill="#FFFDF6" />
+                <rect x="45" y="70" width="54" height="22" rx="6" fill="#C4B0FA" />
+                <rect x="54" y="51" width="36" height="19" rx="5" fill="#FFC93C" />
+                <rect x="62" y="35" width="20" height="16" rx="5" fill="#7FD6C7" />
+                <rect x="70" y="21" width="4" height="14" rx="1.5" fill="#E84A9B" stroke-width="1.4" />
+              </g>
+              <path d="M72 8c3.5 4.5 4.5 7 0 11c-4.5-4-3.5-6.5 0-11z" fill="#F47B20" stroke="#1D2B50" stroke-width="1.2" stroke-linejoin="round" />
+              <!-- frosting drips -->
+              <path d="M26 121q6 9 12 0t12 0t12 0t12 0t12 0t12 0t12 0t8 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+              <path d="M47 75q5 8 10 0t10 0t10 0t10 0t10 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" />
+              <!-- sprinkles -->
+              <g stroke-width="2.6" stroke-linecap="round">
+                <path d="M44 101l5 3" stroke="#E84A9B" /><path d="M58 106l5-3" stroke="#1FB8C4" /><path d="M72 100l4 4" stroke="#F09A2E" />
+                <path d="M86 106l5-2" stroke="#8B5CF6" /><path d="M98 100l3 4" stroke="#59C97B" /><path d="M64 60l4 2" stroke="#E84A9B" /><path d="M78 58l4 3" stroke="#8B5CF6" />
+              </g>
+            </svg>
+            <figcaption data-i18n="r4_cap">The cake tower. The ladder is for the top tiers.</figcaption>
+          </figure>
+          <div class="room__body prose">
+            <span class="room__tag" data-i18n="r4_tag">Room 4 &middot; the upper left point</span>
+            <h3 data-i18n="r4_h3">The Cake Lab</h3>
+            <p data-i18n="r4_p"><a href="files.html#sprinkles">Sprinkles</a>&rsquo; kitchen, and the home of the cake tower. The tower gets so tall that the top tiers are frosted from a ladder. Every shelf has jars of sprinkles sorted by color, plus one jar that is every color at once. In the cold months there is always a pot of cocoa on.</p>
+            <dl class="facts">
+              <div><dt data-i18n="lbl_who">Usually here</dt><dd data-i18n="r4_who">Sprinkles, always. And <a href="files.html#stripes">Stripes</a>, who is &ldquo;just checking on the cake&rdquo; and purring the whole time.</dd></div>
+              <div><dt data-i18n="lbl_sound">Sounds like</dt><dd data-i18n="r4_sound">A whisk going round and round, and an oven timer that goes <i>ding</i>.</dd></div>
+              <div><dt data-i18n="lbl_smell">Smells like</dt><dd data-i18n="r4_smell">Warm vanilla. In the cold months, cocoa too.</dd></div>
+              <div><dt data-i18n="lbl_out">From outside</dt><dd data-i18n="r4_out">It&rsquo;s the point with the big bunch of balloons tied to it.</dd></div>
+            </dl>
+            <details class="secret">
+              <summary><span class="gem" aria-hidden="true"></span><span data-i18n="secret_sum">Psst. Tap for a secret.</span></summary>
+              <p data-i18n="r4_secret">Every cake tower has one tier with extra frosting hidden inside. Sprinkles will not say which.</p>
+            </details>
+            <a class="room__back" href="#map" data-i18n="back_map">Back to the map</a>
+          </div>
+        </article>
+
+        <!-- 5 · WORKSHOP -->
+        <article class="room" id="workshop" style="--acc:#2FAE66">
+          <figure class="room__fig">
+            <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+              <!-- balloon arch -->
+              <g stroke="#1D2B50" stroke-width="1.7">
+                <circle cx="26" cy="116" r="13" fill="#E84A9B" /><circle cx="30" cy="88" r="13" fill="#FFC93C" />
+                <circle cx="42" cy="62" r="13" fill="#8B5CF6" /><circle cx="59.5" cy="44" r="13" fill="#59C97B" />
+                <circle cx="80" cy="37" r="13" fill="#1FB8C4" /><circle cx="100.5" cy="44" r="13" fill="#F09A2E" />
+                <circle cx="118" cy="62" r="13" fill="#E84A9B" /><circle cx="130" cy="88" r="13" fill="#FFC93C" />
+                <circle cx="134" cy="116" r="13" fill="#8B5CF6" />
+              </g>
+              <g fill="#fff" fill-opacity=".7">
+                <circle cx="22" cy="111" r="3" /><circle cx="26" cy="83" r="3" /><circle cx="38" cy="57" r="3" /><circle cx="55.5" cy="39" r="3" />
+                <circle cx="76" cy="32" r="3" /><circle cx="96.5" cy="39" r="3" /><circle cx="114" cy="57" r="3" /><circle cx="126" cy="83" r="3" /><circle cx="130" cy="111" r="3" />
+              </g>
+              <!-- sparkle -->
+              <path d="M82 62q2.5 15 17 19q-14.5 4-17 19q-2.5-15-17-19q14.5-4 17-19z" fill="#fff" stroke="#1D2B50" stroke-width="1.7" stroke-linejoin="round" />
+              <path d="M104 96q1 6 7 7.5q-6 1.5-7 7.5q-1-6-7-7.5q6-1.5 7-7.5z" fill="#A7D8E8" stroke="#1D2B50" stroke-width="1.2" stroke-linejoin="round" />
+              <!-- paint splat -->
+              <g fill="#59C97B"><circle cx="56" cy="100" r="6" /><circle cx="49" cy="106" r="3" /><circle cx="63" cy="107" r="2.4" /><circle cx="52" cy="93" r="2" /></g>
+              <!-- the dance floor, rolled up -->
+              <g stroke="#1D2B50" stroke-width="1.8" stroke-linejoin="round">
+                <rect x="60" y="134" width="64" height="12" fill="#fff" />
+                <path d="M72 134h12v12h-12zM96 134h12v12h-12z" fill="#1D2B50" />
+                <circle cx="58" cy="132" r="14" fill="#F09A2E" />
+                <path d="M58 132m-8 0a8 8 0 1 0 8-8a4.5 4.5 0 1 0 4.5 4.5" fill="none" stroke-linecap="round" />
+              </g>
+            </svg>
+            <figcaption data-i18n="r5_cap">One balloon arch, one sparkle, and a dance floor rolled up and ready.</figcaption>
+          </figure>
+          <div class="room__body prose">
+            <span class="room__tag" data-i18n="r5_tag">Room 5 &middot; the upper right point</span>
+            <h3 data-i18n="r5_h3">The Glow-Up Workshop</h3>
+            <p data-i18n="r5_p">This is where a glow-up gets built. Balloon arches hang half-finished from the ceiling. <a href="files.html#minty">Minty</a> has the sparkle bench, where every single thing gets shined before it leaves. <a href="files.html#splat">Splat</a> has the splash zone, where the floor is every color there is. And in the corner, rolled up like a giant rug, is the dance floor. <a href="files.html#checkers">Checkers</a> keeps it ready.</p>
+            <dl class="facts">
+              <div><dt data-i18n="lbl_who">Usually here</dt><dd data-i18n="r5_who">Minty, Splat and Checkers. Usually all three at once. Usually all talking.</dd></div>
+              <div><dt data-i18n="lbl_sound">Sounds like</dt><dd data-i18n="r5_sound">Balloons squeaking, a pump going <i>fff-fff-fff</i>, and feet tapping in Checkers&rsquo; corner.</dd></div>
+              <div><dt data-i18n="lbl_smell">Smells like</dt><dd data-i18n="r5_smell">New balloons and fresh paint.</dd></div>
+              <div><dt data-i18n="lbl_out">From outside</dt><dd data-i18n="r5_out">It&rsquo;s the point with the big round window. Finished things ride down the blue chute with the stars on it.</dd></div>
+            </dl>
+            <details class="secret">
+              <summary><span class="gem" aria-hidden="true"></span><span data-i18n="secret_sum">Psst. Tap for a secret.</span></summary>
+              <p data-i18n="r5_secret">Minty shines the chute, too. That is why everything comes out the bottom faster than it went in.</p>
+            </details>
+            <a class="room__back" href="#map" data-i18n="back_map">Back to the map</a>
+          </div>
+        </article>
+
+        <!-- 6 · DOCK -->
+        <article class="room" id="dock" style="--acc:#2E8FD6">
+          <figure class="room__fig">
+            <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+              <!-- streamer trails on the spool -->
+              <g fill="none" stroke-linecap="round" stroke-width="5">
+                <path d="M116 40q-14 12-28 0t-28 0t-28 0" stroke="#E84A9B" />
+                <path d="M118 52q-14 12-28 0t-28 0t-24 2" stroke="#FFC93C" />
+              </g>
+              <circle cx="128" cy="42" r="19" fill="#8B5CF6" stroke="#1D2B50" stroke-width="2" />
+              <circle cx="128" cy="42" r="11" fill="#E84A9B" stroke="#1D2B50" stroke-width="1.6" />
+              <circle cx="128" cy="42" r="3.6" fill="#fff" stroke="#1D2B50" stroke-width="1.4" />
+              <!-- the dock and its post -->
+              <rect x="96" y="134" width="58" height="11" rx="3.5" fill="#B8862E" stroke="#1D2B50" stroke-width="2" />
+              <rect x="114" y="92" width="11" height="43" rx="3" fill="#B8862E" stroke="#1D2B50" stroke-width="2" />
+              <circle cx="119.5" cy="87" r="8.5" fill="#FFC93C" stroke="#1D2B50" stroke-width="2" />
+              <!-- rope -->
+              <path d="M84 116q14 14 31-8" fill="none" stroke="#8A6420" stroke-width="3.2" stroke-linecap="round" />
+              <!-- the small cloud -->
+              <path d="M22 128a17 17 0 0 1 8-31a25 25 0 0 1 47-5a17 17 0 0 1 9 36z" fill="#fff" stroke="#1D2B50" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M36 114q8 5 16 0M58 108q7 4 14 0" fill="none" stroke="#A9CDEB" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <figcaption data-i18n="r6_cap">The small cloud, tied up like a boat. Streamer trails on the spool.</figcaption>
+          </figure>
+          <div class="room__body prose">
+            <span class="room__tag" data-i18n="r6_tag">Room 6 &middot; the lower left point</span>
+            <h3 data-i18n="r6_h3">The Cloud Dock</h3>
+            <p data-i18n="r6_p">One side of this room is wide open to the sky. The small cloud the crew rides is tied up here with a rope, like a boat. After every crash, the streamer trails are wound back onto big spools so they never tangle. By the way out hangs a wall of pictures from every crash, the kind no one posed for. <a href="files.html#swirl">Swirl</a> looks great in all of them.</p>
+            <dl class="facts">
+              <div><dt data-i18n="lbl_who">Usually here</dt><dd data-i18n="r6_who"><a href="files.html#zig">Zig</a>, bouncing at the edge, always first out. <a href="files.html#wave">Wave</a>, coiling the rope, always last back in.</dd></div>
+              <div><dt data-i18n="lbl_sound">Sounds like</dt><dd data-i18n="r6_sound">Wind, a creaking rope, and a little flag flapping.</dd></div>
+              <div><dt data-i18n="lbl_smell">Smells like</dt><dd data-i18n="r6_smell">Fresh air, with a tiny bit of rain in it.</dd></div>
+              <div><dt data-i18n="lbl_out">From outside</dt><dd data-i18n="r6_out">The two bottom points sit down in the cloud, so you can&rsquo;t see this one from outside. Look for the rope bridges instead.</dd></div>
+            </dl>
+            <details class="secret">
+              <summary><span class="gem" aria-hidden="true"></span><span data-i18n="secret_sum">Psst. Tap for a secret.</span></summary>
+              <p data-i18n="r6_secret">One of the little clouds across the rope bridge has a deck chair and a sun umbrella on it. That is for after a very big crash.</p>
+            </details>
+            <a class="room__back" href="#map" data-i18n="back_map">Back to the map</a>
+          </div>
+        </article>
+
+        <!-- 7 · LOOKOUT -->
+        <article class="room" id="lookout" style="--acc:#FFC93C">
+          <figure class="room__fig">
+            <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+              <circle cx="80" cy="80" r="72" fill="#1B2A5E" stroke="#B8862E" stroke-width="8" />
+              <circle cx="80" cy="80" r="72" fill="none" stroke="#F4DD97" stroke-width="1.5" />
+              <g fill="#FFE9A8">
+                <circle cx="38" cy="58" r="1.8" /><circle cx="54" cy="36" r="1.4" /><circle cx="112" cy="34" r="1.8" /><circle cx="128" cy="62" r="1.4" />
+                <circle cx="30" cy="88" r="1.4" /><circle cx="132" cy="96" r="1.8" /><circle cx="46" cy="110" r="1.4" /><circle cx="118" cy="114" r="1.4" />
+                <path d="M104 52q1 5 6 6q-5 1-6 6q-1-5-6-6q5-1 6-6z" /><path d="M44 76q.8 4 5 5q-4.2 1-5 5q-.8-4-5-5q4.2-1 5-5z" />
+              </g>
+              <circle cx="80" cy="66" r="30" fill="#FFC93C" fill-opacity=".2" />
+              <circle cx="80" cy="66" r="19" fill="#FFC93C" fill-opacity=".22" />
+              <rect x="38" y="130" width="84" height="7" rx="3.5" fill="#B8862E" stroke="#1D2B50" stroke-width="1.6" />
+              <rect x="71" y="86" width="18" height="44" rx="4" fill="#FFFDF6" stroke="#1D2B50" stroke-width="2" />
+              <path d="M73 93q3 6 6 0v8q-3 4-6 0z" fill="#F4E9C8" />
+              <path d="M80 86v-5" stroke="#1D2B50" stroke-width="1.8" stroke-linecap="round" />
+              <g class="flame">
+                <path d="M80 50c9 12 11 19 0 32c-11-13-9-20 0-32z" fill="#FFC93C" stroke="#1D2B50" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M80 64c4.5 6 5.5 10 0 16c-5.5-6-4.5-10 0-16z" fill="#F47B20" />
+              </g>
+            </svg>
+            <figcaption data-i18n="r7_cap">The candle from the first birthday. Still lit.</figcaption>
+          </figure>
+          <div class="room__body prose">
+            <span class="room__tag" data-i18n="r7_tag">Room 7 &middot; the top point</span>
+            <h3 data-i18n="r7_h3">Starry&rsquo;s Lookout</h3>
+            <p data-i18n="r7_p">The smallest room, at the very top, with one round window. On a little table sits one candle: the candle from <a href="legend.html#ch1">the first birthday</a>. It is kept lit, always. The song is kept here too, and if you stand very still you can hear the room humming it. <a href="files.html#cosmo">Cosmo</a> keeps the star charts up here, every star marked with its name.</p>
+            <dl class="facts">
+              <div><dt data-i18n="lbl_who">Usually here</dt><dd data-i18n="r7_who"><a href="files.html#starry">Starry</a>, at the end of every day. Cosmo, on clear evenings.</dd></div>
+              <div><dt data-i18n="lbl_sound">Sounds like</dt><dd data-i18n="r7_sound">Almost nothing. A soft hum that is definitely the song.</dd></div>
+              <div><dt data-i18n="lbl_smell">Smells like</dt><dd data-i18n="r7_smell">Warm candle wax.</dd></div>
+              <div><dt data-i18n="lbl_out">From outside</dt><dd data-i18n="r7_out">It&rsquo;s the point at the very top, with the party hat on the roof.</dd></div>
+            </dl>
+            <details class="secret">
+              <summary><span class="gem" aria-hidden="true"></span><span data-i18n="secret_sum">Psst. Tap for a secret.</span></summary>
+              <p data-i18n="r7_secret">The candle has never been blown out. It has never gotten any shorter, either.</p>
+            </details>
+            <a class="room__back" href="#map" data-i18n="back_map">Back to the map</a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- ============ WHEN THE RADAR LIGHTS UP ============ -->
+      <div class="sect"><h2 data-i18n="drill_h2">When the radar lights up</h2></div>
+      <p class="sect__note" data-i18n="drill_note">Here is what happens in here, room by room. It takes less time than reading this.</p>
+
+      <section class="panel prose">
+        <ol class="drill">
+          <li data-i18n="d1"><a href="#radar">The Radar Room.</a> A beige dot. The whole room lights up. &ldquo;Let&rsquo;s GO!&rdquo;</li>
+          <li data-i18n="d2"><a href="#calendar">The Calendar Hall.</a> Doors bang open all around the ring. Somebody checks the List for the name.</li>
+          <li data-i18n="d3"><a href="#cannons">The Cannon Deck.</a> The carts roll. Dot starts counting.</li>
+          <li data-i18n="d4"><a href="#cake">The Cake Lab.</a> The cake tower goes into its box. Carefully. Very carefully.</li>
+          <li data-i18n="d5"><a href="#workshop">The Glow-Up Workshop.</a> Arches and sparkle go down the blue chute. Checkers shoulders the dance floor.</li>
+          <li data-i18n="d6"><a href="#dock">The Cloud Dock.</a> Zig is first out. The rope comes off and the cloud sets sail.</li>
+          <li data-i18n="d7"><a href="#lookout">Starry&rsquo;s Lookout.</a> Nobody is up here now. The candle keeps the light on until everyone is home.</li>
+        </ol>
+        <p class="panel__foot" data-i18n="drill_foot">What happens next is the crash itself. <a href="story.html">Watch it happen</a>, or read it step by step in <a href="handbook.html#crash">the Crasher Handbook</a>.</p>
+      </section>
+
+    </main>
+
+    <section class="band">
+      <div>
+        <h2 data-i18n="band_h2">You know the rooms. Now meet who lives in them.</h2>
+        <p data-i18n="band_p">Behind every door in the Calendar Hall there is a Crasher, and every Crasher has a file. Starry has one too.</p>
+      </div>
+      <div class="band__actions">
+        <a href="files.html" data-i18n="band_next">Next: The Crasher Files</a>
+        <a class="alt" href="world.html" data-i18n="band_back">Back to the World</a>
+      </div>
+    </section>
+  </div>
+
+  <footer data-i18n="footer">&copy; 2026 <b>Glad You Were Born Today</b> &middot; From Starry &amp; the Crashers</footer>
+
+  <script src="nav.js?v=18"></script>
+  <script>
+  (function () {
+    function gywbtLang() {
+      var m = /[?&]lang=(en|es)/.exec(location.search);
+      if (m) return m[1];
+      return 'en';   // no stored preference: explicit ?lang= only
+    }
+    if (gywbtLang() !== 'es') { document.documentElement.classList.remove('sw-i18n-pending'); return; }
+
+    var ES = {
+      title: "Dentro del Crash Pad — Glad You Were Born Today",
+      hero_eyebrow: "El recorrido por el club",
+      hero_h1: "Dentro del Crash Pad",
+      hero_p: "Muy por encima de las nubes hay un club con forma de estrella. Ya lo viste por fuera. Casi nadie llega a verlo por dentro. Límpiate los pies en la nube y pasa: siete salas, un mapa y unos cuantos secretos que los Crashers nos dejaron contarte.",
+      hero_quote: "“Pasa. Siempre es el cumpleaños de alguien.” — lo que dicen en la puerta principal",
+      hero_alt: "El Crash Pad por fuera: un club dorado con forma de estrella sobre una nube, con un gorro de fiesta de lunares en el techo. Starry mira por un telescopio de latón desde el balcón mientras Zig, Jewel y Splat sacan rodando un cañón de confeti morado.",
+      hero_cap: "El Crash Pad, por fuera",
+
+      map_h2: "El mapa",
+      map_note: "Toca una sala para ir a ella. El Crash Pad es una estrella de cinco puntas con un salón redondo en el centro.",
+      map_aria: "Mapa del Crash Pad. Siete salas, y cada una es un enlace.",
+      map_radar_a: "Sala del",
+      map_radar_b: "Radar",
+      map_cal_a: "Salón del",
+      map_cal_b: "Calendario",
+      map_can_a: "Cubierta de",
+      map_can_b: "Cañones",
+      map_cake_a: "Laboratorio",
+      map_cake_b: "de Pasteles",
+      map_ws_a: "Taller de la",
+      map_ws_b: "Transformación",
+      map_dock_a: "Muelle",
+      map_dock_b: "de Nubes",
+      map_lookout: "Mirador de Starry",
+      map_door: "Entrada",
+      map_foot: "El centro tiene dos pisos. El Salón del Calendario está abajo, justo al cruzar la puerta principal. La Sala del Radar está arriba, exactamente encima.",
+      lg1: "Donde aparece cada cumpleaños.",
+      lg2: "Doce puertas y un libro enorme.",
+      lg3: "Confeti, cargado y listo.",
+      lg4: "El hogar de la torre de pastel.",
+      lg5: "Donde se arma una transformación.",
+      lg6: "Donde se amarra la nubecita.",
+      lg7: "Una vela, siempre encendida.",
+
+      rooms_h2: "Sala por sala",
+      rooms_note: "Cada sala tiene un secreto. Toca el recuadro punteado para oírlo. No se lo cuentes a la nube.",
+      lbl_who: "Quién anda aquí",
+      lbl_sound: "Suena a",
+      lbl_smell: "Huele a",
+      lbl_out: "Por fuera",
+      secret_sum: "Psst. Toca para ver un secreto.",
+      back_map: "Volver al mapa",
+
+      r1_tag: "Sala 1 &middot; el centro, piso de arriba",
+      r1_h3: "La Sala del Radar",
+      r1_cap: "Los puntos de colores son cumpleaños en plena fiesta. El beige necesita a la tripulación.",
+      r1_p: "Este es el corazón del Crash Pad. El radar de fiestas es un mapa ancho y brillante, y cada cumpleaños que está pasando hoy es un puntito de luz. Casi todos titilan en colores vivos. Pero un cumpleaños que nadie notó aparece en <b>beige</b>. Cuando eso pasa, toda la sala se ilumina y <a href=\"files.html#starry\">Starry</a> lo anuncia: “¡VAMOS!”",
+      r1_who: "Starry, más que nadie. Y cada mes, al Crasher de ese mes le toca hacer guardia.",
+      r1_sound: "Un zumbido bajito, y un <i>ping</i> suave cada vez que empieza un cumpleaños.",
+      r1_out: "El gorro de fiesta de lunares que está en el techo es la oreja del radar. El telescopio de latón del balcón sirve para encontrar la puerta correcta.",
+      r1_secret: "El radar nunca se ha apagado. Nadie está seguro de que tenga botón de apagado. Tampoco es que alguien lo haya buscado mucho.",
+
+      r2_tag: "Sala 2 &middot; el centro, piso de abajo",
+      r2_h3: "El Salón del Calendario",
+      r2_cap: "Doce puertas, acomodadas como un reloj. Enero está en la una. Diciembre, en las doce.",
+      r2_p: "Cruzas la puerta principal y ya estás ahí: un salón redondo con doce puertas en círculo, una por cada mes. Están acomodadas como los números de un reloj, y cada puerta lleva justo en medio la piedra de nacimiento de su mes. Detrás de cada puerta está el cuarto de ese Crasher. En el centro del salón está <b>la Lista</b>, el libro donde están todos los cumpleaños. El tuyo también. Los Crashers nunca olvidan una fecha.",
+      r2_who: "Todos, tarde o temprano. <a href=\"files.html#blossom\">Blossom</a> les da los buenos días a las doce puertas, incluida la suya.",
+      r2_sound: "Doce puertas, doce rechinidos distintos. La de <a href=\"files.html#checkers\">Checkers</a> es la única que rechina al ritmo.",
+      r2_smell: "Papel viejito, como una biblioteca. Es por la Lista.",
+      doors_h4: "Busca tu puerta",
+      doors_note: "Busca tu mes de cumpleaños. Ese Crasher es tuyo, y esa es su puerta.",
+      m1: "Enero", m2: "Febrero", m3: "Marzo", m4: "Abril", m5: "Mayo", m6: "Junio",
+      m7: "Julio", m8: "Agosto", m9: "Septiembre", m10: "Octubre", m11: "Noviembre", m12: "Diciembre",
+      r2_secret: "El día de tu cumpleaños, la piedra de la puerta de tu mes brilla un poquito más. Todo el día.",
+
+      r3_tag: "Sala 3 &middot; la punta de abajo a la derecha",
+      r3_h3: "La Cubierta de Cañones",
+      r3_cap: "Cargado hasta el tope. Dot cuenta: tres, dos, uno.",
+      r3_p: "Toda una fila de cañones de confeti, cada uno sobre su carrito de madera para sacarlo rodando rapidísimo, y cada uno lleno hasta el tope de papelitos de todos los colores. El cañón de <a href=\"files.html#jewel\">Jewel</a> es el más ruidoso de la cubierta. <a href=\"files.html#dot\">Dot</a> lleva la cuenta regresiva, y nada dispara hasta que Dot llega al uno.",
+      r3_who: "Jewel y Dot. Y <a href=\"files.html#wave\">Wave</a>, que siempre guarda un cañón para el mero final.",
+      r3_sound: "Silencio. Silencio. Silencio. <b>¡PUM!</b> Y después, muchas risitas.",
+      r3_smell: "Papel nuevo, como un libro para colorear recién abierto.",
+      r3_out: "En la imagen de arriba, <a href=\"files.html#zig\">Zig</a>, Jewel y <a href=\"files.html#splat\">Splat</a> están sacando el morado a la nube.",
+      r3_secret: "Antes de que truene el cañón más ruidoso de la cubierta, Jewel siempre le susurra “¿Todo listo?” primero a quien sea más tímido en la fiesta.",
+
+      r4_tag: "Sala 4 &middot; la punta de arriba a la izquierda",
+      r4_h3: "El Laboratorio de Pasteles",
+      r4_cap: "La torre de pastel. La escalera es para los pisos de arriba.",
+      r4_p: "La cocina de <a href=\"files.html#sprinkles\">Sprinkles</a>, y el hogar de la torre de pastel. La torre queda tan alta que los pisos de arriba se decoran desde una escalera. En cada repisa hay frascos de chispas ordenados por color, y un frasco que es de todos los colores a la vez. En los meses de frío siempre hay una olla de chocolate caliente en la estufa.",
+      r4_who: "Sprinkles, siempre. Y <a href=\"files.html#stripes\">Stripes</a>, que “solo viene a revisar el pastel” y no deja de ronronear.",
+      r4_sound: "Un batidor dando vueltas y vueltas, y un reloj de horno que hace <i>ding</i>.",
+      r4_smell: "Vainilla calientita. En los meses de frío, también chocolate.",
+      r4_out: "Es la punta que tiene amarrado el gran racimo de globos.",
+      r4_secret: "Cada torre de pastel tiene un piso con glaseado extra escondido adentro. Sprinkles no dice cuál.",
+
+      r5_tag: "Sala 5 &middot; la punta de arriba a la derecha",
+      r5_h3: "El Taller de la Transformación",
+      r5_cap: "Un arco de globos, un destello y una pista de baile enrollada y lista.",
+      r5_p: "Aquí se arma una transformación. Del techo cuelgan arcos de globos a medio terminar. <a href=\"files.html#minty\">Minty</a> tiene la mesa del brillo, donde todo, todito, se pule antes de salir. <a href=\"files.html#splat\">Splat</a> tiene la zona de salpicaduras, donde el piso es de todos los colores que existen. Y en el rincón, enrollada como una alfombra gigante, está la pista de baile. <a href=\"files.html#checkers\">Checkers</a> la tiene siempre lista.",
+      r5_who: "Minty, Splat y Checkers. Casi siempre los tres a la vez. Casi siempre hablando al mismo tiempo.",
+      r5_sound: "Globos que rechinan, una bomba que hace <i>fff-fff-fff</i>, y pies marcando el ritmo en el rincón de Checkers.",
+      r5_smell: "Globos nuevos y pintura fresca.",
+      r5_out: "Es la punta de la ventana grande y redonda. Lo que ya está listo baja por el tobogán azul con estrellas.",
+      r5_secret: "Minty también pule el tobogán. Por eso todo sale por abajo más rápido de lo que entró.",
+
+      r6_tag: "Sala 6 &middot; la punta de abajo a la izquierda",
+      r6_h3: "El Muelle de Nubes",
+      r6_cap: "La nubecita, amarrada como un barco. Las estelas de serpentinas, en su carrete.",
+      r6_p: "Un lado de esta sala está abierto de par en par al cielo. La nubecita en la que viaja la tripulación se amarra aquí con una cuerda, como un barco. Después de cada colado, las estelas de serpentinas se enrollan otra vez en carretes enormes para que nunca se enreden. Junto a la salida hay una pared con fotos de cada colado, de esas para las que nadie posó. <a href=\"files.html#swirl\">Swirl</a> sale increíble en todas.",
+      r6_who: "<a href=\"files.html#zig\">Zig</a>, brincando en la orilla, que siempre sale antes que nadie. <a href=\"files.html#wave\">Wave</a>, enrollando la cuerda, que siempre vuelve al final.",
+      r6_sound: "Viento, una cuerda que cruje y una banderita ondeando.",
+      r6_smell: "Aire fresco, con un poquitito de lluvia.",
+      r6_out: "Las dos puntas de abajo están metidas en la nube, así que esta no se ve por fuera. Mejor busca los puentes de cuerda.",
+      r6_secret: "Una de las nubecitas al otro lado del puente de cuerda tiene una silla de playa y una sombrilla. Es para después de un colado muy grande.",
+
+      r7_tag: "Sala 7 &middot; la punta de arriba",
+      r7_h3: "El Mirador de Starry",
+      r7_cap: "La vela del primer cumpleaños. Sigue encendida.",
+      r7_p: "La sala más chiquita, hasta arriba, con una sola ventana redonda. Sobre una mesita hay una vela: la vela del <a href=\"legend.html#ch1\">primer cumpleaños</a>. Se mantiene encendida, siempre. Aquí también se guarda la canción, y si no te mueves nada puedes oír cómo la sala la tararea. <a href=\"files.html#cosmo\">Cosmo</a> guarda aquí arriba los mapas de estrellas, con cada estrella marcada con su nombre.",
+      r7_who: "<a href=\"files.html#starry\">Starry</a>, al final de cada día. Cosmo, en las noches despejadas.",
+      r7_sound: "Casi nada. Un tarareo suavecito que es, sin duda, la canción.",
+      r7_smell: "Cera de vela calientita.",
+      r7_out: "Es la punta de hasta arriba, la del gorro de fiesta en el techo.",
+      r7_secret: "La vela nunca se ha apagado. Y tampoco se ha hecho más chiquita.",
+
+      drill_h2: "Cuando se enciende el radar",
+      drill_note: "Esto es lo que pasa aquí adentro, sala por sala. Tarda menos que leerlo.",
+      d1: "<a href=\"#radar\">La Sala del Radar.</a> Un punto beige. Toda la sala se ilumina. “¡VAMOS!”",
+      d2: "<a href=\"#calendar\">El Salón del Calendario.</a> Las puertas se abren de golpe por todo el círculo. Alguien busca el nombre en la Lista.",
+      d3: "<a href=\"#cannons\">La Cubierta de Cañones.</a> Los carritos ruedan. Dot empieza a contar.",
+      d4: "<a href=\"#cake\">El Laboratorio de Pasteles.</a> La torre de pastel entra en su caja. Con cuidado. Con muchísimo cuidado.",
+      d5: "<a href=\"#workshop\">El Taller de la Transformación.</a> Los arcos y el brillo bajan por el tobogán azul. Checkers se echa al hombro la pista de baile.",
+      d6: "<a href=\"#dock\">El Muelle de Nubes.</a> Zig sale antes que nadie. Se suelta la cuerda y la nube zarpa.",
+      d7: "<a href=\"#lookout\">El Mirador de Starry.</a> Ahora no hay nadie aquí arriba. La vela deja la luz encendida hasta que todos vuelven a casa.",
+      drill_foot: "Lo que sigue es el colado. <a href=\"story.html\">Míralo pasar</a>, o léelo paso a paso en <a href=\"handbook.html#crash\">el Manual de los Crashers</a>.",
+
+      band_h2: "Ya conoces las salas. Ahora conoce a quienes viven en ellas.",
+      band_p: "Detrás de cada puerta del Salón del Calendario hay un Crasher, y cada Crasher tiene su expediente. Starry también tiene el suyo.",
+      band_next: "Sigue: Los Expedientes Crasher",
+      band_back: "Volver al Mundo",
+      footer: "&copy; 2026 <b>Glad You Were Born Today</b> &middot; De parte de Starry y los Crashers"
+    };
+
+    document.title = ES.title;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (!(key in ES)) return;
+      var attr = el.getAttribute('data-i18n-attr');
+      if (attr) el.setAttribute(attr, ES[key]); else el.innerHTML = ES[key];
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-alt');
+      if (key in ES) el.setAttribute('alt', ES[key]);
+    });
+    document.documentElement.classList.remove('sw-i18n-pending');
+  })();
+  </script>
+</body>
+</html>

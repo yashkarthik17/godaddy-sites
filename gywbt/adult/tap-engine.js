@@ -91,6 +91,20 @@ function mountTapWorld(container, config) {
     // Explore fades up with the finale instead of popping in (QA): always
     // flex, revealed via opacity/transform; visibility keeps it out of the
     // tab order while hidden.
+    // Swipe ending (config explore.swipe): the sky of the next page waits under the
+    // stage, and a hint sits where the end button used to be.
+    ".tw-next{position:fixed;inset:0;background:linear-gradient(180deg,#6FC3F4,#5BB8F0);}",
+    ".tw-swipe{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;padding:10px 18px;background:none;border:0;cursor:pointer;",
+    "  color:#FFF9EE;font-family:'Baloo 2',ui-rounded,system-ui,sans-serif;font-weight:800;font-size:clamp(15px,2.4vw,18px);",
+    "  letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.75);-webkit-tap-highlight-color:transparent;}",
+    ".tw-swipe__chev{width:16px;height:16px;border-left:3px solid #FFC93C;border-top:3px solid #FFC93C;transform:rotate(45deg);",
+    "  filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));animation:twSwipeUp 1.5s ease-in-out infinite;}",
+    ".tw-swipe--down{flex-direction:column-reverse;}",
+    ".tw-swipe--down .tw-swipe__chev{transform:rotate(225deg);animation-name:twSwipeDown;}",
+    "@keyframes twSwipeUp{0%,100%{transform:translateY(4px) rotate(45deg);opacity:.6;}50%{transform:translateY(-5px) rotate(45deg);opacity:1;}}",
+    "@keyframes twSwipeDown{0%,100%{transform:translateY(-4px) rotate(225deg);opacity:.6;}50%{transform:translateY(5px) rotate(225deg);opacity:1;}}",
+    ".tw-swipe:focus-visible{outline:3px solid #FFC93C;outline-offset:2px;border-radius:12px;}",
+    "@media (prefers-reduced-motion:reduce){.tw-swipe__chev{animation:none;}}",
     ".tw-explore{position:absolute;left:50%;bottom:max(7vh,env(safe-area-inset-bottom));z-index:6;",
     "  transform:translateX(-50%) translateY(14px);width:min(92vw,560px);display:flex;flex-direction:column;",
     "  align-items:center;gap:14px;opacity:0;pointer-events:none;visibility:hidden;",
@@ -248,7 +262,83 @@ function mountTapWorld(container, config) {
     skip.classList.remove("is-hidden");
   }
 
+  // config explore.swipe ({ href, touch, mouse }): no end button. The last frame holds
+  // with a "swipe up to continue" hint; a swipe up (or a scroll, the Down key, or a tap
+  // on the hint) slides the story away and opens that page, which fades in on arrival
+  // (world.html reads the "gywbt-arrive" note). User direction 2026-12-06.
+  var next = null, leaving = false, drag = null, wheelAcc = 0;
+  var touchy = ("ontouchstart" in window) || window.matchMedia("(hover: none)").matches;
+  function swipeCfg() { var f = S[N - 1]; return (f && f.explore && f.explore.swipe) || null; }
+  function atEnd() { return !!swipeCfg() && explore.classList.contains("is-on"); }
+  function slide(y, animate) {
+    stage.style.transition = animate ? "transform .5s cubic-bezier(.22,.8,.3,1),opacity .5s ease" : "none";
+    stage.style.transform = y ? "translateY(" + y + "px)" : "";
+    stage.style.opacity = y ? String(Math.max(.3, 1 + y / (window.innerHeight * 1.3))) : "";
+  }
+  function leave() {
+    var c = swipeCfg();
+    if (!c || leaving) return;
+    leaving = true;
+    try { sessionStorage.setItem("gywbt-arrive", "1"); } catch (e) {}
+    if (reduce) { location.href = c.href; return; }
+    slide(-window.innerHeight, true);
+    setTimeout(function () { location.href = c.href; }, 480);
+  }
+  stage.addEventListener("touchstart", function (e) {
+    if (!atEnd() || leaving || e.touches.length !== 1) return;
+    drag = { y: e.touches[0].clientY, t: Date.now(), dy: 0 };
+  }, { passive: true });
+  stage.addEventListener("touchmove", function (e) {
+    if (!drag) return;
+    drag.dy = e.touches[0].clientY - drag.y;
+    slide(Math.min(0, drag.dy), false);          // the story follows the finger upward
+    if (drag.dy < 0 && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  function touchDone(cancelled) {
+    if (!drag) return;
+    var dy = drag.dy, flick = dy < -30 && (Date.now() - drag.t) < 280;
+    drag = null;
+    if (!cancelled && (flick || dy < -Math.min(140, window.innerHeight * .18))) leave(); else slide(0, true);
+  }
+  stage.addEventListener("touchend", function () { touchDone(false); });
+  stage.addEventListener("touchcancel", function () { touchDone(true); });
+  stage.addEventListener("wheel", function (e) {
+    if (!atEnd() || leaving) return;
+    if (e.deltaY > 0) { wheelAcc += e.deltaY; if (wheelAcc > 50) leave(); } else wheelAcc = 0;
+  }, { passive: true });
+  document.addEventListener("keydown", function (e) {
+    if (!atEnd() || leaving || (e.key !== "ArrowDown" && e.key !== "PageDown")) return;
+    e.preventDefault(); leave();
+  });
+  // Back from the next page: the story is where it was left, hint and all.
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted || !leaving) return;
+    leaving = false; slide(0, false);
+  });
+
   function showExplore(s) {
+    var sw = s.explore && s.explore.swipe;
+    if (sw) {
+      hideCard(); hideResumePill();
+      explore.innerHTML = "";
+      var b = el("button", "tw-swipe" + (touchy ? "" : " tw-swipe--down")), chev = el("span", "tw-swipe__chev");
+      b.type = "button"; chev.setAttribute("aria-hidden", "true");
+      b.appendChild(chev); b.appendChild(document.createTextNode(touchy ? sw.touch : sw.mouse));
+      b.addEventListener("click", leave);
+      explore.appendChild(b);
+      explore.classList.add("is-on");
+      if (!next) {                             // the next page's sky under the stage, and an early fetch of that page
+        next = el("div", "tw-next");
+        if (sw.under) next.style.background = sw.under;      // the next page's own background
+        container.insertBefore(next, stage);
+        var pre = document.createElement("link");
+        pre.rel = "prefetch"; pre.href = sw.href;
+        document.head.appendChild(pre);
+      }
+      scrim.classList.add("is-on");
+      skip.classList.add("is-hidden");
+      return;
+    }
     hideCard();               // the card and the buttons share the bottom of
     explore.innerHTML = "";   // the screen — never show both at once
     hideResumePill();         // ...nor the pill under the explore stack

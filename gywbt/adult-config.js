@@ -24,7 +24,7 @@ function gywbtLang() {
 
 var GYWBT_ADULT_STRINGS = {
   en: {
-    hint: 'scroll to crash the party',
+    hint: 'scroll to crash the birthday',
     chrome: { startLabel: 'Tap to play the story', skipLabel: 'Skip to end »', nextLabel: 'Next scene', resumeLabel: 'Tap to continue the story' },
     quiet: {
       eyebrow: 'A quiet backyard',
@@ -54,6 +54,8 @@ var GYWBT_ADULT_STRINGS = {
       body: 'They wave until the lawn goes dark. They never forget a date.',
       exploreLabel: 'Explore',
       again: 'Play again',
+      swipeTouch: 'Swipe up to continue',
+      swipeMouse: 'Scroll to continue',
     },
     flyhome: {
       eyebrow: 'The ride home',
@@ -97,6 +99,8 @@ var GYWBT_ADULT_STRINGS = {
       body: 'Se despiden con la mano hasta que el jardín queda a oscuras. Jamás olvidan una fecha.',
       exploreLabel: 'Explora',
       again: 'Verlo de nuevo',
+      swipeTouch: 'Desliza hacia arriba para continuar',
+      swipeMouse: 'Desplázate para continuar',
     },
     flyhome: {
       eyebrow: 'De regreso',
@@ -304,9 +308,13 @@ function GYWBT_ADULT_CONFIG(lang) {
         accent:'#5BB8F0', eyebrow: T.goodnight.eyebrow,
         title: T.goodnight.title,
         body: T.goodnight.body,
-        explore:{ label: T.sendoff.exploreLabel, links:[
-          { label: T.sendoff.again, href:'#top' },
-        ] } },
+        // No end button: the last frame shows "swipe up to continue", and the swipe
+        // slides the story away into the grown-ups' own lead-in page, What We Do:
+        // the song first, then the crew at your party, the merch and the rest of
+        // the site (user direction 2026-12-07; it replaced Play again).
+        explore:{ label: T.sendoff.exploreLabel, links:[],
+                  swipe:{ href:'/adult/about.html' + (lang === 'es' ? '?lang=es' : ''), touch: T.sendoff.swipeTouch, mouse: T.sendoff.swipeMouse,
+                          under:'linear-gradient(180deg,#1D2B50,#17224A)' } } },
     ],
     connectors: [],
   };

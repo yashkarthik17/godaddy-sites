@@ -37,22 +37,41 @@
 
   var NAV_LABELS = {
     en: { home: "Home", store: "Party Store",
-          hire: "Hire the Crew", mission: "Our Mission", crew: "The Crew",
+          hire: "Hire the Crew", mission: "Our Mission", crew: "The Crew", about: "What We Do",
+          world: "The World", series: "The Series", radio: "Radio",
+          sLegend: "The Legend", sPad: "The Crash Pad", sFiles: "The Crasher Files", sBook: "The Handbook",
+          trail: "The World, stop by stop",
+          gMeet: "Meet the Crashers", gWatch: "Watch & listen", gParty: "Throw a party", gAbout: "About us",
           menu: "Menu", brandHome: "Glad You Were Born Today — home" },
     es: { home: "Inicio", store: "La Tienda de Fiestas",
-          hire: "Contrata a la Tripulación", mission: "Nuestra Misión", crew: "La Tripulación",
+          hire: "Contrata a la Tripulación", mission: "Nuestra Misión", crew: "La Tripulación", about: "Qué Hacemos",
+          world: "El Mundo", series: "La Serie", radio: "Radio",
+          sLegend: "La Leyenda", sPad: "El Crash Pad", sFiles: "Los Expedientes Crasher", sBook: "El Manual",
+          trail: "El Mundo, parada por parada",
+          gMeet: "Conoce a los Crashers", gWatch: "Mira y escucha", gParty: "Arma una fiesta", gAbout: "Nosotros",
           menu: "Menú", brandHome: "Glad You Were Born Today — inicio" },
   };
   var T = NAV_LABELS[lang];
 
   // Story, Crashers, and In Real Life are out of the menu (user direction) —
   // those pages still exist and resolve, they're just not offered here.
+  // "The World" is the lore hub (world.html); its sub-pages (legend, crashpad,
+  // files, handbook) light the same tab. "The Series" is the web-series page.
+  var WORLD_PAGES = ["world.html", "legend.html", "crashpad.html", "files.html", "handbook.html"];
   var LINKS = [
     { key: "home",     label: T.home,     href: root + "index.html",  match: !inAdult && file === "index.html" },
-    { key: "crew",     label: T.crew,     href: adult + "crew.html",  match: file === "crew.html" },
-    { key: "store",    label: T.store,    href: root + "store.html",  match: file === "store.html" },
-    { key: "hire",     label: T.hire,     href: root + "hire.html",   match: file === "hire.html" },
-    { key: "mission",  label: T.mission,  href: root + "mission.html", match: file === "mission.html" },
+    { key: "crew", group: "meet",     label: T.crew,     href: adult + "crew.html",  match: file === "crew.html" },
+    { key: "world", group: "meet",    label: T.world,    href: root + "world.html",  match: !inAdult && WORLD_PAGES.indexOf(file) >= 0 },
+    { key: "series", group: "watch",   label: T.series,   href: root + "series.html", match: !inAdult && file === "series.html" },
+    // One radio per site: the kids' pages open radio.html (Kids Station), the
+    // grown-ups' pages open adult/radio.html (Grown-Ups Station).
+    { key: "radio", group: "watch",    label: T.radio,    href: "radio.html",         match: file === "radio.html" },
+    { key: "store", group: "party",    label: T.store,    href: root + "store.html",  match: file === "store.html" },
+    { key: "hire", group: "party",     label: T.hire,     href: root + "hire.html",   match: file === "hire.html" },
+    // What We Do (adult/about.html): the page the grown-ups story leads into. The song, the crew
+    // at your party, the merch, and the way to the rest of the site.
+    { key: "about", group: "about",    label: T.about,    href: adult + "about.html", match: inAdult && file === "about.html" },
+    { key: "mission", group: "about",  label: T.mission,  href: root + "mission.html", match: file === "mission.html" },
   ];
   // No stored preference: a page that resolved Spanish (?lang=es) forwards
   // the choice explicitly on every nav link, so the language survives
@@ -62,8 +81,42 @@
     if (l.key === 'home') return;   // the envelope ALWAYS greets in English
     l.href += (l.href.indexOf('?') >= 0 ? '&' : '?') + 'lang=es';
   });
+  // Same forwarding for links in the page body (bands, cards, maps, links
+  // built by page scripts): a Spanish visitor who taps through to another page
+  // of the site stays in Spanish. Done at click time so it also covers links
+  // added after load. External links, in-page #anchors, and the envelope home
+  // page (always English) are left alone.
+  if (lang === 'es') document.documentElement.lang = 'es';   // for screen readers and translation tools
+  if (lang === 'es') document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h.charAt(0) === '#') return;
+    var u;
+    try { u = new URL(h, location.href); } catch (err) { return; }
+    if (u.origin !== location.origin || u.searchParams.has('lang')) return;
+    if (!/\/adult\//.test(u.pathname) && /(\/|\/index\.html)$/.test(u.pathname)) return;
+    u.searchParams.set('lang', 'es');
+    a.setAttribute('href', u.href);
+  }, true);
+
+  // The lore pages are one set: the map (world.html) and its five stops, in reading order.
+  // The menu lists the stops under "The World", and each stop page carries a strip that
+  // shows the whole set and marks where you are.
+  var STOPS = [
+    { file: "legend.html",   label: T.sLegend },
+    { file: "crashpad.html", label: T.sPad },
+    { file: "files.html",    label: T.sFiles },
+    { file: "handbook.html", label: T.sBook },
+    { file: "series.html",   label: T.series }
+  ];
+  function withLang(h) { return lang === "es" ? h + (h.indexOf("?") >= 0 ? "&" : "?") + "lang=es" : h; }
+  var ON_STOP = !inAdult && ["legend.html", "crashpad.html", "files.html", "handbook.html"].indexOf(file) >= 0;
+
   // the bar shows the essentials inline; the menu always carries everything
-  var INLINE = ["crew", "store", "hire", "mission"];
+  // The menu sorts the pages into named groups; the bar shows the same groups with a thin divider between them.
+  var GROUPS = { meet: T.gMeet, watch: T.gWatch, party: T.gParty, about: T.gAbout };
+  var INLINE = ["crew", "world", "series", "radio", "store", "hire", "about", "mission"];
 
   var css = [
     (MINIMAL || OVERLAY) ? "" : "body{padding-top:56px;}",
@@ -120,8 +173,29 @@
     "  border-bottom:1px solid rgba(201,162,39,.35);box-shadow:0 18px 30px rgba(29,43,80,.18);",
     "  font-family:'Baloo 2',ui-rounded,'SF Pro Rounded','Segoe UI',system-ui,sans-serif;}",
     ".gnav__panel.open{display:flex;}",
-    ".gnav__panel a{color:#1D2B50;font-weight:600;font-size:1.02rem;padding:12px 6px;border-bottom:1px solid rgba(29,43,80,.08);}",
+    ".gnav__panel a{text-decoration:none;color:#1D2B50;font-weight:600;font-size:1.02rem;padding:12px 6px;border-bottom:1px solid rgba(29,43,80,.08);}",
     ".gnav__panel a:last-child{border-bottom:0;}",
+    ".gnav__panel a.gnav__sub{padding:9px 6px 9px 24px;font-size:.95rem;font-weight:500;}",
+    ".gtrail{position:relative;z-index:5;display:flex;align-items:center;gap:4px 12px;padding:6px clamp(14px,4vw,40px);",
+    "  font-family:'Baloo 2',ui-rounded,'SF Pro Rounded','Segoe UI',system-ui,sans-serif;",
+    "  background:rgba(255,253,246,.9);border-bottom:1px solid rgba(201,162,39,.35);}",
+    ".gtrail a{text-decoration:none;white-space:nowrap;}",
+    ".gtrail__home{flex:none;display:inline-flex;align-items:center;min-height:36px;color:#1D2B50;font-weight:700;font-size:.9rem;}",
+    ".gtrail__home::after{content:'\\203A';margin-left:12px;color:#8A6410;font-size:1.1rem;}",
+    ".gtrail__stops{display:flex;align-items:center;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none;}",
+    ".gtrail__stops::-webkit-scrollbar{display:none;}",
+    ".gtrail__stop{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 13px 4px 6px;border-radius:999px;",
+    "  color:#3E5580;font-weight:600;font-size:.87rem;}",
+    ".gtrail__stop b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(29,43,80,.1);color:#1D2B50;font-size:.76rem;}",
+    ".gtrail__stop:hover{background:rgba(29,43,80,.08);color:#1D2B50;}",
+    ".gtrail__stop.is-here{background:#1D2B50;color:#fff;}",
+    ".gtrail__stop.is-here b{background:#FFC93C;color:#1D2B50;}",
+    ".gtrail a:focus-visible{outline:3px solid #FFC93C;outline-offset:2px;border-radius:999px;}",
+    "@media (max-width:700px){.gtrail__stop,.gtrail__home{min-height:44px;}}",
+    ".gnav__group{padding:16px 6px 2px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8A6410;}",
+    ".gnav--darkpanel .gnav__group{color:#e6c46a;}",
+    ".gnav__sep{flex:none;width:1px;height:18px;margin:0 7px;background:rgba(29,43,80,.2);}",
+    ".gnav--dark .gnav__sep{background:rgba(255,255,255,.24);}",
     ".gnav__panel a.is-here{color:#E84A9B;}",
     ".gnav--darkpanel{background:rgba(18,27,52,.97);border-bottom-color:rgba(230,196,106,.35);}",
     ".gnav--darkpanel a{color:#FFF9EE;border-bottom-color:rgba(255,255,255,.08);}",
@@ -138,6 +212,49 @@
 
   function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
 
+  function fillPanel(panel) {
+    var last = null;
+    LINKS.forEach(function (l) {
+      if (l.group && l.group !== last) {
+        var h = el("span", "gnav__group");
+        h.textContent = GROUPS[l.group];
+        panel.appendChild(h);
+      }
+      last = l.group || null;
+      var a = document.createElement("a");
+      a.href = l.href; a.textContent = l.label;
+      if (l.match) a.className = "is-here";
+      panel.appendChild(a);
+      if (l.key === "world") STOPS.slice(0, 4).forEach(function (st) {
+        var sub = el("a", "gnav__sub" + (!inAdult && st.file === file ? " is-here" : ""));
+        sub.href = withLang(root + st.file); sub.textContent = st.label;
+        panel.appendChild(sub);
+      });
+    });
+  }
+
+  // On a World stop: the strip under the bar (map link, then the five stops in order).
+  function buildTrail() {
+    var nav = el("nav", "gtrail");
+    nav.setAttribute("aria-label", T.trail);
+    var home = el("a", "gtrail__home");
+    home.href = withLang(root + "world.html"); home.textContent = T.world;
+    nav.appendChild(home);
+    var stops = el("div", "gtrail__stops");
+    STOPS.forEach(function (st, i) {
+      var here = st.file === file, a = el("a", "gtrail__stop" + (here ? " is-here" : "")), n = document.createElement("b");
+      a.href = withLang(root + st.file);
+      if (here) a.setAttribute("aria-current", "page");
+      n.textContent = i + 1;
+      a.appendChild(n); a.appendChild(document.createTextNode(st.label));
+      stops.appendChild(a);
+    });
+    nav.appendChild(stops);
+    document.body.insertBefore(nav, document.body.firstChild);
+    var cur = stops.querySelector(".is-here");      // narrow screens: bring the current stop into view
+    if (cur && stops.scrollWidth > stops.clientWidth) stops.scrollLeft = cur.offsetLeft - stops.offsetLeft - 24;
+  }
+
   function buildMinimal(style) {
     var burger = el("button", "gnav-mini");
     burger.setAttribute("aria-label", T.menu);
@@ -147,12 +264,7 @@
     burger.appendChild(document.createElement("i"));
 
     var panel = el("nav", "gnav__panel gnav__panel--mini gnav--darkpanel");
-    LINKS.forEach(function (l) {
-      var a = document.createElement("a");
-      a.href = l.href; a.textContent = l.label;
-      if (l.match) a.className = "is-here";
-      panel.appendChild(a);
-    });
+    fillPanel(panel);
     function setOpen(open) {
       burger.setAttribute("aria-expanded", open ? "true" : "false");
       panel.classList.toggle("open", open);
@@ -197,9 +309,11 @@
     brand.appendChild(mark);
     bar.appendChild(brand);
 
-    var links = el("nav", "gnav__links");
+    var links = el("nav", "gnav__links"), lastGroup = null;
     LINKS.forEach(function (l) {
       if (INLINE.indexOf(l.key) < 0) return;
+      if (lastGroup && l.group !== lastGroup) { var sep = el("span", "gnav__sep"); sep.setAttribute("aria-hidden", "true"); links.appendChild(sep); }
+      lastGroup = l.group;
       var a = document.createElement("a");
       a.href = l.href; a.textContent = l.label;
       if (l.match) a.className = "is-here";
@@ -216,12 +330,7 @@
     bar.appendChild(burger);
 
     var panel = el("nav", "gnav__panel" + ((dark || OVERLAY) ? " gnav--darkpanel" : "") + (OVERLAY ? " gnav__panel--mini" : ""));
-    LINKS.forEach(function (l) {
-      var a = document.createElement("a");
-      a.href = l.href; a.textContent = l.label;
-      if (l.match) a.className = "is-here";
-      panel.appendChild(a);
-    });
+    fillPanel(panel);
 
     function setOpen(open) {
       burger.setAttribute("aria-expanded", open ? "true" : "false");
@@ -238,6 +347,7 @@
       if (!panel.contains(e.target) && !burger.contains(e.target)) setOpen(false);
     });
 
+    if (ON_STOP) buildTrail();
     document.body.insertBefore(panel, document.body.firstChild);
     document.body.insertBefore(bar, document.body.firstChild);
   }

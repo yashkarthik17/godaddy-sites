@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>What We Do — Glad You Were Born Today</title>
+  <meta name="description" content="Glad You Were Born Today is a birthday song first. Hear it, invite Starry and the Crashers to your party, see the merch, and find your way to the rest of the site." />
+  <!-- i18n guard: runs before body parses. Only touches the document when a
+       Spanish visitor is detected (?lang=es); EN visitors never get this class.
+       Also: arriving from the grown-ups story's swipe ending, the page rises in. -->
+  <script>
+  (function () {
+    function gywbtLang() {
+      var m = /[?&]lang=(en|es)/.exec(location.search);
+      if (m) return m[1];
+      return 'en';   // no stored preference (user direction): explicit ?lang= only
+    }
+    if (gywbtLang() === 'es') document.documentElement.classList.add('sw-i18n-pending');
+    try {
+      if (sessionStorage.getItem('gywbt-arrive')) {
+        sessionStorage.removeItem('gywbt-arrive');
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.documentElement.classList.add('arrive');
+        document.addEventListener('animationend', function done(e) {
+          if (e.target !== document.body) return;
+          document.documentElement.classList.remove('arrive');
+          document.removeEventListener('animationend', done);
+        });
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <style>
+    /* What We Do: the grown-ups' lead-in page. The grown-ups story swipes into it.
+       It says what the brand is (the song first, then the crew at your party and the merch)
+       and points to the rest of the site. Same night-and-gold look as the crew page. */
+    :root {
+      --bg: #1D2B50;
+      --panel: #24345F;
+      --cream: #FFF9EE;
+      --cream-soft: #c9c4d8;
+      --gold: #e6c46a;
+      --pink: #E84A9B;
+      --line: rgba(230, 196, 106, .3);
+      --font-display: "Baloo 2", ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+      --font-royal: "Cormorant Garamond", Georgia, serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    @keyframes arriveIn { from { opacity: 0; transform: translateY(56px); } to { opacity: 1; transform: none; } }
+    html.arrive body { animation: arriveIn .8s cubic-bezier(.22, .8, .3, 1) both; }
+    html { scroll-padding-top: 76px; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    html, body { margin: 0; background: var(--bg); color: var(--cream); font-family: var(--font-body); }
+    body { background: radial-gradient(70% 40% at 78% 0%, rgba(232, 74, 155, .18), transparent 70%), linear-gradient(180deg, #1D2B50 0%, #17224A 60%, #141E3A 100%) fixed; }
+    .sw-i18n-pending [data-i18n] { visibility: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
+
+    /* ---- hero: the song ---- */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(20px, 4vw, 48px); align-items: center; padding: clamp(28px, 6vh, 64px) 0 0; }
+    .eyebrow { display: block; font-family: var(--font-display); font-weight: 700; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+    .hero h1 { margin: 8px 0 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.3rem, 6vw, 3.7rem); line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; }
+    .hero__rule { width: 120px; height: 2px; margin: 16px 0 0; background: linear-gradient(90deg, var(--gold), transparent); }
+    .hero p { margin: 16px 0 0; max-width: 52ch; font-size: clamp(1rem, 1.3vw, 1.14rem); line-height: 1.58; color: var(--cream-soft); }
+    .hero p b { color: var(--cream); }
+    .song { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; max-width: 460px; margin-top: 22px; padding: 12px 18px 12px 12px;
+      border-radius: 999px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 14px 30px rgba(5, 8, 24, .45); }
+    .song__play { width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; font-size: 1.2rem; line-height: 1;
+      background: var(--gold); color: #1D2B50; box-shadow: 0 0 0 4px rgba(230, 196, 106, .25); }
+    .song__play:hover { filter: brightness(1.08); }
+    .song.is-on .song__play { animation: songPulse 1.6s ease-in-out infinite; }
+    @keyframes songPulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(230, 196, 106, .25); } 50% { box-shadow: 0 0 0 10px rgba(230, 196, 106, .1); } }
+    .song__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .song__body b { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
+    .song__body span { font-size: .86rem; line-height: 1.35; color: var(--cream-soft); }
+    .song__bar { height: 5px; margin-top: 6px; border-radius: 3px; overflow: hidden; background: rgba(255, 249, 238, .16); }
+    .song__bar i { display: block; width: 0; height: 100%; background: var(--gold); }
+    .song__time { font-family: var(--font-display); font-weight: 700; font-size: .9rem; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border-radius: 999px; text-decoration: none;
+      font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; background: var(--gold); color: #1D2B50; }
+    .cta:hover { filter: brightness(1.08); }
+    .cta--ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 2px rgba(255, 249, 238, .45); }
+    .hero__art { position: relative; margin: 0; }
+    .hero__art img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px; box-shadow: 0 0 0 2px var(--line), 0 24px 50px rgba(5, 8, 24, .6); }
+    .hero__art figcaption { margin-top: 10px; font-family: var(--font-royal); font-style: italic; font-size: 1.08rem; color: var(--cream-soft); text-align: center; }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+
+    /* ---- sections ---- */
+    .sec { padding-top: clamp(44px, 8vh, 80px); }
+    .sect { display: flex; align-items: center; gap: 18px; }
+    .sect h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.55rem, 3.4vw, 2.1rem); line-height: 1.12; }
+    .sect::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+    .sect__note { margin: 8px 0 0; max-width: 64ch; color: var(--cream-soft); line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .grid--4 { grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); }      /* four across on a wide screen, two by two on a narrow one */
+    .card { position: relative; display: flex; flex-direction: column; padding: 20px 20px 18px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); }
+    .card h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; line-height: 1.15; }
+    .card__tag { margin: 4px 0 0; font-family: var(--font-royal); font-style: italic; font-size: 1.08rem; color: var(--gold); }
+    .card ul { margin: 12px 0 0; padding: 0 0 0 18px; color: var(--cream-soft); font-size: .95rem; line-height: 1.5; }
+    .card li + li { margin-top: 6px; }
+    .card > p { margin: 8px 0 16px; color: var(--cream-soft); font-size: .95rem; line-height: 1.5; }
+    .card__flag { position: absolute; top: -11px; right: 16px; padding: 2px 12px; border-radius: 999px; background: var(--pink); color: #fff;
+      font-family: var(--font-display); font-weight: 800; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
+    .badge { align-self: flex-start; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--gold); white-space: nowrap;
+      font-family: var(--font-display); font-weight: 700; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
+    .card .badge { margin-top: auto; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 20px; }
+    .row a:not(.cta) { font-family: var(--font-display); font-weight: 700; text-underline-offset: 3px; }
+    .row a:not(.cta):hover { color: var(--gold); }
+
+    /* the rest of the site */
+    .tile { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px 20px; border-radius: 18px; text-decoration: none; background: var(--panel); border: 1px solid var(--line);
+      transition: transform .2s ease, border-color .2s ease; }
+    .tile:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .tile b { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; line-height: 1.2; }
+    .tile span { color: var(--cream-soft); font-size: .94rem; line-height: 1.5; }
+    .tile i { margin-top: auto; padding-top: 6px; font-style: normal; font-family: var(--font-display); font-weight: 700; color: var(--gold); }
+
+    /* mission band + footer */
+    .band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(44px, 8vh, 80px);
+      padding: clamp(22px, 4vw, 38px); border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(120deg, rgba(232, 74, 155, .16), rgba(36, 52, 95, .9)); }
+    .band h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 3.2vw, 2rem); line-height: 1.12; }
+    .band p { margin: 8px 0 0; max-width: 56ch; color: var(--cream-soft); line-height: 1.55; }
+    footer { padding: clamp(30px, 6vh, 56px) 18px 34px; text-align: center; color: var(--cream-soft); font-size: .85rem; }
+    footer b { font-family: var(--font-display); color: var(--cream); }
+    @media (prefers-reduced-motion: reduce) { html.arrive body { animation: none; } .tile { transition: none; } .song.is-on .song__play { animation: none; } }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <header class="hero">
+      <div>
+        <span class="eyebrow" data-i18n="hero_eyebrow">Glad You Were Born Today</span>
+        <h1 data-i18n="hero_h1">It all starts with a song.</h1>
+        <div class="hero__rule"></div>
+        <p data-i18n="hero_p"><b>Glad You Were Born Today</b> is a birthday song first. Everything else grew out of it: the crew who sing it at your party, the things we make, and one promise. No birthday alone, ever.</p>
+        <div class="song" id="song">
+          <button class="song__play" id="songBtn" type="button" aria-label="Play the song" data-i18n="song_play" data-i18n-attr="aria-label">&#9654;</button>
+          <div class="song__body">
+            <b data-i18n="song_title">Hear the song</b>
+            <span data-i18n="song_note">About a minute of it, as you heard it in the story.</span>
+            <div class="song__bar" aria-hidden="true"><i id="songBar"></i></div>
+          </div>
+          <span class="song__time" id="songTime" aria-hidden="true">0:00</span>
+        </div>
+        <audio id="songAudio" preload="none" src="assets/audio/theme.m4a?v=1"></audio>
+        <div class="hero__actions">
+          <a class="cta" href="#party" data-i18n="hero_cta1">Have us at your party</a>
+          <a class="cta cta--ghost" href="#merch" data-i18n="hero_cta2">See the merch</a>
+        </div>
+      </div>
+      <figure class="hero__art">
+        <img src="assets/flyhome.webp" width="1920" height="1080" alt="Four grown-ups in a backyard at night wave to Starry and three Crashers riding a small glowing cloud" data-i18n-alt="hero_alt" />
+        <figcaption data-i18n="hero_cap">Grown-ups get birthdays too.</figcaption>
+      </figure>
+    </header>
+
+    <main>
+
+      <!-- ============ HAVE US AT YOUR PARTY ============ -->
+      <section class="sec" id="party">
+        <div class="sect"><h2 data-i18n="party_h2">Have us at your party</h2></div>
+        <p class="sect__note" data-i18n="party_note">Invite Starry and the Crashers to a birthday: a grown-up&rsquo;s, a kid&rsquo;s, or the whole family&rsquo;s. Every crash is planned with you, sized to the room, and always a surprise to exactly one person.</p>
+        <ul class="grid">
+          <li class="card">
+            <h3 data-i18n="way1_h">The Fly-By</h3>
+            <p class="card__tag" data-i18n="way1_tag">for the quiet ones</p>
+            <ul>
+              <li data-i18n="way1_a">One Crasher, matched to the birthday month</li>
+              <li data-i18n="way1_b">Confetti moment + the song, sung loud</li>
+              <li data-i18n="way1_c">A birthday card from the whole crew</li>
+            </ul>
+          </li>
+          <li class="card">
+            <span class="card__flag" data-i18n="way2_flag">The classic</span>
+            <h3 data-i18n="way2_h">The Full Crash</h3>
+            <p class="card__tag" data-i18n="way2_tag">the one from the film</p>
+            <ul>
+              <li data-i18n="way2_a">Starry + three Crashers burst in mid-party</li>
+              <li data-i18n="way2_b">Confetti cannons, streamers, the anthem</li>
+              <li data-i18n="way2_c">Photo hour: the album nobody agrees on</li>
+              <li data-i18n="way2_d">Send-off wave from the lawn</li>
+            </ul>
+          </li>
+          <li class="card">
+            <h3 data-i18n="way3_h">The Glow-Up</h3>
+            <p class="card__tag" data-i18n="way3_tag">total transformation</p>
+            <ul>
+              <li data-i18n="way3_a">The crew arrives early and rebuilds the room</li>
+              <li data-i18n="way3_b">Cake tower, balloon arches, dance floor</li>
+              <li data-i18n="way3_c">The Full Crash, on top of all of it</li>
+            </ul>
+          </li>
+        </ul>
+        <div class="row">
+          <span class="badge" data-i18n="soon_badge">Booking opens soon</span>
+          <a class="cta" href="../hire.html" data-i18n="party_cta">Hire the Crew</a>
+          <a href="crew.html" data-i18n="party_crew">Meet the crew &rarr;</a>
+        </div>
+      </section>
+
+      <!-- ============ THE MERCH ============ -->
+      <section class="sec" id="merch">
+        <div class="sect"><h2 data-i18n="merch_h2">The merch</h2></div>
+        <p class="sect__note" data-i18n="merch_note">The song, the crew and the party, in things you can hold. Everything in the store is marked coming soon for now.</p>
+        <ul class="grid grid--4">
+          <li class="card">
+            <h3 data-i18n="m1_h">The Song on Vinyl</h3>
+            <p data-i18n="m1_p">Three minutes, pressed to wax.</p>
+            <span class="badge" data-i18n="soon">Coming soon</span>
+          </li>
+          <li class="card">
+            <h3 data-i18n="m2_h">Starry Plush</h3>
+            <p data-i18n="m2_p">The star of the show, hug-sized. Glows softly after lights-out.</p>
+            <span class="badge" data-i18n="soon">Coming soon</span>
+          </li>
+          <li class="card">
+            <h3 data-i18n="m3_h">Birthday Crash Kit</h3>
+            <p data-i18n="m3_p">The full crash: confetti cannons, streamer trails, and a door-kicking playlist.</p>
+            <span class="badge" data-i18n="soon">Coming soon</span>
+          </li>
+          <li class="card">
+            <h3 data-i18n="m4_h">Card Pack &mdash; The Twelve</h3>
+            <p data-i18n="m4_p">One card for every month, one Crasher on each. Send one early.</p>
+            <span class="badge" data-i18n="soon">Coming soon</span>
+          </li>
+        </ul>
+        <div class="row">
+          <a class="cta" href="../store.html" data-i18n="merch_cta">Visit the Party Store</a>
+        </div>
+      </section>
+
+      <!-- ============ THE REST OF THE SITE ============ -->
+      <section class="sec" id="more">
+        <div class="sect"><h2 data-i18n="more_h2">Where to next</h2></div>
+        <ul class="grid grid--4">
+          <li><a class="tile" href="crew.html"><b data-i18n="t1_h">The Crew</b><span data-i18n="t1_p">Starry and the twelve Crashers, one for every birthday month. Find yours.</span><i data-i18n="t1_go">Meet them &rarr;</i></a></li>
+          <li><a class="tile" href="radio.html"><b data-i18n="t2_h">Birthday Carols Radio</b><span data-i18n="t2_p">A radio that only plays birthday songs. This is the Grown-Ups Station; the kids have their own.</span><i data-i18n="t2_go">Turn it on &rarr;</i></a></li>
+          <li><a class="tile" href="../series.html"><b data-i18n="t3_h">The Series</b><span data-i18n="t3_p">Birthday Crasherz, the animated series. Coming soon, with two shorts to watch today.</span><i data-i18n="t3_go">Watch &rarr;</i></a></li>
+          <li><a class="tile" href="../world.html"><b data-i18n="t4_h">The World</b><span data-i18n="t4_p">For the kids: the legend of Starry, the Crash Pad, and a file on every Crasher.</span><i data-i18n="t4_go">Explore &rarr;</i></a></li>
+        </ul>
+      </section>
+
+    </main>
+
+    <section class="band">
+      <div>
+        <h2 data-i18n="band_h2">No birthday alone. Ever.</h2>
+        <p data-i18n="band_p">The song is a promise. About $43 a month sponsors a child through Compassion International, with a letter tied to their birthday.</p>
+      </div>
+      <a class="cta" href="../mission.html" data-i18n="band_cta">Our mission</a>
+    </section>
+  </div>
+
+  <footer data-i18n="footer">&copy; 2026 <b>Glad You Were Born Today</b> &middot; From Starry &amp; the Crashers</footer>
+
+  <script src="../nav.js?v=18"></script>
+  <script>
+  (function () {
+    var ES = /[?&]lang=es/.test(location.search);
+    /* ---- the song: the story's theme track, in the visitor's language ---- */
+    var A = document.getElementById('songAudio'), box = document.getElementById('song'), btn = document.getElementById('songBtn');
+    var LBL = ES ? ['Reproducir la canción', 'Pausar la canción'] : ['Play the song', 'Pause the song'];
+    if (ES) A.src = 'assets/audio/theme-es.m4a?v=1';
+    function paint() {
+      var on = !A.paused && !A.ended;
+      box.classList.toggle('is-on', on);
+      btn.innerHTML = on ? '&#10074;&#10074;' : '&#9654;';
+      btn.setAttribute('aria-label', LBL[on ? 1 : 0]);
+    }
+    btn.addEventListener('click', function () { if (A.paused) { var p = A.play(); if (p && p.catch) p.catch(function () {}); } else A.pause(); });
+    ['play', 'playing', 'pause', 'ended'].forEach(function (ev) { A.addEventListener(ev, paint); });
+    A.addEventListener('timeupdate', function () {
+      var t = Math.floor(A.currentTime || 0);
+      document.getElementById('songBar').style.width = (A.duration ? Math.min(100, A.currentTime / A.duration * 100) : 0) + '%';
+      document.getElementById('songTime').textContent = Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + (t % 60);
+    });
+
+    if (!ES) return;
+    var T = {
+      title: "Qué Hacemos — Glad You Were Born Today",
+      hero_eyebrow: "Glad You Were Born Today",
+      hero_h1: "Todo empieza con una canción.",
+      hero_p: "<b>Glad You Were Born Today</b> es, antes que nada, una canción de cumpleaños. Todo lo demás nació de ella: la tripulación que la canta en tu fiesta, las cosas que hacemos y una promesa. Ningún cumpleaños solo, jamás.",
+      song_title: "Escucha la canción",
+      song_note: "Cerca de un minuto, tal como sonó en la historia.",
+      hero_cta1: "Invítanos a tu fiesta",
+      hero_cta2: "Mira los productos",
+      hero_alt: "Cuatro adultos en un patio de noche se despiden de Starry y tres Crashers que viajan en una pequeña nube brillante",
+      hero_cap: "Los grandes también cumplen años.",
+      party_h2: "Invítanos a tu fiesta",
+      party_note: "Invita a Starry y a los Crashers a un cumpleaños: el de un adulto, el de un niño o el de toda la familia. Cada colado se planea contigo, se ajusta al espacio, y siempre es una sorpresa para una sola persona.",
+      way1_h: "El Sobrevuelo", way1_tag: "para los más discretos",
+      way1_a: "Un Crasher, elegido según el mes de cumpleaños",
+      way1_b: "Un momento de confeti + la canción, cantada a todo volumen",
+      way1_c: "Una tarjeta de cumpleaños de parte de toda la tripulación",
+      way2_flag: "El clásico",
+      way2_h: "El Colado Completo", way2_tag: "el de la película",
+      way2_a: "Starry + tres Crashers irrumpen a mitad de la fiesta",
+      way2_b: "Cañones de confeti, serpentinas, el himno",
+      way2_c: "La hora de las fotos: el álbum en el que nadie se pone de acuerdo",
+      way2_d: "Despedida con la mano desde el jardín",
+      way3_h: "La Transformación", way3_tag: "transformación total",
+      way3_a: "La tripulación llega temprano y reconstruye el salón",
+      way3_b: "Torre de pastel, arcos de globos, pista de baile",
+      way3_c: "El Colado Completo, además de todo esto",
+      soon_badge: "Las reservas abren pronto",
+      party_cta: "Contrata a la Tripulación",
+      party_crew: "Conoce a la tripulación &rarr;",
+      merch_h2: "Los productos",
+      merch_note: "La canción, la tripulación y la fiesta, en cosas que puedes tener en las manos. Por ahora, todo en la tienda aparece como muy pronto.",
+      soon: "Muy pronto",
+      m1_h: "La Canción en Vinilo", m1_p: "Tres minutos, prensados en vinilo.",
+      m2_h: "Peluche de Starry", m2_p: "La estrella del espectáculo, en tamaño abrazable. Brilla suavemente cuando se apagan las luces.",
+      m3_h: "Kit de Cumpleaños Colado", m3_p: "El colado completo: cañones de confeti, estelas de serpentinas, y una playlist que tumba la puerta.",
+      m4_h: "Paquete de Tarjetas &mdash; Los Doce", m4_p: "Una tarjeta para cada mes, un Crasher en cada una. Envía una con anticipación.",
+      merch_cta: "Visita la Tienda de Fiestas",
+      more_h2: "Adónde seguir",
+      t1_h: "La Tripulación", t1_p: "Starry y los doce Crashers, uno para cada mes de cumpleaños. Encuentra el tuyo.", t1_go: "Conócelos &rarr;",
+      t2_h: "Radio Birthday Carols", t2_p: "Una radio que solo toca canciones de cumpleaños. Esta es la Estación de Grandes; los niños tienen la suya.", t2_go: "Enciéndela &rarr;",
+      t3_h: "La Serie", t3_p: "Birthday Crasherz, la serie animada. Muy pronto, con dos cortos para ver hoy.", t3_go: "Mira &rarr;",
+      t4_h: "El Mundo", t4_p: "Para los niños: la leyenda de Starry, el Crash Pad y un expediente de cada Crasher.", t4_go: "Explora &rarr;",
+      band_h2: "Ningún cumpleaños solo. Jamás.",
+      band_p: "La canción es una promesa. Unos $43 al mes apadrinan a un niño a través de Compassion International, con una carta ligada a su cumpleaños.",
+      band_cta: "Nuestra misión",
+      footer: "&copy; 2026 <b>Glad You Were Born Today</b> &middot; De parte de Starry y los Crashers"
+    };
+    document.title = T.title;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (!(key in T) || el.getAttribute('data-i18n-attr')) return;   // the play button's label is set by paint()
+      el.innerHTML = T[key];
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-alt');
+      if (key in T) el.setAttribute('alt', T[key]);
+    });
+    paint();
+    document.documentElement.classList.remove('sw-i18n-pending');
+  })();
+  </script>
+</body>
+</html>

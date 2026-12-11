@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-band="kids">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Birthday Carols Radio: Kids Station — Glad You Were Born Today</title>
+  <meta name="description" content="Birthday Carols Radio, the Kids Station: an all-birthday radio with real dials and knobs. Spin through sing-along classics, party anthems and birthday songs from around the world." />
+  <!-- i18n guard: runs before body parses. Only touches the document when a
+       Spanish visitor is detected (?lang=es); EN visitors never get this
+       class, so EN rendering/behavior is unchanged. -->
+  <script>
+  (function () {
+    function gywbtLang() {
+      var m = /[?&]lang=(en|es)/.exec(location.search);
+  if (m) return m[1];
+  return 'en';   // no stored preference (user direction): explicit ?lang= only
+    }
+    if (gywbtLang() === 'es') document.documentElement.classList.add('sw-i18n-pending');
+  })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <!-- The radio's look and engine are shared with adult/radio.html. -->
+  <link rel="stylesheet" href="radio.css?v=16" />
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="hero">
+      <h1>Birthday Carols <span class="hero__by" data-i18n="hero_by">powered by Glad You Were Born Today</span></h1>
+      <p class="hero__tag" data-i18n="hero_tag">Have a Happier Birthday</p>
+    </header>
+
+    <main>
+      <section class="radio" id="radio" data-power="off" data-onair="no" aria-label="Birthday Carols Radio" data-i18n="radio_label" data-i18n-attr="aria-label">
+        <span class="radio__antenna" aria-hidden="true"></span>
+        <span class="radio__foot radio__foot--l" aria-hidden="true"></span>
+        <span class="radio__foot radio__foot--r" aria-hidden="true"></span>
+
+        <div class="dial">
+          <div class="dial__lit">
+            <div class="dial__top">
+              <span class="dial__band" id="bandName">Kids Station</span>
+              <span class="dial__kicker"><span id="dTitle"></span> &middot; <span id="dArtist"></span></span>
+              <span class="lamps">
+                <span class="vu" id="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="onair" data-i18n="onair">On air</span>
+              </span>
+            </div>
+            <div class="dial__mid">
+              <div class="dial__freq"><b id="freq">88.0</b><span>FM</span></div>
+              <div class="dial__now" id="nowSong">
+                <b id="nowTitle"></b>
+                <span class="dial__by" id="nowBy"></span>
+                <p class="dial__note" id="nowNote"></p>
+              </div>
+            </div>
+            <div class="scale" id="scale">
+              <div class="scale__segs" id="segs"></div>
+              <div class="scale__ticks" id="ticks"></div>
+              <div class="scale__nums" aria-hidden="true">
+                <span style="left:0%">88</span><span style="left:20%">92</span><span style="left:40%">96</span><span style="left:60%">100</span><span style="left:80%">104</span><span style="left:100%">108</span>
+              </div>
+              <div class="scale__needle" id="needle"></div>
+            </div>
+          </div>
+          <div class="dial__deck">
+            <p class="tv__off" data-i18n="tv_off">The radio is off. Press the red button or turn a knob.</p>
+            <div class="deckp" id="screen" hidden>
+              <button class="deckp__play" id="clipBtn" type="button" aria-label="Play">&#9654;</button>
+              <div class="deckp__bar" aria-hidden="true"><i id="clipBar"></i></div>
+              <span class="deckp__time" id="clipTime" aria-hidden="true">0:00</span>
+            </div>
+            <button class="tv__btn" id="mbBtn" type="button" hidden></button>
+            <p class="tv__links" id="clipLinks" hidden><span id="clipNote">30-second preview. Full song:</span><a id="amLink" href="https://music.apple.com/" target="_blank" rel="noopener">Apple Music &#8599;</a><a id="spLink" href="https://open.spotify.com/" target="_blank" rel="noopener" hidden>Spotify &#8599;</a></p>
+            <p class="tv__status" id="nowStatus" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="deck">
+
+          <div class="panel">
+            <div class="knobs">
+              <div class="knobwrap knobwrap--side">
+                <div class="knob knob--vol" id="kVol" role="slider" tabindex="0" aria-label="Volume" data-i18n="k_vol" data-i18n-attr="aria-label" aria-valuemin="0" aria-valuemax="10" aria-valuenow="7"><div class="knob__cap"></div></div>
+                <span class="knob__label" data-i18n="k_vol_t">Volume</span>
+                <span class="knob__read" id="volRead">7</span>
+              </div>
+              <div class="knobwrap">
+                <div class="knob knob--lg" id="kTune" role="slider" tabindex="0" aria-label="Tuning" data-i18n="k_tune" data-i18n-attr="aria-label" aria-valuemin="1" aria-valuemax="34" aria-valuenow="1"><div class="knob__cap"></div></div>
+                <span class="knob__label" data-i18n="k_tune_t">Tuning</span>
+                <span class="knob__read" id="tuneRead"></span>
+              </div>
+            </div>
+
+            <div class="gsel">
+              <span class="knob__label" id="gSelLabel" data-i18n="k_genre_t">Genre</span>
+              <div class="gsel__keys" id="gSel" role="group" aria-labelledby="gSelLabel"></div>
+            </div>
+
+            <div class="keys">
+              <button class="power" id="power" type="button" aria-pressed="false" aria-label="Power" data-i18n="power" data-i18n-attr="aria-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8" /><path d="M6.3 6.8a8 8 0 1 0 11.4 0" /></svg>
+              </button>
+              <button class="key" id="prev" type="button" aria-label="Previous song" data-i18n="key_prev" data-i18n-attr="aria-label">&#9664;</button>
+              <button class="key" id="next" type="button" aria-label="Next song" data-i18n="key_next" data-i18n-attr="aria-label">&#9654;</button>
+              <button class="key" id="surprise" type="button" data-i18n="key_surprise">&#9733; Surprise me</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="howto" data-i18n="howto">The big knob tunes. The left knob is the volume. The genre menu jumps to a new kind of song.</p>
+
+      <section class="songs" id="songs" aria-labelledby="songsH">
+        <div class="songs__head"><h2 id="songsH"></h2><span class="songs__count" id="songsCount"></span></div>
+        <p class="songs__hint" id="songsHint"></p>
+        <div id="songList"></div>
+        <p class="songs__more" id="songsMore"></p>
+      </section>
+
+    </main>
+
+  </div>
+
+  <footer data-i18n="footer">&copy; 2026 <b>Glad You Were Born Today</b> &middot; From Starry &amp; the Crashers</footer>
+
+  <script src="nav.js?v=18"></script>
+  <script>
+  /* i18n swap for the static text (same pattern as the other pages). */
+  (function () {
+    function gywbtLang() {
+      var m = /[?&]lang=(en|es)/.exec(location.search);
+      if (m) return m[1];
+      return 'en';
+    }
+    if (gywbtLang() !== 'es') { document.documentElement.classList.remove('sw-i18n-pending'); return; }
+    var ES = {
+      title: "Radio Birthday Carols: Estación de Niños — Glad You Were Born Today",
+      hero_by: "con la energía de Glad You Were Born Today",
+      hero_tag: "Ten un cumpleaños más feliz",
+      radio_label: "Radio Birthday Carols",
+      onair: "Al aire",
+      k_vol: "Volumen", k_vol_t: "Volumen",
+      k_tune: "Sintonía", k_tune_t: "Sintonía",
+      k_genre: "Género", k_genre_t: "Género",
+      power: "Encendido",
+      tv_off: "La radio está apagada. Presiona el botón rojo o gira una perilla.",
+      key_prev: "Canción anterior", key_next: "Canción siguiente",
+      key_surprise: "&#9733; Sorpréndeme",
+      howto: "La perilla grande sintoniza. La de la izquierda es el volumen. El menú de género salta a otro tipo de canción.",
+      footer: "&copy; 2026 <b>Glad You Were Born Today</b> &middot; De Starry y los Crashers"
+    };
+    document.title = ES.title;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (!(key in ES)) return;
+      var attr = el.getAttribute('data-i18n-attr');
+      if (attr) el.setAttribute(attr, ES[key]); else el.innerHTML = ES[key];
+    });
+    document.documentElement.lang = 'es';
+    document.documentElement.classList.remove('sw-i18n-pending');
+  })();
+  </script>
+  <script src="radio.js?v=11"></script>
+</body>
+</html>
