@@ -2,6 +2,13 @@
 DirectoryIndex index.html
 Options -Indexes
 
+# The main site's WordPress rewrite rules in the parent folder would otherwise
+# apply here and turn every missing file into a 500 error. Turning the engine
+# on with no rules of our own switches the inherited ones off.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+</IfModule>
+
 <IfModule mod_mime.c>
   AddType application/vnd.apple.mpegurl .m3u8
   AddType video/iso.segment .m4s
