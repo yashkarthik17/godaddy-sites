@@ -131,6 +131,7 @@
                         letter-spacing: .14em; text-transform: uppercase; color: #fff;
                         background: var(--ink); padding: 7px 16px; border-radius: 999px;
                         border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent); }
+    .hero__art:not([data-badge])::after { display: none; }   /* badge removed (user direction 2026-12-13) */
     @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 
     /* ---- section headings (as crashers.html) ---- */
@@ -366,19 +367,17 @@
 
     <header class="hero">
       <div>
-        <span class="hero__eyebrow" data-i18n="hero_eyebrow">An atlas of Starry&rsquo;s small world</span>
         <h1 data-i18n="hero_h1">Enter the World of Birthday</h1>
         <hr class="hero__rule" />
         <p class="hero__lead" data-i18n="hero_lead">Long ago, a small golden star set a table on a cloud, lit one candle, and waited. Nobody came. Nobody yet knew what a birthday was.</p>
         <p data-i18n="hero_p">So <b>Starry</b> sang a song, built a clubhouse shaped like a star, and waited for the song to bring help. It brought twelve: the crew, one for every month, who all made Starry&rsquo;s promise their own. No birthday alone, ever. This is Starry&rsquo;s world. It is small, it floats, there is confetti in most of it, and the song is in all of it. Come in.</p>
-        <p class="hero__quote" data-i18n="hero_quote">&ldquo;Let&rsquo;s GO!&rdquo; — Starry, every single time</p>
         <div class="gy-song"></div>
         <div class="hero__cta">
           <a class="btn" href="legend.html" data-i18n="hero_cta1">Begin with the legend</a>
           <a class="btn btn--light" href="#map" data-i18n="hero_cta2">Unfold the map</a>
         </div>
       </div>
-      <div class="hero__art" data-badge="No. 00 — the star of the show" data-i18n="badge" data-i18n-attr="data-badge">
+      <div class="hero__art">
         <img src="assets/characters/starry.webp" width="900" height="900" alt="Starry — a smiling golden star in a party hat, holding balloons and a gift" data-i18n-alt="hero_art_alt" />
       </div>
     </header>
