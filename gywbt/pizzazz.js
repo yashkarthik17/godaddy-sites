@@ -20,7 +20,11 @@
   // "a tad bit more balloons on the kids"): two balloons per pop instead of
   // one, up to six in the air, and one extra for every stretch of scrolling.
   var MORE = !!(document.currentScript && document.currentScript.hasAttribute("data-more"));
-  var MAX_BALLOONS = MORE ? 9 : 3;
+  // data-arrive on the script tag: the two pages the story videos scroll into
+  // (The World, and the grown-ups What We Do). They open with a bigger welcome:
+  // more balloons and confetti (user direction 2026-12-13).
+  var ARRIVE = !!(document.currentScript && document.currentScript.hasAttribute("data-arrive"));
+  var MAX_BALLOONS = ARRIVE ? 14 : (MORE ? 9 : 3);
 
   var css = [
     ".pz{position:fixed;inset:0;z-index:900;overflow:hidden;pointer-events:none;}",
@@ -125,9 +129,20 @@
   function flurry(n) {
     for (var i = 0; i < n; i++) setTimeout(balloon, i * 280);
   }
+  if (ARRIVE) {
+    // the welcome: three confetti puffs across the top and two waves of balloons
+    setTimeout(function () {
+      var w = window.innerWidth, h = window.innerHeight;
+      [0.22, 0.5, 0.78].forEach(function (fx, i) {
+        setTimeout(function () { confetti(w * fx, h * (i === 1 ? 0.3 : 0.38)); }, i * 260);
+      });
+      flurry(9);
+    }, 450);
+    setTimeout(function () { flurry(5); }, 3600);
+  }
   if (MORE) {
     // the start: a handful float up as the page arrives
-    setTimeout(function () { flurry(6); }, 500);
+    if (!ARRIVE) setTimeout(function () { flurry(6); }, 500);
     // the end: once, when the visitor reaches the bottom of the page
     var finale = false;
     window.addEventListener("scroll", function () {
