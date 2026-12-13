@@ -20,7 +20,7 @@
   // "a tad bit more balloons on the kids"): two balloons per pop instead of
   // one, up to six in the air, and one extra for every stretch of scrolling.
   var MORE = !!(document.currentScript && document.currentScript.hasAttribute("data-more"));
-  var MAX_BALLOONS = MORE ? 6 : 3;
+  var MAX_BALLOONS = MORE ? 9 : 3;
 
   var css = [
     ".pz{position:fixed;inset:0;z-index:900;overflow:hidden;pointer-events:none;}",
@@ -119,6 +119,27 @@
       if (MORE) setTimeout(balloon, 420);          // a second one, from the other edge
     });
   }, { threshold: 0.9 });
+
+  // Kids pages open and close with a small flurry (user direction 2026-12-13:
+  // "a bit more balloons ... especially at the start", and at the end).
+  function flurry(n) {
+    for (var i = 0; i < n; i++) setTimeout(balloon, i * 280);
+  }
+  if (MORE) {
+    // the start: a handful float up as the page arrives
+    setTimeout(function () { flurry(6); }, 500);
+    // the end: once, when the visitor reaches the bottom of the page
+    var finale = false;
+    window.addEventListener("scroll", function () {
+      if (finale) return;
+      var doc = document.documentElement;
+      if (window.innerHeight + (window.pageYOffset || 0) >= doc.scrollHeight - 160) {
+        finale = true;
+        confetti(window.innerWidth * 0.5, window.innerHeight * 0.62);
+        flurry(6);
+      }
+    }, { passive: true });
+  }
 
   var heads = document.querySelectorAll("main h2, .wrap h2, section h2");
   Array.prototype.forEach.call(heads, function (h) { io.observe(h); });
