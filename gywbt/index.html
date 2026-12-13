@@ -278,6 +278,32 @@
   .open-btn:not(.is-seal):hover, .sheet-btn:hover{ filter:brightness(1.06) saturate(1.08); }
   .open-btn:not(.is-seal):active, .sheet-btn:active{ filter:brightness(.95); }
   .open-btn:not(.is-seal):focus-visible, .sheet-btn:focus-visible{ outline:3px solid var(--ink); outline-offset:4px; }
+  /* the language switch wears the same gold plate, one size down
+     (user direction 2026-12-13) */
+  .sheet-lang{
+    --rivet: #FFF4B5 0 1.2px, #A87A0E 1.8px, rgba(168,122,14,0) 2.6px;
+    border:2.5px solid transparent;
+    background:
+      radial-gradient(circle at 13px 50%, var(--rivet)) padding-box,
+      radial-gradient(circle at calc(100% - 13px) 50%, var(--rivet)) padding-box,
+      radial-gradient(ellipse 70% 46% at 50% 4%, rgba(255,255,255,.6), rgba(255,255,255,0) 72%) padding-box,
+      linear-gradient(180deg,#FFF7BE 0%,#F8DF68 15%,#E4B62E 45%,#F5D25A 60%,#DBA422 82%,#B8810E 100%) padding-box,
+      linear-gradient(180deg,#FFFFFF 0%,#B4B9BF 30%,#F5F6F7 48%,#7C8188 72%,#E6E8EA 100%) border-box;
+    color:#6B4C07;
+    text-shadow:0 1px 0 rgba(255,247,196,.85), 0 -1px 0 rgba(84,56,0,.28);
+    padding:8px 26px;margin-top:4px;
+    box-shadow:0 2px 0 #7E5E10, 0 8px 16px rgba(40,25,0,.34), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -3px 5px rgba(140,90,0,.3);
+  }
+  .sheet-lang:hover{
+    background:
+      radial-gradient(circle at 13px 50%, var(--rivet)) padding-box,
+      radial-gradient(circle at calc(100% - 13px) 50%, var(--rivet)) padding-box,
+      radial-gradient(ellipse 70% 46% at 50% 4%, rgba(255,255,255,.75), rgba(255,255,255,0) 72%) padding-box,
+      linear-gradient(180deg,#FFFAD0 0%,#FBE680 15%,#ECC140 45%,#F9DB6C 60%,#E2AE2E 82%,#C18A14 100%) padding-box,
+      linear-gradient(180deg,#FFFFFF 0%,#B4B9BF 30%,#F5F6F7 48%,#7C8188 72%,#E6E8EA 100%) border-box;
+    transform:translateY(-1px);
+  }
+  .sheet-lang:active{transform:translateY(2px);box-shadow:0 0 0 #7E5E10, inset 0 2px 5px rgba(140,90,0,.4);}
   @media (prefers-reduced-motion: reduce){
     .open-cta:not(.is-seal), .sheet-btn{ animation:none; }
   }
@@ -313,7 +339,7 @@
   <canvas id="confetti"></canvas>
   <div class="loading" id="loading">Folding the paper…</div>
 
-  <script src="music.js?v=26" data-once data-gesture-only data-src="assets/audio/envelope.m4a?v=2"></script>
+  <script src="music.js?v=26" data-once data-gesture-only data-src="assets/audio/envelope.m4a?v=3"></script>
   <script src="tap-engine.js?v=37"></script>
   <script src="story-config.js?v=37"></script>
   <script src="adult-config.js?v=54"></script>
