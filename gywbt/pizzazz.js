@@ -1,0 +1,114 @@
+/* pizzazz.js — a little party as you scroll (user direction 2026-12-13:
+   "some balloons and confetti pop up like a scroll effect ... should not be
+   overwhelming but just a bit of pizzazz").
+
+   What it does, and how it stays quiet:
+   - When a section heading scrolls into view for the first time, a small
+     puff of confetti pops beside it and one balloon drifts up a page edge.
+   - Nothing happens until the visitor actually scrolls.
+   - At most one pop every 1.1 s and never more than three balloons at once.
+   - Everything is decoration: it ignores clicks, is hidden from screen
+     readers, cleans itself up, and is switched off entirely for anyone who
+     has asked their device for reduced motion. */
+(function () {
+  if (!window.IntersectionObserver || !document.body) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var COLORS = ["#E84A9B", "#FFC93C", "#5BB8F0", "#8B5CF6", "#34C6A3", "#FF7A45"];
+  var MIN_GAP = 1100;      // ms between pops
+  var MAX_BALLOONS = 3;
+
+  var css = [
+    ".pz{position:fixed;inset:0;z-index:900;overflow:hidden;pointer-events:none;}",
+    ".pz-b{position:absolute;bottom:-90px;width:var(--w);height:calc(var(--w) * 1.22);border-radius:50% 50% 48% 48%;",
+    "  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),rgba(255,255,255,0) 34%),var(--c);",
+    "  box-shadow:inset -6px -8px 0 rgba(0,0,0,.08);opacity:.92;",
+    "  animation:pz-rise var(--t) linear forwards,pz-sway 2.6s ease-in-out infinite alternate;}",
+    ".pz-b::before{content:'';position:absolute;left:50%;top:100%;width:0;height:0;margin-left:-5px;",
+    "  border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid var(--c);}",
+    ".pz-b::after{content:'';position:absolute;left:50%;top:calc(100% + 7px);width:1px;height:64px;",
+    "  background:linear-gradient(rgba(29,43,80,.45),rgba(29,43,80,0));}",
+    "@keyframes pz-rise{from{bottom:-90px;}to{bottom:112vh;}}",
+    "@keyframes pz-sway{from{margin-left:-9px;transform:rotate(-4deg);}to{margin-left:9px;transform:rotate(4deg);}}",
+    ".pz-c{position:absolute;width:7px;height:11px;border-radius:2px;background:var(--c);opacity:0;",
+    "  animation:pz-pop 1.25s cubic-bezier(.2,.7,.3,1) forwards;}",
+    ".pz-c.pz-c--dot{width:8px;height:8px;border-radius:50%;}",
+    "@keyframes pz-pop{0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(.6);}",
+    "  35%{opacity:1;transform:translate(calc(var(--dx) * .7),var(--up)) rotate(calc(var(--r) * .5)) scale(1);}",
+    "  100%{opacity:0;transform:translate(var(--dx),var(--down)) rotate(var(--r)) scale(.9);}}",
+    "@media (max-width:700px){.pz-b{opacity:.8;}}"
+  ].join("\n");
+  var st = document.createElement("style");
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  var layer = document.createElement("div");
+  layer.className = "pz";
+  layer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(layer);
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+  var balloons = 0, side = Math.random() < .5 ? 0 : 1;
+  function balloon() {
+    if (balloons >= MAX_BALLOONS) return;
+    var small = window.innerWidth < 700;
+    var b = document.createElement("span");
+    b.className = "pz-b";
+    side = 1 - side;                                   // alternate left / right edge
+    var x = side ? rnd(small ? 86 : 92, small ? 92 : 96.5) : rnd(small ? 2 : 1.5, small ? 8 : 6);
+    b.style.left = x + "vw";
+    b.style.setProperty("--w", Math.round(rnd(small ? 26 : 34, small ? 36 : 50)) + "px");
+    b.style.setProperty("--c", pick(COLORS));
+    b.style.setProperty("--t", rnd(7, 10).toFixed(1) + "s");
+    balloons++;
+    b.addEventListener("animationend", function (e) {
+      if (e.animationName !== "pz-rise") return;
+      balloons--;
+      b.remove();
+    });
+    layer.appendChild(b);
+  }
+
+  function confetti(x, y) {
+    var n = window.innerWidth < 700 ? 9 : 13;
+    for (var i = 0; i < n; i++) {
+      var c = document.createElement("span");
+      c.className = "pz-c" + (i % 3 === 0 ? " pz-c--dot" : "");
+      c.style.left = x + "px";
+      c.style.top = y + "px";
+      c.style.setProperty("--c", COLORS[i % COLORS.length]);
+      c.style.setProperty("--dx", Math.round(rnd(-70, 70)) + "px");
+      c.style.setProperty("--up", Math.round(rnd(-64, -22)) + "px");
+      c.style.setProperty("--down", Math.round(rnd(26, 84)) + "px");
+      c.style.setProperty("--r", Math.round(rnd(-320, 320)) + "deg");
+      c.style.animationDelay = Math.round(rnd(0, 90)) + "ms";
+      c.addEventListener("animationend", function () { this.remove(); });
+      layer.appendChild(c);
+    }
+  }
+
+  var scrolled = false, last = 0;
+  window.addEventListener("scroll", function () { scrolled = true; }, { passive: true });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      if (!scrolled) return;                       // not on page load: only once the visitor scrolls
+      var now = Date.now();
+      if (now - last < MIN_GAP) return;            // keep it calm; this heading stays armed for next time
+      last = now;
+      io.unobserve(en.target);
+      var r = en.target.getBoundingClientRect();
+      // pop just past the end of the heading text, kept inside the screen
+      var x = Math.min(window.innerWidth - 40, Math.max(40, r.right + 14));
+      var y = Math.min(window.innerHeight - 60, Math.max(90, r.top + r.height / 2));
+      confetti(x, y);
+      balloon();
+    });
+  }, { threshold: 0.9 });
+
+  var heads = document.querySelectorAll("main h2, .wrap h2, section h2");
+  Array.prototype.forEach.call(heads, function (h) { io.observe(h); });
+})();
