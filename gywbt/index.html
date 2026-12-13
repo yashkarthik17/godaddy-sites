@@ -427,19 +427,12 @@
       stage.classList.add("pop");
       onState();                      // reveal the Tap to Open button
     }
+    // The opening text lines are switched off (user direction, 2026-12-12):
+    // the page goes straight to the envelope.
     function playCine() {
       if (cinePlayed) return;
       cinePlayed = true;
-      if (reduced) { endIntro(); return; }
-      const HOLD = 2400, GAP = 300;
-      cineLines.forEach((line, i) => {
-        cineTimers.push(setTimeout(() => {
-          if (introDone) return;
-          line.classList.add("is-on");
-          cineTimers.push(setTimeout(() => line.classList.remove("is-on"), HOLD));
-        }, 400 + i * (HOLD + GAP)));
-      });
-      cineTimers.push(setTimeout(endIntro, 400 + cineLines.length * (HOLD + GAP) + 300));
+      endIntro();
     }
 
     // ---- Boot: no intro video — the page waits on the sealed envelope (frame 0) ----
