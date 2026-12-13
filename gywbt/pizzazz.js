@@ -16,7 +16,11 @@
 
   var COLORS = ["#E84A9B", "#FFC93C", "#5BB8F0", "#8B5CF6", "#34C6A3", "#FF7A45"];
   var MIN_GAP = 1100;      // ms between pops
-  var MAX_BALLOONS = 3;
+  // data-more on the script tag (the kids pages; user direction 2026-12-13:
+  // "a tad bit more balloons on the kids"): two balloons per pop instead of
+  // one, up to six in the air, and one extra for every stretch of scrolling.
+  var MORE = !!(document.currentScript && document.currentScript.hasAttribute("data-more"));
+  var MAX_BALLOONS = MORE ? 6 : 3;
 
   var css = [
     ".pz{position:fixed;inset:0;z-index:900;overflow:hidden;pointer-events:none;}",
@@ -89,8 +93,14 @@
     }
   }
 
-  var scrolled = false, last = 0;
-  window.addEventListener("scroll", function () { scrolled = true; }, { passive: true });
+  var scrolled = false, last = 0, lastY = window.pageYOffset || 0, lastLoose = 0;
+  window.addEventListener("scroll", function () {
+    scrolled = true;
+    if (!MORE) return;
+    // kids pages: one loose balloon for every ~700px travelled, at most one every 1.6s
+    var y = window.pageYOffset || 0, now = Date.now();
+    if (Math.abs(y - lastY) > 700 && now - lastLoose > 1600) { lastY = y; lastLoose = now; balloon(); }
+  }, { passive: true });
 
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
@@ -106,6 +116,7 @@
       var y = Math.min(window.innerHeight - 60, Math.max(90, r.top + r.height / 2));
       confetti(x, y);
       balloon();
+      if (MORE) setTimeout(balloon, 420);          // a second one, from the other edge
     });
   }, { threshold: 0.9 });
 
