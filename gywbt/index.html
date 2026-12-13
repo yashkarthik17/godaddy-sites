@@ -124,7 +124,7 @@
   /* ---- the two choices: rendered ON the letter, tracked in JS ---- */
   .sheet-actions{
     position:fixed;left:50%;top:60%;z-index:6;
-    display:flex;flex-direction:column;align-items:stretch;gap:9px;
+    display:flex;flex-direction:column;align-items:stretch;gap:13px;
     width:min(64vw,272px);   /* trimmed from 306px — sized to the 4K letter */
     transform:translate(-50%,-50%) scale(var(--s,1));
     transform-origin:center center;
@@ -143,16 +143,19 @@
     --face:linear-gradient(110deg,#8E2233,#C2374F,#D4552E,#B02A6B,#8E2233);--edge:#5E1422;
     background:var(--face);background-size:320% 100%;
     position:relative;overflow:hidden;
-    color:#fff;border:1.5px solid var(--gold);
+    /* Same look as Tap to Open (user direction 2026-12-13: "I like how the
+       Tap to Open button looks, replicate that"): red pill, gold rim, raised
+       edge and the pulsing gold ring. */
+    color:#FFF9EE;border:2px solid var(--gold);
     font-family:var(--font-display);font-size:13.5px;font-weight:800;
     letter-spacing:.07em;text-transform:uppercase;line-height:1.3;
-    padding:14px 22px;border-radius:14px;
-    text-shadow:0 1px 0 rgba(0,0,0,.3);
-    box-shadow:0 4px 0 var(--edge), 0 10px 20px rgba(40,20,5,.32), inset 0 1px 0 rgba(255,255,255,.38);
+    padding:14px 22px;border-radius:999px;
+    text-shadow:0 1px 0 rgba(0,0,0,.28);
+    box-shadow:0 5px 0 var(--edge), 0 14px 30px rgba(60,20,10,.42), inset 0 1px 0 rgba(255,255,255,.35);
     transition:transform .14s ease, filter .14s ease, box-shadow .14s ease;
-    animation:choice-nudge 3.2s ease-in-out infinite, face-shift 8s linear infinite;
+    animation:choice-pulse 2.6s ease-in-out infinite, face-shift 8s linear infinite;
   }
-  .sheet-btn::after{content:"\2192";font-weight:800;position:absolute;right:8px;top:50%;margin-top:-.66em;line-height:1.3;animation:arrow-hop 3.2s ease-in-out infinite;}
+  .sheet-btn::after{content:"\2192";font-weight:800;position:absolute;right:13px;top:50%;margin-top:-.66em;line-height:1.3;animation:arrow-hop 3.2s ease-in-out infinite;}
   .sheet-btn:hover::after{animation:none;transform:translateX(5px);transition:transform .16s ease;}
   .sheet-btn:hover{transform:translateY(-2px);filter:brightness(1.1);
     box-shadow:0 6px 0 var(--edge), 0 14px 24px rgba(40,20,5,.36), inset 0 1px 0 rgba(255,255,255,.38);}
@@ -160,12 +163,14 @@
     box-shadow:0 1px 0 var(--edge), 0 4px 10px rgba(40,20,5,.3), inset 0 1px 0 rgba(255,255,255,.3);}
   .sheet-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
   .sheet-btn.grown{--face:linear-gradient(110deg,#8E2233,#C2374F,#D4552E,#B02A6B,#8E2233);--edge:#5E1422;}
-  .sheet-btn.kids{--face:linear-gradient(110deg,#2E4396,#4A66CC,#2F86C9,#6A4FCB,#2E4396);--edge:#1B2A63;animation-delay:1.6s,0s;}
-  .sheet-btn.kids::before,.sheet-btn.kids::after{animation-delay:1.6s;}
+  .sheet-btn.kids{--face:linear-gradient(110deg,#8E2233,#C2374F,#D4552E,#B02A6B,#8E2233);--edge:#5E1422;animation-delay:1.3s,-4s;}
+  .sheet-btn.kids::before,.sheet-btn.kids::after{animation-delay:1.3s;}
   .sheet-btn:hover,.sheet-btn:active{animation-play-state:paused;}
-  @keyframes choice-nudge{
-    0%,70%,100%{transform:scale(1);}
-    82%{transform:scale(1.035);}
+  @keyframes choice-pulse{
+    0%,100%{transform:scale(1);
+      box-shadow:0 5px 0 var(--edge), 0 14px 30px rgba(60,20,10,.42), inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 0 rgba(230,196,106,.75);}
+    50%{transform:scale(1.04);
+      box-shadow:0 5px 0 var(--edge), 0 14px 30px rgba(60,20,10,.42), inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 12px rgba(230,196,106,0);}
   }
 
   /* small, unobtrusive language switch below the two choices — shows the
