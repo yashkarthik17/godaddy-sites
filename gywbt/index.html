@@ -58,6 +58,22 @@
   .stage.idle #scene-video,.stage.idle .stage__ph{animation:envelope-idle 5.2s ease-in-out infinite;}
 
   #confetti{position:fixed;inset:0;z-index:5;pointer-events:none;}
+  /* the balloon rush on open: under the confetti and under the letter's buttons */
+  .eb{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;}
+  .eb-b{position:absolute;bottom:-140px;width:var(--w);height:calc(var(--w) * 1.22);margin-left:calc(var(--w) / -2);
+    border-radius:50% 50% 48% 48%;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),rgba(255,255,255,0) 34%),var(--c);
+    box-shadow:inset -7px -9px 0 rgba(0,0,0,.09);
+    animation:eb-rise var(--t) cubic-bezier(.3,.05,.5,1) forwards;}
+  .eb-b::before{content:"";position:absolute;left:50%;top:100%;width:0;height:0;margin-left:-5px;
+    border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid var(--c);}
+  .eb-b::after{content:"";position:absolute;left:50%;top:calc(100% + 7px);width:1px;height:70px;
+    background:linear-gradient(rgba(29,43,80,.45),rgba(29,43,80,0));}
+  @keyframes eb-rise{
+    from{transform:translate(0,0) rotate(-5deg);}
+    50%{transform:translate(var(--sway),-62vh) rotate(5deg);}
+    to{transform:translate(calc(var(--sway) * -.4),-135vh) rotate(-3deg);}
+  }
 
   .ui{position:fixed;inset:0;z-index:3;pointer-events:none;}
 
@@ -650,7 +666,7 @@
         if (window.swMusic) window.swMusic.on();   // the tap is a user gesture: music may start
         setState("opening");
         if (reduced) { v.currentTime = END(); setState("open"); fireConfetti(); return; }
-        playUntil(END(), () => { setState("open"); fireConfetti(); });
+        playUntil(END(), () => { setState("open"); celebrateOpen(); });
       } else if (state === "open") {
         setState("closing");
         if (reduced) { v.currentTime = CFG.anchor; setState("sealed"); return; }
@@ -739,6 +755,42 @@
     });
     window.addEventListener("popstate", function () { location.reload(); });
 
+    // ==== THE OPENING CELEBRATION (user direction 2026-12-13: "a lot of
+    // confetti and a lot more balloons ... flying up quickly through the
+    // screen") ====
+    // Confetti: the big centre burst, then a cannon from each lower corner and
+    // one more from the middle. Balloons: two fast waves rising the full height
+    // of the screen. Decoration only: it never takes a tap, and the reduced-
+    // motion path above skips it.
+    const balloonLayer = document.createElement("div");
+    balloonLayer.className = "eb";
+    balloonLayer.setAttribute("aria-hidden", "true");
+    document.body.appendChild(balloonLayer);
+    const BALLOON_COLORS = ["#E84A9B", "#FFC93C", "#5BB8F0", "#8B5CF6", "#34C6A3", "#FF7A45", "#F4426C", "#FFE08A"];
+    function flyBalloon() {
+      const b = document.createElement("span");
+      b.className = "eb-b";
+      const w = (isMobile ? 34 : 46) + Math.random() * (isMobile ? 30 : 44);
+      b.style.left = (Math.random() * 100) + "vw";
+      b.style.setProperty("--w", w.toFixed(0) + "px");
+      b.style.setProperty("--c", BALLOON_COLORS[(Math.random() * BALLOON_COLORS.length) | 0]);
+      b.style.setProperty("--t", (1.5 + Math.random() * 1.5).toFixed(2) + "s");     // quick: 1.5–3s bottom to top
+      b.style.setProperty("--sway", ((Math.random() - 0.5) * 90).toFixed(0) + "px");
+      b.addEventListener("animationend", function () { b.remove(); });
+      balloonLayer.appendChild(b);
+    }
+    function balloonWave(n, over) {
+      for (let i = 0; i < n; i++) setTimeout(flyBalloon, Math.random() * over);
+    }
+    function celebrateOpen() {
+      fireConfetti();                                             // the centre burst
+      setTimeout(() => fireConfetti(0.08, 0.92, 0.55), 180);      // lower-left cannon
+      setTimeout(() => fireConfetti(0.92, 0.92, 0.55), 360);      // lower-right cannon
+      setTimeout(() => fireConfetti(0.5, 0.42, 0.6), 900);        // and once more
+      balloonWave(isMobile ? 30 : 46, 1400);                      // the rush
+      setTimeout(() => balloonWave(isMobile ? 16 : 24, 1200), 1500);   // a second wave behind it
+    }
+
     // ==== CONFETTI (verbatim from Assets/envelope/confetti-snippet.js) ====
     const isMobile = window.matchMedia("(max-width: 760px), (pointer: coarse)").matches;
 
@@ -758,10 +810,13 @@
     let confetti = [];
     let confettiRAF = 0, confettiLast = 0;
 
-    function fireConfetti() {
+    // fx / fy: where the burst starts, as fractions of the screen (default: the
+    // middle). mult scales the number of pieces. (2026-12-13, user direction:
+    // "a lot of confetti" on the envelope open.)
+    function fireConfetti(fx, fy, mult) {
       const cw = window.innerWidth, chh = window.innerHeight;
-      const ox = cw * 0.5, oy = chh * 0.5;
-      const n = reduced ? 36 : (isMobile ? 90 : 170);
+      const ox = cw * (fx == null ? 0.5 : fx), oy = chh * (fy == null ? 0.5 : fy);
+      const n = Math.round((reduced ? 36 : (isMobile ? 190 : 360)) * (mult || 1));
       const vscale = reduced ? 0.5 : 1;
       for (let i = 0; i < n; i++) {
         const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.15;
