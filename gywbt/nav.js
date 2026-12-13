@@ -37,18 +37,18 @@
 
   var NAV_LABELS = {
     en: { home: "Home", store: "Party Store",
-          hire: "Hire the Crew", mission: "Our Mission", crew: "The Crew", about: "What We Do",
+          hire: "Hire the Crew", mission: "Our Mission", crew: "Starry & the Crew", about: "What We Do", song: "The Song",
           world: "The World", series: "The Series", videos: "Videos", radio: "Birthday Carols",
           sLegend: "The Legend", sPad: "The Crash Pad", sFiles: "The Crasher Files", sBook: "The Handbook",
           trail: "The World, stop by stop",
-          gMeet: "Meet the Crashers", gWatch: "Watch & listen", gParty: "Throw a party", gAbout: "About us",
+          gMeet: "Meet Starry", gWatch: "Watch & listen", gParty: "Throw a party", gAbout: "About us",
           menu: "Menu", brandHome: "Glad You Were Born Today — home" },
     es: { home: "Inicio", store: "La Tienda de Fiestas",
-          hire: "Contrata a la Tripulación", mission: "Nuestra Misión", crew: "La Tripulación", about: "Qué Hacemos",
+          hire: "Contrata a la Tripulación", mission: "Nuestra Misión", crew: "Starry y la Tripulación", about: "Qué Hacemos", song: "La Canción",
           world: "El Mundo", series: "La Serie", videos: "Videos", radio: "Birthday Carols",
           sLegend: "La Leyenda", sPad: "El Crash Pad", sFiles: "Los Expedientes Crasher", sBook: "El Manual",
           trail: "El Mundo, parada por parada",
-          gMeet: "Conoce a los Crashers", gWatch: "Mira y escucha", gParty: "Arma una fiesta", gAbout: "Nosotros",
+          gMeet: "Conoce a Starry", gWatch: "Mira y escucha", gParty: "Arma una fiesta", gAbout: "Nosotros",
           menu: "Menú", brandHome: "Glad You Were Born Today — inicio" },
   };
   var T = NAV_LABELS[lang];
@@ -62,6 +62,9 @@
     { key: "home",     label: T.home,     href: root + "index.html",  match: !inAdult && file === "index.html" },
     { key: "crew", group: "meet",     label: T.crew,     href: adult + "crew.html",  match: file === "crew.html" },
     { key: "world", group: "meet",    label: T.world,    href: root + "world.html",  match: !inAdult && WORLD_PAGES.indexOf(file) >= 0 },
+    // The song comes first in "Watch & listen" (user direction 2026-12-12: far more
+    // focus on the song). It opens the player on What We Do.
+    { key: "song", group: "watch",     label: T.song,     href: adult + "about.html#song", match: false },
     { key: "series", group: "watch",   label: T.series,   href: root + "series.html", match: !inAdult && file === "series.html" },
     // The short videos live in their own row on the series page.
     { key: "videos", group: "watch",   label: T.videos,   href: root + "series.html#videos", match: false },
@@ -119,7 +122,7 @@
   // the bar shows the essentials inline; the menu always carries everything
   // The menu sorts the pages into named groups; the bar shows the same groups with a thin divider between them.
   var GROUPS = { meet: T.gMeet, watch: T.gWatch, party: T.gParty, about: T.gAbout };
-  var INLINE = ["crew", "world", "series", "radio", "store", "hire", "about", "mission"];
+  var INLINE = ["crew", "world", "song", "series", "radio", "store", "hire", "about", "mission"];
 
   var css = [
     (MINIMAL || OVERLAY) ? "" : "body{padding-top:56px;}",

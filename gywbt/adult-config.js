@@ -34,8 +34,8 @@ var GYWBT_ADULT_STRINGS = {
     },
     glowup: {
       eyebrow: 'Not this one',
-      title: 'The Crashers arrive.',
-      body: 'One small cloud clears the fence, and the whole night changes.',
+      title: 'Starry arrives.',
+      body: 'One small cloud clears the fence with Starry at the front, the crew right behind, and a song the whole yard is about to learn.',
       tags: ['Confetti included'],
     },
     photo: {
@@ -49,7 +49,7 @@ var GYWBT_ADULT_STRINGS = {
       body: 'Twenty, thirty, fifty — the magic shows up all the same.',
     },
     sendoff: {
-      eyebrow: 'From Starry & the Crashers',
+      eyebrow: 'From Starry & the Crew',
       title: 'Glad you were born today.',
       body: 'They wave until the lawn goes dark. They never forget a date.',
       exploreLabel: 'Explore',
@@ -79,8 +79,8 @@ var GYWBT_ADULT_STRINGS = {
     },
     glowup: {
       eyebrow: 'Este no',
-      title: 'Llegan los Crashers.',
-      body: 'Una pequeña nube salta la cerca, y la noche entera cambia.',
+      title: 'Llega Starry.',
+      body: 'Una pequeña nube salta la cerca con Starry al frente, la Tripulación justo detrás, y una canción que todo el patio está por aprender.',
       tags: ['Confeti incluido'],
     },
     photo: {
@@ -94,7 +94,7 @@ var GYWBT_ADULT_STRINGS = {
       body: 'Veinte, treinta, cincuenta — la magia llega igual.',
     },
     sendoff: {
-      eyebrow: 'De parte de Starry y los Crashers',
+      eyebrow: 'De parte de Starry y la Tripulación',
       title: 'Feliz que naciste hoy.',
       body: 'Se despiden con la mano hasta que el jardín queda a oscuras. Jamás olvidan una fecha.',
       exploreLabel: 'Explora',
