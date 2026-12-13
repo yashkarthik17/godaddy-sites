@@ -68,22 +68,36 @@
     animation:cta-pulse 2.6s ease-in-out infinite;
   }
   @keyframes cta-pulse{
-    0%,100%{transform:translateX(-50%) scale(1);}
-    50%{transform:translateX(-50%) scale(1.05);}
+    0%,100%{transform:translateX(-50%) scale(1);
+      box-shadow:0 5px 0 #5E1422, 0 14px 30px rgba(60,20,10,.42), inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 0 rgba(230,196,106,.75);}
+    50%{transform:translateX(-50%) scale(1.06);
+      box-shadow:0 5px 0 #5E1422, 0 14px 30px rgba(60,20,10,.42), inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 14px rgba(230,196,106,0);}
   }
   .open-btn{
     pointer-events:auto;cursor:pointer;
-    background:linear-gradient(180deg,#FFFDF4,#F6E8C8);
-    color:#8E2233;border:1.5px solid rgba(184,134,46,.65);
-    font-family:var(--font-display);font-size:12.5px;font-weight:700;
-    letter-spacing:.2em;text-transform:uppercase;
-    padding:14px 30px;border-radius:999px;
-    box-shadow:0 10px 28px rgba(80,54,10,.28), inset 0 1px 0 rgba(255,255,255,.85);
+    /* Reads as a BUTTON (user direction 2026-12-12): solid fill, gold rim, a
+       raised bottom edge and a pulsing gold ring — not cream-on-cream. */
+    background:linear-gradient(180deg,#B8324D,#8E2233);
+    color:#FFF9EE;border:2px solid var(--gold);
+    font-family:var(--font-display);font-size:15px;font-weight:800;
+    letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;
+    padding:16px 36px;border-radius:999px;
+    text-shadow:0 1px 0 rgba(0,0,0,.28);
+    box-shadow:0 5px 0 #5E1422, 0 14px 30px rgba(60,20,10,.42), inset 0 1px 0 rgba(255,255,255,.35);
     transition:transform .18s ease, filter .18s ease, box-shadow .18s ease;
   }
-  .open-btn:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 14px 34px rgba(80,54,10,.34);}
-  .open-btn:active{transform:translateY(0);}
-  .open-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+  .open-btn:hover{filter:brightness(1.1);}
+  .open-btn:active{filter:brightness(.94);}
+  .open-btn:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+  /* once the letter is out, the two choices are the main buttons — "Seal it
+     back" steps down to a quiet outlined pill and stops pulsing */
+  .open-btn.is-seal{
+    animation:none;
+    background:linear-gradient(180deg,#FFFDF4,#F6E8C8);color:#8E2233;
+    border:2px solid rgba(142,34,51,.6);text-shadow:none;
+    font-size:12.5px;font-weight:700;padding:12px 26px;
+    box-shadow:0 3px 0 rgba(142,34,51,.45), 0 8px 20px rgba(80,54,10,.26), inset 0 1px 0 rgba(255,255,255,.85);
+  }
 
   /* ---- the two choices: rendered ON the letter, tracked in JS ---- */
   .sheet-actions{
@@ -102,33 +116,48 @@
   .sheet-actions[aria-hidden="true"] .sheet-lang{pointer-events:none;}
   .sheet-btn{
     pointer-events:auto;cursor:pointer;text-decoration:none;text-align:center;
-    background:linear-gradient(180deg,#FFFDF6,#F8F0DA);
-    color:#8E2233;border:1.2px solid rgba(184,134,46,.55);
-    font-family:var(--font-display);font-size:13.5px;font-weight:700;
-    letter-spacing:.08em;text-transform:uppercase;line-height:1.35;
-    padding:14px 20px;border-radius:12px;
-    box-shadow:0 4px 14px rgba(80,54,10,.16), inset 0 1px 0 rgba(255,255,255,.9);
-    transition:transform .16s ease, filter .16s ease, box-shadow .16s ease;
+    /* Solid, raised, with an arrow (user direction 2026-12-12: the cream
+       buttons vanished into the cream letter and did not read as buttons). */
+    --face:linear-gradient(180deg,#B8324D,#8E2233);--edge:#5E1422;
+    background:var(--face);
+    color:#fff;border:1.5px solid var(--gold);
+    font-family:var(--font-display);font-size:13.5px;font-weight:800;
+    letter-spacing:.07em;text-transform:uppercase;line-height:1.3;
+    padding:14px 16px;border-radius:14px;
+    text-shadow:0 1px 0 rgba(0,0,0,.3);
+    box-shadow:0 4px 0 var(--edge), 0 10px 20px rgba(40,20,5,.32), inset 0 1px 0 rgba(255,255,255,.38);
+    transition:transform .14s ease, filter .14s ease, box-shadow .14s ease;
+    animation:choice-nudge 3.2s ease-in-out infinite;
   }
-  .sheet-btn:hover{transform:translateY(-2px);filter:brightness(1.08);}
-  .sheet-btn:active{transform:translateY(0);}
-  .sheet-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
-  .sheet-btn:hover{box-shadow:0 7px 18px rgba(80,54,10,.24);}
-  .sheet-btn.grown{color:#8E2233;}
-  .sheet-btn.kids{color:#2E4396;}
+  .sheet-btn::after{content:"\00a0\2192";font-weight:800;display:inline-block;transition:transform .16s ease;}
+  .sheet-btn:hover::after{transform:translateX(4px);}
+  .sheet-btn:hover{transform:translateY(-2px);filter:brightness(1.1);
+    box-shadow:0 6px 0 var(--edge), 0 14px 24px rgba(40,20,5,.36), inset 0 1px 0 rgba(255,255,255,.38);}
+  .sheet-btn:active{transform:translateY(3px);filter:brightness(.95);
+    box-shadow:0 1px 0 var(--edge), 0 4px 10px rgba(40,20,5,.3), inset 0 1px 0 rgba(255,255,255,.3);}
+  .sheet-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
+  .sheet-btn.grown{--face:linear-gradient(180deg,#B8324D,#8E2233);--edge:#5E1422;}
+  .sheet-btn.kids{--face:linear-gradient(180deg,#4A66CC,#2E4396);--edge:#1B2A63;animation-delay:1.6s;}
+  .sheet-btn:hover,.sheet-btn:active{animation-play-state:paused;}
+  @keyframes choice-nudge{
+    0%,70%,100%{transform:scale(1);}
+    82%{transform:scale(1.035);}
+  }
 
   /* small, unobtrusive language switch below the two choices — shows the
      OTHER language as the clickable option (Español while reading English,
      English while reading Spanish) */
   .sheet-lang{
     pointer-events:auto;cursor:pointer;text-decoration:none;
-    background:transparent;border:0;color:#8E2233;opacity:.68;
+    background:rgba(255,253,246,.9);border:1.5px solid rgba(142,34,51,.6);color:#8E2233;
     font-family:var(--font-display);font-size:11px;font-weight:700;
-    letter-spacing:.16em;text-transform:uppercase;
-    padding:6px 10px;margin-top:-2px;
-    transition:opacity .16s ease;
+    letter-spacing:.14em;text-transform:uppercase;
+    padding:8px 16px;margin-top:2px;border-radius:999px;align-self:center;
+    box-shadow:0 2px 0 rgba(142,34,51,.35);
+    transition:transform .14s ease, background .14s ease;
   }
-  .sheet-lang:hover{opacity:1;}
+  .sheet-lang:hover{background:#fff;transform:translateY(-1px);}
+  .sheet-lang:active{transform:translateY(2px);box-shadow:none;}
   .sheet-lang:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
 
   .loading{
@@ -165,7 +194,7 @@
 
   @media (prefers-reduced-motion: reduce){
     .open-btn,.sheet-actions{transition:none;}
-    .open-cta{animation:none;}
+    .open-cta,.sheet-btn{animation:none;}
     .stage.idle #scene-video,.stage.idle .stage__ph{animation:none;}
   }
 </style>
@@ -402,6 +431,7 @@
       btn.hidden = !((sealed && introDone) || open);
       const BT = LETTER_TXT[lang];   // seal/open follow the letter's language (user direction 2026-08-18)
       btn.textContent = open ? BT.seal : BT.open;
+      btn.classList.toggle("is-seal", open);   // quiet style while the choices are showing
       btn.setAttribute("aria-label", open ? BT.sealAria : BT.openAria);
       sheetEl.setAttribute("aria-hidden", open ? "false" : "true");
       if (!open) { sheetEl.style.opacity = "0"; sheetEl.style.pointerEvents = "none"; }
