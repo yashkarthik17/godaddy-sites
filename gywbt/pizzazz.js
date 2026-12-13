@@ -28,23 +28,29 @@
 
   var css = [
     ".pz{position:fixed;inset:0;z-index:900;overflow:hidden;pointer-events:none;}",
-    ".pz-b{position:absolute;bottom:-90px;width:var(--w);height:calc(var(--w) * 1.22);border-radius:50% 50% 48% 48%;",
+    // Smooth motion (user direction 2026-12-13: "make the balloons smoother"):
+    // the balloon is two layers. The outer one only rises and the inner one only
+    // sways, and both move with transform alone, so the browser can animate them
+    // on the graphics card instead of re-laying-out the page every frame.
+    ".pz-b{position:absolute;bottom:-120px;width:var(--w);height:calc(var(--w) * 1.22);will-change:transform;",
+    "  animation:pz-rise var(--t) linear forwards;}",
+    ".pz-i{position:absolute;inset:0;border-radius:50% 50% 48% 48%;will-change:transform;",
     "  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),rgba(255,255,255,0) 34%),var(--c);",
-    "  box-shadow:inset -6px -8px 0 rgba(0,0,0,.08);opacity:.92;",
-    "  animation:pz-rise var(--t) linear forwards,pz-sway 2.6s ease-in-out infinite alternate;}",
-    ".pz-b::before{content:'';position:absolute;left:50%;top:100%;width:0;height:0;margin-left:-5px;",
+    "  box-shadow:inset -6px -8px 0 rgba(0,0,0,.08);opacity:.92;transform-origin:50% 120%;",
+    "  animation:pz-sway var(--s) ease-in-out infinite alternate;}",
+    ".pz-i::before{content:'';position:absolute;left:50%;top:100%;width:0;height:0;margin-left:-5px;",
     "  border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid var(--c);}",
-    ".pz-b::after{content:'';position:absolute;left:50%;top:calc(100% + 7px);width:1px;height:64px;",
+    ".pz-i::after{content:'';position:absolute;left:50%;top:calc(100% + 7px);width:1px;height:64px;",
     "  background:linear-gradient(rgba(29,43,80,.45),rgba(29,43,80,0));}",
-    "@keyframes pz-rise{from{bottom:-90px;}to{bottom:112vh;}}",
-    "@keyframes pz-sway{from{margin-left:-9px;transform:rotate(-4deg);}to{margin-left:9px;transform:rotate(4deg);}}",
+    "@keyframes pz-rise{from{transform:translate3d(0,0,0);}to{transform:translate3d(0,-135vh,0);}}",
+    "@keyframes pz-sway{from{transform:translate3d(-10px,0,0) rotate(-5deg);}to{transform:translate3d(10px,0,0) rotate(5deg);}}",
     ".pz-c{position:absolute;width:7px;height:11px;border-radius:2px;background:var(--c);opacity:0;",
     "  animation:pz-pop 1.25s cubic-bezier(.2,.7,.3,1) forwards;}",
     ".pz-c.pz-c--dot{width:8px;height:8px;border-radius:50%;}",
     "@keyframes pz-pop{0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(.6);}",
     "  35%{opacity:1;transform:translate(calc(var(--dx) * .7),var(--up)) rotate(calc(var(--r) * .5)) scale(1);}",
     "  100%{opacity:0;transform:translate(var(--dx),var(--down)) rotate(var(--r)) scale(.9);}}",
-    "@media (max-width:700px){.pz-b{opacity:.8;}}"
+    "@media (max-width:700px){.pz-i{opacity:.8;}}"
   ].join("\n");
   var st = document.createElement("style");
   st.textContent = css;
@@ -70,6 +76,11 @@
     b.style.setProperty("--w", Math.round(rnd(small ? 26 : 34, small ? 36 : 50)) + "px");
     b.style.setProperty("--c", pick(COLORS));
     b.style.setProperty("--t", rnd(7, 10).toFixed(1) + "s");
+    b.style.setProperty("--s", rnd(2.2, 3.4).toFixed(2) + "s");
+    var inner = document.createElement("span");
+    inner.className = "pz-i";
+    inner.style.animationDelay = "-" + rnd(0, 3).toFixed(2) + "s";   // start mid-sway, so they do not move in step
+    b.appendChild(inner);
     balloons++;
     b.addEventListener("animationend", function (e) {
       if (e.animationName !== "pz-rise") return;

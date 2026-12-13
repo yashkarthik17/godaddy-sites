@@ -60,20 +60,20 @@
   #confetti{position:fixed;inset:0;z-index:5;pointer-events:none;}
   /* the balloon rush on open: under the confetti and under the letter's buttons */
   .eb{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;}
-  .eb-b{position:absolute;bottom:-140px;width:var(--w);height:calc(var(--w) * 1.22);margin-left:calc(var(--w) / -2);
-    border-radius:50% 50% 48% 48%;
+  .eb-b{position:absolute;bottom:-150px;width:var(--w);height:calc(var(--w) * 1.22);margin-left:calc(var(--w) / -2);
+    will-change:transform;animation:eb-rise var(--t) cubic-bezier(.3,.2,.45,1) forwards;}
+  /* the inner layer sways; the outer one only rises. Both move by transform
+     alone so the rush stays smooth (user direction 2026-12-13). */
+  .eb-i{position:absolute;inset:0;border-radius:50% 50% 48% 48%;will-change:transform;transform-origin:50% 120%;
     background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),rgba(255,255,255,0) 34%),var(--c);
     box-shadow:inset -7px -9px 0 rgba(0,0,0,.09);
-    animation:eb-rise var(--t) cubic-bezier(.3,.05,.5,1) forwards;}
-  .eb-b::before{content:"";position:absolute;left:50%;top:100%;width:0;height:0;margin-left:-5px;
+    animation:eb-sway var(--s) ease-in-out infinite alternate;}
+  .eb-i::before{content:"";position:absolute;left:50%;top:100%;width:0;height:0;margin-left:-5px;
     border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid var(--c);}
-  .eb-b::after{content:"";position:absolute;left:50%;top:calc(100% + 7px);width:1px;height:70px;
+  .eb-i::after{content:"";position:absolute;left:50%;top:calc(100% + 7px);width:1px;height:70px;
     background:linear-gradient(rgba(29,43,80,.45),rgba(29,43,80,0));}
-  @keyframes eb-rise{
-    from{transform:translate(0,0) rotate(-5deg);}
-    50%{transform:translate(var(--sway),-62vh) rotate(5deg);}
-    to{transform:translate(calc(var(--sway) * -.4),-135vh) rotate(-3deg);}
-  }
+  @keyframes eb-rise{from{transform:translate3d(0,0,0);}to{transform:translate3d(0,-140vh,0);}}
+  @keyframes eb-sway{from{transform:translate3d(calc(var(--sway) * -1),0,0) rotate(-6deg);}to{transform:translate3d(var(--sway),0,0) rotate(6deg);}}
 
   .ui{position:fixed;inset:0;z-index:3;pointer-events:none;}
 
@@ -775,8 +775,13 @@
       b.style.setProperty("--w", w.toFixed(0) + "px");
       b.style.setProperty("--c", BALLOON_COLORS[(Math.random() * BALLOON_COLORS.length) | 0]);
       b.style.setProperty("--t", (1.5 + Math.random() * 1.5).toFixed(2) + "s");     // quick: 1.5–3s bottom to top
-      b.style.setProperty("--sway", ((Math.random() - 0.5) * 90).toFixed(0) + "px");
-      b.addEventListener("animationend", function () { b.remove(); });
+      b.style.setProperty("--sway", (10 + Math.random() * 22).toFixed(0) + "px");
+      b.style.setProperty("--s", (1.1 + Math.random() * 0.9).toFixed(2) + "s");
+      const inner = document.createElement("span");
+      inner.className = "eb-i";
+      inner.style.animationDelay = "-" + (Math.random() * 2).toFixed(2) + "s";   // start mid-sway, out of step
+      b.appendChild(inner);
+      b.addEventListener("animationend", function (e) { if (e.animationName === "eb-rise") b.remove(); });
       balloonLayer.appendChild(b);
     }
     function balloonWave(n, over) {
