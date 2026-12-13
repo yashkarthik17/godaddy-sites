@@ -221,12 +221,12 @@ function GYWBT_ADULT_CONFIG(lang) {
       // Adaptive delivery: the HLS ladder starts low and shifts up with the
       // connection (Safari native / hls.js elsewhere); the MP4s below remain
       // the no-MSE fallback. Regenerate with work/hls_package.py.
-      hls: '/adult/assets/vid/hls/journey-tap/journey.m3u8?v=13',
-      hlsMobile: '/adult/assets/vid/hls/journey-tap-m/journey.m3u8?v=12',
-      clip: '/adult/assets/vid/journey-tap.mp4?v=17',
-      clipMobile: '/adult/assets/vid/journey-tap-m.mp4?v=22',
-      poster: '/adult/assets/journey-tap-poster.webp?v=6',
-      posterMobile: '/adult/assets/journey-tap-m-poster.webp?v=4',
+      hls: '/adult/assets/vid/hls/journey-tap/journey.m3u8?v=14',
+      hlsMobile: '/adult/assets/vid/hls/journey-tap-m/journey.m3u8?v=13',
+      clip: '/adult/assets/vid/journey-tap.mp4?v=18',
+      clipMobile: '/adult/assets/vid/journey-tap-m.mp4?v=23',
+      poster: '/adult/assets/journey-tap-poster.webp?v=7',
+      posterMobile: '/adult/assets/journey-tap-m-poster.webp?v=5',
       // Both tiers replaced 2026-08-19 (user direction) with the ONE-TAKE
       // 26s regenerations (start/end-frame conditioned Seedance rolls,
       // first 26s each, audio leveled ~-10/-11dB to the site's reference
@@ -256,8 +256,8 @@ function GYWBT_ADULT_CONFIG(lang) {
     },
     sections: [
       { id:'quiet', label:'The Quiet Party',
-        still:'/adult/assets/quiet.webp?v=11', poster:'/adult/assets/quiet-poster.webp?v=10', posterMobile:'/adult/assets/quiet-poster-m.webp?v=8',
-        clip:'/adult/assets/vid/quiet.mp4?v=9', clipMobile:'/adult/assets/vid/quiet-m.mp4?v=9',
+        still:'/adult/assets/quiet.webp?v=12', poster:'/adult/assets/quiet-poster.webp?v=11', posterMobile:'/adult/assets/quiet-poster-m.webp?v=9',
+        clip:'/adult/assets/vid/quiet.mp4?v=10', clipMobile:'/adult/assets/vid/quiet-m.mp4?v=10',
         scroll:1.4, rate:1.235,
         accent:'#b9a27a', eyebrow: T.quiet.eyebrow,
         title: T.quiet.title,
@@ -296,14 +296,14 @@ function GYWBT_ADULT_CONFIG(lang) {
         body: T.sendoff.body },
       { id:'flyhome', label:'The Ride Home',
         still:'/adult/assets/flyhome.webp?v=4', poster:'/adult/assets/flyhome-poster.webp?v=4', posterMobile:'/adult/assets/flyhome-poster-m.webp?v=3',
-        clip:'/adult/assets/vid/journey-tap.mp4?v=13', clipMobile:'/adult/assets/vid/journey-tap-m.mp4?v=16',
+        clip:'/adult/assets/vid/journey-tap.mp4?v=18', clipMobile:'/adult/assets/vid/journey-tap-m.mp4?v=23',
         scroll:1.6, rate:1.0,
         accent:'#e6c46a', eyebrow: T.flyhome.eyebrow,
         title: T.flyhome.title,
         body: T.flyhome.body },
       { id:'goodnight', label:'Good Night',
         still:'/adult/assets/goodnight.webp?v=4', poster:'/adult/assets/goodnight-poster.webp?v=4', posterMobile:'/adult/assets/goodnight-poster-m.webp?v=3',
-        clip:'/adult/assets/vid/journey-tap.mp4?v=13', clipMobile:'/adult/assets/vid/journey-tap-m.mp4?v=16',
+        clip:'/adult/assets/vid/journey-tap.mp4?v=18', clipMobile:'/adult/assets/vid/journey-tap-m.mp4?v=23',
         scroll:2, linger:0.45, rate:1.0,
         accent:'#5BB8F0', eyebrow: T.goodnight.eyebrow,
         title: T.goodnight.title,
