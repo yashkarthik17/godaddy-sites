@@ -146,6 +146,11 @@
     .soonbar b { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.15rem, 2.4vw, 1.5rem); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
     .soonbar span { font-size: .98rem; line-height: 1.4; font-weight: 600; }
     @media (max-width: 600px) { .soonbar { border-radius: 22px; padding: 14px 18px; } }
+    /* the party van: the side view wide on top, back and front beneath */
+    .vans { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.6vw, 18px); max-width: 900px; margin: clamp(22px, 4vh, 36px) auto 0; }
+    .vans img { width: 100%; height: auto; border-radius: 20px; box-shadow: 0 0 0 2px var(--line), 0 18px 38px rgba(5, 8, 24, .5); }
+    .vans .vans__side { grid-column: 1 / -1; }
+    .vans figcaption { grid-column: 1 / -1; margin-top: 2px; text-align: center; font-family: var(--font-royal); font-style: italic; font-size: 1.2rem; color: var(--cream-soft); }
     .card__soon { position: absolute; top: 16px; right: -46px; z-index: 3; width: 180px; padding: 6px 0; transform: rotate(38deg); text-align: center;
       background: linear-gradient(180deg, #FFE9A0, #e6c46a); color: #1D2B50; box-shadow: 0 6px 14px rgba(0, 0, 0, .4);
       font-family: var(--font-display); font-weight: 800; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
@@ -236,6 +241,15 @@
           <b data-i18n="party_soon">Coming soon</b>
           <span data-i18n="party_soon_note">Booking isn&rsquo;t open yet. These are the three parties we&rsquo;re getting ready to bring to your door.</span>
         </p>
+        <!-- The party van (added 2026-12-14). The three PREVIEW files are the designer's
+             watermarked proofs, used for a private look only: swap in the delivered
+             artwork (same file names without -PREVIEW) before this goes live. -->
+        <figure class="vans">
+          <img class="vans__side" src="assets/van-side-PREVIEW.jpg" width="1179" height="654" alt="Side of the party van: a sky-blue wrap with Starry, a rainbow birthday cake, presents and a Glad You Were Born Today banner" data-i18n-alt="van_side_alt" loading="lazy" />
+          <img src="assets/van-back-PREVIEW.jpg" width="1179" height="778" alt="Back of the party van, with Starry, the cake and a stack of presents" data-i18n-alt="van_back_alt" loading="lazy" />
+          <img src="assets/van-front-PREVIEW.jpg" width="1179" height="778" alt="Front of the party van, sky blue with white clouds" data-i18n-alt="van_front_alt" loading="lazy" />
+          <figcaption data-i18n="van_cap">The party van is on its way.</figcaption>
+        </figure>
         <ul class="grid">
           <li class="card card--soon">
             <span class="card__soon" data-i18n="party_soon">Coming soon</span>
@@ -382,6 +396,7 @@
       hero_eyebrow: "Glad You Were Born Today",
       hero_h1: "Entra al Mundo del Cumpleaños",
       party_soon: "Muy pronto",
+      van_cap: "La camioneta de fiestas viene en camino.",
       party_soon_note: "Las reservas aún no están abiertas. Estas son las tres fiestas que estamos preparando para llevar a tu puerta.",
       hero_p: "<b>Glad You Were Born Today</b> es, antes que nada, una canción de cumpleaños. Starry la escribió en el primerísimo cumpleaños, cuando no llegó nadie. Todo lo demás nació de ella: Starry y los Birthday Crasherz que la cantan en tu fiesta, las cosas que hacemos, y una promesa. Ningún cumpleaños solo, jamás.",
       song_title: "Escucha la canción",
