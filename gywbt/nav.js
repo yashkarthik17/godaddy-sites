@@ -37,14 +37,14 @@
 
   var NAV_LABELS = {
     en: { home: "Home", store: "Party Store",
-          hire: "Hire the Crew", mission: "Our Mission", crew: "Starry & the Crew", about: "What We Do", song: "The Song",
+          hire: "Hire the Crew", mission: "Our Mission", crew: "Starry & the Birthday Crasherz", about: "What We Do", song: "The Song",
           world: "The World", series: "The Series", videos: "Videos", radio: "Birthday Carols",
           sLegend: "The Legend", sPad: "The Crash Pad", sFiles: "The Crasher Files", sBook: "The Handbook",
           trail: "The World, stop by stop",
           gMeet: "Meet Starry", gWatch: "Watch & listen", gParty: "Throw a party", gAbout: "About us",
           menu: "Menu", brandHome: "Glad You Were Born Today — home" },
     es: { home: "Inicio", store: "La Tienda de Fiestas",
-          hire: "Contrata a la Tripulación", mission: "Nuestra Misión", crew: "Starry y la Tripulación", about: "Qué Hacemos", song: "La Canción",
+          hire: "Contrata a la Tripulación", mission: "Nuestra Misión", crew: "Starry y los Birthday Crasherz", about: "Qué Hacemos", song: "La Canción",
           world: "El Mundo", series: "La Serie", videos: "Videos", radio: "Birthday Carols",
           sLegend: "La Leyenda", sPad: "El Crash Pad", sFiles: "Los Expedientes Crasher", sBook: "El Manual",
           trail: "El Mundo, parada por parada",
@@ -206,8 +206,8 @@
     ".gnav--darkpanel{background:rgba(18,27,52,.97);border-bottom-color:rgba(230,196,106,.35);}",
     ".gnav--darkpanel a{color:#FFF9EE;border-bottom-color:rgba(255,255,255,.08);}",
     ".gnav--darkpanel a.is-here{color:#e6c46a;}",
-    "@media (max-width:1080px){.gnav__links{display:none;}}",
-    "@media (min-width:1081px){.gnav__burger{display:none;}.gnav__panel:not(.gnav__panel--mini){display:none !important;}}",
+    "@media (max-width:1260px){.gnav__links{display:none;}}",
+    "@media (min-width:1261px){.gnav__burger{display:none;}.gnav__panel:not(.gnav__panel--mini){display:none !important;}}",
     "a.gnav__skip{position:absolute;left:-9999px;}",
     // The journey engine stamps html.tw-playing while the story video runs
     // (user report: the bar sat on top of the video) — the header sleeps

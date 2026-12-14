@@ -44,7 +44,7 @@ var GYWBT_KIDS_STRINGS = {
       tags: ['Cake tower', 'Balloon arch', 'Dance floor'],
     },
     finale: {
-      eyebrow: 'From Starry & the Crew',
+      eyebrow: 'From Starry & the Birthday Crasherz',
       title: 'Glad you were born today.',
       body: 'Not the cake. Not the presents. You. That’s the whole party.',
       exploreLabel: 'Explore the world',
@@ -82,7 +82,7 @@ var GYWBT_KIDS_STRINGS = {
       tags: ['Torre de pastel', 'Arco de globos', 'Pista de baile'],
     },
     finale: {
-      eyebrow: 'De parte de Starry y la Tripulación',
+      eyebrow: 'De parte de Starry y los Birthday Crasherz',
       title: 'Feliz que naciste hoy.',
       body: 'No es el pastel. No son los regalos. Eres tú. Esa es toda la fiesta.',
       exploreLabel: 'Explora el mundo',

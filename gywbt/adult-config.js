@@ -49,7 +49,7 @@ var GYWBT_ADULT_STRINGS = {
       body: 'Twenty, thirty, fifty — the magic shows up all the same.',
     },
     sendoff: {
-      eyebrow: 'From Starry & the Crew',
+      eyebrow: 'From Starry & the Birthday Crasherz',
       title: 'Glad you were born today.',
       body: 'They wave until the lawn goes dark. They never forget a date.',
       exploreLabel: 'Explore',
@@ -94,7 +94,7 @@ var GYWBT_ADULT_STRINGS = {
       body: 'Veinte, treinta, cincuenta — la magia llega igual.',
     },
     sendoff: {
-      eyebrow: 'De parte de Starry y la Tripulación',
+      eyebrow: 'De parte de Starry y los Birthday Crasherz',
       title: 'Feliz que naciste hoy.',
       body: 'Se despiden con la mano hasta que el jardín queda a oscuras. Jamás olvidan una fecha.',
       exploreLabel: 'Explora',
