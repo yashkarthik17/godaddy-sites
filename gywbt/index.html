@@ -60,20 +60,36 @@
   #confetti{position:fixed;inset:0;z-index:5;pointer-events:none;}
   /* the balloon rush on open: under the confetti and under the letter's buttons */
   .eb{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;}
-  .eb-b{position:absolute;bottom:-150px;width:var(--w);height:calc(var(--w) * 1.22);margin-left:calc(var(--w) / -2);
-    will-change:transform;animation:eb-rise var(--t) cubic-bezier(.3,.2,.45,1) forwards;}
-  /* the inner layer sways; the outer one only rises. Both move by transform
-     alone so the rush stays smooth (user direction 2026-12-13). */
-  .eb-i{position:absolute;inset:0;border-radius:50% 50% 48% 48%;will-change:transform;transform-origin:50% 120%;
-    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),rgba(255,255,255,0) 34%),var(--c);
-    box-shadow:inset -7px -9px 0 rgba(0,0,0,.09);
+  .eb-b{position:absolute;bottom:-190px;width:var(--w);height:calc(var(--w) * 1.26);margin-left:calc(var(--w) / -2);
+    will-change:transform;animation:eb-rise var(--t) cubic-bezier(.33,.12,.5,1) forwards;}
+  /* A balloon that looks like latex, not a flat oval (user direction 2026-12-14:
+     "more realistic"): an egg shape that narrows toward the knot, a body that
+     is lighter where the light hits and darker at the far rim, a soft window
+     highlight, a little see-through at the edge, a tied knot and a string that
+     curls. The inner layer sways; the outer one only rises. */
+  .eb-i{position:absolute;inset:0;will-change:transform;transform-origin:50% 125%;
+    border-radius:50% 50% 50% 50% / 44% 44% 56% 56%;
+    background:
+      radial-gradient(ellipse 22% 15% at 31% 24%, rgba(255,255,255,.95), rgba(255,255,255,.5) 45%, rgba(255,255,255,0) 100%),
+      radial-gradient(ellipse 9% 6% at 22% 39%, rgba(255,255,255,.55), rgba(255,255,255,0) 100%),
+      radial-gradient(ellipse 34% 26% at 70% 80%, rgba(255,255,255,.16), rgba(255,255,255,0) 100%),
+      radial-gradient(ellipse 78% 78% at 38% 32%,
+        color-mix(in srgb, var(--c) 62%, #fff) 0%,
+        var(--c) 46%,
+        color-mix(in srgb, var(--c) 72%, #201030) 100%);
+    box-shadow:inset -10px -16px 22px color-mix(in srgb, var(--c) 55%, #201030),
+               inset 5px 7px 14px rgba(255,255,255,.22);
+    opacity:.94;
     animation:eb-sway var(--s) ease-in-out infinite alternate;}
-  .eb-i::before{content:"";position:absolute;left:50%;top:100%;width:0;height:0;margin-left:-5px;
-    border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid var(--c);}
-  .eb-i::after{content:"";position:absolute;left:50%;top:calc(100% + 7px);width:1px;height:70px;
-    background:linear-gradient(rgba(29,43,80,.45),rgba(29,43,80,0));}
-  @keyframes eb-rise{from{transform:translate3d(0,0,0);}to{transform:translate3d(0,-140vh,0);}}
-  @keyframes eb-sway{from{transform:translate3d(calc(var(--sway) * -1),0,0) rotate(-6deg);}to{transform:translate3d(var(--sway),0,0) rotate(6deg);}}
+  /* the knot */
+  .eb-i::before{content:"";position:absolute;left:50%;top:calc(100% - 3px);width:13px;height:10px;margin-left:-6.5px;
+    background:color-mix(in srgb, var(--c) 70%, #201030);
+    clip-path:polygon(50% 0, 100% 100%, 62% 78%, 50% 100%, 38% 78%, 0 100%);}
+  /* the string: a thin curled line */
+  .eb-i::after{content:"";position:absolute;left:50%;top:calc(100% + 5px);width:22px;height:118px;margin-left:-11px;opacity:.75;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 118'%3E%3Cpath d='M11 0 C 3 16 19 30 11 46 S 3 78 11 92 S 15 110 10 118' fill='none' stroke='%23f4f1ea' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;}
+  @keyframes eb-rise{from{transform:translate3d(0,0,0);}to{transform:translate3d(0,-150vh,0);}}
+  @keyframes eb-sway{from{transform:translate3d(calc(var(--sway) * -1),0,0) rotate(-5deg);}to{transform:translate3d(var(--sway),0,0) rotate(5deg);}}
 
   .ui{position:fixed;inset:0;z-index:3;pointer-events:none;}
 
@@ -774,9 +790,9 @@
       b.style.left = (Math.random() * 100) + "vw";
       b.style.setProperty("--w", w.toFixed(0) + "px");
       b.style.setProperty("--c", BALLOON_COLORS[(Math.random() * BALLOON_COLORS.length) | 0]);
-      b.style.setProperty("--t", (1.5 + Math.random() * 1.5).toFixed(2) + "s");     // quick: 1.5–3s bottom to top
+      b.style.setProperty("--t", (3.4 + Math.random() * 2.4).toFixed(2) + "s");     // slowed 2026-12-14: 3.4–5.8s bottom to top (was 1.5–3s)
       b.style.setProperty("--sway", (10 + Math.random() * 22).toFixed(0) + "px");
-      b.style.setProperty("--s", (1.1 + Math.random() * 0.9).toFixed(2) + "s");
+      b.style.setProperty("--s", (1.7 + Math.random() * 1.3).toFixed(2) + "s");
       const inner = document.createElement("span");
       inner.className = "eb-i";
       inner.style.animationDelay = "-" + (Math.random() * 2).toFixed(2) + "s";   // start mid-sway, out of step
@@ -792,8 +808,8 @@
       setTimeout(() => fireConfetti(0.08, 0.92, 0.55), 180);      // lower-left cannon
       setTimeout(() => fireConfetti(0.92, 0.92, 0.55), 360);      // lower-right cannon
       setTimeout(() => fireConfetti(0.5, 0.42, 0.6), 900);        // and once more
-      balloonWave(isMobile ? 30 : 46, 1400);                      // the rush
-      setTimeout(() => balloonWave(isMobile ? 16 : 24, 1200), 1500);   // a second wave behind it
+      balloonWave(isMobile ? 30 : 46, 2400);                      // the rush, spread over a little longer
+      setTimeout(() => balloonWave(isMobile ? 16 : 24, 2000), 2600);   // a second wave behind it
     }
 
     // ==== CONFETTI (verbatim from Assets/envelope/confetti-snippet.js) ====
