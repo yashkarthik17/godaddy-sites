@@ -14,6 +14,10 @@
   if (!window.IntersectionObserver || !document.body) return;
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  // where this script lives, so the pictures resolve from any page (kids or /adult/)
+  var HERE = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*(\?.*)?$/, "");
+  var PICS = ["01-cherry-red", "02-cobalt-blue", "03-honey-gold", "04-blush-pink", "05-emerald-green",
+    "06-tangerine", "07-lilac", "08-turquoise"].map(function (n) { return HERE + "assets/balloons/" + n + ".webp?v=1"; });
   var COLORS = ["#E84A9B", "#FFC93C", "#5BB8F0", "#8B5CF6", "#34C6A3", "#FF7A45"];
   var MIN_GAP = 1100;      // ms between pops
   // data-more on the script tag (the kids pages; user direction 2026-12-13:
@@ -32,25 +36,20 @@
     // the balloon is two layers. The outer one only rises and the inner one only
     // sways, and both move with transform alone, so the browser can animate them
     // on the graphics card instead of re-laying-out the page every frame.
-    ".pz-b{position:absolute;bottom:-120px;width:var(--w);height:calc(var(--w) * 1.22);will-change:transform;",
+    // Real balloon photos (2026-12-14), the same cut-outs the invitation card uses.
+    ".pz-b{position:absolute;top:100%;width:var(--w);aspect-ratio:560 / 996;margin-left:calc(var(--w) / -2);will-change:transform;",
     "  animation:pz-rise var(--t) linear forwards;}",
-    ".pz-i{position:absolute;inset:0;border-radius:50% 50% 48% 48%;will-change:transform;",
-    "  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),rgba(255,255,255,0) 34%),var(--c);",
-    "  box-shadow:inset -6px -8px 0 rgba(0,0,0,.08);opacity:.92;transform-origin:50% 120%;",
-    "  animation:pz-sway var(--s) ease-in-out infinite alternate;}",
-    ".pz-i::before{content:'';position:absolute;left:50%;top:100%;width:0;height:0;margin-left:-5px;",
-    "  border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid var(--c);}",
-    ".pz-i::after{content:'';position:absolute;left:50%;top:calc(100% + 7px);width:1px;height:64px;",
-    "  background:linear-gradient(rgba(29,43,80,.45),rgba(29,43,80,0));}",
-    "@keyframes pz-rise{from{transform:translate3d(0,0,0);}to{transform:translate3d(0,-135vh,0);}}",
-    "@keyframes pz-sway{from{transform:translate3d(-10px,0,0) rotate(-5deg);}to{transform:translate3d(10px,0,0) rotate(5deg);}}",
+    ".pz-i{display:block;width:100%;height:100%;will-change:transform;transform-origin:50% 31%;opacity:.96;",
+    "  -webkit-user-drag:none;user-select:none;animation:pz-sway var(--s) ease-in-out infinite alternate;}",
+    "@keyframes pz-rise{from{transform:translate3d(0,4%,0);}to{transform:translate3d(0,calc(-100vh - 108%),0);}}",
+    "@keyframes pz-sway{from{transform:translate3d(-9%,0,0) rotate(-5deg);}to{transform:translate3d(9%,0,0) rotate(5deg);}}",
     ".pz-c{position:absolute;width:7px;height:11px;border-radius:2px;background:var(--c);opacity:0;",
     "  animation:pz-pop 1.25s cubic-bezier(.2,.7,.3,1) forwards;}",
     ".pz-c.pz-c--dot{width:8px;height:8px;border-radius:50%;}",
     "@keyframes pz-pop{0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(.6);}",
     "  35%{opacity:1;transform:translate(calc(var(--dx) * .7),var(--up)) rotate(calc(var(--r) * .5)) scale(1);}",
     "  100%{opacity:0;transform:translate(var(--dx),var(--down)) rotate(var(--r)) scale(.9);}}",
-    "@media (max-width:700px){.pz-i{opacity:.8;}}"
+    "@media (max-width:700px){.pz-i{opacity:.9;}}"
   ].join("\n");
   var st = document.createElement("style");
   st.textContent = css;
@@ -71,14 +70,17 @@
     var b = document.createElement("span");
     b.className = "pz-b";
     side = 1 - side;                                   // alternate left / right edge
-    var x = side ? rnd(small ? 86 : 92, small ? 92 : 96.5) : rnd(small ? 2 : 1.5, small ? 8 : 6);
+    // the picture is centred on x, so keep it far enough in that the edge of the screen does not cut it
+    var x = side ? rnd(small ? 82 : 91, small ? 89 : 95.5) : rnd(small ? 11 : 4.5, small ? 18 : 9);
     b.style.left = x + "vw";
-    b.style.setProperty("--w", Math.round(rnd(small ? 26 : 34, small ? 36 : 50)) + "px");
-    b.style.setProperty("--c", pick(COLORS));
+    b.style.setProperty("--w", Math.round(rnd(small ? 50 : 70, small ? 74 : 108)) + "px");
     b.style.setProperty("--t", rnd(7, 10).toFixed(1) + "s");
     b.style.setProperty("--s", rnd(2.2, 3.4).toFixed(2) + "s");
-    var inner = document.createElement("span");
+    var inner = new Image();
     inner.className = "pz-i";
+    inner.alt = "";
+    inner.draggable = false;
+    inner.src = PICS[Math.floor(Math.random() * PICS.length)];
     inner.style.animationDelay = "-" + rnd(0, 3).toFixed(2) + "s";   // start mid-sway, so they do not move in step
     b.appendChild(inner);
     balloons++;
