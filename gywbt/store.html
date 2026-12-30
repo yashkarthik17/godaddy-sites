@@ -31,44 +31,8 @@
   })();
   </script>
   <link rel="stylesheet" href="fonts.css?v=1" />
+  <link rel="stylesheet" href="store.css?v=1" />
   <style>
-    :root {
-      --bg: #5BB8F0; --ink: #1D2B50; --ink-soft: #3E5580; --pink: #E84A9B; --yellow: #FFC93C; --purple: #8B5CF6;
-      --gold: #C9A227; --ivory: #FFFDF6;
-      --font-display: "Baloo 2", ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
-      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
-    .sw-i18n-pending [data-i18n] { visibility: hidden; }
-
-    .sky {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background:
-        radial-gradient(60% 42% at 74% 12%, color-mix(in srgb, var(--yellow) 20%, transparent), transparent 70%),
-        radial-gradient(46% 34% at 22% 60%, color-mix(in srgb, #fff 40%, transparent), transparent 70%),
-        linear-gradient(178deg, color-mix(in srgb, var(--pink) 10%, var(--bg)) 0%, var(--bg) 55%, color-mix(in srgb, var(--purple) 10%, var(--bg)) 100%);
-    }
-    .dot { position: fixed; z-index: 0; width: 10px; height: 10px; border-radius: 50%; opacity: .35; pointer-events: none;
-           animation: drift 18s linear infinite; }
-    .dot--a { left: 12vw; top: 30vh; background: var(--yellow); animation-delay: -3s; }
-    .dot--b { left: 82vw; top: 22vh; background: var(--pink); animation-delay: -9s; }
-    .dot--c { left: 68vw; top: 70vh; background: var(--purple); animation-delay: -14s; }
-    @keyframes drift { 0% { transform: translateY(6vh); opacity: 0; } 15% { opacity: .35; }
-                       85% { opacity: .3; } 100% { transform: translateY(-14vh); opacity: 0; } }
-    .cloud { position: fixed; z-index: 0; pointer-events: none; border-radius: 50%;
-             background: radial-gradient(closest-side, rgba(255,255,255,.8), rgba(255,255,255,0));
-             filter: blur(2px); animation: cloud-drift 48s linear infinite; }
-    .cloud--a { width: 42vw; height: 15vh; left: -6vw; top: 12vh; }
-    .cloud--b { width: 34vw; height: 12vh; left: 66vw; top: 44vh; animation-delay: -20s; animation-duration: 58s; }
-    .cloud--c { width: 28vw; height: 10vh; left: 24vw; top: 78vh; animation-delay: -36s; animation-duration: 66s; }
-    @keyframes cloud-drift { 0% { transform: translateX(0); } 50% { transform: translateX(5vw); } 100% { transform: translateX(0); } }
-    @media (prefers-reduced-motion: reduce) { .dot { animation: none; opacity: .2; } .cloud { animation: none; } }
-
-    .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
-    h1, h2, h3 { font-family: var(--font-display); margin: 0; }
-    a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
-
     /* ---- first screen: what this is, and the one thing to do ---- */
     .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: clamp(18px, 4vw, 44px); align-items: center;
            margin-top: clamp(16px, 3vh, 30px); padding: clamp(22px, 3.6vw, 40px); border-radius: 28px;
@@ -89,14 +53,15 @@
     .feature { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); overflow: hidden;
                margin-top: clamp(22px, 4vh, 40px); border-radius: 26px; background: var(--ivory);
                box-shadow: 0 14px 34px rgba(29,43,80,.2); }
-    .feature > img { width: 100%; height: 100%; min-height: 280px; max-height: 420px; object-fit: cover; object-position: 50% 45%; display: block; }
+    .feature .pic { height: 100%; min-height: 280px; max-height: 420px; aspect-ratio: auto; }
     .feature__body { align-self: center; padding: clamp(20px, 3.6vw, 40px); }
     .start { display: inline-block; font-family: var(--font-display); font-weight: 800; font-size: .84rem; letter-spacing: .1em; text-transform: uppercase;
              padding: 5px 14px; border-radius: 999px; background: var(--yellow); }
     .feature h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.1; margin-top: 12px; }
+    .feature h2 a { color: inherit; text-decoration: none; }
+    .feature h2 a:hover { text-decoration: underline; }
     .feature p { margin: 10px 0 0; line-height: 1.55; color: #33415F; }
     .feature__row { display: flex; align-items: center; gap: 22px; margin-top: 18px; }
-    .price { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: #7A5410; }
 
     /* ---- the song: vinyl and streaming together ---- */
     .song { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center;
@@ -112,44 +77,9 @@
     .song__item h3 { font-size: 1.2rem; }
     .song__item p { margin-top: 4px; }
     .song__item > div { flex: 1 1 220px; }
-    .song .price { color: #FFD97A; margin-right: 12px; }
-
-    /* ---- shelves: four across, two on a phone ---- */
-    .shelf { margin-top: clamp(28px, 5vh, 46px); }
-    .shelf h2 { font-weight: 800; font-size: clamp(1.5rem, 3vw, 2rem); }
-    .shelf > p { margin: 2px 0 14px; line-height: 1.45; }
-    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
-    .card { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: var(--ivory);
-            box-shadow: 0 8px 22px rgba(29,43,80,.18); }
-    .card__pic { position: relative; }
-    .card__pic > img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-    .soon { position: absolute; left: 8px; top: 8px; z-index: 1; padding: 4px 9px; border-radius: 999px; background: #fff;
-            font-weight: 700; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
-    .card__body { display: flex; flex-direction: column; flex: 1; padding: 12px; }
-    .card h3 { font-size: 1.08rem; line-height: 1.2; }
-    .card p { margin: 6px 0 0; font-size: 1rem; line-height: 1.4; color: #33415F; }
-    .card__fact { margin-top: 6px; font-size: .86rem; font-weight: 700; color: var(--ink-soft); }
-    .card__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 12px; }
-    .card .notify { min-height: 44px; padding: 8px 14px; font-size: .95rem; }
-
-    .plate { position: relative; aspect-ratio: 4 / 3; overflow: hidden; display: grid; place-items: center;
-             background:
-               radial-gradient(60% 70% at 50% 30%, color-mix(in srgb, #fff 30%, transparent), transparent 70%),
-               linear-gradient(150deg, color-mix(in srgb, var(--acc, var(--pink)) 78%, #fff) 0%,
-                                       color-mix(in srgb, var(--acc, var(--pink)) 88%, #000) 100%); }
-    .medal { width: 42%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
-             background: radial-gradient(circle at 38% 30%, #fff, var(--ivory) 55%, #EFE3C4);
-             border: 3px solid color-mix(in srgb, var(--gold) 70%, #fff);
-             box-shadow: 0 10px 26px rgba(0,0,0,.28), inset 0 1px 0 #fff;
-             font-size: clamp(34px, 5vw, 52px); line-height: 1; }
-    .plate--ring { position: relative; }
-    .ring { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
-    .ring i { position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px; border-radius: 50%;
-              background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.85) 0 16%, transparent 42%),
-                          radial-gradient(circle at 55% 62%, var(--st), color-mix(in srgb, var(--st) 48%, #000));
-              box-shadow: 0 0 6px color-mix(in srgb, var(--st) 65%, transparent);
-              transform: rotate(var(--a)) translateY(-70px); }
+    .song__buy { display: flex; align-items: center; gap: 12px; }
+    .song .price { color: #FFD97A; }
+    .song__item a { color: inherit; }
 
     /* ---- the mission band ---- */
     .band--mission { margin-top: clamp(30px, 6vh, 56px); padding: clamp(24px, 4vw, 44px); border-radius: 26px;
@@ -169,7 +99,7 @@
     .has-gybar .storebar { bottom: calc(53px + max(8px, env(safe-area-inset-bottom))); padding-bottom: 8px; }
     @media (max-width: 760px) {
       .top, .feature, .song { grid-template-columns: minmax(0, 1fr); }
-      .feature > img { height: auto; min-height: 0; aspect-ratio: 16 / 10; }
+      .feature .pic { height: auto; min-height: 0; aspect-ratio: 16 / 10; }
     }
     @media (max-width: 600px) {
       .storebar:not([hidden]) { display: flex; }
@@ -177,10 +107,10 @@
       .top { margin-top: 10px; padding: 16px; border-radius: 22px; gap: 14px; }
       .top__intro { margin-top: 8px; font-size: 1rem; line-height: 1.45; }
       .signup { padding: 16px; }
-      .ring i { width: 10px; height: 10px; margin: -5px; transform: rotate(var(--a)) translateY(-51px); }
     }
   </style>
   <script src="site.js?v=1" defer></script>
+  <script src="store.js?v=1" defer></script>
 </head>
 <body>
   <div class="sky"></div>
@@ -190,11 +120,11 @@
   <div class="wrap">
     <header class="top">
       <div>
-        <span class="eyebrow" data-i18n="eyebrow">The party store · Opens soon</span>
+        <span class="eyebrow" data-i18n="eyebrow" data-when="closed">The party store · Opens soon</span><span class="eyebrow" data-i18n="eyebrow_open" data-when="open" hidden>The party store</span>
         <h1 data-i18n="h1">The party, boxed.</h1>
         <p class="top__intro" data-i18n="intro">Every trick Starry and the Birthday Crasherz pull, packed flat and shipped to your door, along with the song that started it all.</p>
       </div>
-      <div class="signup gy-dark" id="signup">
+      <div class="signup gy-dark" id="signup" data-when="closed">
         <h2 data-i18n="sign_h">Be first in line.</h2>
         <form class="gy-form" data-list="store" data-item="Store opening" data-done="You're first in line. We'll write on opening day." data-done-es="Ya tienes tu lugar. Te escribiremos el día de la apertura.">
           <label class="gy-field"><span data-i18n="sign_label">Email</span><input type="email" name="email" required autocomplete="email" maxlength="200" /></label>
@@ -205,13 +135,14 @@
     </header>
 
     <main>
-      <article class="feature">
-        <img src="assets/crash-p.webp" width="720" height="1280" alt="Starry and the Birthday Crasherz bursting into a party on streamer trails" data-i18n-alt="crash_alt" />
+      <article class="feature" data-p="birthday-crash-kit">
+        <div data-f="pic"></div>
         <div class="feature__body">
           <span class="start" data-i18n="start">Start here</span>
-          <h2 id="crash" data-i18n="crash_h">Birthday Crash Kit</h2>
-          <p data-i18n="crash_p">The full crash: confetti cannons, streamer trails, and a door-kicking playlist.</p>
-          <div class="feature__row"><span class="price">$49</span><button class="gy-btn" type="button" data-notify="Birthday Crash Kit" data-name="crash_h" data-list="store" aria-describedby="crash" data-i18n="notify">Notify me</button></div>
+          <h2 data-f="name">&nbsp;</h2>
+          <p data-f="text">&nbsp;</p>
+          <div class="feature__row"><span class="price" data-f="price">&nbsp;</span><span data-f="buy"></span></div>
+          <p class="soonline" data-when="closed" data-i18n="soonline">Opening soon: reserve now, pay later.</p>
         </div>
       </article>
 
@@ -224,9 +155,9 @@
           <button class="gy-btn song__send" type="button" data-send data-i18n="song_send">Send this song</button>
         </div>
         <div>
-          <div class="song__item">
-            <div><h3 id="vinyl" data-i18n="vinyl_h">The Song on Vinyl</h3><p><span data-i18n="vinyl_p">Three minutes, pressed to wax.</span> 45 RPM. <span data-i18n="soon_v">Coming soon.</span></p></div>
-            <span><span class="price">$24</span><button class="gy-btn gy-btn--ghost" type="button" data-notify="The Song on Vinyl" data-name="vinyl_h" data-list="store" aria-describedby="vinyl" data-i18n="notify">Notify me</button></span>
+          <div class="song__item" data-p="song-on-vinyl">
+            <div><h3 data-f="name">&nbsp;</h3><p><span data-f="text"></span> 45 RPM.</p></div>
+            <span class="song__buy"><span class="price" data-f="price"></span><span data-f="buy" data-cls="gy-btn--ghost"></span></span>
           </div>
           <div class="song__item">
             <div><h3 data-i18n="stream_h">The full song on streaming</h3><p data-i18n="stream_p">Spotify, Apple Music and YouTube, soon.</p></div>
@@ -237,109 +168,18 @@
 
       <section class="shelf">
         <h2 data-i18n="sup_h">Party supplies</h2>
-        <p data-i18n="sup_note">Everything a glow-up needs. Tap &ldquo;Notify me&rdquo; on whatever you want first.</p>
-        <div class="grid">
-        <article class="card" style="--acc:#8B5CF6">
-          <div class="card__pic"><img src="assets/glowup-p.webp" width="900" height="1356" alt="The rebuilt party with balloon arches and a cake tower" data-i18n-alt="arch_alt" loading="lazy" /><span class="soon" data-i18n="soon">Coming soon</span></div>
-          <div class="card__body">
-            <h3 id="arch" data-i18n="arch_h">Balloon Arch Kit</h3>
-            <p data-i18n="arch_p">Sixty balloons, one arch, zero sad corners.</p>
-            <div class="card__row"><span class="price">$39</span><button class="gy-btn gy-btn--navy notify" type="button" data-notify="Balloon Arch Kit" data-name="arch_h" data-list="store" aria-describedby="arch" data-i18n="notify">Notify me</button></div>
-          </div>
-        </article>
-        <article class="card" style="--acc:#E84A9B">
-          <div class="card__pic"><img src="assets/crash.webp" width="1600" height="1062" alt="Confetti storm filling the room" data-i18n-alt="cannon_alt" loading="lazy" /><span class="soon" data-i18n="soon">Coming soon</span></div>
-          <div class="card__body">
-            <h3 id="cannon" data-i18n="cannon_h">Confetti Cannons, 2-pack</h3>
-            <p data-i18n="cannon_p">Safe for indoors. Unsafe for boring.</p>
-            <div class="card__row"><span class="price">$19</span><button class="gy-btn gy-btn--navy notify" type="button" data-notify="Confetti Cannons, 2-pack" data-name="cannon_h" data-list="store" aria-describedby="cannon" data-i18n="notify">Notify me</button></div>
-          </div>
-        </article>
-        <article class="card" style="--acc:#8B5CF6">
-          <div class="card__pic"><img src="assets/glowup.webp" width="1600" height="1062" alt="Cake tower centerpiece at the glow-up" data-i18n-alt="topper_alt" loading="lazy" /><span class="soon" data-i18n="soon">Coming soon</span></div>
-          <div class="card__body">
-            <h3 id="topper" data-i18n="topper_h">Cake Tower Topper Set</h3>
-            <p data-i18n="topper_p">Turns a store-bought cake into the centerpiece.</p>
-            <div class="card__row"><span class="price">$15</span><button class="gy-btn gy-btn--navy notify" type="button" data-notify="Cake Tower Topper Set" data-name="topper_h" data-list="store" aria-describedby="topper" data-i18n="notify">Notify me</button></div>
-          </div>
-        </article>
-        <article class="card" style="--acc:#FFC93C">
-          <div class="card__pic plate"><div class="medal" aria-hidden="true">🕯️</div><span class="soon" data-i18n="soon">Coming soon</span></div>
-          <div class="card__body">
-            <h3 id="candle" data-i18n="candle_h">Birthday Candle</h3>
-            <p data-i18n="candle_p">Light it, make the wish, crash the quiet.</p>
-            <div class="card__row"><span class="price">$12</span><button class="gy-btn gy-btn--navy notify" type="button" data-notify="Birthday Candle" data-name="candle_h" data-list="store" aria-describedby="candle" data-i18n="notify">Notify me</button></div>
-          </div>
-        </article>
-        <article class="card" style="--acc:#FFC93C">
-          <div class="card__pic"><img src="assets/crashpad-p.webp" width="900" height="1356" alt="The Crash Pad radar spotting a boring party" data-i18n-alt="invite_alt" loading="lazy" /><span class="soon" data-i18n="soon">Coming soon</span></div>
-          <div class="card__body">
-            <h3 id="invite" data-i18n="invite_h">Digital Invitations</h3>
-            <p data-i18n="invite_p">Send the signal. The radar does the rest.</p>
-            <span class="card__fact" data-i18n="invite_fact">Printable too</span>
-            <div class="card__row"><span class="price" data-i18n="invite_price">Free</span><button class="gy-btn gy-btn--navy notify" type="button" data-notify="Digital Invitations" data-name="invite_h" data-list="store" aria-describedby="invite" data-i18n="notify">Notify me</button></div>
-          </div>
-        </article>
-        <article class="card" style="--acc:#E84A9B">
-          <div class="card__pic plate"><div class="medal" aria-hidden="true">🎁</div><span class="soon" data-i18n="soon">Coming soon</span></div>
-          <div class="card__body">
-            <h3 id="box" data-i18n="box_h">The Surprise Visit Box</h3>
-            <p data-i18n="box_p">A small kit for the friend who shows up uninvited. Candle, cards, stickers, all boxed.</p>
-            <div class="card__row"><span class="price">$35</span><button class="gy-btn gy-btn--navy notify" type="button" data-notify="The Surprise Visit Box" data-name="box_h" data-list="store" aria-describedby="box" data-i18n="notify">Notify me</button></div>
-          </div>
-        </article>
-        </div>
+        <p><span data-i18n="sup_note">Everything a glow-up needs.</span> <b data-when="closed" data-i18n="soonline">Opening soon: reserve now, pay later.</b></p>
+        <div class="grid grid--3" data-shelf="supplies" data-load aria-busy="true"></div>
       </section>
 
       <section class="shelf">
         <h2 data-i18n="keep_h">Keepsakes</h2>
-        <p data-i18n="keep_note">To wear, keep and give.</p>
-        <div class="grid">
-        <article class="card" style="--acc:#FFC93C">
-          <div class="card__pic"><img src="assets/finale-p.webp" width="900" height="1356" alt="Starry taking a bow at the send-off" data-i18n-alt="plush_alt" loading="lazy" /><span class="soon" data-i18n="soon">Coming soon</span></div>
-          <div class="card__body">
-            <h3 id="plush" data-i18n="plush_h">Starry Plush</h3>
-            <p data-i18n="plush_p">The star of the show, hug-sized. Glows softly after lights-out.</p>
-            <div class="card__row"><span class="price">$29</span><button class="gy-btn gy-btn--navy notify" type="button" data-notify="Starry Plush" data-name="plush_h" data-list="store" aria-describedby="plush" data-i18n="notify">Notify me</button></div>
-          </div>
-        </article>
-        <article class="card" style="--acc:#E8801C">
-          <div class="card__pic plate"><div class="medal" aria-hidden="true">👕</div><span class="soon" data-i18n="soon">Coming soon</span></div>
-          <div class="card__body">
-            <h3 id="tee" data-i18n="tee_h">Crashers Tee</h3>
-            <p data-i18n="tee_p">Wear the anthem. Crash in style.</p>
-            <span class="card__fact" data-i18n="tee_fact">Kids + grown-up sizes</span>
-            <div class="card__row"><span class="price">$25</span><button class="gy-btn gy-btn--navy notify" type="button" data-notify="Crashers Tee" data-name="tee_h" data-list="store" aria-describedby="tee" data-i18n="notify">Notify me</button></div>
-          </div>
-        </article>
-        <article class="card" style="--acc:#8B5CF6">
-          <div class="card__pic plate">          <div class="ring" aria-hidden="true">
-            <i style="--a:0deg;   --st:#9B2242"></i><i style="--a:30deg;  --st:#7B5EA7"></i>
-            <i style="--a:60deg;  --st:#3AC5C9"></i><i style="--a:90deg;  --st:#A7D8E8"></i>
-            <i style="--a:120deg; --st:#2FAE66"></i><i style="--a:150deg; --st:#EFE7D6"></i>
-            <i style="--a:180deg; --st:#E0244B"></i><i style="--a:210deg; --st:#9FC131"></i>
-            <i style="--a:240deg; --st:#2A4FB0"></i><i style="--a:270deg; --st:#C77DBB"></i>
-            <i style="--a:300deg; --st:#E8A13A"></i><i style="--a:330deg; --st:#1FB8C4"></i>
-          </div>
-          <div class="medal" aria-hidden="true">✉️</div><span class="soon" data-i18n="soon">Coming soon</span></div>
-          <div class="card__body">
-            <h3 id="cards" data-i18n="cards_h">Card Pack: The Twelve</h3>
-            <p data-i18n="cards_p">One card for every month, one Crasher on each. Send one early.</p>
-            <span class="card__fact" data-i18n="cards_fact">12 cards</span>
-            <div class="card__row"><span class="price">$18</span><button class="gy-btn gy-btn--navy notify" type="button" data-notify="Card Pack: The Twelve" data-name="cards_h" data-list="store" aria-describedby="cards" data-i18n="notify">Notify me</button></div>
-          </div>
-        </article>
-        <article class="card" style="--acc:#62C4B8">
-          <div class="card__pic plate"><div class="medal" aria-hidden="true">⭐</div><span class="soon" data-i18n="soon">Coming soon</span></div>
-          <div class="card__body">
-            <h3 id="stick" data-i18n="stick_h">Sticker Sheet</h3>
-            <p data-i18n="stick_p">All twelve Crashers, plus Starry. Stick one on everything.</p>
-            <span class="card__fact" data-i18n="stick_fact">Sheet of 20</span>
-            <div class="card__row"><span class="price">$8</span><button class="gy-btn gy-btn--navy notify" type="button" data-notify="Sticker Sheet" data-name="stick_h" data-list="store" aria-describedby="stick" data-i18n="notify">Notify me</button></div>
-          </div>
-        </article>
-        </div>
+        <p><span data-i18n="keep_note">To wear, keep and give.</span> <b data-when="closed" data-i18n="soonline">Opening soon: reserve now, pay later.</b></p>
+        <div class="grid" data-shelf="keepsakes" data-load aria-busy="true"></div>
       </section>
+
+      <p class="fine"><span data-i18n="pics">Pictures are illustrations, not photos of the products.</span> <a href="shipping-returns.html" data-i18n="ship">Shipping and returns</a></p>
+      <noscript><p class="fine">The shelves need JavaScript. Please turn it on to look around.</p></noscript>
     </main>
 
     <section class="band--mission" id="mission">
@@ -371,6 +211,10 @@
 
     var ES = {
       title: "Tienda de fiestas: La fiesta, en una caja | Glad You Were Born Today",
+      eyebrow_open: "La tienda de fiestas",
+      soonline: "Abrimos pronto: reserva ahora, paga después.",
+      pics: "Las imágenes son ilustraciones, no fotos de los productos.",
+      ship: "Envíos y devoluciones",
       eyebrow: "La tienda de fiestas · Abre pronto",
       h1: "La fiesta, en una caja.",
       intro: "Cada truco de Starry y los Birthday Crasherz, empacado plano y enviado a tu puerta, junto con la canción que lo empezó todo.",
@@ -379,55 +223,17 @@
       sign_btn: "Avísame cuando abra",
       sign_note: "Un solo correo el día de la apertura. Nada más.",
       start: "Empieza aquí",
-      crash_alt: "Starry y los Birthday Crasherz irrumpiendo en una fiesta sobre estelas de serpentinas",
-      crash_h: "Kit de Cumpleaños Colado",
-      crash_p: "El colado completo: cañones de confeti, estelas de serpentinas, y una playlist que tumba la puerta.",
-      notify: "Avísame",
-      soon: "Muy pronto",
-      soon_v: "Muy pronto.",
       song_eyebrow: "La canción",
       song_h: "Presiona play.",
       song_p: "La canción de cumpleaños que tiene 130 años ya tuvo su oportunidad. Escucha el himno una vez, y luego envíaselo a alguien que necesite una mejor canción de cumpleaños.",
       song_send: "Envía esta canción",
-      vinyl_h: "La Canción en Vinilo",
-      vinyl_p: "Tres minutos, prensados en vinilo.",
       stream_h: "La canción completa en streaming",
       stream_p: "Spotify, Apple Music y YouTube, muy pronto.",
       stream_btn: "Avísame cuando salga",
       sup_h: "Cosas de fiesta",
-      sup_note: "Todo lo que necesita una transformación. Toca “Avísame” en lo que quieras primero.",
+      sup_note: "Todo lo que necesita una transformación.",
       keep_h: "Recuerdos",
       keep_note: "Para ponerse, guardar y regalar.",
-      arch_alt: "La fiesta transformada con arcos de globos y una torre de pastel",
-      arch_h: "Kit de Arco de Globos",
-      arch_p: "Sesenta globos, un arco, cero rincones tristes.",
-      cannon_alt: "Tormenta de confeti llenando el salón",
-      cannon_h: "Cañones de Confeti, paquete de 2",
-      cannon_p: "Seguros para interiores. Inseguros para el aburrimiento.",
-      topper_alt: "Torre de pastel como pieza central de la transformación",
-      topper_h: "Set de Adornos para Torre de Pastel",
-      topper_p: "Convierte un pastel comprado en la pieza central.",
-      candle_h: "Vela de Cumpleaños",
-      candle_p: "Enciéndela, pide el deseo, cuélate en el silencio.",
-      invite_alt: "El radar del Crash Pad detectando una fiesta aburrida",
-      invite_h: "Invitaciones Digitales",
-      invite_p: "Envía la señal. El radar hace el resto.",
-      invite_price: "Gratis",
-      invite_fact: "También imprimibles",
-      box_h: "La Caja Sorpresa",
-      box_p: "Un pequeño kit para el amigo que llega sin invitación. Vela, tarjetas, stickers, todo en una caja.",
-      plush_alt: "Starry haciendo una reverencia en la despedida",
-      plush_h: "Peluche de Starry",
-      plush_p: "La estrella del espectáculo, en tamaño abrazable. Brilla suavemente cuando se apagan las luces.",
-      tee_h: "Camiseta de los Crashers",
-      tee_p: "Lleva puesto el himno. Cuélate con estilo.",
-      tee_fact: "Tallas para niños y adultos",
-      cards_h: "Paquete de Tarjetas: Los Doce",
-      cards_p: "Una tarjeta para cada mes, un Crasher en cada una. Envía una con anticipación.",
-      cards_fact: "12 tarjetas",
-      stick_h: "Hoja de Stickers",
-      stick_p: "Los doce Crashers, más Starry. Pega uno en todo.",
-      stick_fact: "Hoja de 20",
       mission_eyebrow: "La misión",
       mission_h: "Ningún cumpleaños solo. Jamás.",
       mission_p: "La canción es una promesa y la cumplimos junto con Compassion International. Cerca de $43 al mes patrocina a un niño: escuela, comida, y una carta ligada a su cumpleaños. Cuélate en uno para alguien que nunca ha tenido una fiesta.",
@@ -441,10 +247,6 @@
       var key = el.getAttribute('data-i18n');
       if (key in ES) el.innerHTML = ES[key];
     });
-    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
-      var key = el.getAttribute('data-i18n-alt');
-      if (key in ES) el.setAttribute('alt', ES[key]);
-    });
     // the sheet shows the product's name, so it follows the language
     document.querySelectorAll('[data-name]').forEach(function (el) {
       el.setAttribute('data-label', ES[el.getAttribute('data-name')]);
@@ -457,7 +259,7 @@
     var bar = document.getElementById('storebar'), box = document.getElementById('signup');
     function field() { return box.querySelector('input[type=email]'); }
     if (!window.IntersectionObserver) return;
-    new IntersectionObserver(function (e) { bar.hidden = e[e.length - 1].isIntersecting || !field(); },
+    new IntersectionObserver(function (e) { bar.hidden = e[e.length - 1].isIntersecting || !field() || document.documentElement.classList.contains('store-open'); },
       { rootMargin: '-56px 0px 0px 0px' }).observe(box);
     document.getElementById('storebar-btn').addEventListener('click', function () {
       var i = field();

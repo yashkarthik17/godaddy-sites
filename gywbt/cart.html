@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Your Cart | Glad You Were Born Today</title>
+  <meta name="description" content="Your party store cart. Opening soon: reserve it now, pay later." />
+  <link rel="canonical" href="https://gywbt.com/cart.html" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png?v=1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Glad You Were Born Today" />
+  <meta property="og:title" content="Your Cart | Glad You Were Born Today" />
+  <meta property="og:description" content="Your party store cart. Opening soon: reserve it now, pay later." />
+  <meta property="og:url" content="https://gywbt.com/cart.html" />
+  <meta property="og:image" content="https://gywbt.com/assets/share/store.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The party store from Starry and the Birthday Crasherz" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>if (/[?&]lang=es/.test(location.search)) document.documentElement.classList.add('sw-i18n-pending');</script>
+  <link rel="stylesheet" href="fonts.css?v=1" />
+  <link rel="stylesheet" href="store.css?v=1" />
+  <script src="site.js?v=1" defer></script>
+  <script src="store.js?v=1" defer></script>
+</head>
+<body>
+  <div class="sky"></div>
+  <span class="cloud cloud--a"></span><span class="cloud cloud--b"></span>
+
+  <div class="wrap">
+    <a class="back" href="store.html" data-i18n="back">&lsaquo; Back to the store</a>
+    <main id="cart" data-load aria-busy="true">
+      <div id="cart-empty" class="panel panel--msg" hidden>
+        <h1 data-i18n="empty_h">Nothing in the cart yet.</h1>
+        <p data-i18n="empty_p">Every party starts somewhere. The Birthday Crash Kit is a loud place to start.</p>
+        <div class="gy-row"><a class="gy-btn" href="store.html" data-i18n="empty_btn">Fill it at the store</a></div>
+      </div>
+
+      <div id="cart-full" class="basket" hidden>
+        <section class="panel" aria-labelledby="cart-h">
+          <h1 id="cart-h" tabindex="-1" data-i18n="h1">Your cart</h1>
+          <ul class="lines" id="lines"></ul>
+          <p class="fine" data-i18n="kept">This cart is kept in this browser, on this device.</p>
+        </section>
+
+        <aside class="till gy-dark" aria-labelledby="till-h">
+          <div class="till__sum"><span data-i18n="sub">Subtotal</span><b id="subtotal"></b></div>
+          <p data-when="closed" data-i18n="ship_closed">Shipping and tax are worked out when the store opens. <a href="shipping-returns.html">What we know so far</a></p>
+          <p data-when="open" data-i18n="ship_open" hidden>You see the full total on the next page, before you pay. <a href="shipping-returns.html">Shipping and returns</a></p>
+          <hr />
+
+          <div id="reserve" data-when="closed">
+            <h2 id="till-h" data-i18n="res_h">Reserve now, pay later.</h2>
+            <p data-i18n="res_p">The store opens soon. Leave an email and we write when it does. <b>No money is taken,</b> and you can still change your mind. Stock and final prices are confirmed at opening.</p>
+            <form class="gy-form" data-list="store" data-item="" data-done="Your cart is reserved. No money was taken. We'll write when the store opens." data-done-es="Tu carrito está reservado. No se cobró nada. Te escribiremos cuando abra la tienda.">
+              <label class="gy-field"><span data-i18n="mail">Email</span><input type="email" name="email" required autocomplete="email" maxlength="200" /></label>
+              <input type="hidden" name="message" value="" />
+              <button class="gy-btn" data-i18n="res_btn">Reserve my cart</button>
+            </form>
+            <p id="again" hidden><span data-i18n="again_p">You changed the cart after reserving it.</span> <button class="gy-btn gy-btn--ghost" type="button" onclick="location.reload()" data-i18n="again_btn">Reserve it again</button></p>
+          </div>
+
+          <form id="pay" data-when="open" hidden>
+            <label class="gy-field" id="pay-year"><span data-i18n="year">Year you were born</span><input class="gy-year" type="number" name="born" required min="1900" inputmode="numeric" autocomplete="off" /></label>
+            <button class="gy-btn" id="pay-btn" data-i18n="pay_btn">Go to payment</button>
+            <p data-i18n="pay_p">You pay on Stripe&rsquo;s secure page. Card details never touch this site.</p>
+            <p class="gy-err" id="pay-err" role="alert"></p>
+          </form>
+        </aside>
+      </div>
+      <noscript><p class="fine">The cart needs JavaScript. Please turn it on.</p></noscript>
+    </main>
+  </div>
+
+  <footer></footer>
+
+  <script src="nav.js?v=23"></script>
+  <script>
+  (function () {
+    if (!/[?&]lang=es/.test(location.search)) return;
+    var ES = {
+      title: 'Tu carrito | Glad You Were Born Today',
+      desc: 'Tu carrito de la tienda de fiestas. Abrimos pronto: resérvalo ahora, paga después.',
+      back: '&lsaquo; Volver a la tienda',
+      empty_h: 'Todavía no hay nada en el carrito.',
+      empty_p: 'Toda fiesta empieza por algo. El Kit de Cumpleaños Colado es un comienzo bien ruidoso.',
+      empty_btn: 'Llénalo en la tienda',
+      h1: 'Tu carrito',
+      kept: 'Este carrito se guarda en este navegador, en este dispositivo.',
+      sub: 'Subtotal',
+      ship_closed: 'El envío y los impuestos se calculan cuando abra la tienda. <a href="shipping-returns.html">Lo que sabemos hasta ahora</a>',
+      ship_open: 'Verás el total completo en la página siguiente, antes de pagar. <a href="shipping-returns.html">Envíos y devoluciones</a>',
+      res_h: 'Reserva ahora, paga después.',
+      res_p: 'La tienda abre pronto. Deja un correo y te escribimos cuando abra. <b>No se cobra nada</b> y todavía puedes cambiar de opinión. La disponibilidad y los precios finales se confirman en la apertura.',
+      mail: 'Correo',
+      res_btn: 'Reservar mi carrito',
+      again_p: 'Cambiaste el carrito después de reservarlo.',
+      again_btn: 'Reservarlo de nuevo',
+      year: 'Año en que naciste',
+      pay_btn: 'Ir a pagar',
+      pay_p: 'Pagas en la página segura de Stripe. Los datos de tu tarjeta nunca pasan por este sitio.'
+    };
+    document.title = ES.title;
+    document.querySelector('meta[name="description"]').content = ES.desc;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.innerHTML = ES[el.getAttribute('data-i18n')]; });
+    document.documentElement.classList.remove('sw-i18n-pending');
+  })();
+  </script>
+</body>
+</html>

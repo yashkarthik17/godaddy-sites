@@ -342,7 +342,7 @@
         script("assets/vendor/hls-1.5.20.min.js").catch(() => {});
       }
       // both players define mountTapWorld, so keep each one as it arrives
-      Promise.all([script("story-config.js?v=39"), script("adult-config.js?v=56")])
+      Promise.all([script("story-config.js?v=40"), script("adult-config.js?v=57")])
         .then(() => script("tap-engine.js?v=38")).then(() => { mount.kids = window.mountTapWorld; return script("adult/tap-engine.js?v=42"); })
         .then(() => { mount["grown-ups"] = window.mountTapWorld; }).catch(() => {});
     }

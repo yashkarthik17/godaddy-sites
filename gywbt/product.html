@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Party Store | Glad You Were Born Today</title>
+  <meta name="description" content="A closer look at one thing from the party store of Starry &amp; the Birthday Crasherz." />
+  <link rel="icon" type="image/png" href="/assets/favicon.png?v=1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Glad You Were Born Today" />
+  <meta property="og:title" content="Party Store | Glad You Were Born Today" />
+  <meta property="og:description" content="A closer look at one thing from the party store of Starry &amp; the Birthday Crasherz." />
+  <meta property="og:url" content="https://gywbt.com/product.html" />
+  <meta property="og:image" content="https://gywbt.com/assets/share/store.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The party store from Starry and the Birthday Crasherz" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>if (/[?&]lang=es/.test(location.search)) document.documentElement.classList.add('sw-i18n-pending');</script>
+  <link rel="stylesheet" href="fonts.css?v=1" />
+  <link rel="stylesheet" href="store.css?v=1" />
+  <script src="site.js?v=1" defer></script>
+  <script src="store.js?v=1" defer></script>
+</head>
+<body>
+  <div class="sky"></div>
+  <span class="cloud cloud--a"></span><span class="cloud cloud--b"></span>
+
+  <!-- store.js fills this page from ?id=... and gives each product its own title, description and canonical address -->
+  <div class="wrap">
+    <a class="back" href="store.html" data-i18n="back">&lsaquo; Back to the store</a>
+    <main>
+      <div id="product" class="panel panel--msg" data-load aria-busy="true"><p data-i18n="wait">Fetching it from the shelf&hellip;</p></div>
+      <noscript><p class="fine">This page needs JavaScript. Please turn it on to see the product.</p></noscript>
+
+      <section class="band" id="song-band">
+        <div><h2 data-i18n="song_h">Send the song with it.</h2><p data-i18n="song_p">Free, and it gets there today. Add their name and the song greets them with it.</p></div>
+        <button class="gy-btn" type="button" data-send data-i18n="song_btn">Send this song</button>
+      </section>
+
+      <section class="shelf" id="more" hidden>
+        <h2 data-i18n="more_h">More from the shelves</h2>
+        <p data-i18n="more_p">Pictures are illustrations, not photos of the products.</p>
+        <div class="grid" data-related></div>
+      </section>
+      <p class="fine"><a href="shipping-returns.html" data-i18n="ship">Shipping and returns</a></p>
+    </main>
+  </div>
+
+  <footer></footer>
+
+  <script src="nav.js?v=23"></script>
+  <script>
+  (function () {
+    if (!/[?&]lang=es/.test(location.search)) return;
+    var ES = {
+      title: 'Tienda de fiestas | Glad You Were Born Today',
+      desc: 'Mira de cerca algo de la tienda de fiestas de Starry y los Birthday Crasherz.',
+      back: '&lsaquo; Volver a la tienda',
+      wait: 'Buscándolo en el estante&hellip;',
+      song_h: 'Envía la canción con el regalo.',
+      song_p: 'Es gratis y llega hoy mismo. Agrega su nombre y la canción lo saludará.',
+      song_btn: 'Envía esta canción',
+      more_h: 'Más de los estantes',
+      more_p: 'Las imágenes son ilustraciones, no fotos de los productos.',
+      ship: 'Envíos y devoluciones'
+    };
+    document.title = ES.title;
+    document.querySelector('meta[name="description"]').content = ES.desc;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.innerHTML = ES[el.getAttribute('data-i18n')]; });
+    document.documentElement.classList.remove('sw-i18n-pending');
+  })();
+  </script>
+</body>
+</html>

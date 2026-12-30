@@ -36,18 +36,16 @@
   var lang = gywbtLang();
 
   var NAV_LABELS = {
-    en: { watch: "Watch", parties: "Parties", crewShort: "The Crew", hear: "Hear the song", hearShort: "Song", kids: "Kids", grown: "Grown-ups", sides: "Choose a side", cards: "Card Studio", games: "Games", gMore: "More to explore", home: "Home", store: "Party Store",
+    en: { watch: "The Series", parties: "Parties", crewShort: "The Crew", hear: "Hear the song", hearShort: "Song", kids: "Kids", grown: "Grown-ups", sides: "Choose a side", cards: "Card Studio", games: "Games", gMore: "More to explore", home: "Home", store: "Party Store",
           hire: "Hire the Crew", mission: "Our Mission", crew: "Starry & the Birthday Crasherz", about: "What We Do", song: "The Song",
           world: "The World", series: "The Series", videos: "Videos", radio: "Birthday Carols",
-          sLegend: "The Legend", sPad: "The Crash Pad", sFiles: "The Crasher Files", sBook: "The Handbook",
-          trail: "The World, stop by stop",
+          sLegend: "The Story", sPad: "The Clubhouse", sFiles: "The Crew Files", sBook: "The Handbook",
           gMeet: "Meet Starry", gWatch: "Watch & listen", gParty: "Throw a party", gAbout: "About us",
           menu: "Menu", brandHome: "Glad You Were Born Today — home" },
-    es: { watch: "Mira", parties: "Fiestas", crewShort: "La Tripulación", hear: "Escucha la canción", hearShort: "Canción", kids: "Niños", grown: "Grandes", sides: "Elige un lado", cards: "Estudio de Tarjetas", games: "Juegos", gMore: "Más por explorar", home: "Inicio", store: "La Tienda de Fiestas",
+    es: { watch: "La Serie", parties: "Fiestas", crewShort: "La Tripulación", hear: "Escucha la canción", hearShort: "Canción", kids: "Niños", grown: "Grandes", sides: "Elige un lado", cards: "Estudio de Tarjetas", games: "Juegos", gMore: "Más por explorar", home: "Inicio", store: "La Tienda de Fiestas",
           hire: "Contrata a la Tripulación", mission: "Nuestra Misión", crew: "Starry y los Birthday Crasherz", about: "Qué Hacemos", song: "La Canción",
           world: "El Mundo", series: "La Serie", videos: "Videos", radio: "Birthday Carols",
-          sLegend: "La Leyenda", sPad: "El Crash Pad", sFiles: "Los Expedientes Crasher", sBook: "El Manual",
-          trail: "El Mundo, parada por parada",
+          sLegend: "La Historia", sPad: "El Club", sFiles: "Los Expedientes", sBook: "El Manual",
           gMeet: "Conoce a Starry", gWatch: "Mira y escucha", gParty: "Arma una fiesta", gAbout: "Nosotros",
           menu: "Menú", brandHome: "Glad You Were Born Today — inicio" },
   };
@@ -57,15 +55,14 @@
   // those pages still exist and resolve, they're just not offered here.
   // "The World" is the lore hub (world.html); its sub-pages (legend, crashpad,
   // files, handbook) light the same tab. "The Series" is the web-series page.
-  var WORLD_PAGES = ["world.html", "legend.html", "crashpad.html", "files.html", "handbook.html"];
   // Five links in a visitor's order, then everything else in the menu (CRO audit 2026-12, finding 8).
   var LINKS = [
     { key: "song",   label: T.song,      href: root + "song.html",  match: file === "song.html" },
     { key: "crew",   label: T.crewShort, href: inAdult ? "crew.html" : root + "crashers.html", match: file === "crew.html" || file === "crashers.html" },
     { key: "watch",  label: T.watch,     href: root + "series.html", match: file === "series.html" },
-    { key: "store",  label: T.store,     href: root + "store.html", match: file === "store.html" },
+    { key: "store",  label: T.store,     href: root + "store.html", match: ["store.html", "product.html", "cart.html", "order-thanks.html", "shipping-returns.html"].indexOf(file) >= 0 },
     { key: "hire",   label: T.parties,   href: root + "hire.html",  match: file === "hire.html" },
-    { key: "world", group: "more",   label: T.world,   href: root + "world.html",   match: !inAdult && WORLD_PAGES.indexOf(file) >= 0 },
+    { key: "world", group: "more",   label: T.world,   href: root + "world.html",   match: !inAdult && file === "world.html" },
     { key: "radio", group: "more",   label: T.radio,   href: "radio.html",          match: file === "radio.html" },
     { key: "cards", group: "more",   label: T.cards,   href: root + "cards.html",   match: file === "cards.html" },
     { key: "games", group: "more",   label: T.games,   href: root + "games.html",   match: file === "games.html" },
@@ -103,18 +100,18 @@
     a.setAttribute('href', u.href);
   }, true);
 
-  // The lore pages are one set: the map (world.html) and its five stops, in reading order.
-  // The menu lists the stops under "The World", and each stop page carries a strip that
-  // shows the whole set and marks where you are.
+  // The World is one page with four parts; the menu lists them under it.
   var STOPS = [
-    { file: "legend.html",   label: T.sLegend },
-    { file: "crashpad.html", label: T.sPad },
-    { file: "files.html",    label: T.sFiles },
-    { file: "handbook.html", label: T.sBook },
-    { file: "series.html",   label: T.series }
+    { file: "world.html#story",     label: T.sLegend },
+    { file: "world.html#clubhouse", label: T.sPad },
+    { file: "world.html#crew",      label: T.sFiles },
+    { file: "world.html#handbook",  label: T.sBook }
   ];
-  function withLang(h) { return lang === "es" ? h + (h.indexOf("?") >= 0 ? "&" : "?") + "lang=es" : h; }
-  var ON_STOP = !inAdult && ["legend.html", "crashpad.html", "files.html", "handbook.html"].indexOf(file) >= 0;
+  function withLang(h) {
+    if (lang !== "es") return h;
+    var p = h.split("#");
+    return p[0] + (p[0].indexOf("?") >= 0 ? "&" : "?") + "lang=es" + (p[1] ? "#" + p[1] : "");
+  }
 
   // the bar shows the essentials inline; the menu always carries everything
   // The menu sorts the pages into named groups; the bar shows the same groups with a thin divider between them.
@@ -198,22 +195,6 @@
     ".gnav__panel a{text-decoration:none;color:#1D2B50;font-weight:600;font-size:1.02rem;padding:12px 6px;border-bottom:1px solid rgba(29,43,80,.08);}",
     ".gnav__panel a:last-child{border-bottom:0;}",
     ".gnav__panel a.gnav__sub{padding:9px 6px 9px 24px;font-size:.95rem;font-weight:500;}",
-    ".gtrail{position:relative;z-index:5;display:flex;align-items:center;gap:4px 12px;padding:6px clamp(14px,4vw,40px);",
-    "  font-family:'Baloo 2',ui-rounded,'SF Pro Rounded','Segoe UI',system-ui,sans-serif;",
-    "  background:rgba(255,253,246,.9);border-bottom:1px solid rgba(201,162,39,.35);}",
-    ".gtrail a{text-decoration:none;white-space:nowrap;}",
-    ".gtrail__home{flex:none;display:inline-flex;align-items:center;min-height:36px;color:#1D2B50;font-weight:700;font-size:.9rem;}",
-    ".gtrail__home::after{content:'\\203A';margin-left:12px;color:#8A6410;font-size:1.1rem;}",
-    ".gtrail__stops{display:flex;align-items:center;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none;}",
-    ".gtrail__stops::-webkit-scrollbar{display:none;}",
-    ".gtrail__stop{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 13px 4px 6px;border-radius:999px;",
-    "  color:#3E5580;font-weight:600;font-size:.87rem;}",
-    ".gtrail__stop b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(29,43,80,.1);color:#1D2B50;font-size:.76rem;}",
-    ".gtrail__stop:hover{background:rgba(29,43,80,.08);color:#1D2B50;}",
-    ".gtrail__stop.is-here{background:#1D2B50;color:#fff;}",
-    ".gtrail__stop.is-here b{background:#FFC93C;color:#1D2B50;}",
-    ".gtrail a:focus-visible{outline:3px solid #FFC93C;outline-offset:2px;border-radius:999px;}",
-    "@media (max-width:700px){.gtrail__stop,.gtrail__home{min-height:44px;}}",
     ".gnav__group{padding:16px 6px 2px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8A6410;}",
     ".gnav--darkpanel .gnav__group{color:#e6c46a;}",
     ".gnav__sep{flex:none;width:1px;height:18px;margin:0 7px;background:rgba(29,43,80,.2);}",
@@ -261,34 +242,12 @@
       a.href = l.href; a.textContent = l.label;
       if (l.match) a.className = "is-here";
       panel.appendChild(a);
-      if (l.key === "world") STOPS.slice(0, 4).forEach(function (st) {
-        var sub = el("a", "gnav__sub" + (!inAdult && st.file === file ? " is-here" : ""));
+      if (l.key === "world") STOPS.forEach(function (st) {
+        var sub = el("a", "gnav__sub");
         sub.href = withLang(root + st.file); sub.textContent = st.label;
         panel.appendChild(sub);
       });
     });
-  }
-
-  // On a World stop: the strip under the bar (map link, then the five stops in order).
-  function buildTrail() {
-    var nav = el("nav", "gtrail");
-    nav.setAttribute("aria-label", T.trail);
-    var home = el("a", "gtrail__home");
-    home.href = withLang(root + "world.html"); home.textContent = T.world;
-    nav.appendChild(home);
-    var stops = el("div", "gtrail__stops");
-    STOPS.forEach(function (st, i) {
-      var here = st.file === file, a = el("a", "gtrail__stop" + (here ? " is-here" : "")), n = document.createElement("b");
-      a.href = withLang(root + st.file);
-      if (here) a.setAttribute("aria-current", "page");
-      n.textContent = i + 1;
-      a.appendChild(n); a.appendChild(document.createTextNode(st.label));
-      stops.appendChild(a);
-    });
-    nav.appendChild(stops);
-    document.body.insertBefore(nav, document.body.firstChild);
-    var cur = stops.querySelector(".is-here");      // narrow screens: bring the current stop into view
-    if (cur && stops.scrollWidth > stops.clientWidth) stops.scrollLeft = cur.offsetLeft - stops.offsetLeft - 24;
   }
 
   function buildMinimal(style) {
@@ -396,7 +355,6 @@
     // A menu link to a section of the page you are already on: close the menu so the section shows.
     window.addEventListener("hashchange", function () { setOpen(false); });
 
-    if (ON_STOP) buildTrail();
     document.body.insertBefore(panel, document.body.firstChild);
     document.body.insertBefore(bar, document.body.firstChild);
   }

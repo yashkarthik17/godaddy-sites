@@ -1,4 +1,5 @@
 User-agent: *
+Allow: /api/catalog.json
 Disallow: /api/
 
 Sitemap: https://gywbt.com/sitemap.xml

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Thank You for Your Order | Glad You Were Born Today</title>
+  <meta name="description" content="Your order from the party store of Starry &amp; the Birthday Crasherz." />
+  <link rel="canonical" href="https://gywbt.com/order-thanks.html" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png?v=1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Glad You Were Born Today" />
+  <meta property="og:title" content="Thank You for Your Order | Glad You Were Born Today" />
+  <meta property="og:description" content="Your order from the party store of Starry &amp; the Birthday Crasherz." />
+  <meta property="og:url" content="https://gywbt.com/order-thanks.html" />
+  <meta property="og:image" content="https://gywbt.com/assets/share/store.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The party store from Starry and the Birthday Crasherz" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>if (/[?&]lang=es/.test(location.search)) document.documentElement.classList.add('sw-i18n-pending');</script>
+  <link rel="stylesheet" href="fonts.css?v=1" />
+  <link rel="stylesheet" href="store.css?v=1" />
+  <script src="site.js?v=1" defer></script>
+  <script src="store.js?v=1" defer></script>
+</head>
+<body>
+  <div class="sky"></div>
+  <span class="cloud cloud--a"></span><span class="cloud cloud--b"></span>
+
+  <div class="wrap">
+    <main>
+      <div id="thanks" class="panel panel--msg" hidden>
+        <h1 data-i18n="h1">Party secured. Thank you!</h1>
+        <p data-i18n="p1">Your order went through. We have what you picked and where it goes.</p>
+        <p data-i18n="p2">Something wrong with it? Tell us on the <a href="contact.html">contact page</a> and include the email you paid with.</p>
+        <div class="gy-row"><button class="gy-btn" type="button" data-send data-i18n="send">Send the song ahead of it</button>
+          <a class="gy-btn gy-btn--ghost" href="shipping-returns.html" data-i18n="ship">Shipping and returns</a></div>
+      </div>
+      <div id="no-order" class="panel panel--msg" hidden>
+        <h1 data-i18n="no_h">No order to show here.</h1>
+        <p data-i18n="no_p">This page only appears after a payment. If you were on your way to one, your cart is still waiting.</p>
+        <div class="gy-row"><a class="gy-btn" href="cart.html" data-i18n="no_btn">Open my cart</a></div>
+      </div>
+    </main>
+  </div>
+
+  <footer></footer>
+
+  <script src="nav.js?v=23"></script>
+  <script>
+  (function () {
+    if (!/[?&]lang=es/.test(location.search)) return;
+    var ES = {
+      title: 'Gracias por tu pedido | Glad You Were Born Today',
+      desc: 'Tu pedido de la tienda de fiestas de Starry y los Birthday Crasherz.',
+      h1: 'Fiesta asegurada. ¡Gracias!',
+      p1: 'Tu pedido se completó. Ya tenemos lo que elegiste y a dónde va.',
+      p2: '¿Algo salió mal? Cuéntanos en la <a href="contact.html">página de contacto</a> e incluye el correo con el que pagaste.',
+      send: 'Envía la canción por adelantado',
+      ship: 'Envíos y devoluciones',
+      no_h: 'No hay ningún pedido que mostrar.',
+      no_p: 'Esta página solo aparece después de un pago. Si ibas a pagar, tu carrito te sigue esperando.',
+      no_btn: 'Abrir mi carrito'
+    };
+    document.title = ES.title;
+    document.querySelector('meta[name="description"]').content = ES.desc;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.innerHTML = ES[el.getAttribute('data-i18n')]; });
+    document.documentElement.classList.remove('sw-i18n-pending');
+  })();
+  </script>
+</body>
+</html>

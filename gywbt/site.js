@@ -173,7 +173,7 @@
   /* Google Analytics: grown-ups' pages only, and only after a visitor who answered the age question says yes.
      Nothing is requested from Google before that. Leave GA_ID empty to switch the whole thing off. */
   var GA_ID = "G-FR2SL3ZB1D", CK = "gy-analytics", YEAR = 365 * 864e5;
-  var GROWN = /\/adult\/|\/(song|store|hire)\.html$/.test(location.pathname);
+  var GROWN = /\/adult\/|\/(song|store|product|cart|hire)\.html$/.test(location.pathname);
   function choice(v) {
     try {
       if (v) { localStorage.setItem(CK, JSON.stringify({ v: v, at: Date.now() })); return v; }
@@ -278,7 +278,7 @@
     var ma = el("a", "", t("Our mission", "Nuestra misión")); ma.href = link("mission.html"); m.appendChild(ma); f.appendChild(m);
     var nav = el("nav"); nav.setAttribute("aria-label", t("More pages", "Más páginas"));
     [["world.html", t("The World", "El Mundo")], ["radio.html", t("Birthday Carols", "Birthday Carols")], ["cards.html", t("Card Studio", "Estudio de Tarjetas")], ["games.html", t("Games", "Juegos")],
-     ["adult/about.html", t("What We Do", "Qué Hacemos")], ["contact.html", t("Contact", "Contacto")], ["privacy.html", t("Privacy", "Privacidad")], ["terms.html", t("Terms", "Términos")]]
+     ["adult/about.html", t("What We Do", "Qué Hacemos")], ["contact.html", t("Contact", "Contacto")], ["privacy.html", t("Privacy", "Privacidad")], ["terms.html", t("Terms", "Términos")], ["shipping-returns.html", t("Shipping & returns", "Envíos y devoluciones")]]
       .forEach(function (l) { var a = el("a", "", l[1]); a.href = link(l[0]); nav.appendChild(a); });
     var u = new URL(location.href); u.searchParams.set("lang", ES ? "en" : "es");
     var la = el("a", "", ES ? "English" : "Español"); la.href = u.href; la.lang = ES ? "en" : "es"; nav.appendChild(la);

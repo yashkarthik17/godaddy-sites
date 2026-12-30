@@ -1,0 +1,105 @@
+{
+  "currency": "usd",
+  "max_qty": 10,
+  "ship_to": ["US"],
+  "shipping_rates": [],
+  "automatic_tax": false,
+  "products": [
+    {
+      "id": "birthday-crash-kit", "status": "on", "category": "kit", "price": 4900,
+      "name": { "en": "Birthday Crash Kit", "es": "Kit de Cumpleaños Colado" },
+      "description": { "en": "The full crash: confetti cannons, streamer trails, and a door-kicking playlist.", "es": "El colado completo: cañones de confeti, estelas de serpentinas, y una playlist que tumba la puerta." },
+      "details": { "en": ["Confetti cannons", "Streamer trails", "A door-kicking playlist"], "es": ["Cañones de confeti", "Estelas de serpentinas", "Una playlist que tumba la puerta"] },
+      "options": [],
+      "image": { "src": "assets/crash-p.webp", "w": 720, "h": 1280, "pos": "50% 45%", "alt": { "en": "Starry and the Birthday Crasherz bursting into a party on streamer trails", "es": "Starry y los Birthday Crasherz irrumpiendo en una fiesta sobre estelas de serpentinas" } }
+    },
+    {
+      "id": "song-on-vinyl", "status": "on", "category": "song", "price": 2400,
+      "name": { "en": "The Song on Vinyl", "es": "La Canción en Vinilo" },
+      "description": { "en": "Three minutes, pressed to wax.", "es": "Tres minutos, prensados en vinilo." },
+      "details": { "en": ["The full song, about three minutes", "45 RPM"], "es": ["La canción completa, unos tres minutos", "45 RPM"] },
+      "options": [],
+      "image": { "art": "vinyl", "acc": "#8E2568", "alt": { "en": "Drawing of a vinyl record", "es": "Dibujo de un disco de vinilo" } }
+    },
+    {
+      "id": "balloon-arch-kit", "status": "on", "category": "supplies", "price": 3900,
+      "name": { "en": "Balloon Arch Kit", "es": "Kit de Arco de Globos" },
+      "description": { "en": "Sixty balloons, one arch, zero sad corners.", "es": "Sesenta globos, un arco, cero rincones tristes." },
+      "details": { "en": ["Sixty balloons", "Makes one arch"], "es": ["Sesenta globos", "Para armar un arco"] },
+      "options": [],
+      "image": { "src": "assets/glowup-p.webp", "w": 900, "h": 1356, "pos": "50% 0", "alt": { "en": "A balloon arch over a birthday cake tower", "es": "Un arco de globos sobre una torre de pastel de cumpleaños" } }
+    },
+    {
+      "id": "confetti-cannons", "status": "on", "category": "supplies", "price": 1900,
+      "name": { "en": "Confetti Cannons, 2-pack", "es": "Cañones de Confeti, paquete de 2" },
+      "description": { "en": "Safe for indoors. Unsafe for boring.", "es": "Seguros para interiores. Inseguros para el aburrimiento." },
+      "details": { "en": ["Two confetti cannons", "Safe for indoors"], "es": ["Dos cañones de confeti", "Seguros para interiores"] },
+      "options": [],
+      "image": { "src": "assets/crash.webp", "w": 1600, "h": 1062, "pos": "40% 50%", "alt": { "en": "Confetti storm filling the room", "es": "Tormenta de confeti llenando el salón" } }
+    },
+    {
+      "id": "cake-tower-topper-set", "status": "on", "category": "supplies", "price": 1500,
+      "name": { "en": "Cake Tower Topper Set", "es": "Set de Adornos para Torre de Pastel" },
+      "description": { "en": "Turns a store-bought cake into the centerpiece.", "es": "Convierte un pastel comprado en la pieza central." },
+      "details": { "en": ["A set of cake toppers", "Made for a store-bought cake"], "es": ["Un set de adornos para pastel", "Pensado para un pastel comprado"] },
+      "options": [],
+      "image": { "src": "assets/glowup.webp", "w": 1600, "h": 1062, "pos": "50% 50%", "alt": { "en": "Cake tower centerpiece at the glow-up", "es": "Torre de pastel como pieza central de la transformación" } }
+    },
+    {
+      "id": "birthday-candle", "status": "on", "category": "supplies", "price": 1200,
+      "name": { "en": "Birthday Candle", "es": "Vela de Cumpleaños" },
+      "description": { "en": "Light it, make the wish, crash the quiet.", "es": "Enciéndela, pide el deseo, cuélate en el silencio." },
+      "details": { "en": [], "es": [] },
+      "options": [],
+      "image": { "art": "candle", "acc": "#FFC93C", "alt": { "en": "Drawing of a lit birthday candle", "es": "Dibujo de una vela de cumpleaños encendida" } }
+    },
+    {
+      "id": "digital-invitations", "status": "free", "category": "supplies", "price": 0, "link": "cards.html",
+      "name": { "en": "Digital Invitations", "es": "Invitaciones Digitales" },
+      "description": { "en": "Send the signal. The radar does the rest.", "es": "Envía la señal. El radar hace el resto." },
+      "details": { "en": ["Free", "Printable too"], "es": ["Gratis", "También imprimibles"] },
+      "options": [],
+      "image": { "src": "assets/envelope-p.webp", "w": 640, "h": 360, "pos": "50% 50%", "alt": { "en": "A sealed envelope floating in the clouds", "es": "Un sobre sellado flotando entre las nubes" } }
+    },
+    {
+      "id": "surprise-visit-box", "status": "on", "category": "supplies", "price": 3500,
+      "name": { "en": "The Surprise Visit Box", "es": "La Caja Sorpresa" },
+      "description": { "en": "A small kit for the friend who shows up uninvited. Candle, cards, stickers, all boxed.", "es": "Un pequeño kit para el amigo que llega sin invitación. Vela, tarjetas, stickers, todo en una caja." },
+      "details": { "en": ["Candle", "Cards", "Stickers", "All boxed"], "es": ["Vela", "Tarjetas", "Stickers", "Todo en una caja"] },
+      "options": [],
+      "image": { "art": "box", "acc": "#E84A9B", "alt": { "en": "Drawing of a gift box with a ribbon", "es": "Dibujo de una caja de regalo con moño" } }
+    },
+    {
+      "id": "starry-plush", "status": "on", "category": "keepsakes", "price": 2900,
+      "name": { "en": "Starry Plush", "es": "Peluche de Starry" },
+      "description": { "en": "The star of the show, hug-sized. Glows softly after lights-out.", "es": "La estrella del espectáculo, en tamaño abrazable. Brilla suavemente cuando se apagan las luces." },
+      "details": { "en": ["Hug-sized", "Glows softly after lights-out"], "es": ["Tamaño abrazable", "Brilla suavemente cuando se apagan las luces"] },
+      "options": [],
+      "image": { "art": "starry", "acc": "#8B5CF6", "alt": { "en": "Starry the star holding balloons and a present", "es": "La estrella Starry con globos y un regalo" } }
+    },
+    {
+      "id": "crashers-tee", "status": "soon", "category": "keepsakes", "price": 2500,
+      "name": { "en": "Crashers Tee", "es": "Camiseta de los Crashers" },
+      "description": { "en": "Wear the anthem. Crash in style.", "es": "Lleva puesto el himno. Cuélate con estilo." },
+      "details": { "en": ["Kids + grown-up sizes"], "es": ["Tallas para niños y adultos"] },
+      "options": [ { "id": "kids", "en": "Kids", "es": "Niños" }, { "id": "grown-ups", "en": "Grown-ups", "es": "Adultos" } ],
+      "image": { "art": "tee", "acc": "#E8801C", "alt": { "en": "Drawing of a T-shirt", "es": "Dibujo de una camiseta" } }
+    },
+    {
+      "id": "card-pack-the-twelve", "status": "on", "category": "keepsakes", "price": 1800,
+      "name": { "en": "Card Pack: The Twelve", "es": "Paquete de Tarjetas: Los Doce" },
+      "description": { "en": "One card for every month, one Crasher on each. Send one early.", "es": "Una tarjeta para cada mes, un Crasher en cada una. Envía una con anticipación." },
+      "details": { "en": ["12 cards", "One for every month", "One Crasher on each"], "es": ["12 tarjetas", "Una para cada mes", "Un Crasher en cada una"] },
+      "options": [],
+      "image": { "art": "cards", "acc": "#5B3FC4", "alt": { "en": "Drawing of three cards with a Crasher on each", "es": "Dibujo de tres tarjetas con un Crasher en cada una" } }
+    },
+    {
+      "id": "sticker-sheet", "status": "on", "category": "keepsakes", "price": 800,
+      "name": { "en": "Sticker Sheet", "es": "Hoja de Stickers" },
+      "description": { "en": "All twelve Crashers, plus Starry. Stick one on everything.", "es": "Los doce Crashers, más Starry. Pega uno en todo." },
+      "details": { "en": ["Sheet of 20", "All twelve Crashers, plus Starry"], "es": ["Hoja de 20", "Los doce Crashers, más Starry"] },
+      "options": [],
+      "image": { "art": "stickers", "acc": "#1FA394", "alt": { "en": "Starry and some of the Crashers drawn as stickers", "es": "Starry y algunos Crashers dibujados como stickers" } }
+    }
+  ]
+}

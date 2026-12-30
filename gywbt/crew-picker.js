@@ -12,6 +12,8 @@
   var ROOT = new URL(".", document.currentScript.src).href;
   function t(en, es) { return ES ? es : en; }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  // a Crasher's file lives on world.html; on that page itself it is a plain #anchor
+  function file(id) { return document.getElementById(id) ? "#" + id : href("world.html", id); }
   function href(page, hash) { return ROOT + page + (ES ? (page.indexOf("?") >= 0 ? "&" : "?") + "lang=es" : "") + (hash ? "#" + hash : ""); }
 
   var MONTHS = t("January February March April May June July August September October November December",
@@ -95,7 +97,7 @@
       function link(cls, label, to) { var a = el("a", cls, label); a.href = to; acts.appendChild(a); }
       function button(label, attrs) { var b = el("button", "cp-link", label); b.type = "button"; for (var k in attrs) b.setAttribute(k, attrs[k]); acts.appendChild(b); }
       link("gy-btn", t("Send " + c.name + "’s birthday card", "Envía la tarjeta de " + c.name), href("cards.html?month=" + c.n));
-      link("gy-btn gy-btn--ghost", t("Meet " + c.name, "Conoce a " + c.name), href("files.html", c.id));
+      link("gy-btn gy-btn--ghost", t("Meet " + c.name, "Conoce a " + c.name), file(c.id));
       button(t("Send the song", "Envía la canción"), { "data-send": c.name });
       button(t("Tell me when " + c.name + "’s plush lands", "Avísame cuando llegue el peluche de " + c.name), { "data-notify": c.name + " Plush", "data-list": "plush" });
       card.appendChild(acts);
@@ -117,7 +119,7 @@
   document.querySelectorAll(".crew-list").forEach(function (list) {
     CREW.forEach(function (c) {
       var li = el("li"), a = el("a"), text = el("span", "cp-text");
-      a.href = href("files.html", c.id); a.style.setProperty("--stone", c.stone);
+      a.href = file(c.id); a.style.setProperty("--stone", c.stone);
       a.appendChild(photo(c.id, c.alt, true));
       text.appendChild(el("b", "", c.name));
       text.appendChild(el("span", "cp-kick", c.no + " · " + c.stoneOf));

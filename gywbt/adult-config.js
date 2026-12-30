@@ -52,7 +52,7 @@ var GYWBT_ADULT_STRINGS = {
       eyebrow: 'From Starry & the Birthday Crasherz',
       title: 'Glad you were born today.',
       body: 'They wave until the lawn goes dark. They never forget a date.',
-      hear: 'Hear the song', send: 'Send it to someone', party: 'Have us at your party', crew: 'Meet the crew', again: 'Watch again',
+      hear: 'Hear the song', send: 'Send it to someone', party: 'Have us at your party', crew: 'Meet the crew', series: 'Watch the series', again: 'Watch again',
       swipeTouch: 'or swipe up to explore', swipeMouse: 'or scroll to explore',
     },
     flyhome: {
@@ -95,7 +95,7 @@ var GYWBT_ADULT_STRINGS = {
       eyebrow: 'De parte de Starry y los Birthday Crasherz',
       title: 'Feliz que naciste hoy.',
       body: 'Se despiden con la mano hasta que el jardín queda a oscuras. Jamás olvidan una fecha.',
-      hear: 'Escucha la canción', send: 'Envíasela a alguien', party: 'Invítanos a tu fiesta', crew: 'Conoce a la tripulación', again: 'Verla de nuevo',
+      hear: 'Escucha la canción', send: 'Envíasela a alguien', party: 'Invítanos a tu fiesta', crew: 'Conoce a la tripulación', series: 'Mira la serie', again: 'Verla de nuevo',
       swipeTouch: 'o desliza hacia arriba para explorar', swipeMouse: 'o desplázate para explorar',
     },
     flyhome: {
@@ -309,7 +309,7 @@ function GYWBT_ADULT_CONFIG(lang) {
           img: '/adult/assets/ending.webp?v=1', imgMobile: '/adult/assets/ending-m.webp?v=1',   // a frame of this film
           eyebrow: T.sendoff.eyebrow, title: T.sendoff.title,
           hear: T.sendoff.hear, hearHref: '/song.html' + ES, send: T.sendoff.send, again: T.sendoff.again,
-          links: [{ label: T.sendoff.party, href: '/hire.html' + ES }, { label: T.sendoff.crew, href: '/adult/crew.html' + ES }],
+          links: [{ label: T.sendoff.series, href: '/series.html' + ES }, { label: T.sendoff.party, href: '/hire.html' + ES }, { label: T.sendoff.crew, href: '/adult/crew.html' + ES }],
           swipe: { href: '/adult/about.html' + ES, touch: T.sendoff.swipeTouch, mouse: T.sendoff.swipeMouse,
                  under: 'linear-gradient(180deg,#1D2B50,#17224A)' } }, },
     ],

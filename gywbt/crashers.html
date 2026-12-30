@@ -83,7 +83,7 @@
           <h1 data-i18n="h1">Who&rsquo;s got your birthday?</h1>
           <p data-i18n="note">Twelve Crashers, one for every month. Tap your birthday month. That Crasher is <i>yours</i>.</p>
         </div>
-        <div class="crew-picker cp-main" data-tone="kids"><noscript><p><a href="files.html">Meet all twelve in the Crasher Files</a></p></noscript></div>
+        <div class="crew-picker cp-main" data-tone="kids"><noscript><p><a href="world.html#crew">Meet all twelve in the Crasher Files</a></p></noscript></div>
         <figure class="cp-starry">
           <img src="assets/characters/starry.webp" width="900" height="900" alt="Starry, a smiling golden star in a party hat, holding balloons and a gift" data-i18n-alt="starry_alt" />
           <figcaption data-i18n="quote">&ldquo;Let&rsquo;s GO!&rdquo; says Starry, every single time.</figcaption>
@@ -112,8 +112,8 @@
         </div>
         <div class="gy-row">
           <a class="gy-btn" href="story.html" data-i18n="band_1">Watch the crash</a>
-          <a class="gy-btn gy-btn--ghost" href="files.html" data-i18n="band_2">Open the Crasher Files</a>
-          <a class="gy-btn gy-btn--ghost" href="world.html" data-i18n="band_3">Explore the world</a>
+          <a class="gy-btn gy-btn--ghost" href="world.html#crew" data-i18n="band_2">Open the Crasher Files</a>
+          <a class="gy-btn gy-btn--ghost" href="world.html#clubhouse" data-i18n="band_3">Go inside their clubhouse</a>
         </div>
       </section>
     </main>
@@ -121,7 +121,7 @@
 
   <footer>&copy; 2026 Glad You Were Born Today</footer>
 
-  <script src="crew-picker.js?v=1"></script>
+  <script src="crew-picker.js?v=2"></script>
   <script src="nav.js?v=23"></script>
   <script>
   (function () {
@@ -141,7 +141,7 @@
       band_p: "Starry encabeza la gran fiesta colada, con algunos de los Doce justo detrás. A ver a cuáles reconoces.",
       band_1: "Ver la fiesta colada",
       band_2: "Abre los Expedientes Crasher",
-      band_3: "Explora el mundo"
+      band_3: "Entra a su club"
     };
     document.title = ES.title;
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
