@@ -18,6 +18,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="fonts.css?v=1" />
   <link rel="stylesheet" href="/pages.css?v=1" />
+  <style>.legal-wait #page, .legal-wait #page ~ footer { visibility: hidden; }</style>
   <script src="/site.js?v=1" defer></script>
 </head>
 <body>
@@ -39,6 +40,10 @@
 
     <h2>Sign-ups and party requests</h2>
     <p>Signing up asks us to tell you about something. It is not a purchase. A crash request is a request, not a booking, and no payment is taken on this site. Prices and packages shown may change before anything is booked or sold.</p>
+
+    <h2>The store</h2>
+    <p>The store is not open yet. Reserving a cart is not a purchase: no money is taken now, and prices and stock are confirmed when the store opens. California sales tax will be added where it is due.</p>
+    <p>Once the store opens, you can return unopened items within 14 days of the day they arrive. The <a href="shipping-returns.html">shipping and returns page</a> has the details. If something arrives damaged, faulty or wrong, tell us, opened or not. Nothing here takes away rights the law gives you.</p>
 
     <h2>Grown-ups</h2>
     <p>Forms are for grown-ups, and we ask the year you were born before one is sent. Children should ask a grown-up to do that part.</p>
@@ -70,6 +75,10 @@
     <h2>Registros y solicitudes de fiesta</h2>
     <p>Registrarte es pedirnos que te avisemos de algo. No es una compra. Una solicitud para colarnos es una solicitud, no una reserva, y en este sitio no se cobra nada. Los precios y paquetes que se muestran pueden cambiar antes de que algo se reserve o se venda.</p>
 
+    <h2>La tienda</h2>
+    <p>La tienda aún no está abierta. Reservar un carrito no es una compra: ahora no se cobra nada, y los precios y la disponibilidad se confirman cuando abra la tienda. El impuesto sobre las ventas de California se agregará cuando corresponda.</p>
+    <p>Cuando abra la tienda, podrás devolver los artículos sin abrir dentro de los 14 días siguientes a su llegada. En la <a href="shipping-returns.html?lang=es">página de envíos y devoluciones</a> están los detalles. Si algo llega dañado, defectuoso o equivocado, avísanos, esté abierto o no. Nada de esto te quita los derechos que te da la ley.</p>
+
     <h2>Adultos</h2>
     <p>Los formularios son para adultos, y preguntamos el año en que naciste antes de enviarlos. Niñas y niños: pidan a un adulto que haga esa parte.</p>
 
@@ -86,12 +95,26 @@
     <address>Outrise Media<br />620 Newport Center Dr. Ste #1100<br />Newport Beach, CA 92660, EE. UU.<br /><a href="tel:+19498063549">(949) 806-3549</a></address>
   </template>
   <script>
-  if (/[?&]lang=es/.test(location.search)) {
-    document.documentElement.lang = "es";
-    document.title = "Términos de uso | Glad You Were Born Today";
-    document.querySelector('meta[name="description"]').content = "Los términos para usar gywbt.com, en palabras sencillas.";
-    document.getElementById("page").innerHTML = document.getElementById("es").innerHTML;
-  }
+  // The text above came with the site. /admin/ can publish a newer one, which is asked for before the page is shown.
+  (function () {
+    var es = /[?&]lang=es/.test(location.search), page = document.getElementById("page"), root = document.documentElement;
+    if (es) {
+      root.lang = "es";
+      document.title = "Términos de uso | Glad You Were Born Today";
+      document.querySelector('meta[name="description"]').content = "Los términos para usar gywbt.com, en palabras sencillas.";
+      page.innerHTML = document.getElementById("es").innerHTML;
+    }
+    function show() { root.classList.remove("legal-wait"); }
+    root.classList.add("legal-wait");
+    setTimeout(show, 2500);
+    fetch("api/legal.php?doc=terms&lang=" + (es ? "es" : "en")).then(function (r) { return r.json(); }).then(function (r) {
+      if (r && r.ok === true && typeof r.html === "string") page.innerHTML = r.html;
+    }).catch(function () {}).then(function () {
+      show();
+      var at = location.hash && document.getElementById(location.hash.slice(1));
+      if (at && window.pageYOffset < at.offsetTop + 200) at.scrollIntoView();
+    });
+  })();
   </script>
   <footer></footer>
   <script src="/nav.js?v=23"></script>
