@@ -47,12 +47,8 @@ var GYWBT_KIDS_STRINGS = {
       eyebrow: 'From Starry & the Birthday Crasherz',
       title: 'Glad you were born today.',
       body: 'Not the cake. Not the presents. You. That’s the whole party.',
-      exploreLabel: 'Explore the world',
-      again: 'Play again',
-      swipeTouch: 'Swipe up to continue',
-      swipeMouse: 'Scroll to continue',
-      storeLink: 'Party Store',
-      crewLink: 'The Crew',
+      hear: 'Hear the song', send: 'Send it to someone', party: 'Have us at your party', crew: 'Meet the crew', again: 'Watch again',
+      swipeTouch: 'or swipe up to explore', swipeMouse: 'or scroll to explore',
     },
   },
   es: {
@@ -85,19 +81,15 @@ var GYWBT_KIDS_STRINGS = {
       eyebrow: 'De parte de Starry y los Birthday Crasherz',
       title: 'Feliz que naciste hoy.',
       body: 'No es el pastel. No son los regalos. Eres tú. Esa es toda la fiesta.',
-      exploreLabel: 'Explora el mundo',
-      again: 'Verlo de nuevo',
-      swipeTouch: 'Desliza hacia arriba para continuar',
-      swipeMouse: 'Desplázate para continuar',
-      storeLink: 'La Tienda de Fiestas',
-      crewLink: 'La Tripulación',
+      hear: 'Escucha la canción', send: 'Envíasela a alguien', party: 'Invítanos a tu fiesta', crew: 'Conoce a la tripulación', again: 'Verla de nuevo',
+      swipeTouch: 'o desliza hacia arriba para explorar', swipeMouse: 'o desplázate para explorar',
     },
   },
 };
 
 function GYWBT_KIDS_CONFIG(lang) {
   lang = (lang === 'es' || lang === 'en') ? lang : gywbtLang();
-  var T = GYWBT_KIDS_STRINGS[lang];
+  var T = GYWBT_KIDS_STRINGS[lang], ES = lang === 'es' ? '?lang=es' : '';
   var phone = /[?&]swphone/.test(location.search) || Math.min(screen.width, screen.height) <= 600;
   function still(name) { return phone ? '/assets/' + name + '-p.webp?v=4' : '/assets/' + name + '.webp?v=4'; }
   // Music enters at scene 2 (user direction): the beige party stays quiet, the
@@ -116,7 +108,7 @@ function GYWBT_KIDS_CONFIG(lang) {
   // Full quiet-scene-1 cycle, replays included: entering scene 1 hushes
   // whatever is playing (pause WITHOUT recording a mute), entering scene 2
   // starts the theme - swap() on the first run, replay() (same track, same
-  // start offset, mute respected) on every later run. "Play again" no
+  // start offset, mute respected) on every later run. "Watch again" no
   // longer touches the music itself; this hook owns the whole cycle.
   var themeArmed = false, themeThisRun = false, retryArm = null;
   function themeAtSceneTwo(si) {
@@ -183,6 +175,7 @@ function GYWBT_KIDS_CONFIG(lang) {
   }
 
   return {
+    side: 'kids',
     playbackRate: 1.15,
     startLabel: T.chrome.startLabel,
     skipLabel: T.chrome.skipLabel,
@@ -292,12 +285,12 @@ function GYWBT_KIDS_CONFIG(lang) {
         title: T.finale.title,
         body: T.finale.body,
         tags: [],
-        // No end button: the last frame shows "swipe up to continue", and the
-        // swipe slides the story away into the World page (user direction
-        // 2026-12-06; it replaced Play again). The Spanish story opens the
-        // Spanish World.
-        explore: { label: T.finale.exploreLabel, links: [],
-                   swipe: { href: 'world.html' + (lang === 'es' ? '?lang=es' : ''), touch: T.finale.swipeTouch, mouse: T.finale.swipeMouse } },
+        explore: {
+          img: '/assets/ending.webp?v=1', imgMobile: '/assets/ending-m.webp?v=1',   // a frame of this film
+          eyebrow: T.finale.eyebrow, title: T.finale.title,
+          hear: T.finale.hear, hearHref: '/song.html' + ES, send: T.finale.send, again: T.finale.again,
+          links: [{ label: T.finale.party, href: '/hire.html' + ES }, { label: T.finale.crew, href: '/crashers.html' + ES }],
+          swipe: { href: '/world.html' + ES, touch: T.finale.swipeTouch, mouse: T.finale.swipeMouse } },
       },
     ],
     connectors: [

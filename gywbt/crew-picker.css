@@ -1,0 +1,78 @@
+/* crew-picker.css - the month picker, the twelve, and the header they sit in (see crew-picker.js).
+   On kids pages load it after tidy.css. */
+.cp-top { display: grid; grid-template: "head art" auto "pick art" 1fr / minmax(0, 1.5fr) minmax(220px, 1fr);
+          gap: 18px clamp(20px, 4vw, 52px); align-items: start; scroll-margin-top: 70px; }
+.cp-head { grid-area: head; }
+.cp-main { grid-area: pick; min-width: 0; }
+.cp-starry { grid-area: art; align-self: center; margin: 0; text-align: center; }
+.cp-starry img { display: block; width: 100%; height: auto; filter: drop-shadow(0 16px 26px rgba(10, 15, 36, .3)); }
+.cp-starry figcaption { margin-top: 10px; font: italic 500 1.15rem/1.35 "Cormorant Garamond", Georgia, serif; }
+.cp-top h1 { margin: 6px 0 0; font: 800 clamp(2.1rem, 4.2vw, 2.95rem)/1.04 "Baloo 2", ui-rounded, system-ui, sans-serif; letter-spacing: -.01em; text-wrap: balance; }
+.cp-top .cp-head p { margin: 8px 0 0; font-size: 1.06rem; line-height: 1.5; max-width: 52ch; }
+.cp-top .cp-head .cp-eyebrow { margin: 0; font: 700 .82rem/1.3 "Baloo 2", ui-rounded, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+
+.cp-months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.cp-months button { min-height: 46px; padding: 0; border-radius: 999px; cursor: pointer; color: inherit;
+                    background: var(--cp-chip); border: 1.5px solid var(--cp-line);
+                    font: 700 1rem/1 "Baloo 2", ui-rounded, system-ui, sans-serif; }
+.cp-months button:hover { border-color: currentColor; }
+.cp-months button[aria-pressed=true] { color: #1D2B50; background: #FFC93C; border-color: #FFC93C; box-shadow: 0 2px 0 #B8862E; }
+.crew-picker, .crew-list { --cp-chip: #fff; --cp-line: rgba(29, 43, 80, .42); }
+.crew-picker[data-tone=night], .crew-list[data-tone=night] { --cp-chip: rgba(255, 255, 255, .05); --cp-line: rgba(255, 249, 238, .45); }
+
+.cp-pic { display: block; flex: none; aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: #fff; border: 3px solid var(--stone, #C9A227); }
+.cp-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.09); }
+.cp-pic--starry img { transform: none; object-fit: contain; padding: 6px; }
+
+/* the result: a dashed-off part of the paper on kids pages, a cream card on the night sky */
+.cp-card { display: grid; grid-template-columns: 148px minmax(0, 1fr); align-items: center; gap: 4px 22px; min-height: 232px;
+           margin-top: 16px; padding: 16px 0 0; border-top: 2px dashed rgba(201, 162, 39, .6); color: #1D2B50;
+           scroll-margin: 70px 0 90px; }
+[data-tone=night] .cp-card { padding: 18px 22px; border: 3px solid #E6C46A; border-radius: 24px; background: linear-gradient(180deg, #FFFDF6, #F8F0DC); }
+.cp-card .cp-pic { grid-row: 1 / 3; }
+.cp-card .cp-text { align-self: end; }
+.cp-card .cp-text:last-child { grid-row: 1 / 3; align-self: center; }
+.cp-card .cp-text :is(h2, h3) { margin: 2px 0; font: 800 clamp(1.65rem, 3vw, 2.1rem)/1.1 "Baloo 2", ui-rounded, system-ui, sans-serif; }
+.cp-card .cp-text p { margin: 0; font-size: 1rem; line-height: 1.45; color: #33415F; }
+.cp-card .cp-text .cp-kick { font: 700 .86rem/1.3 "Baloo 2", ui-rounded, system-ui, sans-serif; letter-spacing: .04em; color: #A8246B; }
+.cp-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; align-self: start; padding-top: 8px; }
+.cp-acts .gy-btn { padding: 10px 20px; }
+.cp-link { min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: #1D2B50; text-align: left;
+           font: 700 .98rem/1.25 "Baloo 2", ui-rounded, system-ui, sans-serif; text-decoration: underline; text-decoration-color: #C9A227; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.cp-said { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.crew-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; scroll-margin-top: 130px; }
+.crew-list a { display: flex; align-items: center; gap: 14px; height: 100%; padding: 12px 14px; border-radius: 18px; text-decoration: none; color: #1D2B50;
+               background: linear-gradient(180deg, #FFFDF6, #F8F0DC); box-shadow: 0 6px 18px rgba(29, 43, 80, .16); }
+.crew-list .cp-pic { width: 74px; }
+.crew-list b { display: block; font: 800 1.2rem/1.15 "Baloo 2", ui-rounded, system-ui, sans-serif; }
+.crew-list a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.crew-list .cp-kick { display: block; margin: 1px 0 4px; font: 600 .86rem/1.3 "Baloo 2", ui-rounded, system-ui, sans-serif; color: #7A5510; }
+.crew-list .cp-line { display: block; font-size: 1rem; line-height: 1.4; color: #33415F; }
+.crew-list[data-tone=night] a { color: #FFF9EE; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.crew-list[data-tone=night] .cp-kick { color: #E6C46A; }
+.crew-list[data-tone=night] .cp-line { color: #D8D4E4; }
+
+.crew-picker :is(a, button):focus-visible { outline: 3px solid #1D2B50; outline-offset: 2px; box-shadow: 0 0 0 7px #FFC93C; }
+.crew-picker[data-tone=night] .cp-months button:focus-visible, .crew-list[data-tone=night] a:focus-visible { outline-color: #FFC93C; box-shadow: none; }
+
+@media (max-width: 900px) and (min-width: 701px) { .crew-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .cp-top { grid-template: "head art" auto "pick pick" auto / minmax(0, 1fr) 92px; gap: 14px 10px; }
+  .cp-starry { align-self: start; }
+  .cp-starry figcaption { display: none; }
+  .cp-top h1 { font-size: clamp(1.75rem, 8vw, 2.1rem); }
+  .cp-top .cp-head p { font-size: 1rem; line-height: 1.42; }
+  .cp-top .cp-head .cp-eyebrow { font-size: .74rem; letter-spacing: .08em; }
+  .cp-months { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cp-card { grid-template-columns: 92px minmax(0, 1fr); gap: 4px 14px; min-height: 0; padding-top: 14px; }
+  [data-tone=night] .cp-card { padding: 14px; }
+  .cp-card .cp-pic { grid-row: 1; }
+  .cp-card .cp-text, .cp-card .cp-text:last-child { grid-row: 1; align-self: center; }
+  .cp-acts { grid-column: 1 / -1; }
+  .cp-acts .gy-btn { flex: 1 1 auto; padding: 10px 14px; white-space: normal; }
+  /* two rows that swipe sideways, to the edge of the screen */
+  .crew-list { grid-template: repeat(2, auto) / none; grid-auto-flow: column; grid-auto-columns: min(78vw, 304px); gap: 10px;
+               margin-inline: calc(50% - 50vw); padding: 4px max(18px, 5vw) 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: max(18px, 5vw); }
+  .crew-list li { scroll-snap-align: start; }
+}

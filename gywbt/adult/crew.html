@@ -1,53 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Starry &amp; the Birthday Crasherz — Glad You Were Born Today</title>
-  <meta name="description" content="Starry is the star of the show: threw the first birthday, wrote the song, and still leads every crash. Twelve Crashers back the act, one for every month. Meet Starry and the Birthday Crasherz that crashes real birthdays." />
-  <!-- i18n guard: runs before body parses. Only touches the document when a
-       Spanish visitor is detected (?lang=es or stored gywbt-lang='es'); EN
-       visitors never get this class, so EN rendering/behavior is unchanged. -->
+  <title>Which Birthday Crasher Is Yours? | Glad You Were Born Today</title>
+  <meta name="description" content="Starry fronts the show. Twelve Birthday Crasherz run it, one for every month. Tap the month you were born, see who you got, and send their card to someone." />
+  <link rel="canonical" href="https://gywbt.com/adult/crew.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Glad You Were Born Today" />
+  <meta property="og:title" content="Which Birthday Crasher Is Yours? | Glad You Were Born Today" />
+  <meta property="og:description" content="Starry fronts the show. Twelve Birthday Crasherz run it, one for every month. Tap the month you were born, see who you got, and send their card to someone." />
+  <meta property="og:url" content="https://gywbt.com/adult/crew.html" />
+  <meta property="og:image" content="https://gywbt.com/assets/share/adult-crew.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Starry and the Birthday Crasherz" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- i18n guard: runs before the body parses; only a Spanish visitor (?lang=es) gets the class. -->
   <script>
   (function () {
-    function gywbtLang() {
-      var m = /[?&]lang=(en|es)/.exec(location.search);
-  if (m) return m[1];
-  return 'en';   // no stored preference (user direction): explicit ?lang= only
-    }
-    if (gywbtLang() === 'es') document.documentElement.classList.add('sw-i18n-pending');
+    if (/[?&]lang=es/.test(location.search)) document.documentElement.classList.add('sw-i18n-pending');
   })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../fonts.css?v=1" />
   <style>
     :root {
       --bg: #1D2B50;
       --bg-deep: #141E3A;
       --cream: #FFF9EE;
-      --cream-soft: #c9c4d8;
-      --gold: #e6c46a;
-      --gold-deep: #b8862e;
-      --pink: #E84A9B;
+      --soft: #D8D4E4;
+      --gold: #E6C46A;
+      --rule: rgba(230, 196, 106, .5);
       --font-display: "Baloo 2", ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
-      --font-royal: "Cormorant Garamond", Georgia, serif;
       --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; background: var(--bg); color: var(--cream); font-family: var(--font-body); }
-    /* i18n: hides only the elements being swapped (visibility, not display,
-       so nothing reflows) for the instant between paint and the swap script
-       running at the end of body — EN visitors never carry this class. */
+    /* i18n: hides only the text being swapped, for the instant before the swap script runs */
     .sw-i18n-pending [data-i18n] { visibility: hidden; }
 
-    .night {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    .night { position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background:
         radial-gradient(52% 40% at 76% 8%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 70%),
-        radial-gradient(46% 38% at 18% 84%, color-mix(in srgb, var(--pink) 10%, transparent), transparent 72%),
-        linear-gradient(178deg, var(--bg) 0%, var(--bg-deep) 100%);
-    }
+        radial-gradient(46% 38% at 18% 84%, color-mix(in srgb, #E84A9B 10%, transparent), transparent 72%),
+        linear-gradient(178deg, var(--bg) 0%, var(--bg-deep) 100%); }
     .star { position: fixed; z-index: 0; width: 3px; height: 3px; border-radius: 50%;
             background: #fff; opacity: .35; pointer-events: none; animation: twinkle 4.5s ease-in-out infinite; }
     .star--a { left: 14vw; top: 22vh; } .star--b { left: 78vw; top: 16vh; animation-delay: -1.4s; }
@@ -56,94 +52,22 @@
     @media (prefers-reduced-motion: reduce) { .star { animation: none; } }
 
     .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
+    .cp-top { padding-top: clamp(16px, 4vh, 40px); }
+    .cp-eyebrow, .cp-starry figcaption { color: var(--gold); }
+    .cp-head p:not(.cp-eyebrow) { color: var(--soft); }
+    .sect { margin-top: clamp(32px, 6vh, 56px); }
 
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px;
-              padding: clamp(14px, 2.4vw, 26px) 0; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--cream); }
-    .brand__mark { width: 24px; height: 28px; border-radius: 7px 7px 10px 10px;
-                   background: linear-gradient(160deg, var(--gold), var(--gold-deep));
-                   box-shadow: 0 6px 14px color-mix(in srgb, var(--gold) 30%, transparent); }
-    .brand__name { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
-    .back { text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--bg);
-            background: var(--gold); padding: 10px 20px; border-radius: 999px; white-space: nowrap; }
-    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-
-    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 300px); align-items: center;
-            gap: clamp(18px, 4vw, 44px); padding: clamp(24px, 5vh, 64px) 0 clamp(18px, 3vh, 36px); }
-    @media (max-width: 700px) { .hero { grid-template-columns: 1fr; } .hero__art { order: -1; max-width: 220px; margin: 0 auto; } }
-    .hero__eyebrow { font-family: var(--font-display); font-weight: 700; font-size: .8rem;
-                     letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
-    .hero h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em;
-               font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.02; margin: 12px 0 0; }
-    .hero__rule { width: 128px; height: 2px; margin: 18px 0 0; border: 0;
-                  background: linear-gradient(90deg, var(--gold), transparent); }
-    .hero p { margin-top: 16px; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.6;
-              color: color-mix(in srgb, var(--cream) 78%, var(--cream-soft)); max-width: 52ch; }
-    .hero__role { font-family: var(--font-royal); font-style: italic; font-size: 1.1rem; color: var(--gold); }
-    .hero__art img { width: 100%; height: auto; display: block;
-                     filter: drop-shadow(0 18px 34px rgba(0,0,0,.5)); }
-
-    .sect { display: flex; align-items: center; gap: 14px; margin: clamp(22px, 4vh, 44px) 0 8px; }
-    .sect h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.3rem, 2.6vw, 1.8rem); margin: 0; }
-    .sect::after { content: ""; flex: 1; height: 1px;
-                   background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 55%, transparent), transparent); }
-    .sect__note { margin: 0 0 10px; color: var(--cream-soft); font-size: .95rem; }
-
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2.2vw, 22px);
-            padding: clamp(10px, 2vh, 22px) 0 10px; }
-    @media (max-width: 980px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 430px) { .grid { grid-template-columns: 1fr; } }
-
-    .pcard { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10);
-             border-radius: 22px; overflow: hidden; text-align: center;
-             transition: transform .25s ease, border-color .25s ease, background .25s ease; }
-    .pcard:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--gold) 45%, transparent);
-                   background: rgba(255,255,255,.08); }
-    @media (prefers-reduced-motion: reduce) { .pcard, .pcard:hover { transform: none; transition: none; } }
-    .pcard__stage { padding: 22px 22px 0; }
-    .pcard__pic { width: 72%; max-width: 180px; aspect-ratio: 1; margin: 0 auto; border-radius: 50%;
-                  overflow: hidden; position: relative;
-                  border: 2px solid color-mix(in srgb, var(--gold) 65%, transparent);
-                  box-shadow: 0 10px 26px rgba(0,0,0,.45), 0 0 0 6px rgba(255,255,255,.04);
-                  background: #fff; }
-    .pcard__pic img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.09); }
-    .pcard__body { padding: 14px 18px 20px; }
-    .pcard__no { font-family: var(--font-display); font-weight: 700; font-size: .72rem;
-                 letter-spacing: .22em; color: var(--gold); }
-    .pcard h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; margin: 3px 0 0; color: var(--cream); }
-    .pcard__month { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px;
-                    font-family: var(--font-royal); font-weight: 600; font-size: .95rem; color: var(--cream-soft); }
-    .gem { width: 12px; height: 12px; border-radius: 50%; flex: none;
-           background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.9) 0 16%, transparent 42%),
-                       radial-gradient(circle at 55% 62%, var(--stone, var(--gold)), color-mix(in srgb, var(--stone, var(--gold)) 45%, #000));
-           box-shadow: 0 0 8px color-mix(in srgb, var(--stone, var(--gold)) 70%, transparent); }
-    .pcard p { margin: 9px 0 0; font-size: .88rem; line-height: 1.5; color: var(--cream-soft); }
-
-    .band { margin: clamp(30px, 6vh, 64px) 0 0; background: rgba(255,255,255,.05);
-            border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
-            border-radius: 26px; padding: clamp(24px, 4vw, 44px);
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
-    .band h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); margin: 0; }
-    .band p { margin: 8px 0 0; color: var(--cream-soft); max-width: 48ch; }
-    .band__actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .band a { text-decoration: none; font-weight: 600; color: var(--bg); background: var(--gold);
-              padding: 13px 24px; border-radius: 999px; white-space: nowrap; }
-    .band a.alt { color: var(--cream); background: transparent; border: 1px solid rgba(255,255,255,.3); }
-
-    footer { position: relative; z-index: 1; text-align: center; padding: clamp(30px, 6vh, 60px) 18px 34px;
-             color: color-mix(in srgb, var(--cream) 55%, transparent); font-size: .85rem; }
-    footer b { font-family: var(--font-display); }
-  
-    /* top nav tabs */
-    .tabs { display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
-    .tabs a { text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: .85rem;
-              color: var(--cream); background: rgba(255,255,255,.08);
-              border: 1px solid rgba(255,255,255,.22);
-              padding: 8px 15px; border-radius: 999px; white-space: nowrap; }
-    .tabs a:hover { background: rgba(255,255,255,.16); }
-    @media (max-width: 560px) { .tabs a { font-size: .78rem; padding: 7px 11px; } }
+    .sect h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.45rem, 2.8vw, 1.95rem); line-height: 1.12; }
+    .sect__note { margin: 4px 0 0; font-size: 1.02rem; line-height: 1.5; color: var(--soft); }
+    .starry { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px clamp(24px, 4vw, 52px); align-items: center; margin-top: clamp(32px, 6vh, 56px); }
+    .starry h2, .band h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.45rem, 2.8vw, 1.95rem); line-height: 1.12; }
+    .starry p, .band p { margin: 10px 0 0; font-size: 1.02rem; line-height: 1.55; color: var(--soft); max-width: 62ch; }
+    .gy-player { min-height: 122px; }
+    .band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; margin-top: clamp(32px, 6vh, 56px); padding-top: 26px; border-top: 2px dashed var(--rule); }
+    .band > div:first-child { flex: 1 1 320px; }
+    @media (max-width: 700px) { .starry { grid-template-columns: 1fr; } .band .gy-row { width: 100%; } }
   </style>
+  <link rel="stylesheet" href="../crew-picker.css?v=1" />
   <script src="../site.js?v=1" defer></script>
 </head>
 <body>
@@ -152,231 +76,77 @@
   <span class="star star--c"></span><span class="star star--d"></span>
 
   <div class="wrap">
-
-    <header class="hero">
-      <div>
-        <span class="hero__eyebrow" data-i18n="hero_eyebrow">The star, and the Birthday Crasherz behind the star</span>
-        <h1 data-i18n="hero_h1">One star. Twelve helpers. One song for your birthday.</h1>
-        <hr class="hero__rule" />
-        <p data-i18n="hero_p"><b>Starry</b> is the headliner: threw the very first birthday, wrote the song when nobody came, and has
-          fronted every crash since. The twelve Crashers are the crew who make the show run. Each holds a month of the
-          year, birthstone eyes and all, and whatever month you were born, one of them already has your name on the
-          list. But when the gate swings open, it is Starry out front, and it is Starry&rsquo;s song they sing.</p>
-        <p class="hero__role" data-i18n="hero_role">Starry — the star of the show, No. 00. First through every gate.</p>
-      </div>
-      <div class="hero__art">
-        <img src="../assets/characters/starry.webp" alt="Starry — a golden star in a party hat, holding balloons and a gift" data-i18n-alt="hero_art_alt" />
-      </div>
-    </header>
-
-    <div class="sect"><h2 data-i18n="twelve_h2">Starry&rsquo;s Birthday Crasherz, by month</h2></div>
-    <p class="sect__note" data-i18n="twelve_note">Each Crasher works the birthdays of their own month, on Starry&rsquo;s call. Find yours.</p>
-
-    <main class="grid">
-      <article class="pcard" style="--stone:#9B2242">
-        <div class="pcard__stage"><div class="pcard__pic"><img src="../assets/characters/garnet.webp" alt="Garnet — the orange zigzag Crasher with garnet eyes" data-i18n-alt="garnet_alt" loading="lazy" /></div></div>
-        <div class="pcard__body">
-          <div class="pcard__no">No. 01</div>
-          <h3>Garnet</h3>
-          <div class="pcard__month" data-i18n="garnet_month"><span class="gem" aria-hidden="true"></span>January&rsquo;s birthstone</div>
-          <p data-i18n="garnet_p">Door-crash lead. Handles arrivals. Has never once RSVP&rsquo;d.</p>
+    <main>
+      <section class="cp-top" id="month">
+        <div class="cp-head">
+          <p class="cp-eyebrow">Starry &amp; the Birthday Crasherz</p>
+          <h1 data-i18n="h1">Which Crasher is yours?</h1>
+          <p data-i18n="note">Twelve Crashers, one for every month. Tap the month you were born: one of them already has your name on the list.</p>
         </div>
-      </article>
+        <div class="crew-picker cp-main" data-tone="night"><noscript><p><a href="../files.html">Meet all twelve in the Crasher Files</a></p></noscript></div>
+        <figure class="cp-starry">
+          <img src="../assets/characters/starry.webp" width="900" height="900" alt="Starry, a smiling golden star in a party hat, holding balloons and a gift" data-i18n-alt="starry_alt" />
+          <figcaption data-i18n="role">Starry, the star of the show. First through every gate.</figcaption>
+        </figure>
+      </section>
 
-      <article class="pcard" style="--stone:#7B5EA7">
-        <div class="pcard__stage"><div class="pcard__pic"><img src="../assets/characters/amethyst.webp" alt="Amethyst — the blue diamond-pattern Crasher with amethyst eyes" data-i18n-alt="amethyst_alt" loading="lazy" /></div></div>
-        <div class="pcard__body">
-          <div class="pcard__no">No. 02</div>
-          <h3>Amethyst</h3>
-          <div class="pcard__month" data-i18n="amethyst_month"><span class="gem" aria-hidden="true"></span>February&rsquo;s birthstone</div>
-          <p data-i18n="amethyst_p">Heart of the crew. Personally assigned to every shy guest.</p>
-        </div>
-      </article>
+      <div class="sect" id="twelve"><h2 data-i18n="twelve_h2">The crew who run the show</h2></div>
+      <p class="sect__note" data-i18n="twelve_note">Each Crasher works the birthdays of their own month, on Starry&rsquo;s call. Tap one for their full file.</p>
+      <ul class="crew-list" data-tone="night"></ul>
 
-      <article class="pcard" style="--stone:#3AC5C9">
-        <div class="pcard__stage"><div class="pcard__pic"><img src="../assets/characters/aquamarine.webp" alt="Aquamarine — the green paint-splatter Crasher with aquamarine eyes" data-i18n-alt="aquamarine_alt" loading="lazy" /></div></div>
-        <div class="pcard__body">
-          <div class="pcard__no">No. 03</div>
-          <h3>Aquamarine</h3>
-          <div class="pcard__month" data-i18n="aquamarine_month"><span class="gem" aria-hidden="true"></span>March&rsquo;s birthstone</div>
-          <p data-i18n="aquamarine_p">D&eacute;cor splash zone. Looks loud, hugs quiet.</p>
+      <section class="starry">
+        <div>
+          <h2 data-i18n="starry_h2">One star out front. One song.</h2>
+          <p data-i18n="starry_p"><b>Starry</b>, No. 00, is the headliner: threw the very first birthday, wrote the song when nobody came, and has fronted every crash since. The twelve hold a month each, birthstone eyes and all. But when the gate swings open, it is Starry out front, and it is Starry&rsquo;s song they sing.</p>
         </div>
-      </article>
+        <div>
+          <div class="gy-player"></div>
+          <div class="gy-row"><button class="gy-btn" type="button" data-send data-i18n="send">Send this song</button></div>
+        </div>
+      </section>
 
-      <article class="pcard" style="--stone:#A7D8E8">
-        <div class="pcard__stage"><div class="pcard__pic"><img src="../assets/characters/diamond.webp" alt="Diamond — the candy-stripe Crasher with diamond eyes" data-i18n-alt="diamond_alt" loading="lazy" /></div></div>
-        <div class="pcard__body">
-          <div class="pcard__no">No. 04</div>
-          <h3>Diamond</h3>
-          <div class="pcard__month" data-i18n="diamond_month"><span class="gem" aria-hidden="true"></span>April&rsquo;s birthstone</div>
-          <p data-i18n="diamond_p">Table styling and sparkle logistics. Nothing leaves un-shined.</p>
+      <section class="band">
+        <div>
+          <h2 data-i18n="band_h2">See Starry work a room.</h2>
+          <p data-i18n="band_p">Watch the night they crashed, from the quiet backyard to the send-off. Then put them on your calendar.</p>
         </div>
-      </article>
-
-      <article class="pcard" style="--stone:#2FAE66">
-        <div class="pcard__stage"><div class="pcard__pic"><img src="../assets/characters/emerald.webp" alt="Emerald — the orange checkered Crasher with emerald eyes" data-i18n-alt="emerald_alt" loading="lazy" /></div></div>
-        <div class="pcard__body">
-          <div class="pcard__no">No. 05</div>
-          <h3>Emerald</h3>
-          <div class="pcard__month" data-i18n="emerald_month"><span class="gem" aria-hidden="true"></span>May&rsquo;s birthstone</div>
-          <p data-i18n="emerald_p">Dance floor operations. Has never been off-beat.</p>
+        <div class="gy-row">
+          <a class="gy-btn" href="../hire.html" data-i18n="band_1">Hire the Crew</a>
+          <a class="gy-btn gy-btn--ghost" href="index.html" data-i18n="band_2">Watch the crash</a>
+          <a class="gy-btn gy-btn--ghost" href="../store.html" data-i18n="band_3">Visit the Party Store</a>
         </div>
-      </article>
-
-      <article class="pcard" style="--stone:#8A4FD0">
-        <div class="pcard__stage"><div class="pcard__pic"><img src="../assets/characters/alexandrite.webp" alt="Alexandrite — the yellow and blue wavy Crasher with alexandrite eyes" data-i18n-alt="alexandrite_alt" loading="lazy" /></div></div>
-        <div class="pcard__body">
-          <div class="pcard__no">No. 06</div>
-          <h3>Alexandrite</h3>
-          <div class="pcard__month" data-i18n="alexandrite_month"><span class="gem" aria-hidden="true"></span>June&rsquo;s birthstone</div>
-          <p data-i18n="alexandrite_p">Grand finales and send-offs. Closes every party out loud.</p>
-        </div>
-      </article>
-
-      <article class="pcard" style="--stone:#E0244B">
-        <div class="pcard__stage"><div class="pcard__pic"><img src="../assets/characters/ruby.webp" alt="Ruby — the red polka-dot Crasher with ruby eyes" data-i18n-alt="ruby_alt" loading="lazy" /></div></div>
-        <div class="pcard__body">
-          <div class="pcard__no">No. 07</div>
-          <h3>Ruby</h3>
-          <div class="pcard__month" data-i18n="ruby_month"><span class="gem" aria-hidden="true"></span>July&rsquo;s birthstone</div>
-          <p data-i18n="ruby_p">Big moments: candles, countdowns, confetti storms.</p>
-        </div>
-      </article>
-
-      <article class="pcard" style="--stone:#9FC131">
-        <div class="pcard__stage"><div class="pcard__pic"><img src="../assets/characters/peridot.webp" alt="Peridot — the lime flower Crasher with peridot eyes" data-i18n-alt="peridot_alt" loading="lazy" /></div></div>
-        <div class="pcard__body">
-          <div class="pcard__no">No. 08</div>
-          <h3>Peridot</h3>
-          <div class="pcard__month" data-i18n="peridot_month"><span class="gem" aria-hidden="true"></span>August&rsquo;s birthstone</div>
-          <p data-i18n="peridot_p">Keeps the little guests — and the grandmas — smiling.</p>
-        </div>
-      </article>
-
-      <article class="pcard" style="--stone:#2A4FB0">
-        <div class="pcard__stage"><div class="pcard__pic"><img src="../assets/characters/sapphire.webp" alt="Sapphire — the blue star-pattern Crasher with sapphire eyes" data-i18n-alt="sapphire_alt" loading="lazy" /></div></div>
-        <div class="pcard__body">
-          <div class="pcard__no">No. 09</div>
-          <h3>Sapphire</h3>
-          <div class="pcard__month" data-i18n="sapphire_month"><span class="gem" aria-hidden="true"></span>September&rsquo;s birthstone</div>
-          <p data-i18n="sapphire_p">Evening parties and lighting. Calm under cake pressure.</p>
-        </div>
-      </article>
-
-      <article class="pcard" style="--stone:#C77DBB">
-        <div class="pcard__stage"><div class="pcard__pic"><img src="../assets/characters/opal.webp" alt="Opal — the rainbow brushstroke Crasher with opal eyes" data-i18n-alt="opal_alt" loading="lazy" /></div></div>
-        <div class="pcard__body">
-          <div class="pcard__no">No. 10</div>
-          <h3>Opal</h3>
-          <div class="pcard__month" data-i18n="opal_month"><span class="gem" aria-hidden="true"></span>October&rsquo;s birthstone</div>
-          <p data-i18n="opal_p">Photo moments. Impossible to photograph badly.</p>
-        </div>
-      </article>
-
-      <article class="pcard" style="--stone:#E8A13A">
-        <div class="pcard__stage"><div class="pcard__pic"><img src="../assets/characters/topaz.webp" alt="Topaz — the confetti-sprinkle Crasher with topaz eyes" data-i18n-alt="topaz_alt" loading="lazy" /></div></div>
-        <div class="pcard__body">
-          <div class="pcard__no">No. 11</div>
-          <h3>Topaz</h3>
-          <div class="pcard__month" data-i18n="topaz_month"><span class="gem" aria-hidden="true"></span>November&rsquo;s birthstone</div>
-          <p data-i18n="topaz_p">Cake service. Cocoa-season specialist.</p>
-        </div>
-      </article>
-
-      <article class="pcard" style="--stone:#1FB8C4">
-        <div class="pcard__stage"><div class="pcard__pic"><img src="../assets/characters/turquoise.webp" alt="Turquoise — the tiger-stripe Crasher with turquoise eyes" data-i18n-alt="turquoise_alt" loading="lazy" /></div></div>
-        <div class="pcard__body">
-          <div class="pcard__no">No. 12</div>
-          <h3>Turquoise</h3>
-          <div class="pcard__month" data-i18n="turquoise_month"><span class="gem" aria-hidden="true"></span>December&rsquo;s birthstone</div>
-          <p data-i18n="turquoise_p">Games and organized chaos. Pi&ntilde;ata results guaranteed.</p>
-        </div>
-      </article>
+      </section>
     </main>
-
-    <section class="band">
-      <div>
-        <h2 data-i18n="band_h2">See Starry work a room.</h2>
-        <p data-i18n="band_p">Scroll the night they crashed — from the quiet backyard to the send-off. Then put them on your calendar.</p>
-      </div>
-      <div class="band__actions">
-        <a href="../hire.html" data-i18n="band_link_hire">Hire the Crew</a>
-        <a class="alt" href="index.html" data-i18n="band_link_watch">Watch the crash</a>
-        <a class="alt" href="../store.html" data-i18n="band_link_store">Visit the party store</a>
-      </div>
-    </section>
   </div>
 
-  <footer data-i18n="footer">&copy; 2026 <b>Glad You Were Born Today</b> &middot; From Starry &amp; the Birthday Crasherz</footer>
+  <footer>&copy; 2026 Glad You Were Born Today</footer>
+
+  <script src="../crew-picker.js?v=1"></script>
   <script src="../nav.js?v=23"></script>
   <script>
   (function () {
-    function gywbtLang() {
-      var m = /[?&]lang=(en|es)/.exec(location.search);
-  if (m) return m[1];
-  return 'en';   // no stored preference (user direction): explicit ?lang= only
-    }
-    if (gywbtLang() !== 'es') { document.documentElement.classList.remove('sw-i18n-pending'); return; }
-
+    if (!/[?&]lang=es/.test(location.search)) return;
     var ES = {
-      title: "Starry y los Birthday Crasherz — Glad You Were Born Today",
-      hero_eyebrow: "La estrella, y los Birthday Crasherz detrás de la estrella",
-      hero_h1: "Una estrella. Doce ayudantes. Una canción para tu cumpleaños.",
-      hero_p: "<b>Starry</b> es la estrella principal: organizó el primerísimo cumpleaños, escribió la canción cuando no llegó nadie, y ha encabezado cada fiesta colada desde entonces. Los doce Crashers son la tripulación que hace funcionar el show. Cada uno tiene un mes del año, con ojos de piedra de nacimiento y todo, y sea cual sea el mes en que naciste, uno de ellos ya tiene tu nombre en la lista. Pero cuando se abre la puerta, es Starry quien va al frente, y es la canción de Starry la que cantan.",
-      hero_role: "Starry — la estrella del show, No. 00. Siempre al frente en cada puerta.",
-      hero_art_alt: "Starry — una estrella dorada con gorro de fiesta, sosteniendo globos y un regalo",
-      twelve_h2: "Los Birthday Crasherz de Starry, por mes",
-      twelve_note: "Cada Crasher trabaja los cumpleaños de su propio mes, a la señal de Starry. Encuentra el tuyo.",
-      garnet_alt: "Garnet — el Crasher naranja de zigzag con ojos de granate",
-      garnet_month: "<span class=\"gem\" aria-hidden=\"true\"></span>Piedra de enero",
-      garnet_p: "Líder de la entrada. Se encarga de las llegadas. Jamás ha confirmado asistencia.",
-      amethyst_alt: "Amethyst — el Crasher azul de rombos con ojos de amatista",
-      amethyst_month: "<span class=\"gem\" aria-hidden=\"true\"></span>Piedra de febrero",
-      amethyst_p: "El corazón de la tripulación. Asignada personalmente a cada invitado tímido.",
-      turquoise_alt: "Turquoise — el Crasher de rayas de tigre con ojos de turquesa",
-      turquoise_month: "<span class=\"gem\" aria-hidden=\"true\"></span>Piedra de diciembre",
-      turquoise_p: "Juegos y caos organizado. Resultados de piñata garantizados.",
-      diamond_alt: "Diamond — el Crasher de rayas de caramelo con ojos de diamante",
-      diamond_month: "<span class=\"gem\" aria-hidden=\"true\"></span>Piedra de abril",
-      diamond_p: "Estilismo de mesas y logística de brillo. Nada se queda sin brillar.",
-      emerald_alt: "Emerald — el Crasher naranja a cuadros con ojos de esmeralda",
-      emerald_month: "<span class=\"gem\" aria-hidden=\"true\"></span>Piedra de mayo",
-      emerald_p: "Operaciones de pista de baile. Jamás ha perdido el ritmo.",
-      aquamarine_alt: "Aquamarine — el Crasher verde de salpicaduras de pintura con ojos de aguamarina",
-      aquamarine_month: "<span class=\"gem\" aria-hidden=\"true\"></span>Piedra de marzo",
-      aquamarine_p: "Zona de salpicaduras decorativas. Se ve ruidoso, abraza calladito.",
-      ruby_alt: "Ruby — el Crasher rojo de lunares con ojos de rubí",
-      ruby_month: "<span class=\"gem\" aria-hidden=\"true\"></span>Piedra de julio",
-      ruby_p: "Los grandes momentos: velas, cuentas regresivas, tormentas de confeti.",
-      peridot_alt: "Peridot — el Crasher verde lima con flor con ojos de peridoto",
-      peridot_month: "<span class=\"gem\" aria-hidden=\"true\"></span>Piedra de agosto",
-      peridot_p: "Mantiene sonriendo a los invitados pequeños — y a las abuelas.",
-      sapphire_alt: "Sapphire — el Crasher azul con patrón de estrellas y ojos de zafiro",
-      sapphire_month: "<span class=\"gem\" aria-hidden=\"true\"></span>Piedra de septiembre",
-      sapphire_p: "Fiestas nocturnas e iluminación. Tranquilo bajo la presión del pastel.",
-      opal_alt: "Opal — el Crasher de pinceladas arcoíris con ojos de ópalo",
-      opal_month: "<span class=\"gem\" aria-hidden=\"true\"></span>Piedra de octubre",
-      opal_p: "Momentos fotográficos. Imposible salir mal en una foto.",
-      topaz_alt: "Topaz — el Crasher de chispas de confeti con ojos de topacio",
-      topaz_month: "<span class=\"gem\" aria-hidden=\"true\"></span>Piedra de noviembre",
-      topaz_p: "Servicio de pastel. Especialista en temporada de chocolate caliente.",
-      alexandrite_alt: "Alexandrite — el Crasher ondulado amarillo y azul con ojos de alejandrita",
-      alexandrite_month: "<span class=\"gem\" aria-hidden=\"true\"></span>Piedra de junio",
-      alexandrite_p: "Grandes finales y despedidas. Cierra cada fiesta a todo volumen.",
+      title: "¿Qué Birthday Crasher te toca? | Glad You Were Born Today",
+      h1: "¿Qué Crasher te toca?",
+      note: "Doce Crashers, uno para cada mes. Toca el mes en que naciste: uno de ellos ya tiene tu nombre en la lista.",
+      starry_alt: "Starry, una estrella dorada y sonriente con gorro de fiesta, globos y un regalo",
+      role: "Starry, la estrella del show. Siempre al frente en cada puerta.",
+      twelve_h2: "La tripulación que hace funcionar el show",
+      twelve_note: "Cada Crasher trabaja los cumpleaños de su propio mes, a la señal de Starry. Toca uno para ver su expediente completo.",
+      starry_h2: "Una estrella al frente. Una canción.",
+      starry_p: "<b>Starry</b>, No. 00, es la estrella principal: organizó el primerísimo cumpleaños, escribió la canción cuando no llegó nadie, y ha encabezado cada fiesta colada desde entonces. Los doce tienen un mes cada uno, con ojos de piedra de nacimiento y todo. Pero cuando se abre la puerta, es Starry quien va al frente, y es la canción de Starry la que cantan.",
+      send: "Envía esta canción",
       band_h2: "Mira a Starry trabajar un salón.",
-      band_p: "Desliza la noche en que se colaron — desde el patio silencioso hasta la despedida. Luego resérvalos en tu calendario.",
-      band_link_hire: "Contrata a la Tripulación",
-      band_link_watch: "Ver la fiesta colada",
-      band_link_store: "Visita la Tienda de Fiestas",
-      footer: "&copy; 2026 <b>Glad You Were Born Today</b> &middot; De parte de Starry y los Birthday Crasherz"
+      band_p: "Mira la noche en que se colaron, desde el patio silencioso hasta la despedida. Luego resérvalos en tu calendario.",
+      band_1: "Contrata a la Tripulación",
+      band_2: "Ver la fiesta colada",
+      band_3: "Visita la Tienda de Fiestas"
     };
-
     document.title = ES.title;
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var key = el.getAttribute('data-i18n');
-      if (!(key in ES)) return;
-      var attr = el.getAttribute('data-i18n-attr');
-      if (attr) el.setAttribute(attr, ES[key]); else el.innerHTML = ES[key];
+      if (key in ES) el.innerHTML = ES[key];
     });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
       var key = el.getAttribute('data-i18n-alt');

@@ -4,7 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Birthday Carols Radio: Kids Station — Glad You Were Born Today</title>
-  <meta name="description" content="Birthday Carols Radio, the Kids Station: an all-birthday radio with real dials and knobs. Spin through sing-along classics, party anthems and birthday songs from around the world." />
+  <meta name="description" content="Glad You Were Born Today by Starry &amp; the Birthday Crasherz goes first, then sing-along classics and birthday songs from around the world, on a radio with real dials." />
+  <link rel="canonical" href="https://gywbt.com/radio.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Glad You Were Born Today" />
+  <meta property="og:title" content="Birthday Carols Radio: Kids Station — Glad You Were Born Today" />
+  <meta property="og:description" content="Glad You Were Born Today by Starry &amp; the Birthday Crasherz goes first, then sing-along classics and birthday songs from around the world, on a radio with real dials." />
+  <meta property="og:url" content="https://gywbt.com/radio.html" />
+  <meta property="og:image" content="https://gywbt.com/assets/share/radio.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Birthday Carols Radio, Kids Station" />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- i18n guard: runs before body parses. Only touches the document when a
        Spanish visitor is detected (?lang=es); EN visitors never get this
        class, so EN rendering/behavior is unchanged. -->
@@ -18,11 +29,9 @@
     if (gywbtLang() === 'es') document.documentElement.classList.add('sw-i18n-pending');
   })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
   <!-- The radio's look and engine are shared with adult/radio.html. -->
-  <link rel="stylesheet" href="radio.css?v=16" />
+  <link rel="stylesheet" href="radio.css?v=17" />
   <script src="site.js?v=1" defer></script>
 </head>
 <body>
@@ -75,7 +84,7 @@
               <span class="deckp__time" id="clipTime" aria-hidden="true">0:00</span>
             </div>
             <button class="tv__btn" id="mbBtn" type="button" hidden></button>
-            <p class="tv__links" id="clipLinks" hidden><span id="clipNote">30-second preview. Full song:</span><a id="amLink" href="https://music.apple.com/" target="_blank" rel="noopener">Apple Music &#8599;</a><a id="spLink" href="https://open.spotify.com/" target="_blank" rel="noopener" hidden>Spotify &#8599;</a></p>
+            <p class="tv__links" id="clipLinks" hidden><span id="clipNote">30-second preview. Full song:</span><a id="amLink" href="https://music.apple.com/" target="_blank" rel="noopener">Apple Music &#8599;</a><a id="spLink" href="https://open.spotify.com/" target="_blank" rel="noopener" hidden>Spotify &#8599;</a><button type="button" class="tv__send" id="sendBtn" data-send hidden data-i18n="send">Send this song</button></p>
             <p class="tv__status" id="nowStatus" aria-live="polite"></p>
           </div>
         </div>
@@ -152,6 +161,7 @@
       key_prev: "Canción anterior", key_next: "Canción siguiente",
       key_surprise: "&#9733; Sorpréndeme",
       howto: "La perilla grande sintoniza. La de la izquierda es el volumen. El menú de género salta a otro tipo de canción.",
+      send: "Enviar esta canción",
       footer: "&copy; 2026 <b>Glad You Were Born Today</b> &middot; De Starry y los Birthday Crasherz"
     };
     document.title = ES.title;
@@ -165,6 +175,6 @@
     document.documentElement.classList.remove('sw-i18n-pending');
   })();
   </script>
-  <script src="radio.js?v=11"></script>
+  <script src="radio.js?v=12"></script>
 </body>
 </html>

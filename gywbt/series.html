@@ -3,8 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Starry &amp; the Birthday Crasherz: The Series — Glad You Were Born Today</title>
-  <meta name="description" content="Starry &amp; the Birthday Crasherz, the animated web series, is here. Watch the December episode, the trailers and the shorts, and read the Season One episode guide." />
+  <title>Watch Starry &amp; the Birthday Crasherz | Glad You Were Born Today</title>
+  <meta name="description" content="Watch the two-part December episode, three short clips and both story shorts from Starry &amp; the Birthday Crasherz. More of the series is coming soon." />
+  <link rel="canonical" href="https://gywbt.com/series.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Glad You Were Born Today" />
+  <meta property="og:title" content="Watch Starry &amp; the Birthday Crasherz | Glad You Were Born Today" />
+  <meta property="og:description" content="Watch the two-part December episode, three short clips and both story shorts from Starry &amp; the Birthday Crasherz. More of the series is coming soon." />
+  <meta property="og:url" content="https://gywbt.com/series.html" />
+  <meta property="og:image" content="https://gywbt.com/assets/share/series.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Starry and the Birthday Crasherz, ready to watch" />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- i18n guard: runs before body parses. Only touches the document when a
        Spanish visitor is detected (?lang=es); EN visitors never get this
        class, so EN rendering/behavior is unchanged. -->
@@ -18,9 +29,7 @@
     if (gywbtLang() === 'es') document.documentElement.classList.add('sw-i18n-pending');
   })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
   <style>
     /* Starry &amp; the Birthday Crasherz: The Series. A streaming-app layout: a billboard with a
        silent preview, an episode list, then rows of cards that scroll sideways.
@@ -247,7 +256,7 @@
     .feature p { margin: 10px 0 0; max-width: 60ch; color: var(--soft); line-height: 1.55; }
     .feature__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 16px; }
     .feature__foot a { font-family: var(--font-display); font-weight: 700; }
-    @media (max-width: 560px) { .feature { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .feature { align-items: start; gap: 12px; } .candle { width: 48px; } .feature h2 { font-size: 1.7rem; } }
 
     /* what every episode promises */
     .vows { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 14px 0 0; padding: 0 var(--gut); list-style: none; }
@@ -266,13 +275,25 @@
       background: var(--cream); color: #141E3A; font-family: var(--font-display); font-weight: 700; }
     .band__actions a.alt { background: rgba(255, 255, 255, .14); color: var(--cream); }
     .band__actions a:hover { filter: brightness(1.12); }
+    .notify { margin: clamp(30px, 5.5vh, 52px) var(--gut) 0; padding: clamp(22px, 4vw, 40px); border-radius: 16px; background: var(--panel);
+      border: 1px solid rgba(230, 196, 106, .42); }
+    .notify h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.15; }
+    .notify > p { margin: 6px 0 14px; color: var(--soft); line-height: 1.5; }
+    .notify .gy-form { max-width: 620px; }
+    @media (max-width: 640px) { .notify .gy-form__line { flex-direction: column; } .notify .gy-btn { white-space: normal; } }
+
     footer { padding: 30px 18px 34px; text-align: center; color: var(--soft); font-size: .85rem; }
     footer b { font-family: var(--font-display); color: var(--cream); }
 
     @media (max-width: 640px) {
       .bb { min-height: 0; }
       .bb::before { background: linear-gradient(0deg, var(--bg) 0%, rgba(11, 12, 16, .9) 46%, rgba(11, 12, 16, .2) 100%); }
-      .bb__in { padding-top: 46vw; }
+      .bb__in { padding-top: 30vw; }
+      .bb__note { display: none; }
+      .tile p, .ep p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+      .eprow p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+      .vows { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--gut); padding-bottom: 8px; }
+      .vow { flex: 0 0 74vw; scroll-snap-align: start; }
       .btn { flex: 1 1 auto; justify-content: center; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -293,7 +314,7 @@
     <video class="bb__bg bb__vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/vid/series/billboard.mp4"></video>
     <div class="bb__in">
       <span class="bb__brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7-6.3-3.7-6.3 3.7 1.6-7-5.4-4.8 7.2-.7z" fill="currentColor"/></svg><span data-i18n="hero_brand">A GYWBT series</span></span>
-      <h1>Starry <em>&amp; the Birthday Crasherz</em></h1>
+      <h1 data-i18n="h1">Watch Starry <em>&amp; the Birthday Crasherz</em></h1>
       <ul class="meta">
         <li class="meta__new" data-i18n="meta_new">New episode</li>
         <li>2026</li>
@@ -304,7 +325,7 @@
       <p class="bb__premise" data-i18n="hero_premise">Starry hears about the birthdays nobody noticed, and crashes every single one, with a song and twelve helpers.</p>
       <p class="bb__note" data-i18n="hero_status">Now playing: the December episode, in two parts. Eleven more months are on the way.</p>
       <div class="bb__actions">
-        <a class="btn btn--play" href="assets/vid/series/december-part-1.mp4" data-play="hero"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg><span id="hero-play">Play</span></a>
+        <a class="btn btn--play" href="assets/vid/series/december-part-1.mp4" data-watch="hero"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg><span id="hero-play">Play</span></a>
         <a class="btn btn--more" href="#now"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5.2M10 5.9v.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span data-i18n="hero_cta2">More info</span></a>
       </div>
     </div>
@@ -434,6 +455,19 @@
               </span>
             </a>
       </div>
+    </section>
+
+    <!-- ============ TELL ME ============ -->
+    <section class="notify gy-dark" id="notify">
+      <h2 data-i18n="nt_h2">That&rsquo;s everything, so far.</h2>
+      <p data-i18n="nt_p">Leave your email and we&rsquo;ll write when the series lands.</p>
+      <form class="gy-form" data-list="song" data-item="The Series" data-done="You're on the list. We'll write when the series lands." data-done-es="Ya estás en la lista. Te escribiremos cuando llegue la serie.">
+        <label class="vh" for="nt-email" data-i18n="nt_label">Email</label>
+        <div class="gy-form__line">
+          <input id="nt-email" type="email" name="email" required autocomplete="email" maxlength="200" placeholder="Email" data-i18n="nt_label" data-i18n-attr="placeholder" />
+          <button class="gy-btn" data-i18n="nt_btn">Tell me when the series lands</button>
+        </div>
+      </form>
     </section>
 
     <!-- ============ SEASON ONE ============ -->
@@ -632,7 +666,7 @@
                 <p data-i18n="ep12_p">A December birthday at the climbing gym. The birthday boy freezes halfway up the wall, and Turquoise has to find him a way to the top.</p>
                 <div class="ep__foot">
                   <a class="ep__lead" href="files.html#turquoise"><span data-i18n="ep12_lead">Starry, with <b>Turquoise</b></span></a>
-                  <a class="stamp stamp--go" href="#now" data-play="dec1" data-i18n="watch_go">Watch now</a>
+                  <a class="stamp stamp--go" href="#now" data-watch="dec1" data-i18n="watch_go">Watch now</a>
                 </div>
               </div>
             </li>
@@ -733,12 +767,13 @@
 
   <section class="band">
     <div>
-      <h2 data-i18n="band_h2">The lights are going up.</h2>
-      <p data-i18n="band_p">The series is coming soon. The world is open today: the legend, the Crash Pad, and a file on Starry and on every one of the Twelve.</p>
+      <h2 data-i18n="band_h2">Before you go, send the song.</h2>
+      <p data-i18n="band_p">Somebody you know has a birthday coming. Put their name on it.</p>
     </div>
     <div class="band__actions">
-      <a href="world.html" data-i18n="band_link1">Back to the World</a>
-      <a class="alt" href="files.html" data-i18n="band_link2">Open the Crasher Files</a>
+      <button type="button" class="gy-btn" data-send data-i18n="band_send">Send this song</button>
+      <a class="alt" href="cards.html" data-i18n="band_link1">Make a card</a>
+      <a class="alt" href="world.html" data-i18n="band_link2">Back to the World</a>
       <a class="alt" href="mission.html" data-i18n="band_link3">The party is the promise.</a>
     </div>
   </section>
@@ -775,7 +810,7 @@
     <button class="vp__next" type="button" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg><span></span></button>
   </dialog>
   <script>
-  /* The player. A link with data-video opens its video full screen; data-play="key" opens another
+  /* The player. A link with data-video opens its video full screen; data-watch="key" opens another
      link's video (the billboard's Play button, the December card, the Continue watching tiles).
      Where you stopped is kept on this device (localStorage "gywbt_watch"), which drives the thin
      progress bars, the Continue watching row, Resume, and "Next episode" (data-next). */
@@ -817,7 +852,7 @@
       rail.textContent = '';
       list.forEach(function (k) {
         var a = items[k], t = document.createElement('a');
-        t.className = 'tile tile--cw'; t.href = a.getAttribute('data-video'); t.setAttribute('data-play', k);
+        t.className = 'tile tile--cw'; t.href = a.getAttribute('data-video'); t.setAttribute('data-watch', k);
         t.innerHTML = '<span class="tile__pic"><img alt="" loading="lazy" /><span class="tile__play" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg></span><span class="prog is-on"><i></i></span></span><span class="tile__body"><h3></h3></span>';
         t.querySelector('img').src = a.getAttribute('data-poster');
         t.querySelector('h3').textContent = a.querySelector('h3').textContent;
@@ -855,9 +890,9 @@
     function goNext() { var nx = cur && items[cur].getAttribute('data-next'); if (nx) open(nx); }
 
     document.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a[data-video], a[data-play]') : null;
+      var a = e.target.closest ? e.target.closest('a[data-video], a[data-watch]') : null;
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      var key = a.getAttribute('data-play') || a.getAttribute('data-key');
+      var key = a.getAttribute('data-watch') || a.getAttribute('data-key');
       if (key === 'hero') key = heroKey();
       if (!items[key]) return;
       e.preventDefault();
@@ -921,7 +956,13 @@
     if (gywbtLang() !== 'es') { document.documentElement.classList.remove('sw-i18n-pending'); return; }
 
     var ES = {
-      title: "Starry y los Birthday Crasherz: La Serie — Glad You Were Born Today",
+      title: "Mira a Starry y los Birthday Crasherz | Glad You Were Born Today",
+      h1: "Mira a Starry <em>y los Birthday Crasherz</em>",
+      nt_h2: "Eso es todo, por ahora.",
+      nt_p: "Deja tu correo y te escribimos cuando llegue la serie.",
+      nt_label: "Correo",
+      nt_btn: "Avísame cuando llegue la serie",
+      band_send: "Enviar esta canción",
       hero_eyebrow: "Starry y los Birthday Crasherz en",
       hero_kind: "Una serie web animada",
       hero_premise: "Starry se entera de los cumpleaños que nadie notó, y se cuela en cada uno, con una canción y doce ayudantes.",
@@ -1068,10 +1109,10 @@
       vow4_p: "Nadie se va temprano. Cada episodio termina con una despedida.",
       vows_link: "Lee todo el Código Crasher &rarr;",
 
-      band_h2: "Ya se están encendiendo las luces.",
-      band_p: "La serie llega pronto. El mundo ya está abierto: la leyenda, el Crash Pad, y un expediente de Starry y de cada uno de los Doce.",
-      band_link1: "Volver al Mundo",
-      band_link2: "Abre los Expedientes Crasher",
+      band_h2: "Antes de irte, envía la canción.",
+      band_p: "Alguien que conoces está por cumplir años. Ponle su nombre.",
+      band_link1: "Haz una tarjeta",
+      band_link2: "Volver al Mundo",
       band_link3: "La fiesta es la promesa.",
       footer: "&copy; 2026 <b>Glad You Were Born Today</b> &middot; De parte de Starry y los Birthday Crasherz"
     };

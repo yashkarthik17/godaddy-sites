@@ -3,11 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Card Studio — Glad You Were Born Today</title>
-  <meta name="description" content="Make a birthday card with Starry &amp; the Birthday Crasherz — pick a Crasher, choose a background, write your wish, and download your card to share." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <title>Card Studio: make a birthday card | Glad You Were Born Today</title>
+  <meta name="description" content="Pick a Crasher, write your wish and send a birthday card from Starry &amp; the Birthday Crasherz. The code on the card plays the song." />
+  <link rel="canonical" href="https://gywbt.com/cards.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Glad You Were Born Today" />
+  <meta property="og:title" content="Card Studio: make a birthday card | Glad You Were Born Today" />
+  <meta property="og:description" content="Pick a Crasher, write your wish and send a birthday card from Starry &amp; the Birthday Crasherz. The code on the card plays the song." />
+  <meta property="og:url" content="https://gywbt.com/cards.html" />
+  <meta property="og:image" content="https://gywbt.com/assets/share/cards.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A birthday card from Starry and the Birthday Crasherz" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
   <style>
     :root {
       --bg: #5BB8F0;
@@ -168,15 +177,16 @@
     .field__hint { display: block; margin-top: 5px; font-size: .76rem; color: var(--ink-soft); }
 
     .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn { flex: 1 1 150px; min-height: 54px; padding: 12px 20px; border: 0; border-radius: 999px;
-           font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; cursor: pointer;
-           transition: transform .15s ease, box-shadow .15s ease; }
-    .btn--go { background: var(--pink); color: #fff;
-               box-shadow: 0 8px 20px color-mix(in srgb, var(--pink) 45%, transparent); }
-    .btn--reset { background: #fff; color: var(--ink); border: 2px solid color-mix(in srgb, var(--ink) 28%, transparent); }
-    .btn:hover { transform: translateY(-2px); }
-    @media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transform: none; transition: none; } }
-    .btn:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+    .actions .gy-btn { flex: 1 1 150px; min-height: 54px; }
+    .actions .gy-btn--ghost { background: #fff; }
+    .after { padding: 16px 18px; border-radius: 22px; background: var(--card); text-align: center; }
+    .after p { margin: 0 0 10px; font-weight: 700; }
+    @media (max-width: 600px) {
+      .chips { display: flex; position: relative; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 0 6px; }
+      .chip { flex: 0 0 72px; scroll-snap-align: start; }
+      .panel { padding: 14px 16px 16px; }
+      .band a { white-space: normal; text-align: center; }
+    }
 
     .band { margin: clamp(30px, 6vh, 64px) 0 0; background: color-mix(in srgb, #fff 72%, transparent);
             border: 1px solid color-mix(in srgb, var(--pink) 16%, transparent); backdrop-filter: blur(8px);
@@ -214,22 +224,22 @@
   <div class="wrap">
 
     <header class="hero">
-      <span class="hero__eyebrow">The card studio</span>
-      <h1>Make someone's birthday card</h1>
+      <span class="hero__eyebrow" data-i18n="eyebrow">The card studio</span>
+      <h1 data-i18n="h1">Make someone's birthday card</h1>
       <hr class="hero__rule" />
-      <p>A card from you, a Crasher from us. Somebody is about to feel very remembered.</p>
+      <p data-i18n="intro">A card from you, a Crasher from us. Somebody is about to feel very remembered.</p>
     </header>
 
     <main class="studio">
       <div class="preview">
-        <canvas id="card" width="1536" height="1024" role="img" aria-label="Live preview of your birthday card"></canvas>
-        <p class="preview__hint">Your card redraws while you play — download it when it sparkles.</p>
+        <canvas id="card" width="1536" height="1024" role="img" aria-label="Live preview of your birthday card" data-i18n="preview" data-i18n-attr="aria-label"></canvas>
+        <p class="preview__hint" data-i18n="hint">Your card redraws while you play. The little code on it plays the song.</p>
       </div>
 
       <div class="controls">
         <div class="panel">
           <fieldset>
-            <legend class="step"><span class="step__num" aria-hidden="true">1</span>Pick your Crasher</legend>
+            <legend class="step"><span class="step__num" aria-hidden="true">1</span><span data-i18n="s1">Pick your Crasher</span></legend>
             <div class="chips">
               <label class="chip chip--starry" title="Starry — the star of the show">
                 <input type="radio" name="char" value="starry" checked aria-label="Starry — the star of the show" />
@@ -302,27 +312,27 @@
 
         <div class="panel">
           <fieldset>
-            <legend class="step"><span class="step__num" aria-hidden="true">2</span>Pick a background</legend>
+            <legend class="step"><span class="step__num" aria-hidden="true">2</span><span data-i18n="s2">Pick a background</span></legend>
             <div class="swatches">
               <label class="swatch">
-                <input type="radio" name="bg" value="sky" checked aria-label="Sky Party background" />
+                <input type="radio" name="bg" value="sky" checked aria-label="Sky Party background" data-i18n="bga_sky" data-i18n-attr="aria-label" />
                 <span class="swatch__pic swatch__pic--sky"></span>
-                <span class="swatch__name" aria-hidden="true">Sky Party</span>
+                <span class="swatch__name" aria-hidden="true" data-i18n="bg_sky">Sky Party</span>
               </label>
               <label class="swatch">
-                <input type="radio" name="bg" value="night" aria-label="Royal Night background" />
+                <input type="radio" name="bg" value="night" aria-label="Royal Night background" data-i18n="bga_night" data-i18n-attr="aria-label" />
                 <span class="swatch__pic swatch__pic--night"></span>
-                <span class="swatch__name" aria-hidden="true">Royal Night</span>
+                <span class="swatch__name" aria-hidden="true" data-i18n="bg_night">Royal Night</span>
               </label>
               <label class="swatch">
-                <input type="radio" name="bg" value="candy" aria-label="Candy Pop background" />
+                <input type="radio" name="bg" value="candy" aria-label="Candy Pop background" data-i18n="bga_candy" data-i18n-attr="aria-label" />
                 <span class="swatch__pic swatch__pic--candy"></span>
-                <span class="swatch__name" aria-hidden="true">Candy Pop</span>
+                <span class="swatch__name" aria-hidden="true" data-i18n="bg_candy">Candy Pop</span>
               </label>
               <label class="swatch">
-                <input type="radio" name="bg" value="sun" aria-label="Sunshine background" />
+                <input type="radio" name="bg" value="sun" aria-label="Sunshine background" data-i18n="bga_sun" data-i18n-attr="aria-label" />
                 <span class="swatch__pic swatch__pic--sun"></span>
-                <span class="swatch__name" aria-hidden="true">Sunshine</span>
+                <span class="swatch__name" aria-hidden="true" data-i18n="bg_sun">Sunshine</span>
               </label>
             </div>
           </fieldset>
@@ -330,39 +340,77 @@
 
         <div class="panel">
           <fieldset>
-            <legend class="step"><span class="step__num" aria-hidden="true">3</span>Write your wish</legend>
+            <legend class="step"><span class="step__num" aria-hidden="true">3</span><span data-i18n="s3">Write your wish</span></legend>
             <div class="field">
-              <label for="name-input">Who's the birthday kid?</label>
-              <input id="name-input" type="text" maxlength="14" placeholder="Their name" autocomplete="off" spellcheck="false" />
+              <label for="name-input" data-i18n="l_name">Who's the birthday kid?</label>
+              <input id="name-input" type="text" maxlength="14" placeholder="Their name" data-i18n="ph_name" data-i18n-attr="placeholder" autocomplete="off" spellcheck="false" />
             </div>
             <div class="field">
-              <label for="msg-input">Your birthday wish</label>
+              <label for="msg-input" data-i18n="l_msg">Your birthday wish</label>
               <input id="msg-input" type="text" maxlength="60" value="Glad you were born today!" autocomplete="off" />
-              <span class="field__hint">Up to 60 letters — make it sparkle.</span>
+              <span class="field__hint" data-i18n="msg_hint">Up to 60 letters — make it sparkle.</span>
             </div>
           </fieldset>
         </div>
 
         <div class="actions">
-          <button type="button" class="btn btn--go" id="download-btn">Download card</button>
-          <button type="button" class="btn btn--reset" id="reset-btn">Start over</button>
+          <button type="button" class="gy-btn" id="download-btn" data-i18n="download">Download card</button>
+          <button type="button" class="gy-btn gy-btn--ghost" id="reset-btn" data-i18n="reset">Start over</button>
+        </div>
+        <div class="after" id="after" role="status" hidden>
+          <p data-i18n="after_p">Your card is ready. A card with a song beats a card without one.</p>
+          <button type="button" class="gy-btn gy-btn--navy" id="send-btn" data-send="Starry" data-i18n="after_btn">Send the song with it</button>
         </div>
       </div>
     </main>
 
     <section class="band">
       <div>
-        <h2>Card done? Keep the party going.</h2>
-        <p>The whole crew is on the radar — go say hi, or turn the fun up even louder.</p>
+        <h2 data-i18n="band_h2">Card done? Keep the party going.</h2>
+        <p data-i18n="band_p">The whole crew is on the radar. Go say hi, or play a game.</p>
       </div>
       <div class="band__actions">
-        <a href="crashers.html">Meet Starry &amp; the Birthday Crasherz</a>
-        <a class="alt" href="games.html">Play the games</a>
+        <a href="crashers.html" data-i18n="band_a">Meet Starry &amp; the Birthday Crasherz</a>
+        <a class="alt" href="games.html" data-i18n="band_b">Play the games</a>
       </div>
     </section>
   </div>
 
   <footer>&copy; 2026 <b>Glad You Were Born Today</b> &middot; From Starry &amp; the Birthday Crasherz</footer>
+
+  <script>
+  window.GY_ES = /[?&]lang=es/.test(location.search);
+  (function () {
+    if (!window.GY_ES) return;
+    var T = {
+      eyebrow: 'El estudio de tarjetas', h1: 'Haz la tarjeta de cumpleaños de alguien',
+      intro: 'La tarjeta la pones tú, el Crasher lo ponemos nosotros. Alguien va a sentir que se acordaron muchísimo.',
+      preview: 'Vista previa de tu tarjeta de cumpleaños',
+      hint: 'Tu tarjeta cambia mientras juegas. El código pequeño reproduce la canción.',
+      s1: 'Elige tu Crasher', s2: 'Elige un fondo', s3: 'Escribe tu deseo',
+      bg_sky: 'Cielo de fiesta', bg_night: 'Noche real', bg_candy: 'Dulce pop', bg_sun: 'Sol',
+      bga_sky: 'Fondo Cielo de fiesta', bga_night: 'Fondo Noche real', bga_candy: 'Fondo Dulce pop', bga_sun: 'Fondo Sol',
+      l_name: '¿Quién cumple años?', ph_name: 'Su nombre', l_msg: 'Tu deseo de cumpleaños', msg_hint: 'Hasta 60 letras. Hazlo brillar.',
+      download: 'Descargar tarjeta', reset: 'Empezar de nuevo',
+      after_p: 'Tu tarjeta está lista. Una tarjeta con canción le gana a una sin ella.', after_btn: 'Enviar la canción también',
+      band_h2: '¿Lista la tarjeta? Que siga la fiesta.', band_p: 'Toda la tripulación está en el radar. Ve a saludar o juega un rato.',
+      band_a: 'Conoce a Starry y los Birthday Crasherz', band_b: 'Ir a los juegos'
+    };
+    document.title = 'Estudio de Tarjetas: haz una tarjeta de cumpleaños | Glad You Were Born Today';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = T[el.getAttribute('data-i18n')], attr = el.getAttribute('data-i18n-attr');
+      if (!v) return;
+      if (attr) el.setAttribute(attr, v); else el.textContent = v;
+    });
+    var months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    document.querySelectorAll('input[name="char"]').forEach(function (el, i) {
+      var name = el.parentNode.querySelector('.chip__name').textContent;
+      var label = i ? name + ', ' + months[i - 1] : name + ', la estrella del show';
+      el.setAttribute('aria-label', label); el.parentNode.title = label;
+    });
+    document.documentElement.lang = 'es';
+  })();
+  </script>
 
   <script>
   (function () {
@@ -377,7 +425,43 @@
     var DISPLAY = '"Baloo 2", "Segoe UI", sans-serif';
     var ROYAL = '"Cormorant Garamond", Georgia, serif';
 
-    var DEFAULT_MSG = 'Glad you were born today!';
+    var ES = window.GY_ES;
+    var DEFAULT_MSG = ES ? '¡Feliz que naciste hoy!' : 'Glad you were born today!';
+    var WORDS = ES ? { hbName: '¡Feliz cumpleaños,', hb: '¡Feliz cumpleaños!', from: 'De Starry y los Birthday Crasherz ♛', scan: 'Escanea y oye la canción' }
+                   : { hbName: 'Happy Birthday,', hb: 'Happy Birthday!', from: 'From Starry & the Birthday Crasherz ♛', scan: 'Scan to hear the song' };
+
+    /* QR code (version 3, level M) for https://gywbt.com/song.html. The address never changes,
+       so its modules are stored here and no QR library is shipped. */
+    var QR = [
+      '11111110011100011111001111111',
+      '10000010001110000100101000001',
+      '10111010111110101011101011101',
+      '10111010110010001100001011101',
+      '10111010101101110111101011101',
+      '10000010100011111010001000001',
+      '11111110101010101010101111111',
+      '00000000111011010011100000000',
+      '10111110010000110101001111100',
+      '11110101010110011001101110001',
+      '00100110001100000000100000000',
+      '10011101100100101011110011010',
+      '10100111100010001101010001100',
+      '00000001110111110111111110001',
+      '11110010101101111000101101100',
+      '10110000011111010001011110010',
+      '00010110110000110100100101100',
+      '10110100101110011111111110101',
+      '10101010010110000000110110100',
+      '10110101011010101011101000010',
+      '10010110100000001011111110111',
+      '00000000101001110110100011111',
+      '11111110001001111101101011100',
+      '10000010111001010110100010001',
+      '10111010110110110000111110111',
+      '10111010101111011011000101100',
+      '10111010110000100011111111110',
+      '10000010011101101000101101010',
+      '11111110111100101011001110100'];
 
     var nameInput = document.getElementById('name-input');
     var msgInput = document.getElementById('msg-input');
@@ -577,7 +661,7 @@
     }
 
     /* ---------- character medallion ---------- */
-    var CHAR_CX = 406, CHAR_CY = 505;
+    var CHAR_CX = 406, CHAR_CY = 472;
 
     function drawCharacter(img, id) {
       if (!img) return;
@@ -636,25 +720,25 @@
       var msgStartY, maxMsgLines, dividerY, size;
 
       if (hasName) {
-        size = fitSize('Happy Birthday,', false, 700, DISPLAY, 76, 50, TEXT_MAX_W);
+        size = fitSize(WORDS.hbName, false, 700, DISPLAY, 76, 50, TEXT_MAX_W);
         ctx.font = fontStr(false, 700, size, DISPLAY);
         ctx.fillStyle = INK;
-        ctx.fillText('Happy Birthday,', TX, 342);
+        ctx.fillText(WORDS.hbName, TX, 288);
         var nameSize = fitSize(name + '!', false, 800, DISPLAY, 126, 60, TEXT_MAX_W);
         ctx.font = fontStr(false, 800, nameSize, DISPLAY);
         ctx.fillStyle = PINK;
-        var nameY = 342 + 26 + nameSize;
+        var nameY = 288 + 26 + nameSize;
         ctx.fillText(name + '!', TX, nameY);
-        dividerY = nameY + 46;
-        msgStartY = dividerY + 66;
+        dividerY = nameY + 40;
+        msgStartY = dividerY + 64;
         maxMsgLines = 2;
       } else {
-        size = fitSize('Happy Birthday!', false, 800, DISPLAY, 104, 64, TEXT_MAX_W);
+        size = fitSize(WORDS.hb, false, 800, DISPLAY, 104, 64, TEXT_MAX_W);
         ctx.font = fontStr(false, 800, size, DISPLAY);
         ctx.fillStyle = INK;
-        ctx.fillText('Happy Birthday!', TX, 400);
-        dividerY = 452;
-        msgStartY = 522;
+        ctx.fillText(WORDS.hb, TX, 350);
+        dividerY = 402;
+        msgStartY = 472;
         maxMsgLines = 3;
       }
       drawDivider(dividerY);
@@ -672,10 +756,33 @@
         ctx.fillText(lines[i], TX, msgStartY + i * msgSize * 1.3);
       }
 
-      /* small card footer */
-      ctx.font = fontStr(false, 700, 29, DISPLAY);
+      /* small card footer, under the medallion */
+      var fromSize = fitSize(WORDS.from, false, 700, DISPLAY, 29, 22, 520);
+      ctx.font = fontStr(false, 700, fromSize, DISPLAY);
       ctx.fillStyle = GOLD_DEEP;
-      ctx.fillText('From Starry & the Birthday Crasherz ♛', W / 2, 876);
+      ctx.fillText(WORDS.from, CHAR_CX, 800);
+    }
+
+    /* the code and the address under the wish: 5px modules inside a 4-module white quiet zone */
+    function drawCode() {
+      var M = 5, box = (QR.length + 8) * M, gap = 26, y = 690, x, i, j;
+      ctx.font = fontStr(false, 700, 34, DISPLAY);
+      x = Math.round(TX - (box + gap + ctx.measureText(WORDS.scan).width) / 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(x, y, box, box);
+      ctx.strokeStyle = 'rgba(201,162,39,.55)'; ctx.lineWidth = 3;
+      ctx.strokeRect(x - 1.5, y - 1.5, box + 3, box + 3);
+      ctx.fillStyle = INK;
+      for (i = 0; i < QR.length; i++) {
+        for (j = 0; j < QR.length; j++) {
+          if (QR[i].charAt(j) === '1') ctx.fillRect(x + (j + 4) * M, y + (i + 4) * M, M, M);
+        }
+      }
+      ctx.textAlign = 'left';
+      ctx.fillText(WORDS.scan, x + box + gap, y + 82);
+      ctx.font = fontStr(false, 800, 48, DISPLAY);
+      ctx.fillText('gywbt.com', x + box + gap, y + 134);
+      ctx.textAlign = 'center';
     }
 
     /* ---------- image cache + compose ---------- */
@@ -711,6 +818,7 @@
       drawPanel();
       drawCharacter(img, state.charId);
       drawTexts(state.name, state.msg);
+      drawCode();
     }
 
     var drawSeq = 0;
@@ -730,13 +838,34 @@
     nameInput.addEventListener('input', draw);
     msgInput.addEventListener('input', draw);
 
-    document.getElementById('download-btn').addEventListener('click', function () {
+    var dlBtn = document.getElementById('download-btn');
+    var after = document.getElementById('after'), sendBtn = document.getElementById('send-btn');
+    /* phones hand the picture to their share sheet; everywhere else it downloads */
+    var canShare = !!(navigator.canShare && window.File && matchMedia('(pointer: coarse)').matches &&
+      navigator.canShare({ files: [new File([''], 'card.png', { type: 'image/png' })] }));
+    if (canShare) dlBtn.textContent = ES ? 'Compartir mi tarjeta' : 'Share my card';
+
+    function saved(who) {
+      if (window.GY) GY.track('card_download', who);
+      sendBtn.setAttribute('data-send', who);
+      after.hidden = false;
+    }
+    function save(blob, who) {
       var a = document.createElement('a');
-      a.href = canvas.toDataURL('image/png');
+      a.href = URL.createObjectURL(blob);
       a.download = 'birthday-card.png';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.click();   // left detached: nav.js adds ?lang=es to clicked links, which breaks a blob: address
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      saved(who);
+    }
+    dlBtn.addEventListener('click', function () {
+      var id = readState().charId, who = id.charAt(0).toUpperCase() + id.slice(1);
+      canvas.toBlob(function (blob) {
+        if (!canShare) { save(blob, who); return; }
+        navigator.share({ files: [new File([blob], 'birthday-card.png', { type: 'image/png' })] })
+          .then(function () { saved(who); })
+          .catch(function (e) { if (e.name !== 'AbortError') save(blob, who); });
+      }, 'image/png');
     });
 
     document.getElementById('reset-btn').addEventListener('click', function () {
@@ -744,8 +873,20 @@
       document.querySelector('input[name="bg"][value="sky"]').checked = true;
       nameInput.value = '';
       msgInput.value = DEFAULT_MSG;
+      after.hidden = true;
       draw();
     });
+
+    /* ---------- ?month=1..12 preselects that month's Crasher ---------- */
+    var month = Number(new URLSearchParams(location.search).get('month'));
+    var pick = document.querySelectorAll('input[name="char"]')[month];   // index 0 is Starry
+    if (month > 0 && pick) {
+      pick.checked = true;
+      var chip = pick.parentNode, row = chip.parentNode;
+      row.scrollLeft = chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2;
+    }
+
+    msgInput.value = DEFAULT_MSG;
 
     /* ---------- first paint: draw now, redraw once the webfonts land ---------- */
     draw();

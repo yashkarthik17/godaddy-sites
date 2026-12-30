@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Inside the Crash Pad — Glad You Were Born Today</title>
   <meta name="description" content="A room-by-room tour of the Crash Pad, the star-shaped clubhouse in the clouds: the Radar Room, the Calendar Hall, the Cannon Deck, the Cake Lab, the Glow-Up Workshop, the Cloud Dock and Starry's Lookout." />
+  <link rel="canonical" href="https://gywbt.com/crashpad.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Glad You Were Born Today" />
+  <meta property="og:title" content="Inside the Crash Pad — Glad You Were Born Today" />
+  <meta property="og:description" content="A room-by-room tour of the Crash Pad, the star-shaped clubhouse in the clouds: the Radar Room, the Calendar Hall, the Cannon Deck, the Cake Lab, the Glow-Up Workshop, the Cloud Dock and Starry's Lookout." />
+  <meta property="og:url" content="https://gywbt.com/crashpad.html" />
+  <meta property="og:image" content="https://gywbt.com/assets/share/crashpad.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Inside the Crash Pad, the clubhouse of Starry and the Birthday Crasherz" />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- i18n guard: runs before body parses. Only touches the document when a
        Spanish visitor is detected (?lang=es); EN visitors never get this class,
        so EN rendering/behavior is unchanged. Same mechanism as crashers.html. -->
@@ -18,9 +29,7 @@
     if (gywbtLang() === 'es') document.documentElement.classList.add('sw-i18n-pending');
   })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
   <style>
     :root {
       --bg: #5BB8F0;
@@ -232,13 +241,12 @@
     .band h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; margin: 0; }
     .band p { margin: 8px 0 0; color: var(--ink-soft); max-width: 46ch; line-height: 1.5; }
     .band__actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .band__actions a { text-decoration: none; font-weight: 600; color: #fff; background: var(--ink);
-                       padding: 13px 24px; border-radius: 999px; }
-    .band__actions a.alt { background: #C2307C; }
-
-    footer { position: relative; z-index: 1; text-align: center; padding: clamp(30px, 6vh, 60px) 18px 34px;
-             color: color-mix(in srgb, var(--ink) 66%, var(--ink-soft)); font-size: .85rem; }
-    footer b { font-family: var(--font-display); }
+    .band__next { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; width: 100%; max-width: none; }
+    .band__next a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+    @media (max-width: 700px) {
+      .room__fig { padding: 14px 18px 8px; }
+      .room__fig svg { max-width: 128px; }
+    }
   </style>
   <link rel="stylesheet" href="tidy.css?v=1" />
   <script src="site.js?v=1" defer></script>
@@ -424,7 +432,7 @@
 
       <!-- ============ ROOM BY ROOM ============ -->
       <div class="sect"><h2 data-i18n="rooms_h2">Room by room</h2></div>
-      <p class="sect__note" data-i18n="rooms_note">Every room has a secret. Tap the dotted box to hear it. Don&rsquo;t tell the cloud.</p>
+      <p class="sect__note" data-i18n="rooms_note">Every room has a secret. Look around the room to find it. Don&rsquo;t tell the cloud.</p>
 
       <div class="rooms">
 
@@ -454,6 +462,8 @@
             <span class="room__tag" data-i18n="r1_tag">Room 1 &middot; the middle, upstairs</span>
             <h3 data-i18n="r1_h3">The Radar Room</h3>
             <p data-i18n="r1_p">This is the heart of the Crash Pad. The party radar is a wide, glowing map, and every birthday happening today is a dot of light on it. Most dots twinkle in bright colors. But a birthday nobody noticed shows up <b>beige</b>. When one does, the whole room lights up, and <a href="files.html#starry">Starry</a> calls it: &ldquo;Let&rsquo;s GO!&rdquo;</p>
+            <details class="fold fold--btn">
+              <summary data-i18n="room_look">Look around this room</summary>
             <dl class="facts">
               <div><dt data-i18n="lbl_who">Usually here</dt><dd data-i18n="r1_who">Starry, most of all. And every month, that month&rsquo;s Crasher takes a turn on watch.</dd></div>
               <div><dt data-i18n="lbl_sound">Sounds like</dt><dd data-i18n="r1_sound">A low hum, and a soft <i>ping</i> every time a birthday begins.</dd></div>
@@ -462,6 +472,7 @@
             <details class="secret">
               <summary><span class="gem" aria-hidden="true"></span><span data-i18n="secret_sum">Psst. Tap for a secret.</span></summary>
               <p data-i18n="r1_secret">The radar has never been switched off. Nobody is sure it even has an off switch. Nobody has looked very hard.</p>
+            </details>
             </details>
             <a class="room__back" href="#map" data-i18n="back_map">Back to the map</a>
           </div>
@@ -498,6 +509,8 @@
             <span class="room__tag" data-i18n="r2_tag">Room 2 &middot; the middle, downstairs</span>
             <h3 data-i18n="r2_h3">The Calendar Hall</h3>
             <p data-i18n="r2_p">Walk in the front door and you are standing in it: a round hall with twelve doors in a ring, one for every month. They are set out like the numbers on a clock, and each door has its month&rsquo;s birthstone set right in the middle. Behind every door is that Crasher&rsquo;s room. In the center of the hall stands <b>the List</b>, the book with every birthday in it. Yours is in there. The Crashers never forget a date.</p>
+            <details class="fold fold--btn">
+              <summary data-i18n="room_look">Look around this room</summary>
             <dl class="facts">
               <div><dt data-i18n="lbl_who">Usually here</dt><dd data-i18n="r2_who">Everybody, sooner or later. <a href="files.html#peridot">Peridot</a> says good morning to all twelve doors, Peridot&rsquo;s own included.</dd></div>
               <div><dt data-i18n="lbl_sound">Sounds like</dt><dd data-i18n="r2_sound">Twelve doors, twelve different creaks. <a href="files.html#emerald">Emerald</a>&rsquo; door is the only one that creaks on the beat.</dd></div>
@@ -524,6 +537,7 @@
             <details class="secret">
               <summary><span class="gem" aria-hidden="true"></span><span data-i18n="secret_sum">Psst. Tap for a secret.</span></summary>
               <p data-i18n="r2_secret">On your birthday, the stone on your month&rsquo;s door glows a little brighter. All day long.</p>
+            </details>
             </details>
             <a class="room__back" href="#map" data-i18n="back_map">Back to the map</a>
           </div>
@@ -563,6 +577,8 @@
             <span class="room__tag" data-i18n="r3_tag">Room 3 &middot; the lower right point</span>
             <h3 data-i18n="r3_h3">The Cannon Deck</h3>
             <p data-i18n="r3_p">A whole row of confetti cannons, each on its own little wooden cart so it can be rolled out fast, and each packed to the top with paper in every color. <a href="files.html#amethyst">Amethyst</a>&rsquo;s cannon is the loudest one on the deck. <a href="files.html#ruby">Ruby</a> runs the countdown, and nothing fires until Ruby gets to one.</p>
+            <details class="fold fold--btn">
+              <summary data-i18n="room_look">Look around this room</summary>
             <dl class="facts">
               <div><dt data-i18n="lbl_who">Usually here</dt><dd data-i18n="r3_who">Amethyst and Ruby. And <a href="files.html#alexandrite">Alexandrite</a>, who always saves one cannon for the very end.</dd></div>
               <div><dt data-i18n="lbl_sound">Sounds like</dt><dd data-i18n="r3_sound">Quiet. Quiet. Quiet. <b>BOOM.</b> Then a lot of giggling.</dd></div>
@@ -572,6 +588,7 @@
             <details class="secret">
               <summary><span class="gem" aria-hidden="true"></span><span data-i18n="secret_sum">Psst. Tap for a secret.</span></summary>
               <p data-i18n="r3_secret">Before the loudest cannon on the deck goes off, Amethyst always whispers &ldquo;Ready?&rdquo; to the shyest guest first.</p>
+            </details>
             </details>
             <a class="room__back" href="#map" data-i18n="back_map">Back to the map</a>
           </div>
@@ -611,6 +628,8 @@
             <span class="room__tag" data-i18n="r4_tag">Room 4 &middot; the upper left point</span>
             <h3 data-i18n="r4_h3">The Cake Lab</h3>
             <p data-i18n="r4_p"><a href="files.html#topaz">Topaz</a>&rsquo; kitchen, and the home of the cake tower. The tower gets so tall that the top tiers are frosted from a ladder. Every shelf has jars of sprinkles sorted by color, plus one jar that is every color at once. In the cold months there is always a pot of cocoa on.</p>
+            <details class="fold fold--btn">
+              <summary data-i18n="room_look">Look around this room</summary>
             <dl class="facts">
               <div><dt data-i18n="lbl_who">Usually here</dt><dd data-i18n="r4_who">Topaz, always. And <a href="files.html#turquoise">Turquoise</a>, who is &ldquo;just checking on the cake&rdquo; and purring the whole time.</dd></div>
               <div><dt data-i18n="lbl_sound">Sounds like</dt><dd data-i18n="r4_sound">A whisk going round and round, and an oven timer that goes <i>ding</i>.</dd></div>
@@ -620,6 +639,7 @@
             <details class="secret">
               <summary><span class="gem" aria-hidden="true"></span><span data-i18n="secret_sum">Psst. Tap for a secret.</span></summary>
               <p data-i18n="r4_secret">Every cake tower has one tier with extra frosting hidden inside. Topaz will not say which.</p>
+            </details>
             </details>
             <a class="room__back" href="#map" data-i18n="back_map">Back to the map</a>
           </div>
@@ -660,6 +680,8 @@
             <span class="room__tag" data-i18n="r5_tag">Room 5 &middot; the upper right point</span>
             <h3 data-i18n="r5_h3">The Glow-Up Workshop</h3>
             <p data-i18n="r5_p">This is where a glow-up gets built. Balloon arches hang half-finished from the ceiling. <a href="files.html#diamond">Diamond</a> has the sparkle bench, where every single thing gets shined before it leaves. <a href="files.html#aquamarine">Aquamarine</a> has the splash zone, where the floor is every color there is. And in the corner, rolled up like a giant rug, is the dance floor. <a href="files.html#emerald">Emerald</a> keeps it ready.</p>
+            <details class="fold fold--btn">
+              <summary data-i18n="room_look">Look around this room</summary>
             <dl class="facts">
               <div><dt data-i18n="lbl_who">Usually here</dt><dd data-i18n="r5_who">Diamond, Aquamarine and Emerald. Usually all three at once. Usually all talking.</dd></div>
               <div><dt data-i18n="lbl_sound">Sounds like</dt><dd data-i18n="r5_sound">Balloons squeaking, a pump going <i>fff-fff-fff</i>, and feet tapping in Emerald&rsquo; corner.</dd></div>
@@ -669,6 +691,7 @@
             <details class="secret">
               <summary><span class="gem" aria-hidden="true"></span><span data-i18n="secret_sum">Psst. Tap for a secret.</span></summary>
               <p data-i18n="r5_secret">Diamond shines the chute, too. That is why everything comes out the bottom faster than it went in.</p>
+            </details>
             </details>
             <a class="room__back" href="#map" data-i18n="back_map">Back to the map</a>
           </div>
@@ -702,6 +725,8 @@
             <span class="room__tag" data-i18n="r6_tag">Room 6 &middot; the lower left point</span>
             <h3 data-i18n="r6_h3">The Cloud Dock</h3>
             <p data-i18n="r6_p">One side of this room is wide open to the sky. The small cloud the crew rides is tied up here with a rope, like a boat. After every crash, the streamer trails are wound back onto big spools so they never tangle. By the way out hangs a wall of pictures from every crash, the kind no one posed for. <a href="files.html#opal">Opal</a> looks great in all of them.</p>
+            <details class="fold fold--btn">
+              <summary data-i18n="room_look">Look around this room</summary>
             <dl class="facts">
               <div><dt data-i18n="lbl_who">Usually here</dt><dd data-i18n="r6_who"><a href="files.html#garnet">Garnet</a>, bouncing at the edge, always first out. <a href="files.html#alexandrite">Alexandrite</a>, coiling the rope, always last back in.</dd></div>
               <div><dt data-i18n="lbl_sound">Sounds like</dt><dd data-i18n="r6_sound">Wind, a creaking rope, and a little flag flapping.</dd></div>
@@ -711,6 +736,7 @@
             <details class="secret">
               <summary><span class="gem" aria-hidden="true"></span><span data-i18n="secret_sum">Psst. Tap for a secret.</span></summary>
               <p data-i18n="r6_secret">One of the little clouds across the rope bridge has a deck chair and a sun umbrella on it. That is for after a very big crash.</p>
+            </details>
             </details>
             <a class="room__back" href="#map" data-i18n="back_map">Back to the map</a>
           </div>
@@ -744,6 +770,8 @@
             <span class="room__tag" data-i18n="r7_tag">Room 7 &middot; the top point</span>
             <h3 data-i18n="r7_h3">Starry&rsquo;s Lookout</h3>
             <p data-i18n="r7_p">The smallest room, at the very top, with one round window. On a little table sits one candle: the candle from <a href="legend.html#ch1">the first birthday</a>. It is kept lit, always. The song is kept here too, and if you stand very still you can hear the room humming it. <a href="files.html#sapphire">Sapphire</a> keeps the star charts up here, every star marked with its name.</p>
+            <details class="fold fold--btn">
+              <summary data-i18n="room_look">Look around this room</summary>
             <dl class="facts">
               <div><dt data-i18n="lbl_who">Usually here</dt><dd data-i18n="r7_who"><a href="files.html#starry">Starry</a>, at the end of every day. Sapphire, on clear evenings.</dd></div>
               <div><dt data-i18n="lbl_sound">Sounds like</dt><dd data-i18n="r7_sound">Almost nothing. A soft hum that is definitely the song.</dd></div>
@@ -753,6 +781,7 @@
             <details class="secret">
               <summary><span class="gem" aria-hidden="true"></span><span data-i18n="secret_sum">Psst. Tap for a secret.</span></summary>
               <p data-i18n="r7_secret">The candle has never been blown out. It has never gotten any shorter, either.</p>
+            </details>
             </details>
             <a class="room__back" href="#map" data-i18n="back_map">Back to the map</a>
           </div>
@@ -781,18 +810,21 @@
 
     <section class="band">
       <div>
-        <h2 data-i18n="band_h2">You know the rooms. Now meet Starry and the Birthday Crasherz who live in them.</h2>
-        <p data-i18n="band_p">Starry&rsquo;s file is the first one in the drawer. Behind every door in the Calendar Hall there is a Crasher, and every Crasher has a file too.</p>
+        <h2 data-i18n="band_h2">Know someone with a birthday?</h2>
+        <p data-i18n="band_p">Send them the song Starry wrote when nobody came. Or find the Crasher for their month.</p>
       </div>
       <div class="band__actions">
-        <a href="files.html" data-i18n="band_next">Next: The Crasher Files</a>
-        <a class="alt" href="world.html" data-i18n="band_back">Back to the World</a>
+        <button type="button" class="gy-btn" data-send data-i18n="band_send">Send this song</button>
+        <a class="gy-btn gy-btn--ghost" href="crashers.html#month" data-i18n="band_find">Find your Crasher</a>
       </div>
+      <p class="band__next"><a href="files.html" data-i18n="band_next">Next: The Crasher Files</a><a href="world.html" data-i18n="band_back">Back to the World</a></p>
     </section>
   </div>
 
-  <footer data-i18n="footer">&copy; 2026 <b>Glad You Were Born Today</b> &middot; From Starry &amp; the Birthday Crasherz</footer>
 
+  <footer></footer>
+
+  <script src="lore.js?v=1"></script>
   <script src="nav.js?v=23"></script>
   <script>
   (function () {
@@ -839,7 +871,7 @@
       lg7: "Una vela, siempre encendida.",
 
       rooms_h2: "Sala por sala",
-      rooms_note: "Cada sala tiene un secreto. Toca el recuadro punteado para oírlo. No se lo cuentes a la nube.",
+      rooms_note: "Cada sala tiene un secreto. Mira la sala por dentro para encontrarlo. No se lo cuentes a la nube.",
       lbl_who: "Quién anda aquí",
       lbl_sound: "Suena a",
       lbl_smell: "Huele a",
@@ -930,11 +962,13 @@
       d7: "<a href=\"#lookout\">El Mirador de Starry.</a> Ahora no hay nadie aquí arriba. La vela deja la luz encendida hasta que todos vuelven a casa.",
       drill_foot: "Lo que sigue es el colado. <a href=\"story.html\">Míralo pasar</a>, o léelo paso a paso en <a href=\"handbook.html#crash\">el Manual de los Crashers</a>.",
 
-      band_h2: "Ya conoces las salas. Ahora conoce a Starry y a los Birthday Crasherz que viven en ellas.",
-      band_p: "El expediente de Starry es el primero del cajón. Detrás de cada puerta del Salón del Calendario hay un Crasher, y cada Crasher también tiene su expediente.",
+      room_look: "Mira la sala por dentro",
+      band_h2: "¿Conoces a alguien que cumple años?",
+      band_send: "Enviar esta canción",
+      band_find: "Busca tu Crasher",
+      band_p: "Mándale la canción que Starry escribió cuando no llegó nadie. O busca el Crasher de su mes.",
       band_next: "Sigue: Los Expedientes Crasher",
-      band_back: "Volver al Mundo",
-      footer: "&copy; 2026 <b>Glad You Were Born Today</b> &middot; De parte de Starry y los Birthday Crasherz"
+      band_back: "Volver al Mundo"
     };
 
     document.title = ES.title;

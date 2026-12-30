@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>The Crasher Files — Glad You Were Born Today</title>
   <meta name="description" content="A full file on Starry and each of the twelve Crashers: their month, birthstone, job on the crew, signature move, where to find them in the Crash Pad, and the one thing each is secretly not good at." />
+  <link rel="canonical" href="https://gywbt.com/files.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Glad You Were Born Today" />
+  <meta property="og:title" content="The Crasher Files — Glad You Were Born Today" />
+  <meta property="og:description" content="A full file on Starry and each of the twelve Crashers: their month, birthstone, job on the crew, signature move, where to find them in the Crash Pad, and the one thing each is secretly not good at." />
+  <meta property="og:url" content="https://gywbt.com/files.html" />
+  <meta property="og:image" content="https://gywbt.com/assets/share/files.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Crasher Files: Starry and the twelve Crashers" />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- i18n guard: runs before body parses. Only touches the document when a
        Spanish visitor is detected (?lang=es); EN visitors never get this
        class, so EN rendering/behavior is unchanged. -->
@@ -18,9 +29,7 @@
     if (gywbtLang() === 'es') document.documentElement.classList.add('sw-i18n-pending');
   })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
   <style>
     :root {
       --bg: #5BB8F0;
@@ -251,10 +260,6 @@
     .band h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); margin: 0; }
     .band p { margin: 8px 0 0; color: var(--ink); max-width: 46ch; line-height: 1.5; }
     .band__actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .band a { text-decoration: none; font-weight: 600; color: #fff; background: var(--ink);
-              padding: 13px 24px; border-radius: 999px; }
-    .band a.alt { color: var(--ink); background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
-    .band a:focus-visible { border-radius: 999px; }
 
     .jump { position: fixed; z-index: 5; right: max(14px, env(safe-area-inset-right));
             bottom: max(14px, env(safe-area-inset-bottom));
@@ -267,14 +272,27 @@
     .jump.is-hidden { opacity: 0; visibility: hidden; transform: translateY(8px); }
     .jump:focus-visible { border-radius: 999px; }
 
-    footer { position: relative; z-index: 1; text-align: center; padding: clamp(30px, 6vh, 60px) 18px 74px;
-             color: color-mix(in srgb, var(--ink) 80%, var(--ink-soft)); font-size: .85rem; }
-    footer b { font-family: var(--font-display); }
-
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .cloud { animation: none; }
       .months a, .months a:hover, .file__ep svg, .file__ep:hover svg, .jump { transform: none; transition: none; }
+    }
+    .band__next { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; width: 100%; max-width: none; }
+    .band__next a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+    .has-gybar .jump { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .file__send { margin-top: 18px; }
+    @media (max-width: 700px) {
+      .file__sheet, .file--flip .file__sheet { grid-template-columns: 112px minmax(0, 1fr); }
+      .file__main { display: contents; }
+      .file__photo, .file--flip .file__photo { grid-column: 1; grid-row: 1; order: 0; padding: 14px 4px 12px 10px; background: none; }
+      .file__pic, .file__pic--free { width: 90px; }
+      .file__photo .stamp { max-width: 100px; margin-top: -8px; font-size: .62rem; text-align: center; }
+      .file__head { grid-column: 2; grid-row: 1; align-self: center; min-width: 0; padding: 14px 14px 12px 8px; }
+      .file h3 { font-size: 1.7rem; }
+      .file__main > .fold { grid-column: 1 / -1; min-width: 0; padding: 0 16px 16px; }
+      .file__main > .fold > summary { margin-top: 0; }
+      .file:has(.fold:not([open])) .file__ep { display: none; }
     }
   </style>
   <link rel="stylesheet" href="tidy.css?v=1" />
@@ -355,8 +373,12 @@
             </div>
           </div>
           <div class="file__main">
+            <div class="file__head">
             <h3>Starry</h3>
             <p class="file__line" data-i18n="starry_line">&ldquo;Let&rsquo;s GO!&rdquo; Every single time.</p>
+            </div>
+            <details class="fold fold--btn">
+              <summary><span data-i18n="open_file">Open the file</span><span class="vh">: Starry</span></summary>
             <dl class="facts">
               <div><dt data-i18n="l_month">Month</dt><dd data-i18n="starry_month">All twelve. Starry has not missed a birthday since the first.</dd></div>
               <div><dt data-i18n="l_stone">Birthstone</dt><dd><svg class="starlet" aria-hidden="true"><use href="#i-star" /></svg><span data-i18n="starry_stone">None. The first star does its own shining.</span></dd></div>
@@ -371,6 +393,8 @@
               <h4 data-i18n="l_secret">Secretly not good at</h4>
               <p data-i18n="starry_secret">Waiting. Starry waited once, for a very long time, at a table on a cloud. These days Starry can manage about three seconds, and Ruby has to count them out loud.</p>
             </div>
+            <button type="button" class="gy-btn gy-btn--navy file__send" data-send="Starry" data-i18n="file_send">Send the song</button>
+            </details>
           </div>
           <a class="file__ep" href="series.html#special">
             <span><small data-i18n="l_special">After the season: the special</small><b data-i18n="special_title">The First Candle</b><i data-i18n="starry_ep">The birthday nobody came to finally gets its guests.</i></span>
@@ -394,8 +418,12 @@
             </div>
           </div>
           <div class="file__main">
+            <div class="file__head">
             <h3>Garnet</h3>
             <p class="file__line" data-i18n="garnet_line">First through the door every year, even in the snow.</p>
+            </div>
+            <details class="fold fold--btn">
+              <summary><span data-i18n="open_file">Open the file</span><span class="vh">: Garnet</span></summary>
             <dl class="facts">
               <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_jan">January</dd></div>
               <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="garnet_stone">Garnet</span></dd></div>
@@ -410,6 +438,8 @@
               <h4 data-i18n="l_secret">Secretly not good at</h4>
               <p data-i18n="garnet_secret">Leaving. Garnet is the fastest one in and the slowest one out. Alexandrite, who is always last back to the cloud, has learned to check behind the cake table first.</p>
             </div>
+            <button type="button" class="gy-btn gy-btn--navy file__send" data-send="Garnet" data-i18n="file_send">Send the song</button>
+            </details>
           </div>
           <a class="file__ep" href="series.html#ep1">
             <span><small data-i18n="l_ep1">Leads Episode 1</small><b data-i18n="ep1_title">First Through the Door</b><i data-i18n="garnet_ep">A birthday snowed in so deep that no guest can reach it. Garnet has never missed an arrival.</i></span>
@@ -429,8 +459,12 @@
             </div>
           </div>
           <div class="file__main">
+            <div class="file__head">
             <h3>Amethyst</h3>
             <p class="file__line" data-i18n="amethyst_line">Soft heart. Loudest confetti cannon.</p>
+            </div>
+            <details class="fold fold--btn">
+              <summary><span data-i18n="open_file">Open the file</span><span class="vh">: Amethyst</span></summary>
             <dl class="facts">
               <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_feb">February</dd></div>
               <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="amethyst_stone">Amethyst</span></dd></div>
@@ -445,6 +479,8 @@
               <h4 data-i18n="l_secret">Secretly not good at</h4>
               <p data-i18n="amethyst_secret">Keeping a surprise. Amethyst cannot bear anyone being startled, so Amethyst warns everybody about everything. &ldquo;The cake is coming. It has candles. There will be singing.&rdquo;</p>
             </div>
+            <button type="button" class="gy-btn gy-btn--navy file__send" data-send="Amethyst" data-i18n="file_send">Send the song</button>
+            </details>
           </div>
           <a class="file__ep" href="series.html#ep2">
             <span><small data-i18n="l_ep2">Leads Episode 2</small><b data-i18n="ep2_title">The Quietest Crash</b><i data-i18n="amethyst_ep">A birthday kid who hides from loud things, and the Crasher with the loudest cannon on the deck.</i></span>
@@ -464,8 +500,12 @@
             </div>
           </div>
           <div class="file__main">
+            <div class="file__head">
             <h3>Aquamarine</h3>
             <p class="file__line" data-i18n="aquamarine_line">Looks loud, hugs quiet.</p>
+            </div>
+            <details class="fold fold--btn">
+              <summary><span data-i18n="open_file">Open the file</span><span class="vh">: Aquamarine</span></summary>
             <dl class="facts">
               <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_mar">March</dd></div>
               <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="aquamarine_stone">Aquamarine</span></dd></div>
@@ -480,6 +520,8 @@
               <h4 data-i18n="l_secret">Secretly not good at</h4>
               <p data-i18n="aquamarine_secret">Coloring inside the lines. Aquamarine has heard of the lines.</p>
             </div>
+            <button type="button" class="gy-btn gy-btn--navy file__send" data-send="Aquamarine" data-i18n="file_send">Send the song</button>
+            </details>
           </div>
           <a class="file__ep" href="series.html#ep3">
             <span><small data-i18n="l_ep3">Leads Episode 3</small><b data-i18n="ep3_title">Looks Loud, Hugs Quiet</b><i data-i18n="aquamarine_ep">The new kid in town has a birthday and knows no one to invite.</i></span>
@@ -499,8 +541,12 @@
             </div>
           </div>
           <div class="file__main">
+            <div class="file__head">
             <h3>Diamond</h3>
             <p class="file__line" data-i18n="diamond_line">The sharpest sparkle in any room.</p>
+            </div>
+            <details class="fold fold--btn">
+              <summary><span data-i18n="open_file">Open the file</span><span class="vh">: Diamond</span></summary>
             <dl class="facts">
               <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_apr">April</dd></div>
               <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="diamond_stone">Diamond</span></dd></div>
@@ -515,6 +561,8 @@
               <h4 data-i18n="l_secret">Secretly not good at</h4>
               <p data-i18n="diamond_secret">Leaving a puddle alone. Diamond knows a puddle cannot be polished. Diamond has tried anyway. Twice.</p>
             </div>
+            <button type="button" class="gy-btn gy-btn--navy file__send" data-send="Diamond" data-i18n="file_send">Send the song</button>
+            </details>
           </div>
           <a class="file__ep" href="series.html#ep4">
             <span><small data-i18n="l_ep4">Leads Episode 4</small><b data-i18n="ep4_title">Nothing Leaves Un-Shined</b><i data-i18n="diamond_ep">April rain, a backyard party turned to mud, and sparkle logistics pushed to the limit.</i></span>
@@ -534,8 +582,12 @@
             </div>
           </div>
           <div class="file__main">
+            <div class="file__head">
             <h3>Emerald</h3>
             <p class="file__line" data-i18n="emerald_line">Turns any floor into a dance floor.</p>
+            </div>
+            <details class="fold fold--btn">
+              <summary><span data-i18n="open_file">Open the file</span><span class="vh">: Emerald</span></summary>
             <dl class="facts">
               <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_may">May</dd></div>
               <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="emerald_stone">Emerald</span></dd></div>
@@ -550,6 +602,8 @@
               <h4 data-i18n="l_secret">Secretly not good at</h4>
               <p data-i18n="emerald_secret">Standing still. Emerald is the blurry one in every group photo. Opal has stopped asking.</p>
             </div>
+            <button type="button" class="gy-btn gy-btn--navy file__send" data-send="Emerald" data-i18n="file_send">Send the song</button>
+            </details>
           </div>
           <a class="file__ep" href="series.html#ep5">
             <span><small data-i18n="l_ep5">Leads Episode 5</small><b data-i18n="ep5_title">Any Floor Is a Dance Floor</b><i data-i18n="emerald_ep">A party where nobody will dance first.</i></span>
@@ -569,8 +623,12 @@
             </div>
           </div>
           <div class="file__main">
+            <div class="file__head">
             <h3>Alexandrite</h3>
             <p class="file__line" data-i18n="alexandrite_line">Kicks off summer <b>LOUD</b>.</p>
+            </div>
+            <details class="fold fold--btn">
+              <summary><span data-i18n="open_file">Open the file</span><span class="vh">: Alexandrite</span></summary>
             <dl class="facts">
               <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_jun">June</dd></div>
               <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="alexandrite_stone">Alexandrite</span></dd></div>
@@ -585,6 +643,8 @@
               <h4 data-i18n="l_secret">Secretly not good at</h4>
               <p data-i18n="alexandrite_secret">Indoor voices. Alexandrite has been shown the indoor voice. Alexandrite thinks it is broken.</p>
             </div>
+            <button type="button" class="gy-btn gy-btn--navy file__send" data-send="Alexandrite" data-i18n="file_send">Send the song</button>
+            </details>
           </div>
           <a class="file__ep" href="series.html#ep6">
             <span><small data-i18n="l_ep6">Leads Episode 6</small><b data-i18n="ep6_title">Out Loud</b><i data-i18n="alexandrite_ep">A June birthday, lost again the week school lets out.</i></span>
@@ -604,8 +664,12 @@
             </div>
           </div>
           <div class="file__main">
+            <div class="file__head">
             <h3>Ruby</h3>
             <p class="file__line" data-i18n="ruby_line">Brings the fireworks. <i>Is</i> the fireworks.</p>
+            </div>
+            <details class="fold fold--btn">
+              <summary><span data-i18n="open_file">Open the file</span><span class="vh">: Ruby</span></summary>
             <dl class="facts">
               <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_jul">July</dd></div>
               <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="ruby_stone">Ruby</span></dd></div>
@@ -620,6 +684,8 @@
               <h4 data-i18n="l_secret">Secretly not good at</h4>
               <p data-i18n="ruby_secret">Counting up. From three down to one, Ruby is the best there is. From one up to three, it gets wobbly.</p>
             </div>
+            <button type="button" class="gy-btn gy-btn--navy file__send" data-send="Ruby" data-i18n="file_send">Send the song</button>
+            </details>
           </div>
           <a class="file__ep" href="series.html#ep7">
             <span><small data-i18n="l_ep7">Leads Episode 7</small><b data-i18n="ep7_title">Ruby Is the Fireworks</b><i data-i18n="ruby_ep">The fireworks are called off, on a birthday that was counting on them.</i></span>
@@ -639,8 +705,12 @@
             </div>
           </div>
           <div class="file__main">
+            <div class="file__head">
             <h3>Peridot</h3>
             <p class="file__line" data-i18n="peridot_line">Sunlight in a hoodie.</p>
+            </div>
+            <details class="fold fold--btn">
+              <summary><span data-i18n="open_file">Open the file</span><span class="vh">: Peridot</span></summary>
             <dl class="facts">
               <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_aug">August</dd></div>
               <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="peridot_stone">Peridot</span></dd></div>
@@ -655,6 +725,8 @@
               <h4 data-i18n="l_secret">Secretly not good at</h4>
               <p data-i18n="peridot_secret">Knitting. Eleven grandmas have tried to teach Peridot. The scarf is now very long, and it is not really a scarf.</p>
             </div>
+            <button type="button" class="gy-btn gy-btn--navy file__send" data-send="Peridot" data-i18n="file_send">Send the song</button>
+            </details>
           </div>
           <a class="file__ep" href="series.html#ep8">
             <span><small data-i18n="l_ep8">Leads Episode 8</small><b data-i18n="ep8_title">Sunlight in a Hoodie</b><i data-i18n="peridot_ep">A grandma who says she is too old for birthdays.</i></span>
@@ -674,8 +746,12 @@
             </div>
           </div>
           <div class="file__main">
+            <div class="file__head">
             <h3>Sapphire</h3>
             <p class="file__line" data-i18n="sapphire_line">Cool, deep, dependable. Knows every star by name.</p>
+            </div>
+            <details class="fold fold--btn">
+              <summary><span data-i18n="open_file">Open the file</span><span class="vh">: Sapphire</span></summary>
             <dl class="facts">
               <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_sep">September</dd></div>
               <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="sapphire_stone">Sapphire</span></dd></div>
@@ -690,6 +766,8 @@
               <h4 data-i18n="l_secret">Secretly not good at</h4>
               <p data-i18n="sapphire_secret">Mornings. Sapphire is an evening Crasher. Before noon, every question gets the same answer: &ldquo;Mm.&rdquo;</p>
             </div>
+            <button type="button" class="gy-btn gy-btn--navy file__send" data-send="Sapphire" data-i18n="file_send">Send the song</button>
+            </details>
           </div>
           <a class="file__ep" href="series.html#ep9">
             <span><small data-i18n="l_ep9">Leads Episode 9</small><b data-i18n="ep9_title">Every Star by Name</b><i data-i18n="sapphire_ep">The power goes out at an evening party.</i></span>
@@ -709,8 +787,12 @@
             </div>
           </div>
           <div class="file__main">
+            <div class="file__head">
             <h3>Opal</h3>
             <p class="file__line" data-i18n="opal_line">Every color at once, all the time.</p>
+            </div>
+            <details class="fold fold--btn">
+              <summary><span data-i18n="open_file">Open the file</span><span class="vh">: Opal</span></summary>
             <dl class="facts">
               <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_oct">October</dd></div>
               <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="opal_stone">Opal</span></dd></div>
@@ -725,6 +807,8 @@
               <h4 data-i18n="l_secret">Secretly not good at</h4>
               <p data-i18n="opal_secret">Choosing. One balloon color, one ice cream flavor, one seat. Opal would like all of them, please.</p>
             </div>
+            <button type="button" class="gy-btn gy-btn--navy file__send" data-send="Opal" data-i18n="file_send">Send the song</button>
+            </details>
           </div>
           <a class="file__ep" href="series.html#ep10">
             <span><small data-i18n="l_ep10">Leads Episode 10</small><b data-i18n="ep10_title">Every Color at Once</b><i data-i18n="opal_ep">A kid who hates having their picture taken, on picture-perfect day.</i></span>
@@ -744,8 +828,12 @@
             </div>
           </div>
           <div class="file__main">
+            <div class="file__head">
             <h3>Topaz</h3>
             <p class="file__line" data-i18n="topaz_line">Warmth before the cold, with extra frosting.</p>
+            </div>
+            <details class="fold fold--btn">
+              <summary><span data-i18n="open_file">Open the file</span><span class="vh">: Topaz</span></summary>
             <dl class="facts">
               <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_nov">November</dd></div>
               <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="topaz_stone">Topaz</span></dd></div>
@@ -760,6 +848,8 @@
               <h4 data-i18n="l_secret">Secretly not good at</h4>
               <p data-i18n="topaz_secret">Small slices. Ask Topaz for &ldquo;just a sliver&rdquo; and see what arrives.</p>
             </div>
+            <button type="button" class="gy-btn gy-btn--navy file__send" data-send="Topaz" data-i18n="file_send">Send the song</button>
+            </details>
           </div>
           <a class="file__ep" href="series.html#ep11">
             <span><small data-i18n="l_ep11">Leads Episode 11</small><b data-i18n="ep11_title">Extra Frosting</b><i data-i18n="topaz_ep">The cake falls. All of it.</i></span>
@@ -779,8 +869,12 @@
             </div>
           </div>
           <div class="file__main">
+            <div class="file__head">
             <h3>Turquoise</h3>
             <p class="file__line" data-i18n="turquoise_line">Pounces on pi&ntilde;atas. Purrs at cake.</p>
+            </div>
+            <details class="fold fold--btn">
+              <summary><span data-i18n="open_file">Open the file</span><span class="vh">: Turquoise</span></summary>
             <dl class="facts">
               <div><dt data-i18n="l_month">Month</dt><dd data-i18n="m_dec">December</dd></div>
               <div><dt data-i18n="l_stone">Birthstone</dt><dd><span class="gem" aria-hidden="true"></span><span data-i18n="turquoise_stone">Turquoise</span></dd></div>
@@ -795,6 +889,8 @@
               <h4 data-i18n="l_secret">Secretly not good at</h4>
               <p data-i18n="turquoise_secret">Hide-and-seek. Turquoise is a brilliant hider for about ten seconds. Then the purring starts.</p>
             </div>
+            <button type="button" class="gy-btn gy-btn--navy file__send" data-send="Turquoise" data-i18n="file_send">Send the song</button>
+            </details>
           </div>
           <a class="file__ep" href="series.html#ep12">
             <span><small data-i18n="l_ep12">Leads Episode 12</small><b data-i18n="ep12_title">The Birthday Summit</b><i data-i18n="turquoise_ep">A birthday boy frozen halfway up a climbing wall, and one Crasher on a zip line. Now playing.</i></span>
@@ -807,20 +903,23 @@
 
     <section class="band">
       <div>
-        <h2 data-i18n="band_h2">You know Starry and the Birthday Crasherz. Now learn the Code.</h2>
-        <p data-i18n="band_p">Eight rules, one promise, and how a crash goes, step by step. It is all in the handbook.</p>
+        <h2 data-i18n="band_h2">Know someone with a birthday?</h2>
+        <p data-i18n="band_p">Send them the song Starry wrote when nobody came. Or find the Crasher for their month.</p>
       </div>
       <div class="band__actions">
-        <a href="handbook.html" data-i18n="band_next">Next: The Crasher Handbook</a>
-        <a class="alt" href="world.html" data-i18n="band_world">Back to the World</a>
+        <button type="button" class="gy-btn" data-send data-i18n="band_send">Send this song</button>
+        <a class="gy-btn gy-btn--ghost" href="crashers.html#month" data-i18n="band_find">Find your Crasher</a>
       </div>
+      <p class="band__next"><a href="handbook.html" data-i18n="band_next">Next: The Crasher Handbook</a><a href="world.html" data-i18n="band_world">Back to the World</a></p>
     </section>
   </div>
 
   <a class="jump" href="#months"><span class="gem" aria-hidden="true"></span><span data-i18n="jump">Find your month</span></a>
 
-  <footer data-i18n="footer">&copy; 2026 <b>Glad You Were Born Today</b> &middot; From Starry &amp; the Birthday Crasherz</footer>
 
+  <footer></footer>
+
+  <script src="lore.js?v=1"></script>
   <script src="nav.js?v=23"></script>
   <script>
   /* Small page niceties. Both are optional: without this script the page
@@ -1079,12 +1178,15 @@
       ep6_title: "A todo volumen",
       alexandrite_ep: "Un cumpleaños de junio, perdido otra vez cuando se acaban las clases.",
 
-      band_h2: "Ya conoces a Starry y a los Birthday Crasherz. Ahora aprende el Código.",
-      band_p: "Ocho reglas, una promesa, y cómo va un colado, paso a paso. Todo está en el manual.",
+      open_file: "Abre el expediente",
+      file_send: "Enviar la canción",
+      band_h2: "¿Conoces a alguien que cumple años?",
+      band_send: "Enviar esta canción",
+      band_find: "Busca tu Crasher",
+      band_p: "Mándale la canción que Starry escribió cuando no llegó nadie. O busca el Crasher de su mes.",
       band_next: "Sigue: El Manual Crasher",
       band_world: "Volver al Mundo",
-      jump: "Busca tu mes",
-      footer: "&copy; 2026 <b>Glad You Were Born Today</b> &middot; De parte de Starry y los Birthday Crasherz"
+      jump: "Busca tu mes"
     };
 
     document.title = ES.title;

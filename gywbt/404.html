@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Page not found | Glad You Were Born Today</title>
+  <meta name="description" content="This page is not here. Hear the song, meet the crew or head home." />
+  <meta name="robots" content="noindex" />
+  <base href="/" />
+  <link rel="stylesheet" href="/fonts.css?v=1" />
+  <link rel="stylesheet" href="/pages.css?v=1" />
+  <script src="/site.js?v=1" defer></script>
+</head>
+<body>
+  <main class="page lost" id="page">
+    <img src="/assets/characters/starry.webp" width="900" height="900" alt="Starry, a smiling golden star in a party hat" />
+    <h1>This page missed its own party.</h1>
+    <p>We looked under the table and behind the cake. Nothing. Starry says try one of these.</p>
+    <div class="gy-row">
+      <a class="gy-btn" href="/song.html">Hear the song</a>
+      <a class="gy-btn gy-btn--ghost" href="/crashers.html">Meet the crew</a>
+    </div>
+    <p><a href="/">Go to the home page</a></p>
+  </main>
+  <template id="es">
+    <img src="/assets/characters/starry.webp" width="900" height="900" alt="Starry, una estrella dorada y sonriente con gorro de fiesta" />
+    <h1>Esta página se perdió su propia fiesta.</h1>
+    <p>Buscamos debajo de la mesa y detrás del pastel. Nada. Starry dice que pruebes una de estas.</p>
+    <div class="gy-row">
+      <a class="gy-btn" href="/song.html?lang=es">Escuchar la canción</a>
+      <a class="gy-btn gy-btn--ghost" href="/crashers.html?lang=es">Conocer a la tripulación</a>
+    </div>
+    <p><a href="/?lang=es">Ir a la página de inicio</a></p>
+  </template>
+  <script>
+  if (/[?&]lang=es/.test(location.search)) {
+    document.documentElement.lang = "es";
+    document.title = "Página no encontrada | Glad You Were Born Today";
+    document.querySelector('meta[name="description"]').content = "Esta página no está. Escucha la canción, conoce a la tripulación o vuelve al inicio.";
+    document.getElementById("page").innerHTML = document.getElementById("es").innerHTML;
+  }
+  </script>
+  <footer></footer>
+  <script>
+  /* a missing address under /adult/ would make the menu build its links from there */
+  if (location.pathname.indexOf("/adult/") >= 0) history.replaceState(null, "", "/404.html" + location.search);
+  </script>
+  <script src="/nav.js?v=23"></script>
+</body>
+</html>

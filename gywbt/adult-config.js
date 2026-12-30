@@ -52,10 +52,8 @@ var GYWBT_ADULT_STRINGS = {
       eyebrow: 'From Starry & the Birthday Crasherz',
       title: 'Glad you were born today.',
       body: 'They wave until the lawn goes dark. They never forget a date.',
-      exploreLabel: 'Explore',
-      again: 'Play again',
-      swipeTouch: 'Swipe up to continue',
-      swipeMouse: 'Scroll to continue',
+      hear: 'Hear the song', send: 'Send it to someone', party: 'Have us at your party', crew: 'Meet the crew', again: 'Watch again',
+      swipeTouch: 'or swipe up to explore', swipeMouse: 'or scroll to explore',
     },
     flyhome: {
       eyebrow: 'The ride home',
@@ -97,10 +95,8 @@ var GYWBT_ADULT_STRINGS = {
       eyebrow: 'De parte de Starry y los Birthday Crasherz',
       title: 'Feliz que naciste hoy.',
       body: 'Se despiden con la mano hasta que el jardín queda a oscuras. Jamás olvidan una fecha.',
-      exploreLabel: 'Explora',
-      again: 'Verlo de nuevo',
-      swipeTouch: 'Desliza hacia arriba para continuar',
-      swipeMouse: 'Desplázate para continuar',
+      hear: 'Escucha la canción', send: 'Envíasela a alguien', party: 'Invítanos a tu fiesta', crew: 'Conoce a la tripulación', again: 'Verla de nuevo',
+      swipeTouch: 'o desliza hacia arriba para explorar', swipeMouse: 'o desplázate para explorar',
     },
     flyhome: {
       eyebrow: 'De regreso',
@@ -117,7 +113,7 @@ var GYWBT_ADULT_STRINGS = {
 
 function GYWBT_ADULT_CONFIG(lang) {
   lang = (lang === 'es' || lang === 'en') ? lang : gywbtLang();
-  var T = GYWBT_ADULT_STRINGS[lang];
+  var T = GYWBT_ADULT_STRINGS[lang], ES = lang === 'es' ? '?lang=es' : '';
   // Music enters at scene 2 (user direction) — same pattern as the kids
   // config, pointed at the adult tracks (its own files under /adult/, a
   // different song despite the shared filename). See story-config.js for the
@@ -127,7 +123,7 @@ function GYWBT_ADULT_CONFIG(lang) {
   // Full quiet-scene-1 cycle, replays included: entering scene 1 hushes
   // whatever is playing (pause WITHOUT recording a mute), entering scene 2
   // starts the theme - swap() on the first run, replay() (same track, same
-  // start offset, mute respected) on every later run. "Play it again" no
+  // start offset, mute respected) on every later run. "Watch again" no
   // longer touches the music itself; this hook owns the whole cycle.
   var themeArmed = false, themeThisRun = false, retryArm = null;
   function themeAtSceneTwo(si) {
@@ -194,6 +190,7 @@ function GYWBT_ADULT_CONFIG(lang) {
   }
 
   return {
+    side: 'grown-ups',
     hint: T.hint,
     startLabel: T.chrome.startLabel,
     skipLabel: T.chrome.skipLabel,
@@ -308,13 +305,13 @@ function GYWBT_ADULT_CONFIG(lang) {
         accent:'#5BB8F0', eyebrow: T.goodnight.eyebrow,
         title: T.goodnight.title,
         body: T.goodnight.body,
-        // No end button: the last frame shows "swipe up to continue", and the swipe
-        // slides the story away into the grown-ups' own lead-in page, What We Do:
-        // the song first, then the crew at your party, the merch and the rest of
-        // the site (user direction 2026-12-07; it replaced Play again).
-        explore:{ label: T.sendoff.exploreLabel, links:[],
-                  swipe:{ href:'/adult/about.html' + (lang === 'es' ? '?lang=es' : ''), touch: T.sendoff.swipeTouch, mouse: T.sendoff.swipeMouse,
-                          under:'linear-gradient(180deg,#1D2B50,#17224A)' } } },
+        explore: {
+          img: '/adult/assets/ending.webp?v=1', imgMobile: '/adult/assets/ending-m.webp?v=1',   // a frame of this film
+          eyebrow: T.sendoff.eyebrow, title: T.sendoff.title,
+          hear: T.sendoff.hear, hearHref: '/song.html' + ES, send: T.sendoff.send, again: T.sendoff.again,
+          links: [{ label: T.sendoff.party, href: '/hire.html' + ES }, { label: T.sendoff.crew, href: '/adult/crew.html' + ES }],
+          swipe: { href: '/adult/about.html' + ES, touch: T.sendoff.swipeTouch, mouse: T.sendoff.swipeMouse,
+                 under: 'linear-gradient(180deg,#1D2B50,#17224A)' } }, },
     ],
     connectors: [],
   };

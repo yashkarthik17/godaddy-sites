@@ -97,7 +97,7 @@
     if (!h || h.charAt(0) === '#') return;
     var u;
     try { u = new URL(h, location.href); } catch (err) { return; }
-    if (u.origin !== location.origin || u.searchParams.has('lang')) return;
+    if (!/^http/.test(u.protocol) || u.origin !== location.origin || u.searchParams.has('lang')) return;
     if (!/\/adult\//.test(u.pathname) && /(\/|\/index\.html)$/.test(u.pathname)) return;
     u.searchParams.set('lang', 'es');
     a.setAttribute('href', u.href);
@@ -232,7 +232,7 @@
     // The song control stays, in the corner and clear of the captions.
     "html.tw-playing .gnav{background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;}",
     "html.tw-playing .gnav__brand,html.tw-playing .gnav__links,html.tw-playing .gnav__end>:not(.gnav__music){opacity:0;visibility:hidden;}",
-    "html.tw-playing .gnav__music{pointer-events:auto;}",
+    "html.tw-playing .gnav__music{pointer-events:auto;order:9;}html.tw-playing .gnav__end>:not(.gnav__music){position:absolute;}",
   ].join("\n");
 
   function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }

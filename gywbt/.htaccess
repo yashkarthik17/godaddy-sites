@@ -1,12 +1,18 @@
 # Glad You Were Born Today - GoDaddy (Apache/cPanel) config
 DirectoryIndex index.html
 Options -Indexes
+ErrorDocument 404 /404.html
 
 # The main site's WordPress rewrite rules in the parent folder would otherwise
 # apply here and turn every missing file into a 500 error. Turning the engine
 # on with no rules of our own switches the inherited ones off.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Send http:// and www. to https://gywbt.com. Certificate renewal checks stay on http.
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://gywbt.com%{REQUEST_URI} [L,R=301,NE]
 </IfModule>
 
 <IfModule mod_mime.c>

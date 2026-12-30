@@ -8,8 +8,7 @@
    stage tap is a passive gesture surface only, since accidental taps
    mid-video caused jittery skips. In the tap-through stills fallback
    (below), tapping the stage IS how you advance (connectors are skipped,
-   not replayed); "Skip to end" always jumps to the finale, which holds its
-   last frame and shows the Play-again button.
+   not replayed); "Skip to end" always jumps to the finale, which shows the ending screen.
    Reuses the scrub engine's section config shape unchanged (clip/clipMobile/
    poster/posterMobile/still + eyebrow/title/body/tags/accent/explore,
    connectors/connectorsMobile); journey/scroll keys are ignored.
@@ -60,17 +59,17 @@ function mountTapWorld(container, config) {
     "  transform:translateX(-50%) translateY(12px);width:min(88vw,540px);text-align:center;",
     "  pointer-events:none;opacity:0;transition:opacity .6s ease,transform .6s ease;",
     "  font-family:'Baloo 2',ui-rounded,'SF Pro Rounded','Segoe UI',system-ui,sans-serif;",
-    "  color:#FFF9EE;text-shadow:0 2px 14px rgba(0,0,0,.55);}",
+    "  color:#FFF9EE;text-shadow:0 0 3px rgba(10,15,36,.75),0 1px 4px rgba(10,15,36,.8),0 0 22px rgba(10,15,36,.75);}",
     ".tw-card.is-on{opacity:1;transform:translateX(-50%) translateY(0);}",
-    ".tw-card__eyebrow{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;",
-    "  color:var(--tw-accent,#FFC93C);margin:0 0 6px;}",
-    ".tw-card__title{font-size:clamp(24px,5.4vw,40px);font-weight:800;line-height:1.08;margin:0;}",
+    ".tw-card__eyebrow{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;",
+    "  color:#FFE9B0;color:color-mix(in srgb,var(--tw-accent,#FFC93C) 45%,#fff);margin:0 0 6px;}",
+    ".tw-card__title{font-size:clamp(24px,5.4vw,40px);font-weight:800;line-height:1.08;margin:0;text-wrap:balance;}",
     ".tw-card__body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;",
-    "  font-size:clamp(14px,1.7vw,17px);line-height:1.5;margin:10px auto 0;max-width:46ch;opacity:.92;}",
+    "  font-size:clamp(16px,1.7vw,18px);font-weight:500;line-height:1.45;margin:8px auto 0;max-width:46ch;}",
     ".tw-skip{position:absolute;top:calc(56px + 10px);right:14px;right:max(14px,env(safe-area-inset-right));z-index:6;",
     "  border:1px solid rgba(255,255,255,.4);background:rgba(18,27,52,.45);color:#FFF9EE;cursor:pointer;",
-    "  font-family:'Baloo 2',ui-rounded,system-ui,sans-serif;font-weight:700;font-size:12px;",
-    "  letter-spacing:.14em;text-transform:uppercase;padding:9px 16px;border-radius:999px;",
+    "  font-family:'Baloo 2',ui-rounded,system-ui,sans-serif;font-weight:700;font-size:14px;",
+    "  letter-spacing:.06em;min-height:44px;padding:9px 18px;border-radius:999px;",
     "  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}",
     ".tw-skip:hover{background:rgba(18,27,52,.7);}",
     ".tw-skip:focus-visible{outline:3px solid #FFC93C;outline-offset:2px;}",
@@ -78,47 +77,44 @@ function mountTapWorld(container, config) {
     "  background:rgba(18,27,52,.35);border:0;cursor:pointer;color:#FFF9EE;",
     "  font-family:'Baloo 2',ui-rounded,system-ui,sans-serif;font-weight:800;font-size:clamp(18px,3vw,24px);",
     "  letter-spacing:.06em;text-shadow:0 2px 14px rgba(0,0,0,.6);}",
-    // Explore fades up with the finale instead of popping in (QA): always
-    // flex, revealed via opacity/transform; visibility keeps it out of the
-    // tab order while hidden. The end screen is a single Play-again action
-    // now (user direction), so items center and size to content — a cream
-    // pill — instead of rendering as full-width stacked bars.
-    ".tw-explore{position:absolute;left:50%;bottom:max(7vh,env(safe-area-inset-bottom));z-index:6;",
-    "  transform:translateX(-50%) translateY(14px);width:min(88vw,420px);display:flex;flex-direction:column;",
-    "  align-items:center;gap:10px;opacity:0;pointer-events:none;visibility:hidden;",
+    ".tw-scrim{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .6s ease;",
+    "  background:linear-gradient(180deg,rgba(18,27,52,.25),transparent 22%,rgba(18,27,52,.2) 42%,rgba(18,27,52,.9) 78%,#121B34);}",
+    ".tw-scrim.is-on{opacity:1;}",
+    ".tw-skip.is-hidden{display:none;}",
+    // The ending: headline, two buttons, three links, and the scroll/swipe hint.
+    ".tw-explore{position:absolute;left:0;right:0;bottom:0;z-index:6;max-height:100%;overflow:hidden;",
+    "  padding:0 20px max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center;",
+    "  color:#FFF9EE;font-family:'Baloo 2',ui-rounded,system-ui,sans-serif;",
+    "  transform:translateY(14px);opacity:0;pointer-events:none;visibility:hidden;",
     "  transition:opacity .8s ease,transform .8s ease,visibility .8s;}",
-    // Swipe ending (config explore.swipe): the sky of the next page waits under the
-    // stage, and a hint sits where the end button used to be.
+    ".tw-explore.is-on{opacity:1;pointer-events:auto;visibility:visible;transform:none;transition:opacity .8s ease,transform .8s ease;}",
+    ".tw-end__eyebrow{margin:0 0 4px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFD55E;}",
+    ".tw-end__title{margin:0 0 18px;font-size:clamp(38px,5.4vw,72px);font-weight:800;line-height:1.02;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.45);outline:none;}",
+    ".tw-end__go{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}",
+    ".tw-end__go .gy-btn{min-width:210px;}",
+    ".tw-end__links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:8px;}",
+    ".tw-end__links a,.tw-end__links button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;cursor:pointer;",
+    "  color:#FFF9EE;font:700 16px/1.2 'Baloo 2',ui-rounded,system-ui,sans-serif;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;}",
+    ".tw-end__links a:focus-visible,.tw-end__links button:focus-visible,.tw-swipe:focus-visible{outline:3px solid #FFC93C;outline-offset:2px;border-radius:8px;}",
+    "@media (max-width:600px){.tw-end__go{flex-direction:column;align-self:stretch;}.tw-end__links{gap:0 16px;}.tw-end__eyebrow{font-size:16px;letter-spacing:.01em;text-transform:none;}}",
+    "@media (max-height:480px){.tw-end__title{font-size:32px;margin-bottom:10px;}.tw-end__links{margin-top:2px;}}",
     ".tw-next{position:fixed;inset:0;background:linear-gradient(180deg,#6FC3F4,#5BB8F0);}",
-    ".tw-swipe{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;padding:10px 18px;background:none;border:0;cursor:pointer;",
-    "  color:#FFF9EE;font-family:'Baloo 2',ui-rounded,system-ui,sans-serif;font-weight:800;font-size:clamp(15px,2.4vw,18px);",
-    "  letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.75);-webkit-tap-highlight-color:transparent;}",
-    ".tw-swipe__chev{width:16px;height:16px;border-left:3px solid #FFC93C;border-top:3px solid #FFC93C;transform:rotate(45deg);",
-    "  filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));animation:twSwipeUp 1.5s ease-in-out infinite;}",
-    ".tw-swipe--down{flex-direction:column-reverse;}",
-    ".tw-swipe--down .tw-swipe__chev{transform:rotate(225deg);animation-name:twSwipeDown;}",
-    "@keyframes twSwipeUp{0%,100%{transform:translateY(4px) rotate(45deg);opacity:.6;}50%{transform:translateY(-5px) rotate(45deg);opacity:1;}}",
-    "@keyframes twSwipeDown{0%,100%{transform:translateY(-4px) rotate(225deg);opacity:.6;}50%{transform:translateY(5px) rotate(225deg);opacity:1;}}",
-    ".tw-swipe:focus-visible{outline:3px solid #FFC93C;outline-offset:2px;border-radius:12px;}",
-    "@media (prefers-reduced-motion:reduce){.tw-swipe__chev{animation:none;}}",
-    ".tw-explore.is-on{opacity:1;pointer-events:auto;visibility:visible;transform:translateX(-50%) translateY(0);}",
-    ".tw-explore a{display:block;text-align:center;text-decoration:none;color:#1D2B50;",
-    "  background:linear-gradient(180deg,#FFFDF6,#F1E3BE);border:1px solid rgba(184,134,46,.55);",
-    "  font-family:'Baloo 2',ui-rounded,system-ui,sans-serif;font-weight:700;font-size:15px;",
-    "  letter-spacing:.06em;padding:14px 38px;border-radius:999px;",
-    "  box-shadow:0 6px 18px rgba(0,0,0,.3);}",
-    ".tw-explore a:active{transform:translateY(1px);}",
+    ".tw-swipe{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;background:none;border:0;cursor:pointer;",
+    "  color:#E4E0EE;font:600 15px/1.2 'Baloo 2',ui-rounded,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;}",
+    ".tw-swipe__chev{width:9px;height:9px;border-left:2.5px solid #FFC93C;border-top:2.5px solid #FFC93C;transform:translateY(2px) rotate(45deg);}",
+    ".tw-swipe--down .tw-swipe__chev{transform:translateY(-3px) rotate(225deg);}",
     // Resume pill: the runtime-stills (Low Power Mode) recovery affordance —
     // ghost-pill recipe like .tw-skip, pinned bottom-center clear of the card.
     ".tw-resume{position:absolute;left:50%;bottom:24px;bottom:max(3.5vh,env(safe-area-inset-bottom));z-index:6;",
     "  transform:translateX(-50%) translateY(8px);opacity:0;pointer-events:none;",
     "  border:1px solid rgba(255,255,255,.45);background:rgba(18,27,52,.62);color:#FFF9EE;cursor:pointer;",
-    "  font-family:'Baloo 2',ui-rounded,system-ui,sans-serif;font-weight:700;font-size:12px;",
-    "  letter-spacing:.12em;text-transform:uppercase;padding:11px 20px;border-radius:999px;",
+    "  font-family:'Baloo 2',ui-rounded,system-ui,sans-serif;font-weight:700;font-size:15px;",
+    "  letter-spacing:.04em;min-height:44px;padding:10px 22px;border-radius:999px;",
     "  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .3s ease,transform .3s ease;}",
     ".tw-resume.is-on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0);}",
-    "@media (prefers-reduced-motion:reduce){.tw video,.tw .tw-still,.tw-card,.tw-resume,.tw-explore{transition:none;}}"
+    "@media (prefers-reduced-motion:reduce){.tw video,.tw .tw-still,.tw-card,.tw-scrim,.tw-resume,.tw-explore{transition:none;}}"
   ].join("\n");
+  css += "\n.tw--stills .tw-card{bottom:max(14vh,86px);}";
   var style = document.createElement("style");
   style.textContent = css;
   document.head.appendChild(style);
@@ -131,6 +127,11 @@ function mountTapWorld(container, config) {
 
   var stage = el("div", "tw");
   container.innerHTML = "";
+  if (!document.querySelector("h1")) {          // the page's own heading, for screen readers
+    var h1 = el("h1"); h1.textContent = S[0].title;
+    h1.style.cssText = "position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)";
+    container.appendChild(h1);
+  }
   container.appendChild(stage);
 
   var vids = [document.createElement("video"), document.createElement("video")];
@@ -152,7 +153,7 @@ function mountTapWorld(container, config) {
   still.alt = "";
   stage.appendChild(still);
 
-  var tap = el("button", "tw-tap");
+  var tap = el("div", "tw-tap");   // a touch surface; the pill is the control for keyboards and screen readers
   stage.appendChild(tap);
 
   var card = el("div", "tw-card");
@@ -167,7 +168,10 @@ function mountTapWorld(container, config) {
   skip.textContent = config.skipLabel || "Skip to end »";
   stage.appendChild(skip);
 
-  var explore = el("nav", "tw-explore");
+  var scrim = el("div", "tw-scrim");
+  stage.appendChild(scrim);
+
+  var explore = el("div", "tw-explore");
   stage.appendChild(explore);
 
   // ---- state -------------------------------------------------------------
@@ -181,27 +185,8 @@ function mountTapWorld(container, config) {
   // on one scene.
   var runtimeStills = false, resumeArmedIdx = -1, resumeFailedIdx = -1;
 
-  // Accessibility: the tap catcher's nextLabel only means something in
-  // stills mode, where tapping the stage is the sole way through the
-  // slideshow (see the tap click handler near the bottom of this file). In
-  // video mode the catcher is a passive gesture surface with no advance
-  // action, so it's hidden from assistive tech and pulled out of the tab
-  // order instead of announcing a "Next scene" affordance that no longer
-  // does anything. Called once at init (covers reduce:true booting straight
-  // into stills mode) and on every stillsMode transition — enterStillsMode()
-  // and the start overlay's `stillsMode = reduce` reset.
-  function updateTapA11y() {
-    if (stillsMode) {
-      tap.setAttribute("aria-label", config.nextLabel || "Next scene");
-      tap.removeAttribute("aria-hidden");
-      tap.removeAttribute("tabindex");
-    } else {
-      tap.removeAttribute("aria-label");
-      tap.setAttribute("aria-hidden", "true");
-      tap.setAttribute("tabindex", "-1");
-    }
-  }
-  updateTapA11y();
+  function markStills() { stage.classList.toggle("tw--stills", stillsMode); }
+  markStills();
 
   function showCard(s) {
     cEyebrow.textContent = s.eyebrow || "";
@@ -215,21 +200,19 @@ function mountTapWorld(container, config) {
 
   function hideCard() { card.classList.remove("is-on"); }
 
-  // config explore.swipe ({ href, touch, mouse }): no end button. The last frame holds
-  // with a "swipe up to continue" hint; a swipe up (or a scroll, the Down key, or a tap
-  // on the hint) slides the story away and opens that page, which fades in on arrival
-  // (world.html reads the "gywbt-arrive" note). User direction 2026-12-06.
-  var next = null, leaving = false, drag = null, wheelAcc = 0;
+  // config explore.swipe ({ href, touch, mouse }): at the ending a swipe up, a scroll or the
+  // Down key slides the story away and opens that page, which fades in on arrival
+  // (it reads the "gywbt-arrive" note).
+  var leaving = false, drag = null, wheelAcc = 0;
   var touchy = ("ontouchstart" in window) || window.matchMedia("(hover: none)").matches;
-  function swipeCfg() { var f = S[N - 1]; return (f && f.explore && f.explore.swipe) || null; }
-  function atEnd() { return !!swipeCfg() && explore.classList.contains("is-on"); }
+  function atEnd() { return ending && !!E.swipe; }
   function slide(y, animate) {
     stage.style.transition = animate ? "transform .5s cubic-bezier(.22,.8,.3,1),opacity .5s ease" : "none";
     stage.style.transform = y ? "translateY(" + y + "px)" : "";
     stage.style.opacity = y ? String(Math.max(.3, 1 + y / (window.innerHeight * 1.3))) : "";
   }
   function leave() {
-    var c = swipeCfg();
+    var c = E.swipe;
     if (!c || leaving) return;
     leaving = true;
     try { sessionStorage.setItem("gywbt-arrive", "1"); } catch (e) {}
@@ -259,8 +242,10 @@ function mountTapWorld(container, config) {
     if (!atEnd() || leaving) return;
     if (e.deltaY > 0) { wheelAcc += e.deltaY; if (wheelAcc > 50) leave(); } else wheelAcc = 0;
   }, { passive: true });
+  // Keys pressed in the menu or in the "Send this song" sheet are not for the story.
+  function forStory(e) { return !(e.target.closest && e.target.closest("dialog,input,select,textarea,.gnav,.gnav__panel")); }
   document.addEventListener("keydown", function (e) {
-    if (!atEnd() || leaving || (e.key !== "ArrowDown" && e.key !== "PageDown")) return;
+    if (!atEnd() || leaving || !forStory(e) || (e.key !== "ArrowDown" && e.key !== "PageDown")) return;
     e.preventDefault(); leave();
   });
   // Back from the next page: the story is where it was left, hint and all.
@@ -269,72 +254,71 @@ function mountTapWorld(container, config) {
     leaving = false; slide(0, false);
   });
 
-  function showExplore(s) {
-    document.documentElement.classList.remove("tw-playing");   // nav returns
-    var sw = s.explore && s.explore.swipe;
-    if (sw) {
-      hideCard(); hideResumePill();
-      explore.innerHTML = "";
-      var b = el("button", "tw-swipe" + (touchy ? "" : " tw-swipe--down")), chev = el("span", "tw-swipe__chev");
-      b.type = "button"; chev.setAttribute("aria-hidden", "true");
-      b.appendChild(chev); b.appendChild(document.createTextNode(touchy ? sw.touch : sw.mouse));
-      b.addEventListener("click", leave);
-      explore.appendChild(b);
-      explore.classList.add("is-on");
-      if (!next) {                             // the next page's sky under the stage, and an early fetch of that page
-        next = el("div", "tw-next");
-        container.insertBefore(next, stage);
-        var pre = document.createElement("link");
-        pre.rel = "prefetch"; pre.href = sw.href;
-        document.head.appendChild(pre);
-      }
+  // The ending (audit finding 3): the film stops, the "Glad you were born today" picture
+  // comes up, and the visitor gets buttons. Scrolling or swiping up still leads on.
+  // skipped: reached with "Skip to end", which counts itself.
+  var E = S[N - 1].explore || {}, ending = false;
+  var endImg = phone ? E.imgMobile : E.img;
+  if (endImg) setTimeout(function () { new Image().src = endImg; }, 3000);   // ready before it is needed
+  function track(name) { if (window.GY) window.GY.track(name, config.side); }
+  function filmRunning(on) { document.documentElement.classList.toggle("tw-playing", on); }   // nav.js: the bar fades, the song control stays
+  function buildEnding() {
+    function add(box, tag, cls, text, href) {
+      var n = el(tag, cls); n.textContent = text;
+      if (href) n.href = href; else if (tag === "button") n.type = "button";
+      box.appendChild(n); return n;
+    }
+    add(explore, "p", "tw-end__eyebrow", E.eyebrow);
+    add(explore, "h2", "tw-end__title", E.title).tabIndex = -1;
+    var go2 = el("div", "tw-end__go"), links = el("div", "tw-end__links");
+    add(go2, "a", "gy-btn", E.hear, E.hearHref);
+    add(go2, "button", "gy-btn gy-btn--ghost", E.send).setAttribute("data-send", "");
+    (E.links || []).forEach(function (l) { add(links, "a", "", l.label, l.href); });
+    add(links, "button", "", E.again).addEventListener("click", watchAgain);
+    explore.appendChild(go2); explore.appendChild(links);
+    var sw = E.swipe; if (!sw) return;
+    var b = add(explore, "button", "tw-swipe" + (touchy ? "" : " tw-swipe--down"), touchy ? sw.touch : sw.mouse), chev = el("span", "tw-swipe__chev");
+    chev.setAttribute("aria-hidden", "true"); b.insertBefore(chev, b.firstChild);
+    b.addEventListener("click", leave);
+    var next = el("div", "tw-next");           // the next page's own background, under the stage
+    if (sw.under) next.style.background = sw.under;
+    container.insertBefore(next, stage);
+  }
+  function showExplore(skipped) {
+    if (ending) return;
+    ending = true; wheelAcc = 0;
+    filmRunning(false); hideCard(); hideResumePill();
+    jPendSeek = jPendSeekT = -1; jPendPlay = false;
+    vids.forEach(function (v) { try { v.pause(); } catch (e) {} });
+    if (vids[0]._hls) vids[0]._hls.stopLoad();
+    if (endImg) still.src = endImg;
+    still.classList.add("is-on");
+    if (!explore.firstChild) buildEnding();
+    explore.classList.add("is-on"); scrim.classList.add("is-on"); skip.classList.add("is-hidden");
+    explore.querySelector(".tw-end__title").focus({ preventScroll: true });
+    if (skipped !== true) track("story_end");
+  }
+  function hideExplore() {
+    ending = false;
+    explore.classList.remove("is-on"); scrim.classList.remove("is-on"); skip.classList.remove("is-hidden");
+  }
+  function watchAgain() {
+    hideExplore(); skip.focus({ preventScroll: true });
+    if (runtimeStills) { stillsMode = false; runtimeStills = false; }   // this tap may be what the device was waiting for
+    if (J && !stillsMode) {
+      if (vids[0]._hls) vids[0]._hls.startLoad(0);
+      still.classList.remove("is-on");
+      jSeekSeg(0, true);
       return;
     }
-    hideCard();               // the card and the buttons share the bottom of
-    explore.innerHTML = "";   // the screen — never show both at once
-    hideResumePill();         // ...nor the pill under the explore stack
-    var ex = s.explore;
-    if (!ex || !ex.links) return;
-    ex.links.forEach(function (l) {
-      var a = document.createElement("a");
-      a.href = l.href; a.textContent = l.label;
-      if (l.href === "#top") {
-        a.addEventListener("click", function (e) {
-          e.preventDefault();
-          explore.classList.remove("is-on");
-          // Restart the theme in sync with the journey restart below. This
-          // engine otherwise has no music coupling at all — kept minimal and
-          // self-contained: no-ops if music.js never loaded (window.swMusic
-          // absent), if a cached music.js pre-dates replay(), or if the
-          // visitor explicitly muted earlier (same sessionStorage key
-          // music.js writes) — mirrors the guard used in
-          // adult/tap-engine.js's "Play again" handler.
-          // With a config.onScene music hook, the hook owns the replay
-          // cycle (quiet scene 1, theme re-enters at scene 2) - only
-          // hook-less pages keep the old restart-with-the-tap behavior.
-          if (!config.onScene) {
-            try {
-              if (window.swMusic && typeof window.swMusic.replay === "function") {
-                var muted = null;
-                try { muted = sessionStorage.getItem("sw-music-on"); } catch (e2) {}
-                if (muted !== "0") window.swMusic.replay();
-              }
-            } catch (err) {}
-          }
-          if (J && !stillsMode) { jSeekSeg(0, true); return; }
-          go(0);
-        });
-      }
-      explore.appendChild(a);
-    });
-    explore.classList.add("is-on");
+    idx = -1; go(0);
   }
 
   function enterStillsMode(runtime) {
     if (stillsMode) return;
-    stillsMode = true;
+    stillsMode = true; filmRunning(false);
     runtimeStills = !!runtime && !reduce;
-    updateTapA11y();
+    markStills();
     vids.forEach(function (v) { try { v.pause(); } catch (e) {} v.classList.remove("is-on"); });
     if (idx >= 0) {
       var item = PL[idx];
@@ -343,19 +327,18 @@ function mountTapWorld(container, config) {
     if (runtimeStills && started) showResumePill();
   }
 
-  // Resume pill: the visible affordance for the runtime-stills state (mirrors
-  // scrub-engine's motion pill). The actual retry runs in the tap handler /
-  // pill click — a real user activation, which is exactly what LPM-class
-  // playback policies accept.
+  // The pill is the visible way forward whenever the story is a slideshow. After a refused
+  // play() (Low Power Mode) it retries the film inside the tap; with reduced motion it
+  // steps to the next picture.
   var resumePill = null;
   function showResumePill() {
     if (!resumePill) {
       resumePill = el("button", "tw-resume");
       resumePill.type = "button";
-      resumePill.textContent = config.resumeLabel || "Tap to continue the story";
-      resumePill.addEventListener("click", function () { started = true; gestureResume(); });
+      resumePill.addEventListener("click", function () { started = true; if (runtimeStills) gestureResume(); else advance(); });
       stage.appendChild(resumePill);
     }
+    resumePill.textContent = runtimeStills ? (config.resumeLabel || "Tap to continue the story") : (config.nextLabel || "Next scene");
     resumePill.classList.add("is-on");
   }
   function hideResumePill() { if (resumePill) resumePill.classList.remove("is-on"); }
@@ -365,9 +348,9 @@ function mountTapWorld(container, config) {
   // OS refuses again, the play-catch drops us straight back to stills (pill
   // re-shown, resumeFailedIdx recorded) — this can never dead-end.
   function gestureResume() {
-    if (!stillsMode || !runtimeStills || reduce) return;
+    if (!stillsMode || !runtimeStills || reduce || ending) return;
     stillsMode = false; runtimeStills = false;
-    updateTapA11y();
+    markStills();
     hideResumePill();
     still.classList.remove("is-on");
     var at = idx < 0 ? 0 : idx;
@@ -415,7 +398,7 @@ function mountTapWorld(container, config) {
   function jDuckTarget(t) { return t >= jDuckAt ? jDuckTo : 1; }
 
   function jTrack() {
-    if (!J || stillsMode) return;
+    if (!J || stillsMode || ending) return;
     var t = vids[0].currentTime;
     var jv0 = vids[0];
     if (!jv0.muted) {
@@ -435,7 +418,7 @@ function mountTapWorld(container, config) {
     idx = k;
     var item = PL[k];
     var scene = item.kind === "scene" ? S[item.si] : null;
-    explore.classList.remove("is-on");
+    hideExplore();
     if (scene) showCard(scene); else hideCard();
     if (scene && config.onScene) { try { config.onScene(item.si); } catch (e) {} }
   }
@@ -444,14 +427,12 @@ function mountTapWorld(container, config) {
     var item = PL[Math.max(0, idx)];
     var s = item ? S[item.kind === "scene" ? item.si : nextSceneIdxOfConn(Math.max(0, idx))] : S[0];
     renderStill(s);
-    if (idx === LAST) showExplore(s);
+    if (idx === LAST) showExplore();
   }
 
   function jPlay() {
     var jv = vids[0], pr;
-    // The nav header sleeps while the journey runs (html.tw-playing, styled
-    // in nav.js) and wakes with the end screen — showExplore lifts it.
-    document.documentElement.classList.add("tw-playing");
+    filmRunning(true);
     try { pr = jv.play(); } catch (e) { enterStillsMode(true); jStillsHere(); return; }
     if (pr && pr.then) {
       pr.catch(function (err) {
@@ -517,61 +498,30 @@ function mountTapWorld(container, config) {
     if (J.hls && window.MediaSource) {
       var boot = function () {
         if (!window.Hls || !window.Hls.isSupported()) { jMp4(jv); return; }
-        // ABR first guess (user report: desktop opened "pixelated like
-        // 480p"). The r1080 rung ADVERTISES its peak (~11-16 Mbps) in the
-        // playlist, so a 6M prior refused it at startup and the journey
-        // played half its length on r540 before climbing. Desktop now
-        // assumes 20 Mbps — picks the top rung immediately; one fragment
-        // in, MEASURED bandwidth owns the choice, so genuinely slow links
-        // still settle down fast. Phones keep the modest 6M prior
-        // (cellular stall risk beats a briefly-soft first segment).
-        // capLevelToPlayerSize only on phones (user report: desktop still
-        // soft — the cap locks any window narrower than 1920 CSS px out of
-        // the r1080 rung forever). Desktop lets bandwidth decide alone.
-        // Desktop floor, take two. Take one floored at r720 (4.5M) because
-        // r540/r360 were quarter-res 30fps "dog water" — but that turned
-        // bandwidth dips into FREEZES (user report: "it just stops moving"):
-        // with no rung below r720 eligible, a dip drained the buffer and
-        // parked the story instead of going soft. The ladder is re-cut so
-        // r540 is now a decent 60fps encode — soft on a monitor, but smooth
-        // and watchable — so the floor only bans r360 (640px 30fps). Dips
-        // now read as a moment of softness, never a freeze, never judder.
-        // Phones keep the full ladder: small screens hide the low rungs and
-        // cellular needs them.
-        var h = new window.Hls({ maxBufferLength: 60, maxBufferSize: 120000000, capLevelToPlayerSize: phone, abrEwmaDefaultEstimate: phone ? 6000000 : 20000000, autoStartLoad: phone, minAutoBitrate: phone ? 0 : 2000000 });
-        // Desktop preloads the journey at attach time — and used to preload
-        // it at whatever rung the first bandwidth guess picked, so the tap
-        // played 10-20 ALREADY-BUFFERED soft seconds before upswitches could
-        // land (user report: "first 10 seconds are dog shit, then fine").
-        // Force the START level to the TOP rung on desktop: the preloaded
-        // buffer is sharp from frame one; ABR still drops later if the
-        // connection genuinely can't keep up. Phones keep automatic start.
-        if (!phone) {
-          // Loading is HELD (autoStartLoad false) until the manifest is
-          // parsed and the TOP level is pinned — the player's internal
-          // handlers run before ours, so setting startLevel alone acted a
-          // fragment too late and the soft rung still opened the journey
-          // (user report: "still looks like a youtube video"). With the
-          // hold, the FIRST byte fetched is top-rung; nothing soft ever
-          // enters the buffer on desktop.
-          h.on(window.Hls.Events.MANIFEST_PARSED, function () {
-            // Pick the top rung by BITRATE, not array position — the master
-            // playlist lists r1080 FIRST, so levels.length-1 could pin the
-            // LOWEST rung depending on the lib's ordering (user report: two
-            // seconds of blur before it clears = exactly one wrong-pinned
-            // 2s segment before auto-ABR rescued it).
-            try {
-              if (h.levels && h.levels.length) {
-                var top = 0;
-                for (var li = 1; li < h.levels.length; li++) {
-                  if ((h.levels[li].bitrate || 0) > (h.levels[top].bitrate || 0)) top = li;
-                }
-                h.startLevel = top;
-              }
-            } catch (e) {}
-            try { h.startLoad(); } catch (e) {}
-          });
-        }
+        // Match the stream to the window (audit finding 11), counted in device pixels up to
+        // 2x, and go lighter for Save-Data, slow links and cellular. The chosen level is a
+        // ceiling and the starting point; adaptive bitrate can still drop below it, so a
+        // weak moment looks softer instead of freezing. r360 (30fps) is only for slow links.
+        var net = navigator.connection || {}, slow = net.saveData || /2g/.test(net.effectiveType || "");
+        var modest = slow || net.effectiveType === "3g" || net.type === "cellular";
+        // What this visit has really downloaded at (Mbit/s), else the browser's own estimate.
+        var mbps = performance.getEntriesByType("resource").reduce(function (best, r) {
+          var ms = r.responseEnd - r.responseStart;
+          return r.transferSize > 2e5 && ms > 0 ? Math.max(best, r.transferSize * 8 / ms / 1000) : best;
+        }, 0) || (net.downlink < 10 ? net.downlink : 0) || (slow ? .8 : modest ? 2.5 : phone ? 6 : 20);
+        var h = new window.Hls({ maxBufferLength: 16, maxMaxBufferLength: 20, abrEwmaDefaultEstimate: Math.min(mbps, 40) * 1e6,
+          autoStartLoad: false, minAutoBitrate: phone || modest || mbps < 4 ? 0 : 2000000 });
+        h.on(window.Hls.Events.MANIFEST_PARSED, function () {
+          var L = h.levels.map(function (l, i) { return { i: i, w: l.width, h: l.height, rate: l.bitrate }; }).sort(function (a, b) { return a.rate - b.rate; });
+          var a = L[0].w / L[0].h, need = Math.max(innerWidth, innerHeight * a) * Math.min(2, window.devicePixelRatio || 1) * .85;
+          var top = 0;
+          while (top < L.length - 1 && L[top].w < need) top++;
+          top = Math.min(top, slow ? 0 : modest ? 1 : top);
+          var start = top;
+          while (start > 0 && L[start].rate > mbps * 8e5) start--;
+          h.autoLevelCapping = L[top].i; h.startLevel = L[start].i;
+          h.startLoad();
+        });
         h.on(window.Hls.Events.ERROR, function (ev, data) {
           // fatal streaming error → drop to the progressive MP4, same timeline
           if (data && data.fatal) { try { h.destroy(); } catch (e) {} jMp4(jv); jPlay(); }
@@ -610,7 +560,7 @@ function mountTapWorld(container, config) {
     // 'playing' = honest playback: reveal the video, clear resume bookkeeping.
     // (rVFC can fire for a paused poster frame, so it is NOT the signal here.)
     jv.addEventListener("playing", function () {
-      if (stillsMode) return;
+      if (stillsMode || ending) return;
       resumeArmedIdx = -1; resumeFailedIdx = -1;
       jv.classList.add("is-on");
       still.classList.remove("is-on");
@@ -628,9 +578,12 @@ function mountTapWorld(container, config) {
         jv.volume = jDuckTarget(jv.currentTime);
       } catch (e) {}
     };
-    if (navigator.userActivation && navigator.userActivation.hasBeenActive) {
-      jUnmute();
-    } else {
+    // Mounted inside the visitor's own tap: sound may start with the film. Arrived by a link:
+    // start muted (an unmuted autoplay can be refused) and unmute once frames are rolling.
+    var ua = navigator.userActivation || {};
+    if (ua.isActive) jUnmute();
+    else if (ua.hasBeenActive) jv.addEventListener("playing", jUnmute, { once: true });
+    else {
       window.addEventListener("pointerdown", jUnmute);
       window.addEventListener("touchend", jUnmute, { passive: true });
     }
@@ -649,7 +602,7 @@ function mountTapWorld(container, config) {
     };
     var jLcBack = function () {
       if (jHideMuted) { jHideMuted = false; try { jv.muted = false; } catch (e) {} }
-      if (jHidePaused) { jHidePaused = false; if (!stillsMode && !jv.ended) jPlay(); }
+      if (jHidePaused) { jHidePaused = false; if (!stillsMode && !ending && !jv.ended) jPlay(); }
     };
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) jLcAway(); else jLcBack();
@@ -676,7 +629,7 @@ function mountTapWorld(container, config) {
     // no advance target, so patience (plus the artwork) IS the recovery.
     var lastT = -1, lastMove = performance.now(), stallStill = false;
     setInterval(function () {
-      if (stillsMode || jv.ended) return;
+      if (stillsMode || ending || jv.ended) return;
       var t = jv.currentTime;
       if (t !== lastT) {
         lastT = t; lastMove = performance.now();
@@ -737,7 +690,7 @@ function mountTapWorld(container, config) {
     var item = PL[p];
     var scene = item.kind === "scene" ? S[item.si] : null;
 
-    explore.classList.remove("is-on");
+    hideExplore();
     if (scene) showCard(scene);
     else hideCard();
     // Page hook: fires on every SCENE entry, video and stills mode alike
@@ -748,7 +701,7 @@ function mountTapWorld(container, config) {
     if (stillsMode) {
       if (!scene) { go(nextSceneAt(p)); return; }   // stills skip connectors
       renderStill(scene);
-      if (p === LAST) showExplore(scene);
+      if (p === LAST) showExplore(); else if (reduce) showResumePill();
       return;
     }
 
@@ -807,7 +760,7 @@ function mountTapWorld(container, config) {
         if (started) showResumePill();   // covers re-entry while already in stills
         var s = scene || S[nextSceneIdxOfConn(p)];
         renderStill(s);
-        if (p === LAST) showExplore(s);
+        if (p === LAST) showExplore();
         if (!started) startOverlay();
       });
     }
@@ -826,7 +779,7 @@ function mountTapWorld(container, config) {
     var lastT = -1, lastMove = performance.now(), stallStill = false;
     function stallNext() {
       if (idx !== p) return;
-      if (p === LAST) { renderStill(S[N - 1]); showExplore(S[N - 1]); return; }
+      if (p === LAST) { renderStill(S[N - 1]); showExplore(); return; }
       go(p + 1);
     }
     var wd = setInterval(function () {
@@ -873,9 +826,8 @@ function mountTapWorld(container, config) {
   }
 
   function finish() {
-    var s = S[N - 1];
     if (idx !== LAST) { go(LAST); return; }
-    showExplore(s);
+    showExplore();
   }
 
   // First-play overlay for the autoplay-refused path: one real user gesture.
@@ -890,7 +842,7 @@ function mountTapWorld(container, config) {
       stillsMode = reduce;
       runtimeStills = false; resumeFailedIdx = -1;
       hideResumePill();
-      updateTapA11y();
+      markStills();
       still.classList.remove("is-on");
       var at = idx < 0 ? 0 : idx;
       if (J && !stillsMode) { jSeekSeg(at, false); jPlay(); return; }   // in-gesture
@@ -929,29 +881,16 @@ function mountTapWorld(container, config) {
   });
   skip.addEventListener("click", function () {
     started = true;
-    // Straight to the end state (user direction): the finale's last instant
-    // plus the Play-again screen — never a replay of the finale scene.
-    // config.onSkip fires FIRST with the end-of-journey second, so the
-    // config can land the theme where a full playthrough would have left it
-    // (its latch also keeps this seek's own onScene/onTime ticks from
-    // restarting the song at the top).
-    var endT = null;
-    if (J) endT = (isFinite(vids[0].duration) && vids[0].duration > 0) ? vids[0].duration : J.spans[J.spans.length - 1][1];
-    else if (config.journey) {
-      var sp = (phone && config.journey.spansMobile) || config.journey.spans;
-      if (sp && sp.length) endT = sp[sp.length - 1][1];
-    }
-    if (config.onSkip) { try { config.onSkip(endT); } catch (e) {} }
-    if (J && !stillsMode) { jSeekSeg(LAST, true, Math.max(J.spans[LAST][0] + 0.01, endT - 0.06)); return; }
-    // Chain/stills fallback: enter the resting end state directly (the same
-    // still + explore the chain watchdog uses) instead of playing the
-    // finale clip through.
-    vids.forEach(function (v) { try { v.pause(); } catch (e) {} });
+    track("story_skip");
+    // onSkip gets the end-of-journey second, so the song lands where a full playthrough
+    // would have left it.
+    var sp = config.journey && ((phone && config.journey.spansMobile) || config.journey.spans);
+    if (config.onSkip) { try { config.onSkip(sp ? sp[sp.length - 1][1] : null); } catch (e) {} }
     idx = LAST;
-    renderStill(S[N - 1]);
-    showExplore(S[N - 1]);
+    showExplore(true);
   });
   document.addEventListener("keydown", function (e) {
+    if (ending || !forStory(e) || (e.key === " " && e.target.closest && e.target.closest("button,a"))) return;
     if (e.key === "ArrowRight" || e.key === " ") {
       e.preventDefault();
       if (J && !stillsMode) { jSeekSeg(nextSceneAt(idx), true); return; }

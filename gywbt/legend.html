@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>The Legend of Starry — Glad You Were Born Today</title>
   <meta name="description" content="One small star, one table on a cloud, one candle, and nobody coming. The origin story of Starry, the song and the crew, told in six chapters for reading aloud." />
+  <link rel="canonical" href="https://gywbt.com/legend.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Glad You Were Born Today" />
+  <meta property="og:title" content="The Legend of Starry — Glad You Were Born Today" />
+  <meta property="og:description" content="One small star, one table on a cloud, one candle, and nobody coming. The origin story of Starry, the song and the crew, told in six chapters for reading aloud." />
+  <meta property="og:url" content="https://gywbt.com/legend.html" />
+  <meta property="og:image" content="https://gywbt.com/assets/share/legend.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Legend of Starry, from Glad You Were Born Today" />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- i18n guard: runs before body parses. Only touches the document when a
        Spanish visitor is detected (?lang=es); EN visitors never get this
        class, so EN rendering/behavior is unchanged. -->
@@ -18,9 +29,7 @@
     if (gywbtLang() === 'es') document.documentElement.classList.add('sw-i18n-pending');
   })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
   <style>
     :root {
       --bg: #5BB8F0;
@@ -341,17 +350,19 @@
     .band h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); margin: 0; }
     .band p { margin: 8px 0 0; color: var(--ink-soft); max-width: 46ch; line-height: 1.5; }
     .band__actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .band a { text-decoration: none; font-weight: 600; color: #fff; background: var(--ink);
-              padding: 13px 24px; border-radius: 999px; border: 2px solid var(--ink); }
-    .band a.alt { color: var(--ink); background: #fff; }
-
-    footer { position: relative; z-index: 1; text-align: center; padding: clamp(30px, 6vh, 60px) 18px 34px;
-             color: color-mix(in srgb, var(--ink) 66%, var(--ink-soft)); font-size: .85rem; }
-    footer b { font-family: var(--font-display); }
 
     @media (prefers-reduced-motion: reduce) {
       .puff, .hero__art img, .starfield::after, .flame, .glow, .go.is-in span, .go.is-in::before { animation: none; }
       .who__pic, .who:hover .who__pic { transition: none; transform: none; }
+    }
+    .band__next { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; width: 100%; max-width: none; }
+    .band__next a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+    .sing { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 22px auto 26px; max-width: 420px; }
+    .sing .gy-player { align-self: stretch; text-align: left; }
+    @media (max-width: 700px) {
+      .fold:not([open]) { margin-bottom: 4px; }
+      .twelve { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; margin: 14px -18px 0; padding: 8px 18px 16px; scroll-padding: 0 18px; }
+      .twelve > li { flex: 0 0 136px; scroll-snap-align: start; }
     }
   </style>
   <script src="site.js?v=1" defer></script>
@@ -416,6 +427,8 @@
               <span class="orn" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#st" /></svg></span>
               <h2 id="ch1-h" data-i18n="ch1_t">The First Birthday</h2>
             </header>
+            <details class="fold fold--btn" data-open>
+              <summary data-i18n="read1">Read chapter one</summary>
             <div class="prose">
               <p data-i18n="ch1_p1">Long ago, every day was just like the day before it. Nobody minded, because nobody knew a day could be anything else.</p>
               <p data-i18n="ch1_p2">Then a small golden star called Starry had an idea. One day, out of all the days, could belong to someone. It could have their name on it.</p>
@@ -425,6 +438,7 @@
               <p data-i18n="ch1_p6">So Starry waited. The sun was high, and then it was not so high. The paper hats sat very still on their chairs. Starry straightened the cloth, which was already straight.</p>
               <p data-i18n="ch1_p7">And the sun went down on the very first birthday.</p>
             </div>
+            </details>
           </div>
         </div>
       </div>
@@ -514,6 +528,8 @@
               <span class="orn" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#st" /></svg></span>
               <h2 id="ch2-h" data-i18n="ch2_t">The Song</h2>
             </header>
+            <details class="fold fold--btn">
+              <summary data-i18n="read2">Read chapter two</summary>
             <div class="prose">
               <p data-i18n="ch2_p1">The candle burned on in the blue dark. Around it, the paper hats waited on their chairs. One by one the other stars came out, far away, each minding its own shining.</p>
               <p data-i18n="ch2_p2">There was only one thing left to do with a candle like that. Starry leaned in close and took a great big breath to blow it out.</p>
@@ -521,12 +537,16 @@
               <p data-i18n="ch2_p4">The breath had to go somewhere. It came out as a hum. The hum found a tune, and it was not a sad tune, which surprised Starry more than anyone. Then the tune found words. They were the very words Starry had hoped all day that somebody would come and say.</p>
             </div>
             <p class="sung"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#sp" /></svg><q data-i18n="sung">&ldquo;Glad you were born today.&rdquo;</q></p>
-            <div class="gy-song gy-song--center"></div>
+            <div class="sing">
+              <div class="gy-player"></div>
+              <button type="button" class="gy-btn gy-btn--ghost" data-send data-i18n="ch2_send">Send this song to someone</button>
+            </div>
             <div class="prose prose--on">
               <p data-i18n="ch2_p5">Starry sang it to the empty table. To the chairs, and to whoever should have been sitting in them. To anybody, anywhere, who had a day of their own and did not know it yet.</p>
               <p data-i18n="ch2_p6">A song does not stay where you put it. This one slipped off the edge of the cloud and kept going, out across the dark and down toward the world. Starry watched it go and knew, the way you know your own name, that it was more than a song now. It was a promise.</p>
               <p data-i18n="ch2_p7">Nobody blew the candle out that night. Nobody has blown it out since.</p>
             </div>
+            </details>
           </div>
         </div>
       </div>
@@ -544,6 +564,8 @@
               <span class="orn" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#st" /></svg></span>
               <h2 id="ch3-h" data-i18n="ch3_t">The Clubhouse</h2>
             </header>
+            <details class="fold fold--btn">
+              <summary data-i18n="read3">Read chapter three</summary>
             <div class="prose">
               <p data-i18n="ch3_p1">A promise needs somewhere to live. And a song that has gone out into the world needs a door for its listeners to find.</p>
               <p data-i18n="ch3_p2">So Starry began to build. Starry gathered cloud by the armful, the thick white kind from the middle of the sky, and pressed it and patted it and stacked it high. Not a square house. Not a round one. A star, with five points, so that whichever way you happened to be looking from, one of them was pointing straight at you.</p>
@@ -553,6 +575,7 @@
               <p data-i18n="ch3_p6">It has a name now: the Crash Pad. Back then it was only called home, and only by one star.</p>
             </div>
             <p class="more"><a href="crashpad.html" data-i18n="ch3_more1">Take the tour inside the Crash Pad</a><a href="crashpad.html#lookout" data-i18n="ch3_more2">See where the candle is kept</a></p>
+            </details>
           </div>
 
           <svg class="scene scene--pad" viewBox="56 14 528 364" role="img"
@@ -621,6 +644,8 @@
               <span class="orn" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#st" /></svg></span>
               <h2 id="ch4-h" data-i18n="ch4_t">The Twelve</h2>
             </header>
+            <details class="fold fold--btn">
+              <summary data-i18n="read4">Read chapter four</summary>
             <div class="prose">
               <p data-i18n="ch4_p1">All that year the song kept traveling. And every month, somebody heard it and followed it up.</p>
               <p data-i18n="ch4_p2">January came first, with snow. Garnet did not knock. Garnet has never knocked. The door flew open and there stood a small somebody in orange zigzags, covered in snowflakes and not one bit sorry. &ldquo;I heard singing,&rdquo; said Garnet. &ldquo;Am I early?&rdquo;</p>
@@ -630,6 +655,7 @@
               <p data-i18n="ch4_p6">To each of them Starry gave a door of their own, and the stone of the month that had brought them. They looked at their stones so long and so happily that the shine never left their eyes. You can still see it there today.</p>
               <p data-i18n="ch4_p7">Twelve months. Twelve doors. Twelve friends. And one clubhouse that was never quiet again.</p>
             </div>
+            </details>
           </div>
 
           <div class="roll">
@@ -702,6 +728,8 @@
               <span class="orn" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#st" /></svg></span>
               <h2 id="ch5-h" data-i18n="ch5_t">The Promise</h2>
             </header>
+            <details class="fold fold--btn">
+              <summary data-i18n="read5">Read chapter five</summary>
             <div class="prose">
               <p data-i18n="ch5_p1">That same night, the last of the year, all thirteen climbed to the very top point of the star and squeezed in around the candle. It was a tight fit. Nobody minded.</p>
               <p data-i18n="ch5_p2">It was Amethyst who asked what the candle was for. So Starry told them. About the table on the cloud. About the paper hats, and the invitations nobody understood, and the sun going down.</p>
@@ -721,6 +749,7 @@
               <p data-i18n="ch5_p8">Outside, the sky was turning pink at the edges. Somebody fetched a book with nothing in it yet, and they began to write down every birthday there is. They are still writing. It is called the List, and they have never once forgotten a date.</p>
             </div>
             <p class="more"><a href="handbook.html#code" data-i18n="ch5_more1">Read the whole Crasher Code</a><a href="mission.html" data-i18n="ch5_more2">The party is the promise.</a></p>
+            </details>
           </div>
         </div>
       </div>
@@ -738,6 +767,8 @@
               <span class="orn" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#st" /></svg></span>
               <h2 id="ch6-h" data-i18n="ch6_t">The First Crash</h2>
             </header>
+            <details class="fold fold--btn">
+              <summary data-i18n="read6">Read chapter six</summary>
             <div class="prose">
               <p data-i18n="ch6_p1">Morning came up gold, and then blue. And in the room at the heart of the star, something was about to happen for the very first time.</p>
               <p data-i18n="ch6_p2">That is where the party radar lives: a wide, glowing map of every birthday happening that day, each one a small bright light. On that morning, one of the lights was not bright. It was beige.</p>
@@ -765,6 +796,7 @@
             <p class="fin"><b data-i18n="fin">The End</b><i data-i18n="fin_sub">(which is to say, the beginning)</i></p>
             <p class="coda" data-i18n="coda">And the table on the cloud? That is a story for another night.</p>
             <p class="more"><a href="story.html" data-i18n="ch6_more1">Watch the crash</a><a href="crashpad.html#radar" data-i18n="ch6_more2">See the Radar Room</a><a href="series.html" data-i18n="ch6_more3">What&rsquo;s coming in Starry &amp; the Birthday Crasherz</a></p>
+            </details>
           </div>
         </div>
       </div>
@@ -777,19 +809,21 @@
     <div class="wrap">
       <section class="band">
         <div>
-          <h2 data-i18n="band_h2">Next: step inside the Crash Pad.</h2>
-          <p data-i18n="band_p">The candle from the first birthday is still lit, up in Starry&rsquo;s Lookout, and the song is kept there too. Come and see it, along with the twelve doors, the party radar and the confetti cannons.</p>
+          <h2 data-i18n="band_h2">Know someone with a birthday?</h2>
+          <p data-i18n="band_p">Send them the song Starry wrote when nobody came. Or find the Crasher for their month.</p>
         </div>
         <div class="band__actions">
-          <a href="crashpad.html" data-i18n="band_link1">Inside the Crash Pad</a>
-          <a class="alt" href="world.html" data-i18n="band_link2">Back to the World</a>
+          <button type="button" class="gy-btn" data-send data-i18n="band_send">Send this song</button>
+          <a class="gy-btn gy-btn--ghost" href="crashers.html#month" data-i18n="band_find">Find your Crasher</a>
         </div>
+        <p class="band__next"><a href="crashpad.html" data-i18n="band_link1">Inside the Crash Pad</a><a href="world.html" data-i18n="band_link2">Back to the World</a></p>
       </section>
     </div>
-    <footer data-i18n="footer">&copy; 2026 <b>Glad You Were Born Today</b> &middot; From Starry &amp; the Birthday Crasherz</footer>
   </div>
 
-  <script src="song.js?v=1"></script>
+  <footer></footer>
+
+  <script src="lore.js?v=1"></script>
   <script src="nav.js?v=23"></script>
   <script>
   /* "Let's GO!" pops once, the first time it scrolls into view. Without this
@@ -938,11 +972,19 @@
       ch6_more2: "Conoce el Cuarto del Radar",
       ch6_more3: "Lo que viene en Starry y los Birthday Crasherz",
 
-      band_h2: "Sigue: entra al Crash Pad.",
-      band_p: "La vela del primer cumpleaños sigue encendida, allá arriba en el Mirador de Starry, y ahí también se guarda la canción. Ven a verla, junto con las doce puertas, el radar de fiestas y los cañones de confeti.",
+      read1: "Lee el capítulo uno",
+      read2: "Lee el capítulo dos",
+      read3: "Lee el capítulo tres",
+      read4: "Lee el capítulo cuatro",
+      read5: "Lee el capítulo cinco",
+      read6: "Lee el capítulo seis",
+      ch2_send: "Envíale esta canción a alguien",
+      band_h2: "¿Conoces a alguien que cumple años?",
+      band_send: "Enviar esta canción",
+      band_find: "Busca tu Crasher",
+      band_p: "Mándale la canción que Starry escribió cuando no llegó nadie. O busca el Crasher de su mes.",
       band_link1: "Dentro del Crash Pad",
-      band_link2: "Volver al Mundo",
-      footer: "&copy; 2026 <b>Glad You Were Born Today</b> &middot; De parte de Starry y los Birthday Crasherz"
+      band_link2: "Volver al Mundo"
     };
 
     document.title = ES.title;

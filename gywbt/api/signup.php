@@ -7,6 +7,7 @@ $email = trim((string)($_POST['email'] ?? ''));
 $list = (string)($_POST['list'] ?? '');
 if (strlen($email) > 200 || !filter_var($email, FILTER_VALIDATE_EMAIL)) gy_out(false, 422);
 if (!in_array($list, ['store', 'song', 'plush', 'booking', 'contact'], true)) gy_out(false, 422);
+if (($_POST['adult'] ?? '') !== '1') gy_out(false, 422);
 $dir = gy_dir();
 
 // At most 10 sends an hour from one address. Only a hash is kept, and it is dropped after the hour.
@@ -25,8 +26,18 @@ $row = [gmdate('Y-m-d H:i:s'), $list, gy_clean($email, 200)];
 foreach (['item' => 80, 'date' => 40, 'city' => 80, 'who' => 40, 'package' => 40, 'name' => 80, 'message' => 1500, 'lang' => 2, 'page' => 80] as $f => $max)
   $row[] = gy_clean($_POST[$f] ?? '', $max);
 $path = "$dir/signups.csv";
-$fh = fopen($path, 'a');
+$fh = fopen($path, 'c+');
 if (!$fh || !flock($fh, LOCK_EX)) gy_out(false, 500);
+// Retention, as the privacy page promises: rows older than 24 months are dropped at the next sign-up.
+$cut = gmdate('Y-m-d H:i:s', strtotime('-24 months'));
+$first = fgetcsv($fh, 0, ',', '"', ''); $second = fgetcsv($fh, 0, ',', '"', '');
+if ($first && $second && $second[0] < $cut) {
+  $keep = [$first, $second];
+  while (($r = fgetcsv($fh, 0, ',', '"', '')) !== false) $keep[] = $r;
+  ftruncate($fh, 0); rewind($fh);
+  foreach ($keep as $i => $r) if ($i === 0 || $r[0] >= $cut) fputcsv($fh, $r, ',', '"', '');
+}
+fseek($fh, 0, SEEK_END);
 if (fstat($fh)['size'] === 0) fputcsv($fh, ['utc', 'list', 'email', 'item', 'date', 'city', 'who', 'package', 'name', 'message', 'lang', 'page'], ',', '"', '');
 $ok = fputcsv($fh, $row, ',', '"', '');
 fclose($fh);

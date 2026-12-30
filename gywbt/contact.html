@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Contact | Glad You Were Born Today</title>
+  <meta name="description" content="Send Glad You Were Born Today a question, an idea or a request to delete what you sent." />
+  <link rel="canonical" href="https://gywbt.com/contact.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Glad You Were Born Today" />
+  <meta property="og:title" content="Contact | Glad You Were Born Today" />
+  <meta property="og:description" content="Send Glad You Were Born Today a question, an idea or a request to delete what you sent." />
+  <meta property="og:url" content="https://gywbt.com/contact.html" />
+  <meta property="og:image" content="https://gywbt.com/assets/share/contact.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Contact | Glad You Were Born Today" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
+  <link rel="stylesheet" href="/pages.css?v=1" />
+  <script src="/site.js?v=1" defer></script>
+</head>
+<body>
+  <main class="page" id="page">
+    <h1>Say hello</h1>
+    <p>A question, an idea, or something you want us to delete? Write it here.</p>
+    <form class="gy-form" data-list="contact" data-done="Thanks. Your message is with us." data-done-es="Thanks. Your message is with us.">
+      <label class="gy-field"><span>Your name</span><input type="text" name="name" required maxlength="80" autocomplete="name" /></label>
+      <label class="gy-field"><span>Email</span><input type="email" name="email" required maxlength="200" autocomplete="email" /></label>
+      <label class="gy-field"><span>Your message</span><textarea name="message" rows="6" required maxlength="1500"></textarea></label>
+      <button class="gy-btn">Send my message</button>
+    </form>
+    <p><a href="hire.html">Want the crew at a party? Request a crash</a></p>
+    <h2>Who runs this site</h2>
+    <p>Glad You Were Born Today is operated by Outrise Media. Parents can also call to ask what we hold or to have it deleted.</p>
+    <address>Outrise Media<br />620 Newport Center Dr. Ste #1100<br />Newport Beach, CA 92660, USA<br /><a href="tel:+19498063549">(949) 806-3549</a></address>
+  </main>
+  <template id="es">
+    <h1>Salúdanos</h1>
+    <p>¿Una pregunta, una idea o algo que quieres que borremos? Escríbelo aquí.</p>
+    <form class="gy-form" data-list="contact" data-done="Gracias. Ya tenemos tu mensaje." data-done-es="Gracias. Ya tenemos tu mensaje.">
+      <label class="gy-field"><span>Tu nombre</span><input type="text" name="name" required maxlength="80" autocomplete="name" /></label>
+      <label class="gy-field"><span>Correo</span><input type="email" name="email" required maxlength="200" autocomplete="email" /></label>
+      <label class="gy-field"><span>Tu mensaje</span><textarea name="message" rows="6" required maxlength="1500"></textarea></label>
+      <button class="gy-btn">Enviar mi mensaje</button>
+    </form>
+    <p><a href="hire.html?lang=es">¿Quieres a la tripulación en tu fiesta? Pide que se cuelen</a></p>
+    <h2>Quién administra este sitio</h2>
+    <p>Glad You Were Born Today es operado por Outrise Media. Madres y padres también pueden llamar para preguntar qué tenemos o pedir que lo borremos.</p>
+    <address>Outrise Media<br />620 Newport Center Dr. Ste #1100<br />Newport Beach, CA 92660, EE. UU.<br /><a href="tel:+19498063549">(949) 806-3549</a></address>
+  </template>
+  <script>
+  if (/[?&]lang=es/.test(location.search)) {
+    document.documentElement.lang = "es";
+    document.title = "Contacto | Glad You Were Born Today";
+    document.querySelector('meta[name="description"]').content = "Envía a Glad You Were Born Today una pregunta, una idea o una solicitud para borrar lo que mandaste.";
+    document.getElementById("page").innerHTML = document.getElementById("es").innerHTML;
+  }
+  </script>
+  <footer></footer>
+  <script src="/nav.js?v=23"></script>
+</body>
+</html>

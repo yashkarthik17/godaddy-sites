@@ -7,7 +7,8 @@
          On success the form is replaced by its thank-you line (data-done="..." / data-done-es="..." override it).
      <button data-send>            opens the "Send this song" sheet (data-send="Ruby" adds a Crasher's name)
      <button data-play>            plays / pauses the shared song; .is-on while playing
-     <button data-notify="Starry Plush" data-list="store">   opens a one-field email sheet for that item
+     <button data-notify="Starry Plush" data-list="store">   opens a one-field email sheet for that item.
+                                   The value is what gets counted, so keep it in English; data-label is the name shown.
      <div class="gy-player"></div> is filled with the full song player
    JS: GY.track(name, item), GY.send(name), GY.notify(item, list), GY.song (play/pause/toggle), GY.es
    Every string is English / Spanish by ?lang=es, the same rule as the rest of the site. */
@@ -26,6 +27,7 @@
   /* ---- counting: our own server, no cookies, no visitor ids (children use this site) ---- */
   GY.track = function (name, item) {
     var body = JSON.stringify({ e: name, p: location.pathname, i: item || "" });
+    if (window.gtag && name !== "view") gtag("event", name, item ? { item: item } : {});
     try {
       if (/^(localhost|127\.)/.test(location.hostname)) { (GY.log = GY.log || []).push(body); return; }
       if (!navigator.sendBeacon || !navigator.sendBeacon(ROOT + "api/event.php", body))
@@ -123,7 +125,8 @@
     d.appendChild(to); d.appendChild(from);
     function url() {
       var u = new URL("song.html", /^(localhost|127\.)/.test(location.hostname) ? ROOT : "https://gywbt.com/"), a = $("input", to).value.trim(), b = $("input", from).value.trim();
-      if (a) u.searchParams.set("to", a); if (b) u.searchParams.set("from", b); if (ES) u.searchParams.set("lang", "es");
+      var h = new URLSearchParams();      // names go after the "#", which browsers never send to a server
+      if (a) h.set("to", a); if (b) h.set("from", b); if (ES) u.searchParams.set("lang", "es"); u.hash = h.toString();
       return u.href;
     }
     var msg = t("Glad you were born today. Press play:", "Feliz que naciste hoy. Dale play:");
@@ -145,25 +148,108 @@
     d.appendChild(row); d.appendChild(done); d.showModal();
   };
 
-  GY.notify = function (item, list) {
-    var d = sheet(t("Tell me when it lands", "Avísame cuando llegue"), item);
+  GY.notify = function (item, list, label) {
+    var d = sheet(t("Tell me when it lands", "Avísame cuando llegue"), label || item);
     var f = el("form", "gy-form"); f.setAttribute("data-list", list || "store"); f.setAttribute("data-item", item || "");
-    f.appendChild(field(t("Your email", "Tu correo"), "email", "email", { required: "", autocomplete: "email", maxlength: 200 }));
+    f.appendChild(field(t("Email", "Correo"), "email", "email", { required: "", autocomplete: "email", maxlength: 200 }));
     f.appendChild(el("button", "gy-btn", t("Notify me", "Avísame")));
     d.appendChild(f); dress(f); d.showModal();
   };
+
+  /* ---- age and consent ----
+     The year itself is never sent or stored, only "adult" or "kid", for this visit, so the answer cannot be retried. */
+  var KID = t("Thanks! Ask a grown-up to do this part with you.", "¡Gracias! Pídele a un adulto que haga esta parte contigo.");
+  GY.age = function (year) {
+    var v = null; try { v = sessionStorage.getItem("gy-age"); } catch (e) {}
+    if (v || year == null) return v || GY._age || null;
+    v = new Date().getFullYear() - Number(year) > 18 ? "adult" : "kid";      // ">" so nobody still 17 this year passes
+    GY._age = v; try { sessionStorage.setItem("gy-age", v); } catch (e) {}
+    return v;
+  };
+  function yearField() {
+    return field(t("Year you were born", "Año en que naciste"), "born", "number", { required: "", min: 1900, max: new Date().getFullYear(), inputmode: "numeric", autocomplete: "off", "class": "gy-year" });
+  }
+
+  /* Google Analytics: grown-ups' pages only, and only after a visitor who answered the age question says yes.
+     Nothing is requested from Google before that. Leave GA_ID empty to switch the whole thing off. */
+  var GA_ID = "G-FR2SL3ZB1D", CK = "gy-analytics", YEAR = 365 * 864e5;
+  var GROWN = /\/adult\/|\/(song|store|hire)\.html$/.test(location.pathname);
+  function choice(v) {
+    try {
+      if (v) { localStorage.setItem(CK, JSON.stringify({ v: v, at: Date.now() })); return v; }
+      var c = JSON.parse(localStorage.getItem(CK) || "null");
+      return c && Date.now() - c.at < YEAR ? c.v : null;
+    } catch (e) { return v || null; }
+  }
+  function clean(u) { try { var x = new URL(u); return x.origin + x.pathname; } catch (e) { return ""; } }   // names in song links never reach Google
+  function startGA() {
+    if (window.gtag || !GA_ID) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+    gtag("js", new Date());
+    gtag("config", GA_ID, { page_location: clean(location.href), page_referrer: clean(document.referrer), allow_google_signals: false, allow_ad_personalization_signals: false });
+    if (!/(^|\.)gywbt\.com$/.test(location.hostname)) return;      // previews never send
+    var s = el("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID; document.head.appendChild(s);
+  }
+  function stopGA() {
+    window["ga-disable-" + GA_ID] = true;
+    document.cookie.split(";").forEach(function (c) {
+      var n = c.split("=")[0].trim(); if (n.indexOf("_ga") !== 0) return;
+      ["", "; domain=" + location.hostname, "; domain=." + location.hostname].forEach(function (d) { document.cookie = n + "=; Max-Age=0; path=/" + d; });
+    });
+  }
+  // Asked once the visitor has moved past the first screen, so it never sits on the page's main button or form.
+  function laterGA() {
+    if (!GA_ID || !GROWN) return;
+    if (choice()) { askGA(); return; }
+    var on = function () { if (window.pageYOffset < window.innerHeight * 1.1) return; window.removeEventListener("scroll", on); askGA(); };
+    window.addEventListener("scroll", on, { passive: true });
+  }
+  function askGA(force) {
+    if (!GA_ID || !GROWN) return;
+    var c = choice();
+    if (!force) {
+      if (GY.age() === "kid" || navigator.globalPrivacyControl || c === "no") return;
+      if (c === "yes") { startGA(); return; }
+    }
+    if ($(".gy-ask")) return;
+    var box = el("form", "gy-ask"); box.setAttribute("role", "region"); box.setAttribute("aria-label", t("Analytics choice", "Opción de análisis"));
+    var p = el("p", "", t("Can we use Google Analytics cookies to see what people enjoy here? Either answer is fine. ", "¿Podemos usar cookies de Google Analytics para ver qué le gusta a la gente? Cualquier respuesta está bien. "));
+    var a = el("a", "", t("Privacy", "Privacidad")); a.href = link("privacy.html"); p.appendChild(a); box.appendChild(p);
+    var y = GY.age() ? null : yearField(), row = el("div", "gy-row");
+    if (y) { $("input", y).required = false; y.hidden = true; box.appendChild(y); }
+    var no = el("button", "gy-btn gy-btn--ghost", t("No, thanks", "No, gracias")), yes = el("button", "gy-btn gy-btn--ghost", t("Yes, that\u2019s fine", "Sí, está bien"));
+    no.type = "button"; no.onclick = function () { choice("no"); stopGA(); box.remove(); };
+    row.appendChild(no); row.appendChild(yes); box.appendChild(row);
+    box.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (y) { var i = $("input", y); if (!i.value) { y.hidden = false; i.required = true; i.focus(); return; } GY.age(i.value); }
+      box.remove();
+      if (GY.age() === "adult") { choice("yes"); window["ga-disable-" + GA_ID] = false; startGA(); } else { choice("no"); stopGA(); }
+    });
+    document.body.appendChild(box); if (force) no.focus();
+  }
 
   /* ---- forms ---- */
   function dress(f) {
     if (f._gy) return; f._gy = 1; f.noValidate = false;
     var trap = el("input", "gy-trap"); trap.name = "website"; trap.tabIndex = -1; trap.autocomplete = "off"; trap.setAttribute("aria-hidden", "true"); f.appendChild(trap);
-    var small = el("p", "gy-fine"); small.appendChild(document.createTextNode(t("For grown-ups: we only use this for what you asked. ", "Para adultos: solo lo usamos para lo que pediste. ")));
+    // Children use this site: a neutral year-of-birth question comes before anything is sent (COPPA, 16 CFR 312.2).
+    var sub = f.querySelector("button:not([type=button])"), line = sub && sub.closest(".gy-form__line"), year = null;
+    if (GY.age() !== "adult") { year = yearField(); f.insertBefore(year, line && line.parentNode === f ? line : sub && sub.parentNode === f ? sub : null); }
+    var small = el("p", "gy-fine"); small.appendChild(document.createTextNode(t("We only use this for what you asked. ", "Solo lo usamos para lo que pediste. ")));
     var a = el("a", "", t("Privacy", "Privacidad")); a.href = link("privacy.html"); small.appendChild(a); f.appendChild(small);
     var err = el("p", "gy-err"); err.setAttribute("role", "alert"); f.appendChild(err);
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var list = f.getAttribute("data-list") || "store", item = f.getAttribute("data-item") || "", b = f.querySelector("button:not([type=button])");
-      var data = new FormData(f); data.set("list", list); if (item) data.set("item", item); data.set("lang", ES ? "es" : "en"); data.set("page", location.pathname);
+      if (year) GY.age($("input", year).value);
+      if (GY.age() !== "adult") {
+        var no = el("p", "gy-ok", KID); no.setAttribute("role", "status"); no.tabIndex = -1; f.replaceWith(no); no.focus({ preventScroll: true });
+        return;
+      }
+      var data = new FormData(f); data.delete("born"); data.set("adult", "1"); data.set("list", list); if (item) data.set("item", item); data.set("lang", ES ? "es" : "en"); data.set("page", location.pathname);
       if (b) b.disabled = true; err.textContent = "";
       fetch(ROOT + "api/signup.php", { method: "POST", body: data }).then(function (r) { return r.json(); }).then(function (r) {
         if (!r || !r.ok) throw 0;
@@ -181,7 +267,7 @@
     var n = e.target.closest && e.target.closest("[data-send],[data-play],[data-notify]"); if (!n) return;
     if (n.hasAttribute("data-play")) GY.song.toggle();
     else if (n.hasAttribute("data-send")) GY.send(n.getAttribute("data-send"));
-    else GY.notify(n.getAttribute("data-notify"), n.getAttribute("data-list"));
+    else GY.notify(n.getAttribute("data-notify"), n.getAttribute("data-list"), n.getAttribute("data-label"));
   });
 
   /* ---- one footer for every page that has a <footer> ---- */
@@ -196,6 +282,7 @@
       .forEach(function (l) { var a = el("a", "", l[1]); a.href = link(l[0]); nav.appendChild(a); });
     var u = new URL(location.href); u.searchParams.set("lang", ES ? "en" : "es");
     var la = el("a", "", ES ? "English" : "Español"); la.href = u.href; la.lang = ES ? "en" : "es"; nav.appendChild(la);
+    if (GA_ID && GROWN) { var cc = el("button", "gy-link", t("Cookie choices", "Opciones de cookies")); cc.type = "button"; cc.onclick = function () { askGA(true); }; nav.appendChild(cc); }
     f.appendChild(nav); f.appendChild(el("small", "", "\u00a9 2026 Glad You Were Born Today"));
   }
 
@@ -205,7 +292,7 @@
     document.querySelectorAll("form.gy-form").forEach(dress);
     var f = $("body > footer"); if (f) footer(f);
     if (saved) showBar();
-    paint(); GY.track("view");
+    paint(); GY.track("view"); laterGA();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

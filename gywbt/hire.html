@@ -3,8 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Hire the Crew — Glad You Were Born Today</title>
-  <meta name="description" content="Bring Starry &amp; the Birthday Crasherz to a real birthday. Three ways to crash a birthday — from a confetti fly-by to the full glow-up. Booking opens soon." />
+  <title>Request a Crash: Birthday Parties | Glad You Were Born Today</title>
+  <meta name="description" content="Somebody&rsquo;s birthday is coming. Pick one of three ways Starry &amp; the Birthday Crasherz crash it and send a request. No payment, booking is not open yet." />
+  <link rel="canonical" href="https://gywbt.com/hire.html" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png?v=1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Glad You Were Born Today" />
+  <meta property="og:title" content="Request a Crash: Birthday Parties | Glad You Were Born Today" />
+  <meta property="og:description" content="Somebody&rsquo;s birthday is coming. Pick one of three ways Starry &amp; the Birthday Crasherz crash it and send a request. No payment, booking is not open yet." />
+  <meta property="og:url" content="https://gywbt.com/hire.html" />
+  <meta property="og:image" content="https://gywbt.com/assets/share/hire.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Request a birthday crash from Starry and the Birthday Crasherz" />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- i18n guard: runs before body parses. Only touches the document when a
        Spanish visitor is detected (?lang=es or stored gywbt-lang='es'); EN
        visitors never get this class, so EN rendering/behavior is unchanged. -->
@@ -18,28 +30,16 @@
     if (gywbtLang() === 'es') document.documentElement.classList.add('sw-i18n-pending');
   })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
   <style>
     :root {
-      --bg: #1D2B50;
-      --bg-deep: #141E3A;
-      --cream: #FFF9EE;
-      --cream-soft: #c9c4d8;
-      --gold: #e6c46a;
-      --gold-deep: #b8862e;
-      --pink: #E84A9B;
-      --ivory: #FFFDF6;
+      --bg: #1D2B50; --bg-deep: #141E3A; --cream: #FFF9EE; --cream-soft: #c9c4d8; --gold: #e6c46a; --ink: #1D2B50;
       --font-display: "Baloo 2", ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
       --font-royal: "Cormorant Garamond", Georgia, serif;
       --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; background: var(--bg); color: var(--cream); font-family: var(--font-body); }
-    /* i18n: hides only the elements being swapped (visibility, not display,
-       so nothing reflows) for the instant between paint and the swap script
-       running at the end of body — EN visitors never carry this class. */
     .sw-i18n-pending [data-i18n] { visibility: hidden; }
 
     .night { position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -54,65 +54,110 @@
     @keyframes twinkle { 0%, 100% { opacity: .18; } 50% { opacity: .55; } }
     @media (prefers-reduced-motion: reduce) { .star { animation: none; } }
 
-    .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
+    .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
     a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    h1, h2, h3 { font-family: var(--font-display); margin: 0; }
 
-    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 300px); align-items: center;
-            gap: clamp(18px, 4vw, 44px); padding: clamp(30px, 7vh, 84px) 0 clamp(18px, 3vh, 36px); }
-    @media (max-width: 700px) { .hero { grid-template-columns: 1fr; } .hero__art { order: -1; max-width: 210px; margin: 0 auto; } }
-    .hero__eyebrow { font-family: var(--font-display); font-weight: 700; font-size: .8rem;
-                     letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
-    .hero h1 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.01em;
-               font-size: clamp(2.4rem, 6.4vw, 4rem); line-height: 1; margin: 14px 0 0; }
-    .hero p { margin-top: 18px; font-size: clamp(1rem, 1.35vw, 1.18rem); line-height: 1.6;
-              color: color-mix(in srgb, var(--cream) 80%, var(--cream-soft)); max-width: 52ch; }
-    .hero__art img { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 34px rgba(0,0,0,.5)); }
+    /* ---- first screen: headline, package picker, request form ---- */
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); grid-template-areas: "intro form" "picks form";
+            grid-template-rows: auto 1fr; gap: 18px clamp(20px, 4vw, 52px); padding-top: clamp(20px, 5vh, 52px); }
+    .intro { grid-area: intro; }
+    .hero__eyebrow { font-family: var(--font-display); font-weight: 700; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+    .hero h1 { font-weight: 800; font-size: clamp(2.1rem, 5.4vw, 3.6rem); line-height: 1.02; margin-top: 10px; }
+    .intro p { margin: 12px 0 0; font-size: 1.05rem; line-height: 1.55; max-width: 48ch; }
 
-    .sect { display: flex; align-items: center; gap: 14px; margin: clamp(22px, 4vh, 44px) 0 8px; }
-    .sect h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.3rem, 2.6vw, 1.8rem); margin: 0; }
-    .sect::after { content: ""; flex: 1; height: 1px;
-                   background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 55%, transparent), transparent); }
-    .sect__note { margin: 0 0 10px; color: var(--cream-soft); font-size: .95rem; }
+    .picks { grid-area: picks; align-self: start; border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 10px; }
+    .picks legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .pick { position: relative; display: flex; align-items: center; gap: 14px; padding: 10px 14px 10px 10px; border-radius: 16px; cursor: pointer;
+            border: 2px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); }
+    .pick input { order: 3; flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--gold); cursor: pointer; }
+    .pick img { flex: none; width: 92px; height: 62px; border-radius: 10px; object-fit: cover; }
+    .pick__t { flex: 1; min-width: 0; }
+    .pick b { font-family: var(--font-display); font-size: 1.08rem; margin-right: 8px; }
+    .pick small { display: block; font-size: 1rem; line-height: 1.4; color: var(--cream-soft); }
+    .pick:has(input:checked) { border-color: var(--gold); background: rgba(230,196,106,.14); }
+    .pick:has(input:focus-visible), .who label:has(input:focus-visible) { outline: 3px solid #FFC93C; outline-offset: 2px; }
+    .plan__flag { display: inline-block; font-family: var(--font-display); font-weight: 700; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+                  color: var(--bg); background: var(--gold); padding: 3px 9px; border-radius: 999px; vertical-align: 2px; }
 
-    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2.2vw, 22px);
-             padding: clamp(10px, 2vh, 22px) 0 10px; }
-    @media (max-width: 860px) { .plans { grid-template-columns: 1fr; } }
-    .plan { position: relative; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden;
-            background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10); }
-    .plan--big { border-color: color-mix(in srgb, var(--gold) 55%, transparent);
-                 box-shadow: 0 18px 44px rgba(230,196,106,.12); }
-    .plan__flag { position: absolute; top: 16px; right: 16px; font-family: var(--font-display); font-weight: 700;
-                  font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
-                  color: var(--bg); background: var(--gold); padding: 6px 12px; border-radius: 999px; }
-    .plan__pic { aspect-ratio: 16 / 10; overflow: hidden; }
+    .request { grid-area: form; align-self: start; padding: clamp(18px, 2.6vw, 28px); border-radius: 24px; background: var(--cream); color: var(--ink);
+               box-shadow: 0 22px 50px rgba(0,0,0,.35); scroll-margin-top: 72px; }
+    .request h2 { font-size: 1.65rem; line-height: 1.15; }
+    .request > p { margin: 6px 0 14px; line-height: 1.45; color: #33415F; }
+    .request .gy-field { min-width: 0; }
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 10px; align-items: end; }
+    .row input { -webkit-appearance: none; appearance: none; height: 48px; }
+    .hint { margin: -6px 0 12px; font-size: .86rem; color: #46557C; }
+    .who { border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
+    .who legend { padding: 0; margin-bottom: 5px; font-weight: 700; font-size: .9rem; }
+    .who div { display: flex; flex-wrap: wrap; gap: 8px; }
+    .who label { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border: 1.5px solid #8A93AE; border-radius: 999px; background: #fff; font-weight: 600; cursor: pointer; }
+    .who label:has(input:checked) { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .who input { margin: 0; width: 16px; height: 16px; accent-color: #F2BC36; }
+    .request .gy-form > .gy-btn { width: 100%; margin-top: 2px; }
+
+    /* ---- a look at a crash ---- */
+    .film { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(18px, 4vw, 40px); margin-top: clamp(36px, 7vh, 72px); }
+    .film img { width: 100%; height: auto; border-radius: 20px; display: block; }
+    .film h2, .sect h2, .know h2 { font-weight: 700; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.15; }
+    .film p { margin: 10px 0 0; line-height: 1.55; color: var(--cream-soft); }
+    .film__crew { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream); text-underline-offset: 4px; }
+
+    .sect { margin: clamp(36px, 7vh, 72px) 0 4px; }
+    .sect__note { margin: 0 0 16px; line-height: 1.5; color: var(--cream-soft); }
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2.2vw, 22px); }
+    .plan { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+    .plan--big { border-color: color-mix(in srgb, var(--gold) 65%, transparent); }
+    .plan > .plan__flag { align-self: flex-start; margin: 14px 0 -8px 20px; }
+    .plan__pic { order: -1; aspect-ratio: 16 / 10; overflow: hidden; }
     .plan__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .plan__body { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 24px; }
-    .plan h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; margin: 0; }
-    .plan__tag { font-family: var(--font-royal); font-style: italic; color: var(--gold); margin-top: 4px; }
-    .plan ul { margin: 14px 0 0; padding: 0; list-style: none; flex: 1; }
-    .plan li { padding: 7px 0 7px 26px; position: relative; color: var(--cream-soft); font-size: .94rem; line-height: 1.45;
-               border-bottom: 1px solid rgba(255,255,255,.06); }
-    .plan li:last-child { border-bottom: 0; }
-    .plan li::before { content: "★"; position: absolute; left: 2px; top: 7px; color: var(--gold); font-size: .8rem; }
+    .plan__body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+    .plan h3 { font-weight: 800; font-size: 1.4rem; }
+    .plan__tag { font-family: var(--font-royal); font-style: italic; font-size: 1.1rem; color: var(--gold); }
+    .plan ul { margin: 10px 0 14px; padding: 0; list-style: none; flex: 1; }
+    .plan li { position: relative; padding: 4px 0 4px 22px; line-height: 1.4; color: var(--cream-soft); }
+    .plan li::before { content: "★"; position: absolute; left: 0; top: 5px; color: var(--gold); font-size: .8rem; }
+    .plan__pick { min-height: 44px; }
 
-    .band { margin: clamp(30px, 6vh, 64px) 0 0; background: rgba(255,255,255,.05);
-            border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
-            border-radius: 26px; padding: clamp(24px, 4vw, 44px);
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
-    .band h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); margin: 0; }
-    .band p { margin: 8px 0 0; color: var(--cream-soft); max-width: 50ch; }
-    .band__actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .band a { text-decoration: none; font-weight: 600; color: var(--bg); background: var(--gold);
-              padding: 13px 24px; border-radius: 999px; white-space: nowrap; }
-    .band a.alt { color: var(--cream); background: transparent; border: 1px solid rgba(255,255,255,.3); }
-    .soon { display: inline-block; font-family: var(--font-display); font-weight: 700; font-size: .74rem;
-            letter-spacing: .16em; text-transform: uppercase; color: var(--gold);
-            border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-            padding: 7px 14px; border-radius: 999px; margin-bottom: 12px; }
+    .know { margin-top: clamp(36px, 7vh, 72px); }
+    .know dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 8px 0 0; }
+    .know dl div { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+    .know dt { font-family: var(--font-display); font-weight: 700; color: var(--gold); }
+    .know dd { margin: 2px 0 0; line-height: 1.45; }
 
-    footer { position: relative; z-index: 1; text-align: center; padding: clamp(30px, 6vh, 60px) 18px 34px;
-             color: color-mix(in srgb, var(--cream) 55%, transparent); font-size: .85rem; }
-    footer b { font-family: var(--font-display); }
+    .band--mission { margin-top: clamp(36px, 7vh, 64px); padding: clamp(22px, 4vw, 44px); border-radius: 26px; border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+                     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; background: rgba(255,255,255,.05); }
+    .band--mission .hero__eyebrow { display: block; }
+    .band--mission h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-top: 4px; }
+    .band--mission p { margin: 8px 0 0; max-width: 56ch; line-height: 1.55; color: var(--cream-soft); }
+    .band--mission a { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 24px; border-radius: 999px; text-decoration: none; font-weight: 700; color: var(--ink); background: var(--gold); }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "picks" "form"; grid-template-rows: none; gap: 12px; }
+      .film, .plans { grid-template-columns: minmax(0, 1fr); }
+      .plan--big { order: -1; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding-top: 14px; }
+      .intro p { margin-top: 8px; font-size: 1rem; line-height: 1.45; }
+      /* the picker becomes three names in a row; the full packages are further down */
+      .picks { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 6px; }
+      .picks legend + .pick { min-width: 0; }
+      .pick { justify-content: center; text-align: center; min-height: 52px; padding: 6px; }
+      .pick img, .pick small, .pick .plan__flag { display: none; }
+      .pick input { position: absolute; opacity: 0; }
+      .pick b { margin: 0; font-size: .95rem; line-height: 1.15; }
+      .who div { gap: 6px; }
+      .who label { position: relative; padding: 0 12px; font-size: .95rem; }
+      .who input { position: absolute; opacity: 0; }
+      .plan__pic { aspect-ratio: 3 / 1; }
+      .plan__body { padding: 14px 16px 16px; }
+      .plan li { padding-top: 2px; padding-bottom: 2px; }
+      .film img { aspect-ratio: 2 / 1; object-fit: cover; }
+      .film, .sect, .know, .band--mission { margin-top: 28px; }
+      .know dl { grid-template-columns: minmax(0, 1fr); }
+      .know dl div { padding: 8px 0; }
+    }
   </style>
   <script src="site.js?v=1" defer></script>
 </head>
@@ -122,78 +167,136 @@
   <span class="star star--c"></span><span class="star star--d"></span>
 
   <div class="wrap">
-    <header class="hero">
-      <div>
-        <span class="hero__eyebrow" data-i18n="hero_eyebrow">Hire Starry &amp; the Birthday Crasherz</span>
-        <h1 data-i18n="hero_h1">Somebody&rsquo;s birthday is coming.</h1>
-        <p data-i18n="hero_p">You know exactly whose. The one who plans everyone else&rsquo;s cake and never gets a candle of their own. Pick the date, keep the secret, and let Starry and the Birthday Crasherz come over the fence. They&rsquo;ll handle everything between the first cannon and the last wave goodbye, and they never leave before the song.</p>
-      </div>
-      <div class="hero__art">
-        <img src="assets/characters/starry.webp" alt="Starry — a golden star in a party hat, holding balloons and a gift" data-i18n-alt="hero_art_alt" />
-      </div>
-    </header>
+    <main>
+      <div class="hero">
+        <header class="intro">
+          <span class="hero__eyebrow" data-i18n="hero_eyebrow">Hire Starry &amp; the Birthday Crasherz</span>
+          <h1 data-i18n="hero_h1">Somebody&rsquo;s birthday is coming.</h1>
+          <p data-i18n="hero_p">You know exactly whose. Pick the date, keep the secret, and let Starry and the Birthday Crasherz come over the fence.</p>
+        </header>
 
-    <div class="sect"><h2 data-i18n="sect_h2">Three ways to crash</h2></div>
-    <p class="sect__note" data-i18n="sect_note">Every crash is planned with you, sized to the room, and always a surprise to exactly one person.</p>
+        <fieldset class="picks">
+          <legend data-i18n="pick_legend">Pick your crash</legend>
+          <label class="pick">
+            <input type="radio" name="package" value="The Fly-By" id="pkg-fly" form="crash-form" />
+            <img src="adult/assets/glowup.webp" width="1920" height="1080" alt="" />
+            <span class="pick__t"><b data-i18n="plan1_h3">The Fly-By</b><small data-i18n="short1">One Crasher, a confetti moment and the song, sung loud.</small></span>
+          </label>
+          <label class="pick">
+            <input type="radio" name="package" value="The Full Crash" id="pkg-full" form="crash-form" checked />
+            <img src="adult/assets/photo.webp" width="1920" height="1080" alt="" />
+            <span class="pick__t"><b data-i18n="plan2_h3">The Full Crash</b><span class="plan__flag" data-i18n="plan2_flag">The classic</span><small data-i18n="short2">Starry + three Crashers, cannons, streamers, photo hour.</small></span>
+          </label>
+          <label class="pick">
+            <input type="radio" name="package" value="The Glow-Up" id="pkg-glow" form="crash-form" />
+            <img src="adult/assets/patio.webp" width="1920" height="1080" alt="" />
+            <span class="pick__t"><b data-i18n="plan3_h3">The Glow-Up</b><small data-i18n="short3">The crew rebuilds the room, then the Full Crash on top.</small></span>
+          </label>
+        </fieldset>
 
-    <main class="plans">
+        <section class="request" id="request" aria-labelledby="request-h">
+          <h2 id="request-h" data-i18n="form_h">Request a crash</h2>
+          <p data-i18n="form_intro">No payment. Booking is not open yet, and we&rsquo;ll write when it opens in your area.</p>
+          <form class="gy-form" id="crash-form" data-list="booking" data-done="Request in! Nothing to pay and nothing booked yet. We'll write when booking opens in your area. Keep the secret." data-done-es="¡Solicitud recibida! No hay nada que pagar ni nada reservado todavía. Te escribiremos cuando las reservas abran en tu zona. Guarda el secreto.">
+            <div class="row">
+              <label class="gy-field"><span data-i18n="f_date">Birthday date</span><input type="date" name="date" required aria-describedby="date-hint" /></label>
+              <label class="gy-field"><span data-i18n="f_city">City or ZIP</span><input type="text" name="city" required maxlength="80" autocomplete="address-level2" /></label>
+            </div>
+            <p class="hint" id="date-hint" data-i18n="f_date_hint">Any year works for the date.</p>
+            <fieldset class="who">
+              <legend data-i18n="f_who">Who&rsquo;s it for?</legend>
+              <div>
+                <label><input type="radio" name="who" value="A kid" required /><span data-i18n="who_kid">A kid</span></label>
+                <label><input type="radio" name="who" value="A grown-up" /><span data-i18n="who_adult">A grown-up</span></label>
+                <label><input type="radio" name="who" value="The whole family" /><span data-i18n="who_family">The whole family</span></label>
+              </div>
+            </fieldset>
+            <label class="gy-field"><span data-i18n="f_email">Email</span><input type="email" name="email" required autocomplete="email" maxlength="200" /></label>
+            <button class="gy-btn" data-i18n="f_btn">Request my crash</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="film">
+        <img src="adult/assets/photo.webp" width="1920" height="1080" alt="A frame from the animated film: party guests crowding into photos with Starry and the Birthday Crasherz" data-i18n-alt="film_alt" loading="lazy" />
+        <div>
+          <h2 data-i18n="film_h">See how a crash goes</h2>
+          <p data-i18n="film_p">It&rsquo;s a short animated film: a grown-up&rsquo;s birthday that almost passes quietly, until Starry shows up.</p>
+          <div class="gy-row"><a class="gy-btn" href="adult/" data-i18n="film_btn">Watch the grown-ups story</a><a class="film__crew" href="adult/crew.html" data-i18n="film_crew">Meet the crew</a></div>
+        </div>
+      </section>
+
+      <div class="sect"><h2 data-i18n="sect_h2">Three ways to crash</h2></div>
+      <p class="sect__note" data-i18n="sect_note">Every crash is planned with you, sized to the room, and always a surprise to exactly one person.</p>
+    <div class="plans">
       <article class="plan">
-        <div class="plan__pic"><img src="adult/assets/glowup.webp" alt="Starry and the Birthday Crasherz arriving at a backyard party" data-i18n-alt="plan1_alt" loading="lazy" /></div>
+        <div class="plan__pic"><img src="adult/assets/glowup.webp" alt="Starry and the Birthday Crasherz arriving at a backyard party" data-i18n-alt="plan1_alt" width="1920" height="1080" loading="lazy" /></div>
         <div class="plan__body">
-          <h3 data-i18n="plan1_h3">The Fly-By</h3>
+          <h3 id="plan1-h" data-i18n="plan1_h3">The Fly-By</h3>
           <div class="plan__tag" data-i18n="plan1_tag">for the quiet ones</div>
           <ul>
             <li data-i18n="plan1_li1">One Crasher, matched to the birthday month</li>
             <li data-i18n="plan1_li2">Confetti moment + the song, sung loud</li>
             <li data-i18n="plan1_li3">A birthday card from the whole crew</li>
           </ul>
+          <button class="gy-btn gy-btn--ghost plan__pick" type="button" data-pick="pkg-fly" aria-describedby="plan1-h" data-i18n="pick">Request this one</button>
         </div>
       </article>
 
       <article class="plan plan--big">
         <span class="plan__flag" data-i18n="plan2_flag">The classic</span>
-        <div class="plan__pic"><img src="adult/assets/photo.webp" alt="Party guests crowding into photos with Starry and the Birthday Crasherz" data-i18n-alt="plan2_alt" loading="lazy" /></div>
+        <div class="plan__pic"><img src="adult/assets/photo.webp" alt="Party guests crowding into photos with Starry and the Birthday Crasherz" data-i18n-alt="plan2_alt" width="1920" height="1080" loading="lazy" /></div>
         <div class="plan__body">
-          <h3 data-i18n="plan2_h3">The Full Crash</h3>
+          <h3 id="plan2-h" data-i18n="plan2_h3">The Full Crash</h3>
           <div class="plan__tag" data-i18n="plan2_tag">the one from the film</div>
           <ul>
             <li data-i18n="plan2_li1">Starry + three Crashers burst in mid-party</li>
             <li data-i18n="plan2_li2">Confetti cannons, streamers, the anthem</li>
-            <li data-i18n="plan2_li3">Photo hour — the album nobody agrees on</li>
+            <li data-i18n="plan2_li3">Photo hour, the album nobody agrees on</li>
             <li data-i18n="plan2_li4">Send-off wave from the lawn</li>
           </ul>
+          <button class="gy-btn gy-btn--ghost plan__pick" type="button" data-pick="pkg-full" aria-describedby="plan2-h" data-i18n="pick">Request this one</button>
         </div>
       </article>
 
       <article class="plan">
-        <div class="plan__pic"><img src="adult/assets/patio.webp" alt="A patio party glowing after the crash" data-i18n-alt="plan3_alt" loading="lazy" /></div>
+        <div class="plan__pic"><img src="adult/assets/patio.webp" alt="A patio party glowing after the crash" data-i18n-alt="plan3_alt" width="1920" height="1080" loading="lazy" /></div>
         <div class="plan__body">
-          <h3 data-i18n="plan3_h3">The Glow-Up</h3>
+          <h3 id="plan3-h" data-i18n="plan3_h3">The Glow-Up</h3>
           <div class="plan__tag" data-i18n="plan3_tag">total transformation</div>
           <ul>
             <li data-i18n="plan3_li1">The crew arrives early and rebuilds the room</li>
             <li data-i18n="plan3_li2">Cake tower, balloon arches, dance floor</li>
             <li data-i18n="plan3_li3">The Full Crash, on top of all of it</li>
           </ul>
+          <button class="gy-btn gy-btn--ghost plan__pick" type="button" data-pick="pkg-glow" aria-describedby="plan3-h" data-i18n="pick">Request this one</button>
         </div>
       </article>
-    </main>
+    </div>
 
-    <section class="band" id="book">
-      <div>
-        <span class="soon" data-i18n="soon_badge">Booking opens soon</span>
-        <h2 data-i18n="band_h2">The cannons are almost loaded.</h2>
-        <p data-i18n="band_p">We&rsquo;re taking our first crash requests very soon. Until then, see Starry and the Birthday Crasherz in action — or meet them one by one.</p>
-      </div>
-      <div class="band__actions">
-        <a href="adult/" data-i18n="band_link1">Watch a real crash</a>
-        <a class="alt" href="adult/crew.html" data-i18n="band_link2">Meet the crew</a>
-        <a class="alt" href="mission.html" data-i18n="band_link3">Our mission</a>
-      </div>
-    </section>
+
+      <section class="know">
+        <h2 data-i18n="know_h">Good to know</h2>
+        <dl>
+          <div><dt data-i18n="know1_t">What&rsquo;s included</dt><dd data-i18n="know1_d">Everything listed in each package above.</dd></div>
+          <div><dt data-i18n="know2_t">Where</dt><dd data-i18n="know2_d">We&rsquo;ll confirm whether we reach your area when we write back.</dd></div>
+          <div><dt data-i18n="know3_t">How much notice</dt><dd data-i18n="know3_d">We&rsquo;ll confirm that when we write back.</dd></div>
+          <div><dt data-i18n="know4_t">Payment</dt><dd data-i18n="know4_d">Nothing now. A request doesn&rsquo;t hold the date.</dd></div>
+        </dl>
+      </section>
+
+      <section class="band--mission" id="mission">
+        <div>
+          <span class="hero__eyebrow" data-i18n="mission_eyebrow">The mission</span>
+          <h2 data-i18n="mission_h">No birthday alone. Ever.</h2>
+          <p data-i18n="mission_p">The song is a promise, and we keep it with Compassion International. About $43 a month sponsors a child: school, meals, and a letter tied to their birthday. Crash one for someone who's never had a party.</p>
+        </div>
+        <a href="https://www.compassion.com/sponsor-a-child/" target="_blank" rel="noopener noreferrer" data-i18n="mission_cta">Sponsor a birthday &rarr;</a>
+      </section>
+    </main>
   </div>
 
-  <footer data-i18n="footer">&copy; 2026 <b>Glad You Were Born Today</b> &middot; From Starry &amp; the Birthday Crasherz</footer>
+  <footer>&copy; 2026 <b>Glad You Were Born Today</b></footer>
 
   <script src="nav.js?v=23"></script>
   <script>
@@ -206,48 +309,68 @@
     if (gywbtLang() !== 'es') { document.documentElement.classList.remove('sw-i18n-pending'); return; }
 
     var ES = {
-      title: "Contrata a la Tripulación — Glad You Were Born Today",
+      title: "Pide un colado: fiestas de cumpleaños | Glad You Were Born Today",
       hero_eyebrow: "Contrata a Starry y los Birthday Crasherz",
       hero_h1: "Se acerca el cumpleaños de alguien.",
-      hero_p: "Tú sabes exactamente de quién. De quien planea el pastel de todos y nunca recibe una vela propia. Elige la fecha, guarda el secreto, y deja que Starry y los Birthday Crasherz salten la cerca. Se encargan de todo entre el primer cañón y el último adiós, y nunca se van sin cantar la canción.",
-      hero_art_alt: "Starry — una estrella dorada con gorro de fiesta, sosteniendo globos y un regalo",
+      hero_p: "Tú sabes exactamente de quién. Elige la fecha, guarda el secreto, y deja que Starry y los Birthday Crasherz salten la cerca.",
+      pick_legend: "Elige tu colado",
+      plan1_h3: "El Sobrevuelo",
+      plan2_h3: "El Colado Completo",
+      plan3_h3: "La Transformación",
+      plan2_flag: "El clásico",
+      short1: "Un Crasher, un momento de confeti y la canción a todo volumen.",
+      short2: "Starry + tres Crashers, cañones, serpentinas, hora de fotos.",
+      short3: "La tripulación rehace el salón y encima va el Colado Completo.",
+      form_h: "Pide un colado",
+      form_intro: "Las reservas todavía no abren y no se paga nada. Te escribimos cuando abran en tu zona.",
+      f_date: "Fecha del cumpleaños",
+      f_date_hint: "Sirve cualquier año.",
+      f_city: "Ciudad o código postal",
+      f_who: "¿Para quién es?",
+      who_kid: "Un niño",
+      who_adult: "Un adulto",
+      who_family: "Toda la familia",
+      f_email: "Correo",
+      f_btn: "Pedir mi colado",
+      film_h: "Mira cómo es un colado",
+      film_p: "Es una película animada corta: un cumpleaños para un adulto que casi pasa en silencio, hasta que llega Starry.",
+      film_btn: "Ver la historia para adultos",
+      film_crew: "Conoce a la Tripulación",
+      film_alt: "Fotograma de la película animada: invitados tomándose fotos con Starry y los Birthday Crasherz",
       sect_h2: "Tres formas de colarse",
       sect_note: "Cada colado se planea contigo, se ajusta al espacio, y siempre es una sorpresa para una sola persona.",
       plan1_alt: "Los Crashers llegando a una fiesta en el patio trasero",
-      plan1_h3: "El Sobrevuelo",
       plan1_tag: "para los más discretos",
       plan1_li1: "Un Crasher, elegido según el mes de cumpleaños",
       plan1_li2: "Un momento de confeti + la canción, cantada a todo volumen",
       plan1_li3: "Una tarjeta de cumpleaños de parte de toda la tripulación",
-      plan2_flag: "El clásico",
       plan2_alt: "Invitados de la fiesta amontonándose para tomarse fotos con los Crashers",
-      plan2_h3: "El Colado Completo",
       plan2_tag: "el de la película",
       plan2_li1: "Starry + tres Crashers irrumpen a mitad de la fiesta",
       plan2_li2: "Cañones de confeti, serpentinas, el himno",
-      plan2_li3: "La hora de las fotos — el álbum en el que nadie se pone de acuerdo",
+      plan2_li3: "La hora de las fotos, el álbum en el que nadie se pone de acuerdo",
       plan2_li4: "Despedida con la mano desde el jardín",
       plan3_alt: "Una fiesta de patio resplandeciente después del colado",
-      plan3_h3: "La Transformación",
       plan3_tag: "transformación total",
       plan3_li1: "La tripulación llega temprano y reconstruye el salón",
       plan3_li2: "Torre de pastel, arcos de globos, pista de baile",
       plan3_li3: "El Colado Completo, además de todo esto",
-      soon_badge: "Las reservas abren pronto",
-      band_h2: "Los cañones ya casi están cargados.",
-      band_p: "Muy pronto empezaremos a recibir las primeras solicitudes de colado. Mientras tanto, mira a Starry y a los Birthday Crasherz en acción — o conócelos uno por uno.",
-      band_link1: "Mira un colado real",
-      band_link2: "Conoce a la Tripulación",
-      band_link3: "Nuestra misión",
-      footer: "&copy; 2026 <b>Glad You Were Born Today</b> &middot; De parte de Starry y los Birthday Crasherz"
+      pick: "Pedir este",
+      know_h: "Antes de pedirlo",
+      know1_t: "Qué incluye", know1_d: "Lo que aparece en cada paquete de arriba.",
+      know2_t: "Dónde", know2_d: "Te confirmamos si llegamos a tu zona cuando te respondamos.",
+      know3_t: "Con cuánta anticipación", know3_d: "Te lo confirmamos cuando te respondamos.",
+      know4_t: "Pago", know4_d: "Nada por ahora. Pedirlo no reserva la fecha.",
+      mission_eyebrow: "La misión",
+      mission_h: "Ningún cumpleaños solo. Jamás.",
+      mission_p: "La canción es una promesa y la cumplimos junto con Compassion International. Cerca de $43 al mes patrocina a un niño: escuela, comida, y una carta ligada a su cumpleaños. Cuélate en uno para alguien que nunca ha tenido una fiesta.",
+      mission_cta: "Patrocina un cumpleaños &rarr;"
     };
 
     document.title = ES.title;
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var key = el.getAttribute('data-i18n');
-      if (!(key in ES)) return;
-      var attr = el.getAttribute('data-i18n-attr');
-      if (attr) el.setAttribute(attr, ES[key]); else el.innerHTML = ES[key];
+      if (key in ES) el.innerHTML = ES[key];
     });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
       var key = el.getAttribute('data-i18n-alt');
@@ -255,6 +378,16 @@
     });
     document.documentElement.classList.remove('sw-i18n-pending');
   })();
+
+  // "Request this one" picks the package and takes you to the form
+  document.querySelectorAll('[data-pick]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var radio = document.getElementById(b.getAttribute('data-pick'));
+      radio.checked = true;
+      radio.focus({ preventScroll: true });
+      document.getElementById('request').scrollIntoView({ block: 'start' });
+    });
+  });
   </script>
   <script src="pizzazz.js?v=7" defer></script>
 </body>

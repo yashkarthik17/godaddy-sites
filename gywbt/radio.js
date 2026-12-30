@@ -11,6 +11,9 @@
    (and without a music-box tune) is left off the dial. Kids Station clips
    must be clean versions.
 
+   The one exception is our own song (genre "ours"): it leads every station and
+   plays the site's theme file, so it has no RADIO_CLIPS line and no outside link.
+
    RADIO_TRACKS holds Spotify track IDs. They only add an "Open in Spotify"
    link for the full song. */
 var RADIO_CLIPS = {
@@ -153,6 +156,8 @@ var RADIO_TRACKS = {
 (function () {
   'use strict';
   var ES = /[?&]lang=es/.test(location.search);
+  // our own song is served by this site; the address is relative to this script, so adult/radio.html finds it too
+  var OURS = new URL('adult/assets/audio/' + (ES ? 'theme-es.m4a' : 'theme.m4a') + '?v=1', document.currentScript.src).href;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var L = ES ? {
@@ -163,7 +168,7 @@ var RADIO_TRACKS = {
     sMbOn: 'Sonando en la cajita de música de la radio.',
     sTuning: 'Sintonizando…', sAir: 'Al aire: ',
     sTap: 'Toca el botón de play para empezar.',
-    clipNote: 'Adelanto de 30 segundos. Canción completa:', aPlay: 'Reproducir', aPause: 'Pausar',
+    clipNote: 'Adelanto de 30 segundos. Canción completa:', ourNote: 'Adelanto de 1:05. La canción completa aún no ha salido.', send: 'Enviar esta canción', aPlay: 'Reproducir', aPause: 'Pausar',
     listH: { kids: 'Canciones de la Estación de Niños', adults: 'Canciones de la Estación de Grandes' },
     listCount: function (n) { return n + ' canciones'; }, listHint: 'Toca una canción y la radio la sintoniza.',
     listOff: 'aún no está en el dial', moreLang: 'Ver la radio en inglés',
@@ -178,7 +183,7 @@ var RADIO_TRACKS = {
     sMbOn: 'Playing on the radio’s music box.',
     sTuning: 'Tuning in…', sAir: 'On air: ',
     sTap: 'Tap the play button to start.',
-    clipNote: '30-second preview. Full song:', aPlay: 'Play', aPause: 'Pause',
+    clipNote: '30-second preview. Full song:', ourNote: '52-second preview. The full song isn’t out yet.', send: 'Send this song', aPlay: 'Play', aPause: 'Pause',
     listH: { kids: 'Songs on the Kids Station', adults: 'Songs on the Grown-Ups Station' },
     listCount: function (n) { return n + ' songs'; }, listHint: 'Tap a song and the radio tunes to it.',
     listOff: 'not on the dial yet', moreLang: 'Songs in Spanish play on the radio en español',
@@ -189,6 +194,9 @@ var RADIO_TRACKS = {
 
   /* genre: color, short name (knob), full name per band, blurb per band */
   var GENRES = {
+    ours:    { c: '#FF6F91', s: ['Our song', 'Nuestra canción'],
+               all: [['Our Song', 'Ours goes first. Play it, then send it to somebody with a birthday.'],
+                     ['Nuestra canción', 'La nuestra va primero. Escúchala y envíasela a alguien que cumpla años.']] },
     trad:    { c: '#FFC93C', s: ['Classics', 'Clásicos'],
                kids:   [['Classic Birthday Sing-Alongs', 'The songs every kid knows, plus versions from around the world.'],
                         ['Clásicos para cantar en el cumpleaños', 'Las canciones que todo niño conoce, más versiones de todo el mundo.']],
@@ -217,8 +225,8 @@ var RADIO_TRACKS = {
                      ['K-pop, J-pop y el mundo', 'Estrenos internacionales recientes que suenan en las listas de cumpleaños de toda Asia.']] }
   };
   var ORDER = {
-    kids:   ['trad', 'made', 'soul', 'pop', 'rock', 'country', 'global'],
-    adults: ['trad', 'soul', 'hip', 'pop', 'rock', 'country', 'global']
+    kids:   ['ours', 'trad', 'made', 'soul', 'pop', 'rock', 'country', 'global'],
+    adults: ['ours', 'trad', 'soul', 'hip', 'pop', 'rock', 'country', 'global']
   };
 
   /* Songs, from the two station playlists.
@@ -229,6 +237,8 @@ var RADIO_TRACKS = {
      (those play on the Spanish radio only, ?lang=es). */
   var T_ES = 'Tradicional';
   var SONGS = [
+    ["Glad You Were Born Today", "Starry & the Birthday Crasherz", "—", "ours", "ours", "A birthday song from the whole crew, for the person whose day it is.", "Una canción de cumpleaños de toda la tripulación, para quien cumple años hoy.", { ours: 1 }],
+
     ["Happy Birthday to You", "Patty & Mildred J. Hill", "1893", "trad", "trad", "Originally “Good Morning to All”. Dozens of versions exist, from kids’ sing-alongs to jazz.", "Nació como «Good Morning to All». Existen decenas de versiones, desde infantiles hasta jazz.", { mb: 'hbd', q: "Happy Birthday to You song" }],
     ["For He's a Jolly Good Fellow", "Traditional (British/French)", "18th C.", "trad", "trad", "Tune from the French “Marlbrough s'en va-t-en guerre”; a common British and Commonwealth toast.", "La melodía viene de la francesa «Marlbrough s'en va-t-en guerre»; es un brindis muy común en el Reino Unido y la Commonwealth.", { mb: 'jolly', ae: T_ES + " (británica/francesa)", q: "For He's a Jolly Good Fellow song" }],
     ["Las Mañanitas", "Traditional (Mexican); classic recording by Pedro Infante", "19th C.", "trad", "trad", "Mexican dawn serenade, sung before the cake is cut. Vicente Fernández's version is also popular.", "Serenata mexicana al amanecer; se canta antes de partir el pastel. La versión de Vicente Fernández también es muy querida.", { es: 1, ae: T_ES + " (mexicana); grabación clásica de Pedro Infante", q: "Las Mañanitas Pedro Infante" }],
@@ -351,15 +361,15 @@ var RADIO_TRACKS = {
       // songs sung in Spanish live on the Spanish radio only, where they lead their genre
       var rows = SONGS.filter(function (r) { return r[band === 'kids' ? 4 : 3] === g && (ES || !isEs(r)); });
       // no song plays on both stations (owner's direction): a song on the kids' playlist stays off the grown-ups' dial
-      if (band === 'adults') rows = rows.filter(function (r) { return !r[4]; });
+      if (band === 'adults') rows = rows.filter(function (r) { return !r[4] || r[4] === 'ours'; });
       if (ES) rows = rows.filter(isEs).concat(rows.filter(function (r) { return !isEs(r); }));
       rows.forEach(function (r) {
         var x = r[7] || {}, c = RADIO_CLIPS[r[0] + '|' + r[1]];
         // like a real dial, only songs with a signal (a clip or a music-box tune) get a spot: off = none yet
         out.push({ t: r[0], a: (ES && x.ae) || r[1], y: L.centuries[r[2]] || r[2], g: g, gi: gi,
                    n: ES ? r[6] : r[5], mb: x.mb || null, q: x.q || (r[0] + ' ' + r[1]),
-                   sp: RADIO_TRACKS[r[0] + '|' + r[1]] || null, off: !c && !x.mb,
-                   cid: c ? c[0] : 0, clip: c ? c[1] : null, view: c ? c[2] : null });
+                   sp: RADIO_TRACKS[r[0] + '|' + r[1]] || null, off: !c && !x.mb && !x.ours, ours: !!x.ours,
+                   cid: c ? c[0] : 0, clip: x.ours ? OURS : c ? c[1] : null, view: c ? c[2] : null });
       });
     });
     return out;
@@ -402,6 +412,10 @@ var RADIO_TRACKS = {
     $('nowBy').textContent = s.a + (s.y && s.y !== '—' ? ' · ' + s.y : '');
     $('nowNote').textContent = s.n;
     $('amLink').href = s.view || 'https://music.apple.com/';
+    $('amLink').hidden = s.ours;
+    $('clipNote').textContent = s.ours ? L.ourNote : L.clipNote;
+    $('clipLinks').classList.toggle('tv__links--ours', s.ours);
+    $('sendBtn').hidden = !s.ours;
     var sl = $('spLink'); sl.hidden = !s.sp;
     if (s.sp) sl.href = 'https://open.spotify.com/track/' + s.sp;
     songRows.forEach(function (b, i) {
@@ -473,6 +487,7 @@ var RADIO_TRACKS = {
     stopTune();
     var tune = TUNES[key];
     if (!tune || !S.power || !audio()) return;
+    hushSite();
     mbBus = AC.createGain(); mbBus.gain.value = 1; mbBus.connect(master);
     var t = AC.currentTime + .35, bus = mbBus;
     tune.notes.forEach(function (n) {
@@ -514,7 +529,7 @@ var RADIO_TRACKS = {
   function clipBar(t, d) {
     $('clipBar').style.width = (d ? Math.min(100, t / d * 100) : 0) + '%';
     var sec = Math.floor(t || 0);
-    $('clipTime').textContent = '0:' + (sec < 10 ? '0' : '') + sec;
+    $('clipTime').textContent = Math.floor(sec / 60) + ':' + (sec % 60 < 10 ? '0' : '') + sec % 60;
   }
   A.addEventListener('playing', function () { Y.playing = true; Y.blocked = false; Y.fails = 0; status(); });
   A.addEventListener('pause', function () { Y.playing = false; status(); });
@@ -528,6 +543,20 @@ var RADIO_TRACKS = {
     setTimeout(function () { if (S.power) nextPlayable(); }, 1200);
   });
   function nextPlayable() { setIndex((S.idx + 1) % list.length); }
+
+  /* The radio and the site's song player (site.js) never play over each other.
+     site.js is deferred, so GY exists by DOMContentLoaded. */
+  var counted = false;
+  function hushSite() { if (window.GY) GY.song.pause(); }
+  A.addEventListener('play', function () {
+    hushSite();
+    if (!counted && Y.cur === OURS && window.GY) { counted = true; GY.track('song_play', 'radio'); }
+  });
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.GY) GY.song.audio.addEventListener('play', function () {
+      clearTimeout(settleTimer); settleTimer = 0; stopTune(); A.pause(); status();
+    });
+  });
   // fresh clip addresses for this visit, from the Apple track numbers (one request)
   function refreshClips() {
     var ids = list.filter(function (s) { return s.cid; }).map(function (s) { return s.cid; });
@@ -705,13 +734,15 @@ var RADIO_TRACKS = {
     $('songsCount').textContent = L.listCount(all.length);
     $('songsHint').textContent = L.listHint;
     box.textContent = ''; songRows = [];
+    var wide = window.matchMedia('(min-width: 641px)').matches;
     ORDER[S.band].forEach(function (g) {
       var songs = all.filter(function (s) { return s.g === g; });
       if (!songs.length) return;
-      var info = gInfo(g, S.band), sec = mk('section', 'sgroup'), h = mk('h3', 'sgroup__h'), dot = mk('i');
+      var info = gInfo(g, S.band), sec = mk('details', 'sgroup'), top = mk('summary'), h = mk('h3', 'sgroup__h'), dot = mk('i');
+      sec.open = wide || g === 'ours';
       dot.style.background = GENRES[g].c;
       h.appendChild(dot); h.appendChild(document.createTextNode(info[0])); h.appendChild(mk('span', 'sgroup__n', songs.length));
-      sec.appendChild(h); sec.appendChild(mk('p', 'sgroup__p', info[1]));
+      top.appendChild(h); sec.appendChild(top); sec.appendChild(mk('p', 'sgroup__p', info[1]));
       var ol = mk('ol', 'sgroup__list');
       songs.forEach(function (s) {
         var li = mk('li'), b = mk(s.off ? 'div' : 'button', 'song' + (s.off ? ' song--off' : '')), w = mk('span', 'song__w');
@@ -721,7 +752,12 @@ var RADIO_TRACKS = {
         w.appendChild(mk('span', 'song__a', s.a + (s.y && s.y !== '—' ? ' · ' + s.y : '') + (s.off ? ' · ' + L.listOff : '')));
         b.appendChild(w); li.appendChild(b); ol.appendChild(li);
       });
-      sec.appendChild(ol); box.appendChild(sec);
+      sec.appendChild(ol);
+      if (g === 'ours') {
+        var send = mk('button', 'gy-btn songs__send', L.send);
+        send.type = 'button'; send.setAttribute('data-send', ''); sec.appendChild(send);
+      }
+      box.appendChild(sec);
     });
     var more = $('songsMore');
     more.textContent = '';
@@ -763,7 +799,6 @@ var RADIO_TRACKS = {
   list = all.filter(function (s) { return !s.off; });
   list.forEach(function (s, i) { s.i = i; s.f = (88 + 20 * i / (list.length - 1)).toFixed(1); });
   renderSongs();
-  $('clipNote').textContent = L.clipNote;
   renderScale(); update();
   refreshClips();
   setVol(.7);

@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>The Crasher Handbook — Glad You Were Born Today</title>
   <meta name="description" content="The field handbook of Starry&rsquo;s crew: the eight rules of the Crasher Code, how a crash works step by step, what the crew's words mean, and the questions kids ask most." />
+  <link rel="canonical" href="https://gywbt.com/handbook.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Glad You Were Born Today" />
+  <meta property="og:title" content="The Crasher Handbook — Glad You Were Born Today" />
+  <meta property="og:description" content="The field handbook of Starry&rsquo;s crew: the eight rules of the Crasher Code, how a crash works step by step, what the crew's words mean, and the questions kids ask most." />
+  <meta property="og:url" content="https://gywbt.com/handbook.html" />
+  <meta property="og:image" content="https://gywbt.com/assets/share/handbook.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Crasher Handbook, from Glad You Were Born Today" />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- i18n guard: runs before body parses. Only touches the document when a
        Spanish visitor is detected (?lang=es); EN visitors never get this
        class, so EN rendering/behavior is unchanged. -->
@@ -18,9 +29,7 @@
     if (gywbtLang() === 'es') document.documentElement.classList.add('sw-i18n-pending');
   })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
   <style>
     :root {
       --bg: #5BB8F0;
@@ -177,7 +186,7 @@
 
     /* ---- 1 · the Code ---- */
     .rules { list-style: none; margin: clamp(14px, 3vh, 26px) 0 0; padding: 0; }
-    .rule { display: grid; grid-template-columns: 62px minmax(0, 1fr) minmax(170px, 232px); gap: 6px clamp(14px, 2.4vw, 28px);
+    .rule { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 6px clamp(14px, 2.4vw, 28px);
             align-items: start; padding: clamp(16px, 2.6vw, 24px) 8px; border-radius: 14px; scroll-margin-top: 80px; }
     .rule + .rule { border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); }
     .rule:target { background: color-mix(in srgb, var(--yellow) 26%, transparent); }
@@ -195,8 +204,8 @@
     .note__by { display: block; margin-top: 5px; font-family: var(--font-display); font-style: normal; font-weight: 700;
                 font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: var(--pink-deep); }
     @media (max-width: 820px) {
-      .rule { grid-template-columns: 62px minmax(0, 1fr); }
-      .rule .note { grid-column: 2; margin-top: 10px; }
+      .rule__body { grid-template-columns: minmax(0, 1fr); }
+      .rule .note { margin-top: 10px; }
     }
     @media (max-width: 430px) {
       .rule { grid-template-columns: 46px minmax(0, 1fr); padding-left: 0; padding-right: 0; }
@@ -375,13 +384,6 @@
     .band h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); margin: 0; }
     .band p { margin: 8px 0 0; color: var(--ink); max-width: 46ch; line-height: 1.5; }
     .band__actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .band a { text-decoration: none; font-weight: 600; color: #fff; background: var(--ink);
-              padding: 13px 24px; border-radius: 999px; }
-    .band a.alt { background: var(--pink-deep); }
-
-    footer { position: relative; z-index: 1; text-align: center; padding: clamp(30px, 6vh, 60px) 18px 34px;
-             color: var(--ink); font-size: .85rem; }
-    footer b { font-family: var(--font-display); }
 
     /* ---- thumb index: fixed to the page edge on wide screens ---- */
     .thumb { display: none; }
@@ -401,6 +403,19 @@
     }
     @media (max-height: 620px) { .thumb { display: none; } }
     @media (prefers-reduced-motion: reduce) { .thumb a { transition: none; } }
+    .band__next { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; width: 100%; max-width: none; }
+    .band__next a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+    .rule__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 232px); gap: 0 clamp(14px, 2.4vw, 28px); align-items: start; }
+    @media (max-width: 820px) { .rule__body { grid-template-columns: minmax(0, 1fr); } }
+    .step__title { display: block; min-width: 0; }
+    .step__title > * { display: block; }
+    .q summary h3 { flex: 1; }
+    @media (max-width: 700px) {
+      .rule { padding-top: 8px; padding-bottom: 8px; }
+      .step { padding-bottom: 14px; }
+      .q { padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+      .q .q__a { margin-bottom: 10px; }
+    }
   </style>
   <link rel="stylesheet" href="tidy.css?v=1" />
   <script src="site.js?v=1" defer></script>
@@ -456,67 +471,99 @@
         <ol class="rules">
           <li class="rule" id="rule-1">
             <span class="rule__n"><span class="vh" data-i18n="rule_word">Rule</span> 1</span>
-            <div>
-              <h3 data-i18n="r1_h">No birthday alone. Ever.</h3>
-              <p data-i18n="r1_p">This is the promise, and it is rule one for a reason. If the radar shows one person and one candle, we are already on the cloud.</p>
-            </div>
-            <p class="note" data-i18n="r1_n">Thirteen of us promised. Nobody has broken it yet. <span class="note__by">— Starry</span></p>
+            <details class="fold" data-open>
+              <summary><h3 data-i18n="r1_h">No birthday alone. Ever.</h3></summary>
+              <div class="rule__body">
+                <div>
+                  <p data-i18n="r1_p">This is the promise, and it is rule one for a reason. If the radar shows one person and one candle, we are already on the cloud.</p>
+                </div>
+                <p class="note" data-i18n="r1_n">Thirteen of us promised. Nobody has broken it yet. <span class="note__by">— Starry</span></p>
+              </div>
+            </details>
           </li>
           <li class="rule" id="rule-2">
             <span class="rule__n"><span class="vh" data-i18n="rule_word">Rule</span> 2</span>
-            <div>
-              <h3 data-i18n="r2_h">Never forget a date.</h3>
-              <p data-i18n="r2_p">Every birthday there is lives in the List, in the middle of the Calendar Hall. We check it every morning. We check it again after snacks.</p>
-            </div>
-            <p class="note" data-i18n="r2_n">I know every star by name. Birthdays are the same job. <span class="note__by">— Sapphire</span></p>
+            <details class="fold">
+              <summary><h3 data-i18n="r2_h">Never forget a date.</h3></summary>
+              <div class="rule__body">
+                <div>
+                  <p data-i18n="r2_p">Every birthday there is lives in the List, in the middle of the Calendar Hall. We check it every morning. We check it again after snacks.</p>
+                </div>
+                <p class="note" data-i18n="r2_n">I know every star by name. Birthdays are the same job. <span class="note__by">— Sapphire</span></p>
+              </div>
+            </details>
           </li>
           <li class="rule" id="rule-3">
             <span class="rule__n"><span class="vh" data-i18n="rule_word">Rule</span> 3</span>
-            <div>
-              <h3 data-i18n="r3_h">Don&rsquo;t just crash it. Rebuild it.</h3>
-              <p data-i18n="r3_p">Anybody can burst through a door. We bring the cake tower, the balloon arches and the dance floor, and we stay until the room is a real birthday.</p>
-            </div>
-            <p class="note" data-i18n="r3_n">Always pack the dance floor. Always. <span class="note__by">— Emerald</span></p>
+            <details class="fold">
+              <summary><h3 data-i18n="r3_h">Don&rsquo;t just crash it. Rebuild it.</h3></summary>
+              <div class="rule__body">
+                <div>
+                  <p data-i18n="r3_p">Anybody can burst through a door. We bring the cake tower, the balloon arches and the dance floor, and we stay until the room is a real birthday.</p>
+                </div>
+                <p class="note" data-i18n="r3_n">Always pack the dance floor. Always. <span class="note__by">— Emerald</span></p>
+              </div>
+            </details>
           </li>
           <li class="rule" id="rule-4">
             <span class="rule__n"><span class="vh" data-i18n="rule_word">Rule</span> 4</span>
-            <div>
-              <h3 data-i18n="r4_h">The birthday person is the whole party. Not the cake. Not the presents.</h3>
-              <p data-i18n="r4_p">Cake gets eaten. Presents get unwrapped. The person is the reason anyone lit a candle, so that is who we came for.</p>
-            </div>
-            <p class="note" data-i18n="r4_n">I bake the cake tower. It is still not the point. <span class="note__by">— Topaz</span></p>
+            <details class="fold">
+              <summary><h3 data-i18n="r4_h">The birthday person is the whole party. Not the cake. Not the presents.</h3></summary>
+              <div class="rule__body">
+                <div>
+                  <p data-i18n="r4_p">Cake gets eaten. Presents get unwrapped. The person is the reason anyone lit a candle, so that is who we came for.</p>
+                </div>
+                <p class="note" data-i18n="r4_n">I bake the cake tower. It is still not the point. <span class="note__by">— Topaz</span></p>
+              </div>
+            </details>
           </li>
           <li class="rule" id="rule-5">
             <span class="rule__n"><span class="vh" data-i18n="rule_word">Rule</span> 5</span>
-            <div>
-              <h3 data-i18n="r5_h">Shy guests first.</h3>
-              <p data-i18n="r5_p">Before the dancing starts, find the guest by the wall. Say hi, quietly. Nobody gets pulled onto the dance floor, and nobody gets left out of the room.</p>
-            </div>
-            <p class="note" data-i18n="r5_n">Quiet hello first. Loud cannon after. <span class="note__by">— Amethyst</span></p>
+            <details class="fold">
+              <summary><h3 data-i18n="r5_h">Shy guests first.</h3></summary>
+              <div class="rule__body">
+                <div>
+                  <p data-i18n="r5_p">Before the dancing starts, find the guest by the wall. Say hi, quietly. Nobody gets pulled onto the dance floor, and nobody gets left out of the room.</p>
+                </div>
+                <p class="note" data-i18n="r5_n">Quiet hello first. Loud cannon after. <span class="note__by">— Amethyst</span></p>
+              </div>
+            </details>
           </li>
           <li class="rule" id="rule-6">
             <span class="rule__n"><span class="vh" data-i18n="rule_word">Rule</span> 6</span>
-            <div>
-              <h3 data-i18n="r6_h">Any age. Any yard.</h3>
-              <p data-i18n="r6_p">Turning six or turning sixty, it is the same cannons. Big garden, small balcony, one chair in a kitchen: it is the same crew. Grown-ups get birthdays too.</p>
-            </div>
-            <p class="note" data-i18n="r6_n">Grandmas count double. <span class="note__by">— Peridot</span></p>
+            <details class="fold">
+              <summary><h3 data-i18n="r6_h">Any age. Any yard.</h3></summary>
+              <div class="rule__body">
+                <div>
+                  <p data-i18n="r6_p">Turning six or turning sixty, it is the same cannons. Big garden, small balcony, one chair in a kitchen: it is the same crew. Grown-ups get birthdays too.</p>
+                </div>
+                <p class="note" data-i18n="r6_n">Grandmas count double. <span class="note__by">— Peridot</span></p>
+              </div>
+            </details>
           </li>
           <li class="rule" id="rule-7">
             <span class="rule__n"><span class="vh" data-i18n="rule_word">Rule</span> 7</span>
-            <div>
-              <h3 data-i18n="r7_h">Leave it brighter than you found it.</h3>
-              <p data-i18n="r7_p">We make a mess on the way in and none on the way out. When the cloud lifts off, the room should still be glowing and the floor should be clean.</p>
-            </div>
-            <p class="note" data-i18n="r7_n">Nothing leaves un-shined. <span class="note__by">— Diamond</span></p>
+            <details class="fold">
+              <summary><h3 data-i18n="r7_h">Leave it brighter than you found it.</h3></summary>
+              <div class="rule__body">
+                <div>
+                  <p data-i18n="r7_p">We make a mess on the way in and none on the way out. When the cloud lifts off, the room should still be glowing and the floor should be clean.</p>
+                </div>
+                <p class="note" data-i18n="r7_n">Nothing leaves un-shined. <span class="note__by">— Diamond</span></p>
+              </div>
+            </details>
           </li>
           <li class="rule" id="rule-8">
             <span class="rule__n"><span class="vh" data-i18n="rule_word">Rule</span> 8</span>
-            <div>
-              <h3 data-i18n="r8_h">Wave until the lawn goes dark.</h3>
-              <p data-i18n="r8_p">Nobody on this crew leaves first. We wave from the cloud until we cannot see you and you cannot see us.</p>
-            </div>
-            <p class="note" data-i18n="r8_n">And then I wave a little longer. <span class="note__by">— Alexandrite</span></p>
+            <details class="fold">
+              <summary><h3 data-i18n="r8_h">Wave until the lawn goes dark.</h3></summary>
+              <div class="rule__body">
+                <div>
+                  <p data-i18n="r8_p">Nobody on this crew leaves first. We wave from the cloud until we cannot see you and you cannot see us.</p>
+                </div>
+                <p class="note" data-i18n="r8_n">And then I wave a little longer. <span class="note__by">— Alexandrite</span></p>
+              </div>
+            </details>
           </li>
         </ol>
         <span class="sheet__folio" aria-hidden="true">— 1 —</span>
@@ -531,10 +578,11 @@
         <ol class="steps">
           <li class="step" id="step-1">
             <span class="step__n"><span class="vh" data-i18n="step_word">Step</span> 1</span>
-            <div class="step__main">
+            <details class="fold" data-open>
+              <summary><span class="step__title"><span class="step__eyebrow" data-i18n="s1_e">Right now, somewhere</span>
+                <h3 data-i18n="s1_h">The beige party</h3></span></summary>
+              <div class="step__main">
               <div class="step__head">
-                <span class="step__eyebrow" data-i18n="s1_e">Right now, somewhere</span>
-                <h3 data-i18n="s1_h">The beige party</h3>
                 <p data-i18n="s1_p">A birthday nobody noticed. The candles are lit. The cake is ready. The room is much too quiet. No Crasher is here yet, and that is exactly the problem.</p>
               </div>
               <figure class="plate">
@@ -550,14 +598,16 @@
                 </ul>
               </div>
             </div>
+            </details>
           </li>
 
           <li class="step" id="step-2">
             <span class="step__n"><span class="vh" data-i18n="step_word">Step</span> 2</span>
-            <div class="step__main">
+            <details class="fold">
+              <summary><span class="step__title"><span class="step__eyebrow" data-i18n="s2_e">High above the clouds</span>
+                <h3 data-i18n="s2_h">The radar lights up</h3></span></summary>
+              <div class="step__main">
               <div class="step__head">
-                <span class="step__eyebrow" data-i18n="s2_e">High above the clouds</span>
-                <h3 data-i18n="s2_h">The radar lights up</h3>
                 <p data-i18n="s2_p">Somebody noticed. In the Radar Room, the party radar shows every birthday happening today. This one shows up beige, and the whole Crash Pad lights up. <a href="crashpad.html#radar">See the Radar Room</a>.</p>
               </div>
               <figure class="plate">
@@ -573,14 +623,16 @@
                 </ul>
               </div>
             </div>
+            </details>
           </li>
 
           <li class="step" id="step-3">
             <span class="step__n"><span class="vh" data-i18n="step_word">Step</span> 3</span>
-            <div class="step__main">
+            <details class="fold">
+              <summary><span class="step__title"><span class="step__eyebrow" data-i18n="s3_e">The order</span>
+                <h3 data-i18n="s3_h">&ldquo;Let&rsquo;s GO!&rdquo;</h3></span></summary>
+              <div class="step__main">
               <div class="step__head">
-                <span class="step__eyebrow" data-i18n="s3_e">The order</span>
-                <h3 data-i18n="s3_h">&ldquo;Let&rsquo;s GO!&rdquo;</h3>
                 <p data-i18n="s3_p">Starry calls it. Two words, every single time, never quietly. It means: load the cloud.</p>
               </div>
               <div class="plate plate--type" aria-hidden="true">
@@ -597,14 +649,16 @@
                 </ul>
               </div>
             </div>
+            </details>
           </li>
 
           <li class="step" id="step-4">
             <span class="step__n"><span class="vh" data-i18n="step_word">Step</span> 4</span>
-            <div class="step__main">
+            <details class="fold">
+              <summary><span class="step__title"><span class="step__eyebrow">3&hellip; 2&hellip; 1&hellip;</span>
+                <h3 data-i18n="s4_h">The countdown</h3></span></summary>
+              <div class="step__main">
               <div class="step__head">
-                <span class="step__eyebrow">3&hellip; 2&hellip; 1&hellip;</span>
-                <h3 data-i18n="s4_h">The countdown</h3>
                 <p data-i18n="s4_p">The cloud stops just outside the door. Everybody holds still. This is the only quiet part of a crash, and it lasts exactly three numbers.</p>
               </div>
               <div class="plate plate--type" aria-hidden="true">
@@ -620,14 +674,16 @@
                 </ul>
               </div>
             </div>
+            </details>
           </li>
 
           <li class="step" id="step-5">
             <span class="step__n"><span class="vh" data-i18n="step_word">Step</span> 5</span>
-            <div class="step__main">
+            <details class="fold">
+              <summary><span class="step__title"><span class="step__eyebrow" data-i18n="s5_e">Here comes the party</span>
+                <h3 data-i18n="s5_h">The crash</h3></span></summary>
+              <div class="step__main">
               <div class="step__head">
-                <span class="step__eyebrow" data-i18n="s5_e">Here comes the party</span>
-                <h3 data-i18n="s5_h">The crash</h3>
                 <p data-i18n="s5_p">Doors fly open. Color pours in. A confetti storm reaches every corner, and streamer trails show the way each Crasher came. The quiet never stood a chance.</p>
               </div>
               <figure class="plate">
@@ -643,14 +699,16 @@
                 </ul>
               </div>
             </div>
+            </details>
           </li>
 
           <li class="step" id="step-6">
             <span class="step__n"><span class="vh" data-i18n="step_word">Step</span> 6</span>
-            <div class="step__main">
+            <details class="fold">
+              <summary><span class="step__title"><span class="step__eyebrow" data-i18n="s6_e">Minutes later</span>
+                <h3 data-i18n="s6_h">The glow-up</h3></span></summary>
+              <div class="step__main">
               <div class="step__head">
-                <span class="step__eyebrow" data-i18n="s6_e">Minutes later</span>
-                <h3 data-i18n="s6_h">The glow-up</h3>
                 <p data-i18n="s6_p">They don&rsquo;t just crash it. They rebuild it. Everyone does one job, all at the same time, which is why it only takes minutes.</p>
               </div>
               <figure class="plate">
@@ -669,14 +727,16 @@
                 </ul>
               </div>
             </div>
+            </details>
           </li>
 
           <li class="step" id="step-7">
             <span class="step__n"><span class="vh" data-i18n="step_word">Step</span> 7</span>
-            <div class="step__main">
+            <details class="fold">
+              <summary><span class="step__title"><span class="step__eyebrow" data-i18n="s7_e">From Starry &amp; the Birthday Crasherz</span>
+                <h3 data-i18n="s7_h">The last word</h3></span></summary>
+              <div class="step__main">
               <div class="step__head">
-                <span class="step__eyebrow" data-i18n="s7_e">From Starry &amp; the Birthday Crasherz</span>
-                <h3 data-i18n="s7_h">The last word</h3>
                 <p data-i18n="s7_p">When the room is as bright as it can get, Starry says what the crew came to say: <b>&ldquo;Glad you were born today.&rdquo;</b> Not the cake. Not the presents. You. That&rsquo;s the whole party.</p>
               </div>
               <figure class="plate">
@@ -693,14 +753,16 @@
                 </ul>
               </div>
             </div>
+            </details>
           </li>
 
           <li class="step" id="step-8">
             <span class="step__n"><span class="vh" data-i18n="step_word">Step</span> 8</span>
-            <div class="step__main">
+            <details class="fold">
+              <summary><span class="step__title"><span class="step__eyebrow" data-i18n="s8_e">Rule eight</span>
+                <h3 data-i18n="s8_h">The send-off</h3></span></summary>
+              <div class="step__main">
               <div class="step__head">
-                <span class="step__eyebrow" data-i18n="s8_e">Rule eight</span>
-                <h3 data-i18n="s8_h">The send-off</h3>
                 <p data-i18n="s8_p">Nobody leaves first. The crew waves until the lawn goes dark. They never forget a date, so it is never goodbye for good.</p>
               </div>
               <figure class="plate">
@@ -716,14 +778,16 @@
                 </ul>
               </div>
             </div>
+            </details>
           </li>
 
           <li class="step" id="step-9">
             <span class="step__n"><span class="vh" data-i18n="step_word">Step</span> 9</span>
-            <div class="step__main">
+            <details class="fold">
+              <summary><span class="step__title"><span class="step__eyebrow" data-i18n="s9_e">Until the next birthday</span>
+                <h3 data-i18n="s9_h">The ride home</h3></span></summary>
+              <div class="step__main">
               <div class="step__head">
-                <span class="step__eyebrow" data-i18n="s9_e">Until the next birthday</span>
-                <h3 data-i18n="s9_h">The ride home</h3>
                 <p data-i18n="s9_p">The cloud comes back for them. They sail over the sleeping streets, trailing gold. Somewhere below, one kid watches them go.</p>
               </div>
               <figure class="plate">
@@ -739,6 +803,7 @@
                 </ul>
               </div>
             </div>
+            </details>
           </li>
         </ol>
 
@@ -759,6 +824,8 @@
         <div class="sect"><h2 data-i18n="gloss_h2">The words</h2></div>
         <p class="sect__note" data-i18n="gloss_note">Crashers talk fast. Here is what they mean, in alphabetical order, so you can look a word up in a hurry.</p>
 
+        <details class="fold fold--btn">
+          <summary data-i18n="gloss_open">Show all the words</summary>
         <dl class="gloss" id="gloss-list">
           <div class="term" id="anthem">
             <dt><span data-i18n="g_anthem_t">The anthem</span><a class="alias" id="the-anthem"></a></dt>
@@ -833,6 +900,7 @@
             <dd data-i18n="g_twelve_d">The twelve Crashers, one for every month of the year. Find your birthday month: that Crasher is yours. <a href="files.html">Open the Crasher Files</a>.</dd>
           </div>
         </dl>
+        </details>
         <span class="sheet__folio" aria-hidden="true">— 3 —</span>
       </section>
 
@@ -844,47 +912,58 @@
 
         <div class="qs">
           <article class="q" style="--acc:#2C3F9E">
-            <h3 data-i18n="q1">How do they know it&rsquo;s my birthday?</h3>
+            <details class="fold">
+              <summary><h3 data-i18n="q1">How do they know it&rsquo;s my birthday?</h3></summary>
             <div class="q__a">
               <img src="assets/characters/sapphire.webp" width="480" height="480" alt="" loading="lazy" />
               <div class="q__say"><p data-i18n="a1">You are in the List. Every birthday is. And on the day itself, your birthday shows up on the party radar, right where you are. We don&rsquo;t guess. We look.</p><span class="q__by">Sapphire</span></div>
             </div>
+            </details>
           </article>
 
           <article class="q" style="--acc:#7EA6E8">
-            <h3 data-i18n="q2">What if my birthday is on a leap day?</h3>
+            <details class="fold">
+              <summary><h3 data-i18n="q2">What if my birthday is on a leap day?</h3></summary>
             <div class="q__a">
               <img src="assets/characters/amethyst.webp" width="480" height="480" alt="" loading="lazy" />
               <div class="q__say"><p data-i18n="a2">Then you are mine, like every February birthday. The calendar skips your day most years. The List never does. In the short years I keep watch from the last minute of February to the first minute of March, so you are covered whichever day you pick.</p><span class="q__by">Amethyst</span></div>
             </div>
+            </details>
           </article>
 
           <article class="q" style="--acc:#8CC63E">
-            <h3 data-i18n="q3">Do grown-ups get crashed too?</h3>
+            <details class="fold">
+              <summary><h3 data-i18n="q3">Do grown-ups get crashed too?</h3></summary>
             <div class="q__a">
               <img src="assets/characters/peridot.webp" width="480" height="480" alt="" loading="lazy" />
               <div class="q__say"><p data-i18n="a3">Yes. Rule six: any age, any yard. Twenty, thirty, fifty, the magic shows up all the same. Grandmas especially. <a href="adult/index.html">Watch the grown-ups&rsquo; story</a>.</p><span class="q__by">Peridot</span></div>
             </div>
+            </details>
           </article>
 
           <article class="q" style="--acc:#E86A7E">
-            <h3 data-i18n="q4">What happens to all the confetti?</h3>
+            <details class="fold">
+              <summary><h3 data-i18n="q4">What happens to all the confetti?</h3></summary>
             <div class="q__a">
               <img src="assets/characters/diamond.webp" width="480" height="480" alt="" loading="lazy" />
               <div class="q__say"><p data-i18n="a4">Nothing leaves un-shined. We sweep up every piece and take it home to the Cannon Deck for the next birthday. Every piece but one. One always stays behind, usually in a shoe, so you find it a week later and remember.</p><span class="q__by">Diamond</span></div>
             </div>
+            </details>
           </article>
 
           <article class="q" style="--acc:#FFC93C">
-            <h3 data-i18n="q5">Why does Starry say &ldquo;Let&rsquo;s GO!&rdquo;?</h3>
+            <details class="fold">
+              <summary><h3 data-i18n="q5">Why does Starry say &ldquo;Let&rsquo;s GO!&rdquo;?</h3></summary>
             <div class="q__a">
               <img class="is-starry" src="assets/characters/starry.webp" width="900" height="900" alt="" loading="lazy" />
               <div class="q__say"><p data-i18n="a5">Because at the very first birthday I waited, and nobody came. I don&rsquo;t wait any more. The second the radar lights up, it&rsquo;s &ldquo;Let&rsquo;s GO!&rdquo; Every single time.</p><span class="q__by">Starry</span></div>
             </div>
+            </details>
           </article>
 
           <article class="q" style="--acc:#E8801C">
-            <h3 data-i18n="q6">Whose birthday is hardest?</h3>
+            <details class="fold">
+              <summary><h3 data-i18n="q6">Whose birthday is hardest?</h3></summary>
             <div class="q__a">
               <img src="assets/characters/garnet.webp" width="480" height="480" alt="" loading="lazy" />
               <div class="q__say">
@@ -895,78 +974,97 @@
                 <span class="q__by" data-i18n="a6_by">Garnet, Alexandrite and Amethyst, all at once</span>
               </div>
             </div>
+            </details>
           </article>
 
           <article class="q" style="--acc:#62C4B8">
-            <h3 data-i18n="q7">Which Crasher is mine?</h3>
+            <details class="fold">
+              <summary><h3 data-i18n="q7">Which Crasher is mine?</h3></summary>
             <div class="q__a">
               <img src="assets/characters/opal.webp" width="480" height="480" alt="" loading="lazy" />
               <div class="q__say"><p data-i18n="a7">The one from your birthday month. Look at their eyes: that is your birthstone. Not sure who that is? <a href="#recruit">Your recruit card</a> at the back of this handbook will tell you.</p><span class="q__by">Opal</span></div>
             </div>
+            </details>
           </article>
 
           <article class="q" style="--acc:#E8801C">
-            <h3 data-i18n="q8">How do they get here so fast?</h3>
+            <details class="fold">
+              <summary><h3 data-i18n="q8">How do they get here so fast?</h3></summary>
             <div class="q__a">
               <img src="assets/characters/garnet.webp" width="480" height="480" alt="" loading="lazy" />
               <div class="q__say"><p data-i18n="a8">On a small cloud, moored at the Cloud Dock. It is faster than it looks, and it can clear a fence. I am first out. Always.</p><span class="q__by">Garnet</span></div>
             </div>
+            </details>
           </article>
 
           <article class="q" style="--acc:#D63B3B">
-            <h3 data-i18n="q9">What do the Crashers do when it&rsquo;s nobody&rsquo;s birthday?</h3>
+            <details class="fold">
+              <summary><h3 data-i18n="q9">What do the Crashers do when it&rsquo;s nobody&rsquo;s birthday?</h3></summary>
             <div class="q__a">
               <img src="assets/characters/ruby.webp" width="480" height="480" alt="" loading="lazy" />
               <div class="q__say"><p data-i18n="a9">Trick question. It is always somebody&rsquo;s birthday.</p><span class="q__by">Ruby</span></div>
             </div>
+            </details>
           </article>
 
           <article class="q" style="--acc:#F2A0B5">
-            <h3 data-i18n="q10">Did anyone come to Starry&rsquo;s first birthday?</h3>
+            <details class="fold">
+              <summary><h3 data-i18n="q10">Did anyone come to Starry&rsquo;s first birthday?</h3></summary>
             <div class="q__a">
               <img src="assets/characters/topaz.webp" width="480" height="480" alt="" loading="lazy" />
               <div class="q__say"><p data-i18n="a10">Not that day. That is why there is a song, a clubhouse and a crew. The whole story is in <a href="legend.html">The Legend of Starry</a>.</p><span class="q__by">Topaz</span></div>
             </div>
+            </details>
           </article>
 
           <article class="q" style="--acc:#59C97B">
-            <h3 data-i18n="q11">How do I spot a beige party?</h3>
+            <details class="fold">
+              <summary><h3 data-i18n="q11">How do I spot a beige party?</h3></summary>
             <div class="q__a">
               <img src="assets/characters/aquamarine.webp" width="480" height="480" alt="" loading="lazy" />
               <div class="q__say"><p data-i18n="a11">Droopy balloons. Polite clapping. A room much too quiet. If you see one, you don&rsquo;t need a cloud. Walk over and say it: glad you were born today.</p><span class="q__by">Aquamarine</span></div>
             </div>
+            </details>
           </article>
 
           <article class="q" style="--acc:#F09A2E">
-            <h3 data-i18n="q12">Can I be a Crasher?</h3>
+            <details class="fold">
+              <summary><h3 data-i18n="q12">Can I be a Crasher?</h3></summary>
             <div class="q__a">
               <img src="assets/characters/emerald.webp" width="480" height="480" alt="" loading="lazy" />
               <div class="q__say"><p data-i18n="a12">You have read the Code, so you are halfway there. Try <a href="#rule-5">rule five</a> at the next party you go to. Then pick up <a href="#recruit">your recruit card</a>.</p><span class="q__by">Emerald</span></div>
             </div>
+            </details>
           </article>
 
           <article class="q" style="--acc:#D97E2F">
-            <h3 data-i18n="q13">Can the Crashers come to my birthday for real?</h3>
+            <details class="fold">
+              <summary><h3 data-i18n="q13">Can the Crashers come to my birthday for real?</h3></summary>
             <div class="q__a">
               <img src="assets/characters/turquoise.webp" width="480" height="480" alt="" loading="lazy" />
               <div class="q__say"><p data-i18n="a13">That one is for your grown-up, and the answer is on the <a href="hire.html">Hire the Crew</a> page.</p><span class="q__by">Turquoise</span></div>
             </div>
+            </details>
           </article>
 
           <article class="q" style="--acc:#FFC93C">
-            <h3 data-i18n="q14">Is the promise real outside the story?</h3>
+            <details class="fold">
+              <summary><h3 data-i18n="q14">Is the promise real outside the story?</h3></summary>
             <div class="q__a">
               <img class="is-starry" src="assets/characters/starry.webp" width="900" height="900" alt="" loading="lazy" />
               <div class="q__say"><p data-i18n="a14">The party is the promise, and the real-life part is on the <a href="mission.html">Our Mission</a> page.</p><span class="q__by">Starry</span></div>
             </div>
+            </details>
           </article>
 
           <article class="q" style="--acc:#4A6CD4">
-            <h3 data-i18n="q15">Will there be more stories?</h3>
+            <details class="fold">
+              <summary><h3 data-i18n="q15">Will there be more stories?</h3></summary>
             <div class="q__a">
               <img src="assets/characters/alexandrite.webp" width="480" height="480" alt="" loading="lazy" />
               <div class="q__say"><p data-i18n="a15"><i>Starry &amp; the Birthday Crasherz</i>, the series, is coming soon: <a href="series.html">see what is on the way</a>.</p><span class="q__by">Alexandrite</span></div>
             </div>
+            </details>
           </article>
         </div>
         <span class="sheet__folio" aria-hidden="true">— 4 —</span>
@@ -1017,17 +1115,17 @@
 
     <section class="band">
       <div>
-        <h2 data-i18n="band_h2">Handbook read. Recruit ready.</h2>
-        <p data-i18n="band_p">Next up: <i>Starry &amp; the Birthday Crasherz</i>, the series: Starry in every episode, with one of the Twelve alongside each month. Or head back to the World and pick another door.</p>
+        <h2 data-i18n="band_h2">Know someone with a birthday?</h2>
+        <p data-i18n="band_p">Send them the song Starry wrote when nobody came. Or find the Crasher for their month.</p>
       </div>
       <div class="band__actions">
-        <a href="series.html" data-i18n="band_link1">Next: the Series</a>
-        <a class="alt" href="world.html" data-i18n="band_link2">Back to the World</a>
+        <button type="button" class="gy-btn" data-send data-i18n="band_send">Send this song</button>
+        <a class="gy-btn gy-btn--ghost" href="crashers.html#month" data-i18n="band_find">Find your Crasher</a>
       </div>
+      <p class="band__next"><a href="series.html" data-i18n="band_link1">Next: the Series</a><a href="world.html" data-i18n="band_link2">Back to the World</a></p>
     </section>
   </div>
 
-  <footer data-i18n="footer">&copy; 2026 <b>Glad You Were Born Today</b> &middot; From Starry &amp; the Birthday Crasherz</footer>
 
   <nav class="thumb" id="thumb" aria-label="Handbook sections" data-i18n="thumb_label" data-i18n-attr="aria-label">
     <a href="#code"><span data-i18n="th_1">Code</span></a>
@@ -1037,6 +1135,9 @@
     <a href="#recruit"><span data-i18n="th_5">Recruit</span></a>
   </nav>
 
+  <footer></footer>
+
+  <script src="lore.js?v=1"></script>
   <script src="nav.js?v=23"></script>
   <script>
   (function () {
@@ -1267,11 +1368,13 @@
       rec_p0: "Elige tu mes de cumpleaños y tu Crasher dará un paso al frente.",
       rec_stamp: "Recluta oficial",
 
-      band_h2: "Manual leído. Recluta a la orden.",
-      band_p: "Lo que sigue: <i>Starry y los Birthday Crasherz</i>, la serie: Starry en cada episodio, con uno de los Doce a su lado cada mes. O regresa al Mundo y elige otra puerta.",
+      gloss_open: "Ver todas las palabras",
+      band_h2: "¿Conoces a alguien que cumple años?",
+      band_send: "Enviar esta canción",
+      band_find: "Busca tu Crasher",
+      band_p: "Mándale la canción que Starry escribió cuando no llegó nadie. O busca el Crasher de su mes.",
       band_link1: "Siguiente: la Serie",
-      band_link2: "Volver al Mundo",
-      footer: "&copy; 2026 <b>Glad You Were Born Today</b> &middot; De parte de Starry y los Birthday Crasherz"
+      band_link2: "Volver al Mundo"
     };
 
     document.title = ES.title;

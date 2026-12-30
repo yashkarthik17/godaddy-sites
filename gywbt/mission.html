@@ -3,8 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Our Mission — Glad You Were Born Today</title>
-  <meta name="description" content="No birthday alone. Ever. The song is a promise — and we keep it with Compassion International. Sponsor a child's birthday: school, meals, and a letter tied to their day." />
+  <title>Our Mission: no birthday alone | Glad You Were Born Today</title>
+  <meta name="description" content="No birthday alone. Ever. Find a child by birthday on Compassion International&rsquo;s own website, or send someone the birthday song." />
+  <link rel="canonical" href="https://gywbt.com/mission.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Glad You Were Born Today" />
+  <meta property="og:title" content="Our Mission: no birthday alone | Glad You Were Born Today" />
+  <meta property="og:description" content="No birthday alone. Ever. Find a child by birthday on Compassion International&rsquo;s own website, or send someone the birthday song." />
+  <meta property="og:url" content="https://gywbt.com/mission.html" />
+  <meta property="og:image" content="https://gywbt.com/assets/share/mission.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A child celebrating a birthday" />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- i18n guard: runs before body parses. Only touches the document when a
        Spanish visitor is detected (?lang=es or stored gywbt-lang='es'); EN
        visitors never get this class, so EN rendering/behavior is unchanged. -->
@@ -18,9 +29,7 @@
     if (gywbtLang() === 'es') document.documentElement.classList.add('sw-i18n-pending');
   })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
   <style>
     :root {
       --bg: #1D2B50;
@@ -62,7 +71,7 @@
     @media (max-width: 780px) { .hero { grid-template-columns: 1fr; } }
     .hero__pic { border-radius: 28px; overflow: hidden; border: 1px solid rgba(255,255,255,.14);
                  box-shadow: 0 24px 60px rgba(0,0,0,.45); }
-    .hero__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero__pic img { width: 100%; height: auto; object-fit: cover; display: block; }
     .hero__eyebrow { font-family: var(--font-display); font-weight: 700; font-size: .8rem;
                      letter-spacing: .22em; text-transform: uppercase; color: var(--mint); }
     .hero h1 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.01em;
@@ -72,17 +81,18 @@
                   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     .hero p { margin-top: 20px; font-size: clamp(1.02rem, 1.4vw, 1.2rem); line-height: 1.65;
               color: color-mix(in srgb, var(--cream) 80%, var(--cream-soft)); max-width: 54ch; }
-    .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px;
-           text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1rem;
-           color: var(--bg); padding: 15px 28px; border-radius: 999px;
-           background: linear-gradient(165deg, #f4dd97 6%, var(--gold) 42%, var(--gold-deep) 92%);
-           box-shadow: 0 14px 34px rgba(230, 196, 106, .3); transition: transform .16s ease, filter .16s ease; }
-    .cta:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    @media (prefers-reduced-motion: reduce) { .cta, .cta:hover { transform: none; transition: none; } }
+    .hero .gy-btn { margin-top: 28px; white-space: normal; text-align: center; }
+    .hero .leave { margin: 12px 0 0; font-size: 1rem; line-height: 1.5; }
 
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2.2vw, 22px);
              padding: clamp(18px, 4vh, 44px) 0 10px; }
-    @media (max-width: 780px) { .cards { grid-template-columns: 1fr; } }
+    /* on phones each fact is one short row: the number beside its words */
+    @media (max-width: 780px) {
+      .cards { grid-template-columns: 1fr; }
+      .mcard { display: grid; grid-template-columns: 74px 1fr; column-gap: 12px; padding: 16px; }
+      .mcard span { grid-row: 1 / 3; margin: 0; }
+      .mcard p { margin-top: 4px; }
+    }
     .mcard { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10);
              border-radius: 22px; padding: 24px; }
     .mcard b { display: block; font-family: var(--font-display); font-size: 1.1rem; color: var(--cream); }
@@ -96,10 +106,9 @@
             display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
     .band h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); margin: 0; }
     .band p { margin: 8px 0 0; color: var(--cream-soft); max-width: 48ch; }
-    .band__actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .band a { text-decoration: none; font-weight: 600; color: var(--bg); background: var(--gold);
-              padding: 13px 24px; border-radius: 999px; white-space: nowrap; }
-    .band a.alt { color: var(--cream); background: transparent; border: 1px solid rgba(255,255,255,.3); }
+    .band__actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .band__more { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 0 24px; }
+    .band__more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream); text-underline-offset: 4px; }
 
     footer { position: relative; z-index: 1; text-align: center; padding: clamp(30px, 6vh, 60px) 18px 34px;
              color: color-mix(in srgb, var(--cream) 55%, transparent); font-size: .85rem; }
@@ -115,7 +124,7 @@
   <div class="wrap">
     <header class="hero">
       <div class="hero__pic">
-        <img src="assets/mission-compassion.webp" alt="A child celebrating a birthday" data-i18n-alt="hero_pic_alt" />
+        <img src="assets/mission-compassion.webp" width="1280" height="956" alt="A child celebrating a birthday" data-i18n-alt="hero_pic_alt" />
       </div>
       <div>
         <span class="hero__eyebrow" data-i18n="hero_eyebrow">The mission</span>
@@ -123,7 +132,8 @@
         <p data-i18n="hero_p">The song is a promise — and we keep it with Compassion International.
            About $43 a month sponsors a child: school, meals, and a letter tied to
            their birthday. Crash one for someone who&rsquo;s never had a party.</p>
-        <a class="cta" href="https://www.compassion.com/" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta">Sponsor a birthday &rarr;</a>
+        <a class="gy-btn" href="https://www.compassion.com/sponsor-a-child/" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta">Find a child by birthday &#8599;</a>
+        <p class="leave" data-i18n="leave">This opens compassion.com, Compassion International&rsquo;s own website. You&rsquo;ll search and sponsor there.</p>
       </div>
     </header>
 
@@ -139,9 +149,13 @@
         <p data-i18n="band_p">Everything else on this site — the story, the store, Starry and the Birthday Crasherz — exists so more kids hear the song on their day.</p>
       </div>
       <div class="band__actions">
-        <a href="https://www.compassion.com/" target="_blank" rel="noopener noreferrer" data-i18n="band_link1">Sponsor a birthday</a>
-        <a class="alt" href="hire.html" data-i18n="band_link2">Hire the Crew</a>
-        <a class="alt" href="story.html" data-i18n="band_link3">Watch the story</a>
+        <button type="button" class="gy-btn" data-play data-i18n="band_hear">Hear the song</button>
+        <button type="button" class="gy-btn gy-btn--ghost" data-send data-i18n="band_send">Send this song</button>
+        <div class="band__more">
+          <a href="https://www.compassion.com/sponsor-a-child/" target="_blank" rel="noopener noreferrer" data-i18n="band_link1">Sponsor a child on compassion.com &#8599;</a>
+          <a href="hire.html" data-i18n="band_link2">Hire the Crew</a>
+          <a href="story.html" data-i18n="band_link3">Watch the story</a>
+        </div>
       </div>
     </section>
   </div>
@@ -159,12 +173,13 @@
     if (gywbtLang() !== 'es') { document.documentElement.classList.remove('sw-i18n-pending'); return; }
 
     var ES = {
-      title: "Nuestra Misión — Glad You Were Born Today",
+      title: "Nuestra Misión: ningún cumpleaños solo | Glad You Were Born Today",
       hero_pic_alt: "Un niño celebrando un cumpleaños",
       hero_eyebrow: "La misión",
       hero_h1: "Ningún cumpleaños<br />solo. <em>Jamás.</em>",
       hero_p: "La canción es una promesa — y la cumplimos junto con Compassion International.\n           Cerca de $43 al mes patrocina a un niño: escuela, comida, y una carta ligada a\n           su cumpleaños. Cuélate en uno para alguien que nunca ha tenido una fiesta.",
-      hero_cta: "Patrocina un cumpleaños &rarr;",
+      hero_cta: "Busca a un niño por cumpleaños &#8599;",
+      leave: "Esto abre compassion.com, el sitio propio de Compassion International. Allí buscas y patrocinas.",
       card1_b: "al mes",
       card1_p: "Patrocina a un niño a través de Compassion International — escuela, comida, atención médica.",
       card2_b: "carta de cumpleaños",
@@ -173,7 +188,9 @@
       card3_p: "Esa es toda la misión. Cada kit, cada tarjeta, cada colado apunta a este número.",
       band_h2: "La fiesta es la promesa.",
       band_p: "Todo lo demás en este sitio — la historia, la tienda, Starry y los Birthday Crasherz — existe para que más niños escuchen la canción en su día.",
-      band_link1: "Patrocina un cumpleaños",
+      band_hear: "Escucha la canción",
+      band_send: "Enviar esta canción",
+      band_link1: "Patrocina a un niño en compassion.com &#8599;",
       band_link2: "Contrata a la Tripulación",
       band_link3: "Mira la historia",
       footer: "&copy; 2026 <b>Glad You Were Born Today</b> &middot; Ningún cumpleaños solo. Jamás."

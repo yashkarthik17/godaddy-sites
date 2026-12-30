@@ -3,11 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Fun &amp; Games — Glad You Were Born Today</title>
-  <meta name="description" content="Starry's game room — match the twelve Crashers of the crew in a memory game and pop birthday balloons against the clock. Two mini-games from Starry &amp; the Birthday Crasherz, made for kids and phones." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <title>Birthday games with Starry &amp; the Birthday Crasherz | Glad You Were Born Today</title>
+  <meta name="description" content="Match the Crashers and pop birthday balloons in two quick games, then send somebody the birthday song or make them a card." />
+  <link rel="canonical" href="https://gywbt.com/games.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Glad You Were Born Today" />
+  <meta property="og:title" content="Birthday games with Starry &amp; the Birthday Crasherz | Glad You Were Born Today" />
+  <meta property="og:description" content="Match the Crashers and pop birthday balloons in two quick games, then send somebody the birthday song or make them a card." />
+  <meta property="og:url" content="https://gywbt.com/games.html" />
+  <meta property="og:image" content="https://gywbt.com/assets/share/games.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Birthday games from Starry and the Birthday Crasherz" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="fonts.css?v=1" />
   <style>
     :root {
       --bg: #5BB8F0;
@@ -184,6 +193,11 @@
     @keyframes burst { 0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
                        100% { transform: translate(var(--dx, 0px), var(--dy, -80px)) rotate(var(--rot, 260deg)); opacity: 0; } }
 
+    /* ---- what to do after a game ---- */
+    .after { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+    .after .gy-btn { min-height: 46px; padding: 8px 18px; }
+    .after p { flex: 1 1 100%; }
+
     /* ---- band + footer ---- */
     .band { margin: clamp(30px, 6vh, 64px) 0 0; background: color-mix(in srgb, #fff 72%, transparent);
             border: 1px solid color-mix(in srgb, var(--pink) 16%, transparent); backdrop-filter: blur(8px);
@@ -191,10 +205,11 @@
             display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
     .band h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); margin: 0; }
     .band p { margin: 8px 0 0; color: var(--ink-soft); max-width: 46ch; }
-    .band__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .band__actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .band a { text-decoration: none; font-weight: 600; color: #fff; background: var(--ink);
               padding: 13px 24px; border-radius: 999px; white-space: nowrap; }
     .band a.alt { background: var(--pink); }
+    @media (max-width: 600px) { .band a { white-space: normal; text-align: center; } }
 
     footer { position: relative; z-index: 1; text-align: center; padding: clamp(30px, 6vh, 60px) 18px 34px;
              color: color-mix(in srgb, var(--ink) 66%, var(--ink-soft)); font-size: .85rem; }
@@ -231,58 +246,66 @@
   <div class="wrap">
 
     <header class="hero">
-      <span class="hero__eyebrow">The game room</span>
-      <h1>Play with Starry &amp; the Birthday Crasherz</h1>
+      <span class="hero__eyebrow" data-i18n="eyebrow">The game room</span>
+      <h1 data-i18n="h1">Play with Starry &amp; the Birthday Crasherz</h1>
       <hr class="hero__rule" />
-      <p>Two tiny games, zero boring bits. Find the matching Crashers, pop the birthday balloons (the golden Starry balloon is worth the most), and see if you can beat your own best score.</p>
+      <p data-i18n="intro">Two tiny games, zero boring bits. Find the matching Crashers, pop the birthday balloons (the golden Starry balloon is worth the most), and see if you can beat your own best score.</p>
     </header>
 
-    <div class="sect"><h2>Game No. 1 — Crasher Match</h2></div>
+    <div class="sect"><h2 data-i18n="g1">Game No. 1 — Crasher Match</h2></div>
 
     <section class="panel" aria-labelledby="match-title">
       <div class="panel__head">
         <div>
-          <h2 id="match-title">Crasher Match</h2>
-          <p class="how">Flip two cards. Find all eight matching pairs.</p>
+          <h2 id="match-title" data-i18n="match">Crasher Match</h2>
+          <p class="how" data-i18n="match_how">Flip two cards. Find all eight matching pairs.</p>
         </div>
         <div class="panel__hud">
-          <span class="pill">Moves <b id="match-moves">0</b></span>
-          <button class="chip" type="button" id="match-restart">Shuffle &amp; restart</button>
+          <span class="pill"><span data-i18n="moves">Moves</span> <b id="match-moves">0</b></span>
+          <button class="chip" type="button" id="match-restart" data-i18n="restart">Shuffle &amp; restart</button>
         </div>
       </div>
       <div class="panel__stage">
         <div class="mstage">
-          <div class="mgrid" id="match-grid" aria-label="Memory card grid"></div>
+          <div class="mgrid" id="match-grid" aria-label="Memory card grid" data-i18n="grid" data-i18n-attr="aria-label"></div>
           <div class="overlay" id="match-overlay" hidden>
-            <h3>You found everyone!</h3>
+            <h3 data-i18n="won">You found everyone!</h3>
             <p id="match-overlay-text">The whole crew, together again.</p>
-            <button class="bigbtn" type="button" id="match-again">Play again</button>
+            <button class="bigbtn" type="button" id="match-again" data-i18n="again">Play again</button>
+            <div class="after">
+              <button type="button" class="gy-btn" data-send data-i18n="send">Send the song</button>
+              <a class="gy-btn gy-btn--ghost" href="cards.html" data-i18n="card">Make a card</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="sect"><h2>Game No. 2 — Balloon Pop</h2></div>
+    <div class="sect"><h2 data-i18n="g2">Game No. 2 — Balloon Pop</h2></div>
 
     <section class="panel" aria-labelledby="bp-title">
       <div class="panel__head">
         <div>
-          <h2 id="bp-title">Balloon Pop</h2>
-          <p class="how">Pop everything for 30 seconds. Starry is worth +5!</p>
+          <h2 id="bp-title" data-i18n="pop">Balloon Pop</h2>
+          <p class="how" data-i18n="pop_how">Pop everything for 30 seconds. Starry is worth +5!</p>
         </div>
         <div class="panel__hud">
-          <span class="pill">Score <b id="bp-score">0</b></span>
-          <span class="pill">Best <b id="bp-best">0</b></span>
-          <span class="pill">Time <b id="bp-time">30</b></span>
+          <span class="pill"><span data-i18n="score">Score</span> <b id="bp-score">0</b></span>
+          <span class="pill"><span data-i18n="best">Best</span> <b id="bp-best">0</b></span>
+          <span class="pill"><span data-i18n="time">Time</span> <b id="bp-time">30</b></span>
           <button class="chip chip--pink" type="button" id="bp-pause" hidden>Pause</button>
         </div>
       </div>
       <div class="panel__stage">
         <div class="bp__field" id="bp-field">
           <div class="overlay" id="bp-overlay">
-            <h3 id="bp-overlay-title">Ready to pop?</h3>
-            <p id="bp-overlay-text">Balloons float up — tap them before they escape. The golden Starry balloon is worth five!</p>
-            <button class="bigbtn" type="button" id="bp-start">Start</button>
+            <h3 id="bp-overlay-title" data-i18n="ready">Ready to pop?</h3>
+            <p id="bp-overlay-text" data-i18n="ready_p">Balloons float up — tap them before they escape. The golden Starry balloon is worth five!</p>
+            <button class="bigbtn" type="button" id="bp-start" data-i18n="start">Start</button>
+              <div class="after" id="bp-after" hidden>
+                <button type="button" class="gy-btn" data-send data-i18n="send">Send the song</button>
+                <a class="gy-btn gy-btn--ghost" href="cards.html" data-i18n="card">Make a card</a>
+              </div>
           </div>
         </div>
       </div>
@@ -290,13 +313,14 @@
 
     <section class="band">
       <div>
-        <h2>More fun this way.</h2>
-        <p>Meet Starry and the whole crew — or make a card for somebody's big day.</p>
+        <h2 data-i18n="band_h2">Game over? Somebody has a birthday coming.</h2>
+        <p data-i18n="band_p">Send them the song, or make them a card with their name on it.</p>
       </div>
       <div class="band__actions">
-        <a href="crashers.html">Meet Starry &amp; the Birthday Crasherz</a>
-        <a class="alt" href="cards.html">Make a birthday card</a>
-        <a class="alt" href="world.html">Explore the world</a>
+        <button type="button" class="gy-btn" data-send data-i18n="send">Send the song</button>
+        <a href="crashers.html" data-i18n="band_a">Meet the Birthday Crasherz</a>
+        <a class="alt" href="cards.html" data-i18n="card">Make a card</a>
+        <a class="alt" href="world.html" data-i18n="band_b">Explore the world</a>
       </div>
     </section>
   </div>
@@ -311,6 +335,21 @@
 
     var REDUCED = window.matchMedia &&
                   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var ES = /[?&]lang=es/.test(location.search);
+    var S = ES ? {
+      hidden: 'Carta tapada', pause: 'Pausa', resume: 'Seguir', again: 'Jugar otra vez', timeUp: '¡Se acabó el tiempo!',
+      matched: function (n, left) { return '¡Pareja de ' + n + '! Faltan ' + left + '.'; },
+      won: function (m) { return '¡Toda la tripulación en ' + m + (m === 1 ? ' movimiento!' : ' movimientos!') + ' Starry está muy orgulloso.'; },
+      started: '¡Empezó Revienta Globos! ¡30 segundos!', paused: 'Juego en pausa.', resumed: 'El juego sigue.',
+      over: function (s, isNew, best) { return 'Hiciste ' + s + (s === 1 ? ' punto.' : ' puntos.') + (isNew ? ' ¡Nuevo récord!' : ' Tu récord: ' + best + '.'); }
+    } : {
+      hidden: 'Hidden card', pause: 'Pause', resume: 'Resume', again: 'Play again', timeUp: 'Time\u2019s up!',
+      matched: function (n, left) { return n + ' matched! ' + left + ' pairs to go.'; },
+      won: function (m) { return 'The whole crew, found in ' + m + (m === 1 ? ' move.' : ' moves.') + ' Starry is very proud.'; },
+      started: 'Balloon Pop started. 30 seconds!', paused: 'Game paused.', resumed: 'Game resumed.',
+      over: function (s, isNew, best) { return 'You popped your way to ' + s + (s === 1 ? ' point.' : ' points.') + (isNew ? ' That\u2019s a new best!' : ' Best so far: ' + best + '.'); }
+    };
 
     var live = document.getElementById('live');
     function announce(msg) { live.textContent = msg; }
@@ -382,7 +421,7 @@
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'mcard';
-        btn.setAttribute('aria-label', 'Hidden card');
+        btn.setAttribute('aria-label', S.hidden);
         btn.dataset.key = item.n;
         btn.innerHTML =
           '<span class="mcard__inner">' +
@@ -414,7 +453,7 @@
         a.classList.remove('is-flipped'); b.classList.remove('is-flipped');
         a.classList.add('is-matched');    b.classList.add('is-matched');
         m.matched++;
-        announce(item.n + ' matched! ' + (8 - m.matched) + ' pairs to go.');
+        announce(S.matched(item.n, 8 - m.matched));
         if (m.matched === 8) {
           m.lock = true;
           setTimeout(winMatch, 650);
@@ -423,18 +462,17 @@
         m.lock = true;
         setTimeout(function () {
           a.classList.remove('is-flipped'); b.classList.remove('is-flipped');
-          a.setAttribute('aria-label', 'Hidden card');
-          b.setAttribute('aria-label', 'Hidden card');
+          a.setAttribute('aria-label', S.hidden);
+          b.setAttribute('aria-label', S.hidden);
           m.lock = false;
         }, 800);
       }
     }
 
     function winMatch() {
-      mOverlayText.textContent = 'The whole crew, found in ' + m.moves +
-        (m.moves === 1 ? ' move.' : ' moves.') + ' Starry is very proud.';
+      mOverlayText.textContent = S.won(m.moves);
       mOverlay.hidden = false;
-      announce('You found everyone in ' + m.moves + ' moves!');
+      announce(S.won(m.moves));
       var cx = mStage.offsetWidth / 2, cy = mStage.offsetHeight / 2;
       confettiBurst(mStage, cx, cy, 46, 220, 260);
       document.getElementById('match-again').focus();
@@ -618,8 +656,8 @@
       updateHUD();
       bpOverlay.hidden = true;
       pauseBtn.hidden = false;
-      pauseBtn.textContent = 'Pause';
-      announce('Balloon Pop started. 30 seconds!');
+      pauseBtn.textContent = S.pause;
+      announce(S.started);
       startTimer();
       scheduleSpawn(250);
       startMotion();
@@ -629,15 +667,15 @@
       if (!bp.running || bp.paused) return;
       bp.paused = true;
       stopTimer(); stopSpawning(); stopMotion();
-      pauseBtn.textContent = 'Resume';
-      announce('Game paused.');
+      pauseBtn.textContent = S.resume;
+      announce(S.paused);
     }
 
     function resumeRound() {
       if (!bp.running || !bp.paused) return;
       bp.paused = false;
-      pauseBtn.textContent = 'Pause';
-      announce('Game resumed.');
+      pauseBtn.textContent = S.pause;
+      announce(S.resumed);
       startTimer();
       scheduleSpawn(300);
       startMotion();
@@ -654,13 +692,12 @@
       if (newBest) { best = bp.score; saveBest(best); }
       updateHUD();
 
-      bpTitle.textContent = "Time's up!";
-      bpText.textContent = 'You popped your way to ' + bp.score +
-        (bp.score === 1 ? ' point.' : ' points.') +
-        (newBest ? ' That’s a new best!' : ' Best so far: ' + best + '.');
-      startBtn.textContent = 'Play again';
+      bpTitle.textContent = S.timeUp;
+      bpText.textContent = S.over(bp.score, newBest, best);
+      startBtn.textContent = S.again;
+      document.getElementById('bp-after').hidden = false;
       bpOverlay.hidden = false;
-      announce("Time's up! You scored " + bp.score + ' points.');
+      announce(S.timeUp + ' ' + bpText.textContent);
       if (newBest) confettiBurst(field, field.clientWidth / 2, field.clientHeight / 2, 40, 240, 240);
       startBtn.focus();
     }
@@ -674,6 +711,30 @@
     document.addEventListener('visibilitychange', function () {
       if (document.hidden && bp.running && !bp.paused) pauseRound();
     });
+  })();
+  </script>
+  <script>
+  (function () {
+    if (!/[?&]lang=es/.test(location.search)) return;
+    var T = {
+      eyebrow: 'El salón de juegos', h1: 'Juega con Starry y los Birthday Crasherz',
+      intro: 'Dos juegos chiquitos y nada aburrido. Encuentra las parejas de Crashers, revienta los globos de cumpleaños (el globo dorado de Starry es el que más vale) y trata de superar tu récord.',
+      g1: 'Juego 1: Parejas Crasher', match: 'Parejas Crasher', match_how: 'Voltea dos cartas. Encuentra las ocho parejas.',
+      moves: 'Movimientos', restart: 'Revolver y reiniciar', grid: 'Tablero de memoria', won: '¡Encontraste a todos!', again: 'Jugar otra vez',
+      g2: 'Juego 2: Revienta Globos', pop: 'Revienta Globos', pop_how: 'Revienta todo durante 30 segundos. ¡Starry vale +5!',
+      score: 'Puntos', best: 'Récord', time: 'Tiempo', ready: '¿Listos para reventar?',
+      ready_p: 'Los globos suben flotando: tócalos antes de que se escapen. ¡El globo dorado de Starry vale cinco!', start: 'Empezar',
+      send: 'Enviar la canción', card: 'Hacer una tarjeta',
+      band_h2: '¿Terminó el juego? Alguien está por cumplir años.', band_p: 'Envíale la canción o hazle una tarjeta con su nombre.',
+      band_a: 'Conoce a los Birthday Crasherz', band_b: 'Explora el mundo'
+    };
+    document.title = 'Juegos de cumpleaños con Starry y los Birthday Crasherz | Glad You Were Born Today';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = T[el.getAttribute('data-i18n')], attr = el.getAttribute('data-i18n-attr');
+      if (!v) return;
+      if (attr) el.setAttribute(attr, v); else el.textContent = v;
+    });
+    document.documentElement.lang = 'es';
   })();
   </script>
   <script src="nav.js?v=23"></script>

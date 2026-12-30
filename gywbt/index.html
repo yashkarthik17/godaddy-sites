@@ -1,250 +1,90 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-no-songbar>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Glad You Were Born Today</title>
-<meta name="description" content="You're invited. Break the seal to enter the world of Starry, the star who wrote a birthday song when nobody came, and the crew who help deliver it to every party that needs one." />
+<title>Have a Happier Birthday | Glad You Were Born Today</title>
+<meta name="description" content="A birthday song, a star named Starry, and the crew that crashes the birthdays nobody noticed. Open your invitation or skip to the song." />
+<link rel="canonical" href="https://gywbt.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Glad You Were Born Today" />
+<meta property="og:title" content="Have a Happier Birthday | Glad You Were Born Today" />
+<meta property="og:description" content="A birthday song, a star named Starry, and the crew that crashes the birthdays nobody noticed. Open your invitation or skip to the song." />
+<meta property="og:url" content="https://gywbt.com/" />
+<meta property="og:image" content="https://gywbt.com/assets/share/home.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A sealed birthday invitation floating in the clouds above a garden party" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=1" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<!-- Sharp poster fetched from the FIRST bytes of the page, ahead of the mp4
-     (user report: the envelope opened on the blurry placeholder and only
-     sharpened "once it loads up"). href must byte-match CFG.poster below or
-     the browser downloads the poster twice. -->
+<!-- The sharp poster is the first picture the visitor sees. The href must match
+     the video's poster below, or it is downloaded twice. -->
 <link rel="preload" as="image" href="assets/envelope-poster.webp" media="(orientation: landscape)" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/envelope-poster-m.webp" media="(orientation: portrait)" fetchpriority="high" />
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="fonts.css?v=1" />
+<script>
+// A story opens inside this page (#kids, #adult). A reload, or Back from a later page, goes to that story's own page.
+(function () {
+  var p = { "#kids": "story.html", "#adult": "adult/" }[location.hash];
+  if (p) location.replace(p + (/[?&]lang=es/.test(location.search) ? "?lang=es" : ""));
+})();
+</script>
 <style>
   :root{
     --sky:#5BB8F0;
-    --royal:#2E4396;
-    --royal-deep:#1D2B50;
-    --gold:#e6c46a;
-    --gold-deep:#b8862e;
     --ink:#1D2B50;
     --cream:#FFF9EE;
-    --pink:#E84A9B;
     --font-display:"Baloo 2",ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;
-    --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
   }
   *{box-sizing:border-box;}
   html,body{height:100%;margin:0;}
   body{
-    overflow:hidden;
-    background:var(--sky);
-    font-family:var(--font-body);
-    color:var(--ink);
+    overflow:hidden;background:var(--sky);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
 
-  /* ---- video stage: placeholder blur-up, then the envelope clip itself ---- */
-  .stage{position:fixed;inset:0;z-index:1;background:var(--sky);}
-  .stage__ph,#scene-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-  /* 6px, not 14: the placeholder is now a real 640/360px frame (was a 40px
-     thumb) — just enough blur to hide webp artifacts, reads as soft focus */
-  .stage__ph{filter:blur(6px);transform:scale(1.03);transition:opacity .5s ease;}
-  .stage__ph.gone{opacity:0;}
-  .tap-layer{position:absolute;inset:0;z-index:3;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
-  .tap-layer[disabled]{cursor:default;}
+  /* ---- the envelope film. .scene always has the film's own shape and covers the
+     window, so the wax seal can be placed in percentages of it. Landscape: the envelope
+     (its centre) sits at 64% of the width, right of the words, and glides to the middle
+     as it opens. Portrait: it sits a little low, under the headline. ---- */
+  .stage{position:fixed;inset:0;z-index:1;overflow:hidden;background:var(--sky);}
+  .stage::after{content:"";position:absolute;inset:0 0 auto;height:56px;background:rgba(18,27,52,.5);pointer-events:none;}   /* the menu bar is glass: keep it readable over white cloud */
+  .scene{--w:max(128vw,177.8vh);position:absolute;width:var(--w);aspect-ratio:16/9;left:calc(64vw - var(--w) / 2);top:calc(50vh - var(--w) * .28125);
+    transition:translate 1.3s cubic-bezier(.4,0,.2,1),filter .5s ease;}
+  .is-opening .scene,.is-open .scene{translate:-14vw 0;}
+  .scene img,.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .seal{position:absolute;left:50%;top:50%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .seal::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.9);animation:seal-ring 2.8s ease-out infinite;}
+  .seal:hover::before{animation:none;opacity:1;}
+  .seal:focus-visible{outline:4px solid #1D2B50;outline-offset:2px;box-shadow:0 0 0 3px #fff;}
+  .seal span{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);padding:9px 14px;border-radius:10px;white-space:nowrap;background:#1D2B50;color:#FFF9EE;font:700 15px/1.2 var(--font-display);}
+  .seal span::before{content:"";position:absolute;right:100%;top:50%;margin-top:-6px;border:6px solid transparent;border-right-color:#1D2B50;}
+  .is-opening .seal,.is-open .seal{visibility:hidden;}
+  @keyframes seal-ring{0%{transform:scale(.86);opacity:0;}25%{opacity:1;}80%,100%{transform:scale(1.28);opacity:0;}}
+  @keyframes envelope-idle{0%,100%{transform:translateY(0) scale(1.02);}50%{transform:translateY(-.7%) scale(1.02);}}
+  .scene{animation:envelope-idle 5.2s ease-in-out infinite;}
+  .is-opening .scene,.is-open .scene{animation-play-state:paused;}
+  .is-open .scene{filter:blur(7px) brightness(.72);}
 
-  /* gentle hover-bob while the envelope waits to be opened; the slight scale
-     overscan keeps cover-cropped edges hidden through the whole cycle */
-  @keyframes envelope-idle{
-    0%,100%{transform:translateY(0) scale(1.025);}
-    50%{transform:translateY(-0.9%) scale(1.025);}
-  }
-  .stage.idle #scene-video,.stage.idle .stage__ph{animation:envelope-idle 5.2s ease-in-out infinite;}
+  /* ---- the words ---- */
+  .door{position:fixed;inset:56px 0 0;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:0 0 24px max(6vw,28px);pointer-events:none;
+    background:linear-gradient(90deg,rgba(255,249,238,.94) 0%,rgba(255,249,238,.84) 28%,rgba(255,249,238,.45) 42%,rgba(255,249,238,0) 54%);
+    transition:opacity .35s ease;}
+  .door > *{max-width:min(37vw,590px);} .door > h1{max-width:min(37vw,760px);}
+  .is-opening .door,.is-open .door{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s;}
+  h1{margin:0;font:800 clamp(44px,5.3vw,92px)/.98 var(--font-display);letter-spacing:-.01em;text-wrap:balance;}
+  .promise{margin:18px 0 26px;font-size:clamp(17px,1.35vw,21px);line-height:1.5;text-wrap:pretty;}
+  .door__go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;}
+  .door a,.door button{pointer-events:auto;}
+  .text-link{display:inline-flex;align-items:center;min-height:44px;color:inherit;font:700 17px/1.2 var(--font-display);text-underline-offset:5px;text-decoration-thickness:1.5px;}
+  .text-link:focus-visible,.invite__x:focus-visible{outline:3px solid #1D2B50;outline-offset:3px;border-radius:8px;}
+  .lang{align-self:flex-start;margin-top:14px;font-size:15px;}
 
-  #confetti{position:fixed;inset:0;z-index:5;pointer-events:none;}
-  /* the balloon rush on open: under the confetti and under the letter's buttons */
-  .eb{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;}
-  /* Real balloon photos (user direction 2026-12-14: the drawn ones looked
-     "cartoony"). Each picture is a cut-out balloon with its own knot and string,
-     from assets/balloons/. The outer layer only rises and the picture only
-     sways, both by transform, so the rush stays smooth. */
-  .eb-b{position:absolute;top:100%;width:var(--w);aspect-ratio:560 / 996;margin-left:calc(var(--w) / -2);
-    will-change:transform;animation:eb-rise var(--t) cubic-bezier(.33,.12,.5,1) forwards;}
-  .eb-i{display:block;width:100%;height:100%;will-change:transform;transform-origin:50% 31%;
-    -webkit-user-drag:none;user-select:none;
-    animation:eb-sway var(--s) ease-in-out infinite alternate;}
-  @keyframes eb-rise{from{transform:translate3d(0,4%,0);}to{transform:translate3d(0,calc(-100vh - 108%),0);}}
-  @keyframes eb-sway{from{transform:translate3d(calc(var(--sway) * -1),0,0) rotate(-5deg);}to{transform:translate3d(var(--sway),0,0) rotate(5deg);}}
-
-  .ui{position:fixed;inset:0;z-index:3;pointer-events:none;}
-
-  /* visible tap-to-open call to action pinned under the envelope */
-  .open-cta{
-    position:fixed;left:50%;bottom:max(clamp(44px,10vh,92px), env(safe-area-inset-bottom));
-    transform:translateX(-50%);
-    animation:cta-pulse 2.6s ease-in-out infinite, face-shift 7s linear infinite;
-  }
-  /* slow colour drift + a light sweep (user direction 2026-12-12: "slight
-     changing colour and motion") — shared by Tap to Open and the two choices */
-  @keyframes face-shift{
-    0%{background-position:0% 50%;}
-    100%{background-position:100% 50%;}
-  }
-  @keyframes btn-shine{
-    0%,55%{transform:translateX(-160%) skewX(-20deg);}
-    85%,100%{transform:translateX(420%) skewX(-20deg);}
-  }
-  @keyframes arrow-hop{
-    0%,70%,100%{transform:translateX(0);}
-    82%{transform:translateX(5px);}
-  }
-  .open-btn::before,.sheet-btn::before{
-    content:"";position:absolute;top:0;bottom:0;left:0;width:34%;pointer-events:none;
-    background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.42),rgba(255,255,255,0));
-    animation:btn-shine 3.6s ease-in-out infinite;
-  }
-  .open-btn.is-seal::before{display:none;}
-  @keyframes cta-pulse{
-    0%,100%{transform:translateX(-50%) scale(1);
-      box-shadow:0 5px 0 #5E1422, 0 14px 30px rgba(60,20,10,.42), inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 0 rgba(230,196,106,.75);}
-    50%{transform:translateX(-50%) scale(1.06);
-      box-shadow:0 5px 0 #5E1422, 0 14px 30px rgba(60,20,10,.42), inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 14px rgba(230,196,106,0);}
-  }
+  /* The gold plate (user direction 2026-12-13): polished gold in a chrome rim, a rivet
+     near each corner, engraved lettering, and a glint at each end. */
   .open-btn{
-    pointer-events:auto;cursor:pointer;
-    /* Reads as a BUTTON (user direction 2026-12-12): solid fill, gold rim, a
-       raised bottom edge and a pulsing gold ring — not cream-on-cream. */
-    background:linear-gradient(110deg,#8E2233,#C2374F,#D4552E,#B02A6B,#8E2233);
-    background-size:320% 100%;
-    overflow:hidden;   /* .open-cta is position:fixed, which already anchors ::before */
-    color:#FFF9EE;border:2px solid var(--gold);
-    font-family:var(--font-display);font-size:15px;font-weight:800;
-    letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;
-    padding:16px 36px;border-radius:999px;
-    text-shadow:0 1px 0 rgba(0,0,0,.28);
-    box-shadow:0 5px 0 #5E1422, 0 14px 30px rgba(60,20,10,.42), inset 0 1px 0 rgba(255,255,255,.35);
-    transition:transform .18s ease, filter .18s ease, box-shadow .18s ease;
-  }
-  .open-btn:hover{filter:brightness(1.1);}
-  .open-btn:active{filter:brightness(.94);}
-  .open-btn:focus-visible{outline:3px solid #fff;outline-offset:3px;}
-  /* once the letter is out, the two choices are the main buttons — "Seal it
-     back" steps down to a quiet outlined pill and stops pulsing */
-  .open-btn.is-seal{
-    animation:none;
-    background:linear-gradient(180deg,#FFFDF4,#F6E8C8);background-size:auto;color:#8E2233;
-    border:2px solid rgba(142,34,51,.6);text-shadow:none;
-    font-size:12.5px;font-weight:700;padding:12px 26px;
-    box-shadow:0 3px 0 rgba(142,34,51,.45), 0 8px 20px rgba(80,54,10,.26), inset 0 1px 0 rgba(255,255,255,.85);
-  }
-
-  /* ---- the two choices: rendered ON the letter, tracked in JS ---- */
-  .sheet-actions{
-    position:fixed;left:50%;top:60%;z-index:6;
-    display:flex;flex-direction:column;align-items:stretch;gap:13px;
-    width:min(64vw,272px);   /* trimmed from 306px — sized to the 4K letter */
-    transform:translate(-50%,-50%) scale(var(--s,1));
-    transform-origin:center center;
-    opacity:0;pointer-events:none;
-    transition:opacity .45s ease, visibility .45s;
-  }
-  /* while the envelope is sealed, the invisible choices must swallow NOTHING —
-     visibility (not just opacity) also stops clicks landing through the paper */
-  .sheet-actions[aria-hidden="true"]{visibility:hidden;}
-  .sheet-actions[aria-hidden="true"] .sheet-btn,
-  .sheet-actions[aria-hidden="true"] .sheet-lang{pointer-events:none;}
-  .sheet-btn{
-    pointer-events:auto;cursor:pointer;text-decoration:none;text-align:center;
-    /* Solid, raised, with an arrow (user direction 2026-12-12: the cream
-       buttons vanished into the cream letter and did not read as buttons). */
-    --face:linear-gradient(110deg,#8E2233,#C2374F,#D4552E,#B02A6B,#8E2233);--edge:#5E1422;
-    background:var(--face);background-size:320% 100%;
-    position:relative;overflow:hidden;
-    /* Same look as Tap to Open (user direction 2026-12-13: "I like how the
-       Tap to Open button looks, replicate that"): red pill, gold rim, raised
-       edge and the pulsing gold ring. */
-    color:#FFF9EE;border:2px solid var(--gold);
-    font-family:var(--font-display);font-size:13.5px;font-weight:800;
-    letter-spacing:.07em;text-transform:uppercase;line-height:1.3;
-    padding:14px 22px;border-radius:999px;
-    text-shadow:0 1px 0 rgba(0,0,0,.28);
-    box-shadow:0 5px 0 var(--edge), 0 14px 30px rgba(60,20,10,.42), inset 0 1px 0 rgba(255,255,255,.35);
-    transition:transform .14s ease, filter .14s ease, box-shadow .14s ease;
-    animation:choice-pulse 2.6s ease-in-out infinite, face-shift 8s linear infinite;
-  }
-  .sheet-btn::after{content:"\2192";font-weight:800;position:absolute;right:13px;top:50%;margin-top:-.66em;line-height:1.3;animation:arrow-hop 3.2s ease-in-out infinite;}
-  .sheet-btn:hover::after{animation:none;transform:translateX(5px);transition:transform .16s ease;}
-  .sheet-btn:hover{transform:translateY(-2px);filter:brightness(1.1);
-    box-shadow:0 6px 0 var(--edge), 0 14px 24px rgba(40,20,5,.36), inset 0 1px 0 rgba(255,255,255,.38);}
-  .sheet-btn:active{transform:translateY(3px);filter:brightness(.95);
-    box-shadow:0 1px 0 var(--edge), 0 4px 10px rgba(40,20,5,.3), inset 0 1px 0 rgba(255,255,255,.3);}
-  .sheet-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
-  .sheet-btn.grown{--face:linear-gradient(110deg,#8E2233,#C2374F,#D4552E,#B02A6B,#8E2233);--edge:#5E1422;}
-  .sheet-btn.kids{--face:linear-gradient(110deg,#8E2233,#C2374F,#D4552E,#B02A6B,#8E2233);--edge:#5E1422;animation-delay:1.3s,-4s;}
-  .sheet-btn.kids::before,.sheet-btn.kids::after{animation-delay:1.3s;}
-  .sheet-btn:hover,.sheet-btn:active{animation-play-state:paused;}
-  @keyframes choice-pulse{
-    0%,100%{transform:scale(1);
-      box-shadow:0 5px 0 var(--edge), 0 14px 30px rgba(60,20,10,.42), inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 0 rgba(230,196,106,.75);}
-    50%{transform:scale(1.04);
-      box-shadow:0 5px 0 var(--edge), 0 14px 30px rgba(60,20,10,.42), inset 0 1px 0 rgba(255,255,255,.35), 0 0 0 12px rgba(230,196,106,0);}
-  }
-
-  /* small, unobtrusive language switch below the two choices — shows the
-     OTHER language as the clickable option (Español while reading English,
-     English while reading Spanish) */
-  .sheet-lang{
-    pointer-events:auto;cursor:pointer;text-decoration:none;
-    background:rgba(255,253,246,.9);border:1.5px solid rgba(142,34,51,.6);color:#8E2233;
-    font-family:var(--font-display);font-size:11px;font-weight:700;
-    letter-spacing:.14em;text-transform:uppercase;
-    padding:8px 16px;margin-top:2px;border-radius:999px;align-self:center;
-    box-shadow:0 2px 0 rgba(142,34,51,.35);
-    transition:transform .14s ease, background .14s ease;
-  }
-  .sheet-lang:hover{background:#fff;transform:translateY(-1px);}
-  .sheet-lang:active{transform:translateY(2px);box-shadow:none;}
-  .sheet-lang:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
-
-  .loading{
-    position:fixed;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;
-    background:var(--sky);color:rgba(29,43,80,.75);font-size:11px;letter-spacing:.34em;text-transform:uppercase;
-    font-family:var(--font-display);font-weight:700;
-    transition:opacity .6s ease;
-  }
-  .loading.gone{opacity:0;pointer-events:none;}
-
-  /* ---- cinematic intro: blank sky + lines, then the envelope pops in ---- */
-  .stage.veil{opacity:0;}
-  .stage.pop{animation:stage-pop .8s cubic-bezier(.34,1.56,.64,1) both;}
-  @keyframes stage-pop{
-    0%{opacity:0;transform:scale(.86);}
-    100%{opacity:1;transform:scale(1);}
-  }
-  .cine{
-    position:fixed;left:0;right:0;top:40vh;z-index:4;
-    text-align:center;padding:0 28px;pointer-events:none;
-  }
-  .cine__line{
-    position:absolute;left:0;right:0;margin:0 auto;max-width:560px;
-    font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-style:italic;
-    font-size:clamp(24px,6vw,40px);line-height:1.25;color:var(--ink);
-    text-shadow:0 2px 22px rgba(255,255,255,.85), 0 0 46px rgba(255,255,255,.55);
-    opacity:0;transform:translateY(10px);
-    transition:opacity .7s ease, transform .7s ease;
-  }
-  .cine__line.is-on{opacity:1;transform:translateY(0);}
-
-  /* in-page kids story sits above every envelope layer */
-  .tw{z-index:40;}
-
-  @media (prefers-reduced-motion: reduce){
-    .open-btn,.sheet-actions{transition:none;}
-    .open-cta,.sheet-btn,.open-btn::before,.sheet-btn::before,.sheet-btn::after{animation:none;}
-    .open-btn::before,.sheet-btn::before{display:none;}
-    .stage.idle #scene-video,.stage.idle .stage__ph{animation:none;}
-  }
-  /* ---- gold plate look (user direction 2026-12-13, from a reference picture:
-     a polished gold pill in a chrome rim, a rivet near each corner, lettering
-     that looks engraved, and a glint at each end). Applies to Tap to Open and
-     the two choices; it overrides the red styling above. ---- */
-  .open-btn:not(.is-seal), .sheet-btn{
     --rivet: #FFF4B5 0 1.6px, #A87A0E 2.3px, rgba(168,122,14,0) 3.2px;
     border:3px solid transparent;
     background:
@@ -264,577 +104,321 @@
       linear-gradient(180deg,#FFF7BE 0%,#F8DF68 15%,#E4B62E 45%,#F5D25A 60%,#DBA422 82%,#B8810E 100%) padding-box,
       /* the chrome rim */
       linear-gradient(180deg,#FFFFFF 0%,#B4B9BF 30%,#F5F6F7 48%,#7C8188 72%,#E6E8EA 100%) border-box;
-    background-size:auto;
-    color:#6B4C07;
-    text-shadow:0 1px 0 rgba(255,247,196,.85), 0 -1px 0 rgba(84,56,0,.28);
-    font-weight:700;
-    box-shadow:0 3px 0 #7E5E10, 0 12px 24px rgba(40,25,0,.4), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -4px 7px rgba(140,90,0,.35);
-  }
-  .open-btn:not(.is-seal){ letter-spacing:.24em; }
-  .sheet-btn{ letter-spacing:.06em; font-size:13px; padding-left:31px; padding-right:31px; }
-  .sheet-btn::after{ display:none; }   /* the plate in the reference has no arrow, and the rivets sit where it was */
-  .open-cta:not(.is-seal){ animation:gold-pulse-cta 2.6s ease-in-out infinite; }
-  .sheet-btn{ animation:gold-pulse 2.6s ease-in-out infinite; }
-  .sheet-btn.kids{ animation-delay:1.3s; }
-  @keyframes gold-pulse-cta{
-    0%,100%{transform:translateX(-50%) scale(1);
-      box-shadow:0 3px 0 #7E5E10, 0 12px 24px rgba(40,25,0,.4), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -4px 7px rgba(140,90,0,.35), 0 0 0 0 rgba(255,225,120,.8);}
-    50%{transform:translateX(-50%) scale(1.06);
-      box-shadow:0 3px 0 #7E5E10, 0 12px 24px rgba(40,25,0,.4), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -4px 7px rgba(140,90,0,.35), 0 0 0 14px rgba(255,225,120,0);}
+    color:#4E3600;text-shadow:0 1px 0 rgba(255,247,196,.85);
+    min-height:60px;padding:12px 42px;border-radius:999px;cursor:pointer;
+    font:800 20px/1.2 var(--font-display);
+    animation:gold-pulse 2.6s ease-in-out infinite;transition:filter .18s ease;
   }
   @keyframes gold-pulse{
-    0%,100%{transform:scale(1);
-      box-shadow:0 3px 0 #7E5E10, 0 12px 24px rgba(40,25,0,.4), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -4px 7px rgba(140,90,0,.35), 0 0 0 0 rgba(255,225,120,.8);}
-    50%{transform:scale(1.04);
-      box-shadow:0 3px 0 #7E5E10, 0 12px 24px rgba(40,25,0,.4), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -4px 7px rgba(140,90,0,.35), 0 0 0 12px rgba(255,225,120,0);}
+    0%,100%{box-shadow:0 3px 0 #7E5E10,0 12px 24px rgba(40,25,0,.32),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -4px 7px rgba(140,90,0,.35),0 0 0 0 rgba(255,225,120,.8);}
+    50%{box-shadow:0 3px 0 #7E5E10,0 12px 24px rgba(40,25,0,.32),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -4px 7px rgba(140,90,0,.35),0 0 0 14px rgba(255,225,120,0);}
   }
-  .open-btn:not(.is-seal):hover, .sheet-btn:hover{ filter:brightness(1.06) saturate(1.08); }
-  .open-btn:not(.is-seal):active, .sheet-btn:active{ filter:brightness(.95); }
-  .open-btn:not(.is-seal):focus-visible, .sheet-btn:focus-visible{ outline:3px solid var(--ink); outline-offset:4px; }
-  /* the language switch wears the same gold plate, one size down
-     (user direction 2026-12-13) */
-  .sheet-lang{
-    --rivet: #FFF4B5 0 1.2px, #A87A0E 1.8px, rgba(168,122,14,0) 2.6px;
-    border:2.5px solid transparent;
-    background:
-      radial-gradient(circle at 13px 50%, var(--rivet)) padding-box,
-      radial-gradient(circle at calc(100% - 13px) 50%, var(--rivet)) padding-box,
-      radial-gradient(ellipse 70% 46% at 50% 4%, rgba(255,255,255,.6), rgba(255,255,255,0) 72%) padding-box,
-      linear-gradient(180deg,#FFF7BE 0%,#F8DF68 15%,#E4B62E 45%,#F5D25A 60%,#DBA422 82%,#B8810E 100%) padding-box,
-      linear-gradient(180deg,#FFFFFF 0%,#B4B9BF 30%,#F5F6F7 48%,#7C8188 72%,#E6E8EA 100%) border-box;
-    color:#6B4C07;
-    text-shadow:0 1px 0 rgba(255,247,196,.85), 0 -1px 0 rgba(84,56,0,.28);
-    padding:8px 26px;margin-top:4px;
-    box-shadow:0 2px 0 #7E5E10, 0 8px 16px rgba(40,25,0,.34), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -3px 5px rgba(140,90,0,.3);
+  .open-btn:hover{filter:brightness(1.06) saturate(1.08);}
+  .open-btn:active{filter:brightness(.95);}
+  .open-btn:focus-visible{outline:3px solid #1D2B50;outline-offset:4px;}
+
+  /* ---- the celebration: always behind the invitation (z-index 6), never over a choice ---- */
+  .eb{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;}
+  #confetti{position:fixed;inset:0;z-index:5;pointer-events:none;}
+  .eb-b{position:absolute;top:100%;width:var(--w);aspect-ratio:560 / 996;margin-left:calc(var(--w) / -2);
+    will-change:transform;animation:eb-rise var(--t) cubic-bezier(.33,.12,.5,1) forwards;}
+  .eb-i{display:block;width:100%;height:100%;will-change:transform;transform-origin:50% 31%;animation:eb-sway var(--s) ease-in-out infinite alternate;}
+  @keyframes eb-rise{from{transform:translate3d(0,4%,0);}to{transform:translate3d(0,calc(-100vh - 108%),0);}}
+  @keyframes eb-sway{from{transform:translate3d(calc(var(--sway) * -1),0,0) rotate(-5deg);}to{transform:translate3d(var(--sway),0,0) rotate(5deg);}}
+
+  /* ---- the invitation ---- */
+  .invite{position:fixed;inset:56px 0 0;z-index:6;display:flex;overflow-y:auto;padding:16px;visibility:hidden;opacity:0;transition:opacity .3s ease;pointer-events:none;}
+  .is-open .invite{visibility:visible;opacity:1;}
+  .invite__card{position:relative;margin:auto;width:min(980px,100%);padding:30px 44px 18px;border-radius:26px;text-align:center;background:#FFFAEC;border:5px solid #E6C46A;box-shadow:0 26px 70px rgba(10,15,36,.5);pointer-events:auto;
+    transform:translateY(16px);transition:transform .35s cubic-bezier(.2,.8,.3,1);}
+  .is-open .invite__card{transform:none;}
+  .invite h2{margin:0;font:800 clamp(30px,3.6vw,46px)/1.05 var(--font-display);outline:none;}
+  .invite__sub{margin:6px 0 20px;text-wrap:balance;font-size:17px;line-height:1.4;}
+  .invite__x{position:absolute;top:8px;right:8px;width:48px;height:48px;border:0;background:none;color:inherit;font-size:30px;line-height:1;cursor:pointer;}
+  .picks{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left;}
+  .pick{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;background:#fff;box-shadow:0 6px 20px rgba(29,43,80,.16);transition:transform .18s ease,box-shadow .18s ease;}
+  .pick:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(29,43,80,.24);}
+  .pick:focus-visible{outline:4px solid #1D2B50;outline-offset:3px;}
+  .pick__pic{position:relative;}
+  .pick img{display:block;width:100%;height:100%;aspect-ratio:16/8.4;object-fit:cover;background:#24345F;}
+  .pick__tag{position:absolute;left:12px;top:12px;padding:6px 13px;border-radius:999px;background:#1D2B50;color:#FFF9EE;font:700 15px/1.2 var(--font-display);}
+  .pick__txt{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px;}
+  .pick b{font:800 23px/1.12 var(--font-display);}
+  .pick__txt > span{margin:5px 0 14px;font-size:16px;line-height:1.4;}
+  .pick i{font-style:normal;margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;}
+  .pick small{font-size:16px;}
+  .play::before{content:"";border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent currentColor;}
+  .invite__more{display:flex;flex-wrap:wrap;justify-content:center;gap:0 30px;margin-top:12px;}
+
+  @media (orientation:portrait){
+    .scene{--w:max(100vw,56.25vh);aspect-ratio:9/16;left:calc(50vw - var(--w) / 2);top:40px;}   /* the strip above it is under the menu bar */
+    .is-opening .scene,.is-open .scene{translate:none;}
+    .seal{top:52.4%;width:22%;}
+    .seal span{left:50%;top:calc(100% + 8px);transform:translateX(-50%);}
+    .seal span::before{right:auto;left:50%;top:auto;bottom:100%;margin:0 0 0 -6px;border-color:transparent transparent #1D2B50;}
+    .door{justify-content:flex-start;align-items:center;text-align:center;padding:18px 20px max(10px,env(safe-area-inset-bottom));color:#fff;
+      background:linear-gradient(180deg,rgba(18,27,52,.62) 0,rgba(18,27,52,.4) 16%,rgba(18,27,52,0) 28%,rgba(18,27,52,0) 63%,rgba(18,27,52,.86) 73%,rgba(18,27,52,.95));}
+    .door > *,.door > h1{max-width:520px;}
+    h1{font-size:clamp(36px,11.2vw,76px);text-shadow:0 2px 16px rgba(18,27,52,.55);}
+    :lang(es) h1{font-size:clamp(32px,9.4vw,68px);}
+    .promise{margin:auto 0 14px;font-size:clamp(16px,2.4vw,21px);line-height:1.42;}
+    .door__go{align-self:stretch;margin:0 auto;width:100%;flex-direction:column;gap:2px;}
+    .open-btn{width:100%;}
+    .lang{align-self:center;margin-top:-4px;}
+    .text-link:focus-visible{outline-color:#FFC93C;} .invite .text-link:focus-visible{outline-color:#1D2B50;}
+    .open-btn:focus-visible{outline-color:#fff;}
   }
-  .sheet-lang:hover{
-    background:
-      radial-gradient(circle at 13px 50%, var(--rivet)) padding-box,
-      radial-gradient(circle at calc(100% - 13px) 50%, var(--rivet)) padding-box,
-      radial-gradient(ellipse 70% 46% at 50% 4%, rgba(255,255,255,.75), rgba(255,255,255,0) 72%) padding-box,
-      linear-gradient(180deg,#FFFAD0 0%,#FBE680 15%,#ECC140 45%,#F9DB6C 60%,#E2AE2E 82%,#C18A14 100%) padding-box,
-      linear-gradient(180deg,#FFFFFF 0%,#B4B9BF 30%,#F5F6F7 48%,#7C8188 72%,#E6E8EA 100%) border-box;
-    transform:translateY(-1px);
+  /* squarer upright screens (small phones, tablets): less room between the seal and the words */
+  @media (orientation:portrait) and (min-aspect-ratio:53/100){
+    .seal span{display:none;}
+    .door{background:linear-gradient(180deg,rgba(18,27,52,.62) 0,rgba(18,27,52,.4) 16%,rgba(18,27,52,0) 28%,rgba(18,27,52,0) 50%,rgba(18,27,52,.86) 64%,rgba(18,27,52,.95));}
   }
-  .sheet-lang:active{transform:translateY(2px);box-shadow:0 0 0 #7E5E10, inset 0 2px 5px rgba(140,90,0,.4);}
-  @media (prefers-reduced-motion: reduce){
-    .open-cta:not(.is-seal), .sheet-btn{ animation:none; }
+  @media (orientation:portrait) and (min-width:600px){
+    .scene{top:-6vh;}
+    .door{background:linear-gradient(180deg,rgba(18,27,52,.62) 0,rgba(18,27,52,.4) 16%,rgba(18,27,52,0) 28%,rgba(18,27,52,0) 66%,rgba(18,27,52,.86) 77%,rgba(18,27,52,.95));}
+  }
+  @media (max-width:700px){
+    .invite{padding:10px;}
+    .invite__card{padding:24px 14px 8px;border-width:4px;}
+    .invite h2{padding:0 34px;} .invite__sub{margin-bottom:14px;}
+    .picks{grid-template-columns:1fr;gap:12px;}
+    .pick{flex-direction:row;}
+    .pick__pic{flex:0 0 37%;} .pick img{position:absolute;inset:0;aspect-ratio:auto;}
+    .pick__tag{left:8px;top:8px;padding:5px 10px;font-size:14px;}
+    .pick__txt{padding:14px;} .pick b{font-size:20px;} .pick__txt > span{margin-bottom:10px;}
+    .invite__more{flex-direction:column;align-items:center;margin-top:6px;}
+  }
+  /* short windows, phones on their side */
+  @media (orientation:landscape) and (max-height:520px){
+    .door{padding-bottom:6px;} .door > *,.door > h1{max-width:40vw;}
+    h1{font-size:28px;} .promise{margin:8px 0 10px;font-size:16px;line-height:1.35;} .open-btn{min-height:48px;padding:8px 34px;font-size:18px;} .lang{margin-top:0;}
+    .seal span{display:none;}
+    .invite__card{padding:14px 20px 6px;} .pick img{aspect-ratio:16/6;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .scene,.open-btn,.seal::before{animation:none;}
+    .scene,.door,.invite,.invite__card,.pick{transition:none;}
+    .invite__card,.pick:hover{transform:none;}
   }
 </style>
-  <script src="site.js?v=1" defer></script>
+<script src="site.js?v=1" defer></script>
 </head>
 <body>
-  <div class="stage veil" aria-hidden="true">
-    <!-- ph boots landscape; the CFG block swaps in the portrait file before
-         its first paint matters. No poster attr on the video: the hardcoded
-         portrait poster made DESKTOP download the wrong 111KB image first —
-         JS sets the right one per orientation immediately below. -->
-    <img class="stage__ph" id="ph" src="assets/envelope-p.webp?v=2" alt="" />
-    <video id="scene-video" muted playsinline preload="auto"></video>
-    <button class="tap-layer" id="taplayer" tabindex="-1" aria-hidden="true"></button>
+  <div class="stage" id="stage">
+    <div class="scene">
+      <picture><source media="(orientation: portrait)" srcset="assets/envelope-p-m.webp?v=1" /><img src="assets/envelope-p.webp?v=2" alt="" /></picture>
+      <video id="film" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <!-- same action as the main button, so it is left out of the tab order -->
+      <button type="button" class="seal" id="seal" tabindex="-1" aria-hidden="true"><span data-t="hint">Tap the seal to open</span></button>
+    </div>
   </div>
 
-  <div class="ui">
-    <button class="open-btn open-cta" id="toggle" aria-label="Open the envelope">Tap to Open</button>
-  </div>
+  <main class="door" id="door">
+    <h1 data-t="h1">Have a happier birthday.</h1>
+    <p class="promise" data-t="promise">A birthday song, a star named Starry, and the crew that crashes the birthdays nobody noticed.</p>
+    <div class="door__go">
+      <button type="button" class="open-btn" id="open" data-t="open">Open your invitation</button>
+      <a class="text-link" href="song.html" data-skip data-t="skip">or skip to the song</a>
+    </div>
+    <a class="text-link lang" href="?lang=es" lang="es" data-lang>Versión en español</a>
+  </main>
 
-  <div class="cine" id="cine" aria-hidden="true">
-    <p class="cine__line">Glad You Were Born Today</p>
-    <p class="cine__line">Have a happier birthday</p>
-  </div>
+  <section class="invite" id="invite" role="dialog" aria-labelledby="who" aria-hidden="true">
+    <div class="invite__card">
+      <button type="button" class="invite__x" id="close" aria-label="Back to the envelope" data-aria="close">&times;</button>
+      <h2 id="who" tabindex="-1" data-t="who">Who’s the party for?</h2>
+      <p class="invite__sub" data-t="sub">Two short stories, one song. Pick yours.</p>
+      <div class="picks">
+        <a class="pick" href="adult/" data-side="grown-ups">
+          <span class="pick__pic"><img data-src="assets/pick-grown.webp?v=1" width="800" height="450" alt="" /><span class="pick__tag" data-t="gTag">For grown-ups</span></span>
+          <span class="pick__txt"><b data-t="gTitle">Some birthdays just pass by.</b><span data-t="gLine">Starry and the crew crash a quiet backyard.</span>
+            <i><span class="gy-btn play" data-t="watch">Watch the story</span><small data-t="gTime">about 40 sec</small></i></span>
+        </a>
+        <a class="pick" href="story.html" data-side="kids">
+          <span class="pick__pic"><img data-src="assets/pick-kids.webp?v=1" width="800" height="450" alt="" /><span class="pick__tag" data-t="kTag">For kids</span></span>
+          <span class="pick__txt"><b data-t="kTitle">A birthday nobody noticed.</b><span data-t="kLine">The party radar lights up and the crew flies in.</span>
+            <i><span class="gy-btn play" data-t="watch">Watch the story</span><small data-t="kTime">about 42 sec</small></i></span>
+        </a>
+      </div>
+      <div class="invite__more">
+        <a class="text-link" href="song.html" data-skip data-t="skipStory">Skip the story and hear the song</a>
+        <a class="text-link" href="?lang=es#invite" lang="es" data-lang>Versión en español</a>
+      </div>
+    </div>
+  </section>
 
-  <!-- choices live on the letter; positioned by JS, revealed when the envelope opens -->
-  <div class="sheet-actions" id="sheet" aria-hidden="true">
-    <a class="sheet-btn grown" href="adult/">Glad You Were Born Today</a>
-    <a class="sheet-btn kids" href="story.html">Glad You Were Born Today (Kids)</a>
-    <button type="button" class="sheet-lang" id="langToggle">Versión en español</button>
-  </div>
+  <div class="eb" id="balloons" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
 
-  <canvas id="confetti"></canvas>
-  <div class="loading" id="loading">Folding the paper…</div>
-
-  <script src="music.js?v=27" data-once data-gesture-only data-src="assets/audio/envelope.m4a?v=3"></script>
-  <script src="tap-engine.js?v=37"></script>
-  <script src="story-config.js?v=38"></script>
-  <script src="adult-config.js?v=55"></script>
-  <script>
-  // Desktop warm-start: preload BOTH full journeys while the visitor is at
-  // the envelope — but POLITELY (user report: "the website freezes
-  // randomly" — v1 fired ~45 parallel fetches that fought the envelope clip
-  // and, on tap-through, the journey playback itself). One file at a time —
-  // both journey OPENINGS first, then the tails — and the whole thing
-  // ABORTS the instant a letter button is tapped so it never competes with
-  // playback: the engine's own loader owns the network from that moment.
-  (function () {
-    if (Math.min(screen.width, screen.height) <= 600) return;
-    var ac = ("AbortController" in window) ? new AbortController() : null;
-    var sig = ac ? ac.signal : undefined;
-    document.addEventListener("click", function (e) {
-      if (ac && e.target && e.target.closest && e.target.closest(".sheet-btn")) ac.abort();
-    }, true);
-    function fetchSeq(urls, i) {
-      if (!urls || i >= urls.length || (sig && sig.aborted)) return Promise.resolve();
-      return fetch(urls[i], { credentials: "same-origin", signal: sig })
-        .then(function (r) { return r.arrayBuffer ? r.arrayBuffer() : null; })
-        .catch(function () {})
-        .then(function () { return fetchSeq(urls, i + 1); });
-    }
-    function ladderUrls(masterUrl) {
-      var base = masterUrl.split("?")[0].replace(/[^\/]*$/, "");
-      return fetch(masterUrl, { signal: sig }).then(function (r) { return r.text(); }).then(function (t) {
-        var rung = (t.match(/^[^#\s].*\.m3u8.*$/m) || [])[0];
-        if (!rung) return [];
-        return fetch(base + rung, { signal: sig }).then(function (r) { return r.text(); }).then(function (pl) {
-          var urls = [];
-          var init = pl.match(/URI="([^"]+)"/);
-          if (init) urls.push(base + init[1]);
-          (pl.match(/^[^#\s].*\.m4s.*$/mg) || []).forEach(function (sg) { urls.push(base + sg); });
-          return urls;
-        });
-      }).catch(function () { return []; });
-    }
-    // STRICT SEQUENCE, ALTERNATING, ADULT FIRST (user report: kids opened
-    // sharp but adult opened soft then froze — the old order finished the
-    // whole kids side before fetching a single adult byte, so a prompt
-    // adult tap always ran stone cold): the envelope clip finishes loading
-    // first, then BOTH journeys' openings interleaved one file at a time —
-    // adult init, kids init, adult seg 0, kids seg 0, … through segment 8
-    // (~16s each) — then both tails interleaved the same way. Adult leads
-    // each pair because it was the chronic cold-start victim. Either
-    // letter, tapped any time after ~15s of dwell, now plays its opening
-    // from disk cache — sharp from frame one, and cache hits read as huge
-    // hls.js bandwidth samples, so the top rung holds while the tail
-    // streams live. 8s failsafe so a stalled envelope video can never
-    // block the journey preload forever.
-    function whenEnvelopeLoaded(cb) {
-      var v = document.getElementById("scene-video");
-      function ready() {
-        try { var b = v.buffered, d = v.duration; return d && b.length && b.end(b.length - 1) >= d - 0.3; }
-        catch (e) { return true; }
-      }
-      if (!v || ready()) { cb(); return; }
-      var done = false;
-      var fin = function () { if (done) return; done = true; clearInterval(iv); cb(); };
-      var iv = setInterval(function () { if (ready()) fin(); }, 400);
-      v.addEventListener("canplaythrough", fin, { once: true });
-      setTimeout(fin, 8000);
-    }
-    function interleave(a, b) {
-      var out = [], n = Math.max(a.length, b.length);
-      for (var i = 0; i < n; i++) { if (a[i]) out.push(a[i]); if (b[i]) out.push(b[i]); }
-      return out;
-    }
-    var kick = function () {
-      whenEnvelopeLoaded(function () {
-        var HEAD = 9;   // init segment + 8 x 2s media segments ≈ first 16s
-        Promise.all([
-          ladderUrls("/adult/assets/vid/hls/journey-tap/journey.m3u8?v=14"),
-          ladderUrls("/assets/vid/hls/journey-tap/journey.m3u8?v=12")
-        ]).then(function (l) {
-          var heads = interleave(l[0].slice(0, HEAD), l[1].slice(0, HEAD));
-          var tails = interleave(l[0].slice(HEAD), l[1].slice(HEAD));
-          return fetchSeq(heads, 0).then(function () { return fetchSeq(tails, 0); });
-        }).catch(function () {});
-      });
-    };
-    if ("requestIdleCallback" in window) requestIdleCallback(kick, { timeout: 4000 }); else setTimeout(kick, 1200);
-  })();
-  </script>
   <script>
   (function () {
     "use strict";
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const portrait = window.matchMedia("(orientation: portrait)").matches;
+    const $ = id => document.getElementById(id), root = document.documentElement;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const portrait = matchMedia("(orientation: portrait)").matches;
+    const isMobile = matchMedia("(max-width: 760px), (pointer: coarse)").matches;
+    const phoneFilm = Math.min(screen.width, screen.height) <= 600;   // the same rule the story player uses to pick its film
+    const es = /[?&]lang=es/.test(location.search), LANG = es ? "?lang=es" : "";
 
-    // ---- Config (anchor is 0: the video IS the open animation, frame 0 = sealed) ----
-    const CFG = portrait ? {
-      src: "assets/vid/envelope-m.mp4", poster: "assets/envelope-poster-m.webp",
-      ph: "assets/envelope-p-m.webp?v=1",
-      anchor: 0, frameW: 1080, frameH: 1920,
-      letter: { x: 0.50, y: 0.318, h: 0.22 }   // blank zone below the crest, party-cloudscape clip (nudged ~2mm down on phones, user direction 2026-12-13: the gold buttons sat tight under the crown)
-    } : {
-      src: "assets/vid/envelope.mp4", poster: "assets/envelope-poster.webp",
-      ph: "assets/envelope-p.webp?v=2",
-      anchor: 0, frameW: 1920, frameH: 1080,
-      // Measured off the 4K envelope's final frame (grid pass 2026-08-18):
-      // the letter sheet spans x 0.39-0.61 / y 0.17-0.60, crown ~0.23, seal
-      // halves ~0.45-0.58. Anchor ABOVE the seal on the letter's writing
-      // area. w 0.22 is the letter sheet's width as a fraction of the frame
-      // (0.61-0.39) — revealSheet() sizes the button stack from it, so the
-      // stack tracks the LETTER at every resolution/zoom instead of the old
-      // viewport-height guess whose clamps drifted (user report 2026-08-18:
-      // "when I scale it differently on different resolutions it seems off").
-      letter: { x: 0.50, y: 0.38, h: 0.38, w: 0.22 }
-    };
-
-    const v = document.getElementById("scene-video");
-    const ph = document.getElementById("ph");
-    const tap = document.getElementById("taplayer");
-    const btn = document.getElementById("toggle");
-    const sheetEl = document.getElementById("sheet");
-    const loading = document.getElementById("loading");
-    const stage = document.querySelector(".stage");
-
-    // portrait swaps its placeholder in before the landscape one can paint;
-    // landscape matches the HTML src exactly, so no second request happens
-    if (ph.getAttribute("src") !== CFG.ph) ph.src = CFG.ph;
-    v.poster = CFG.poster; v.src = CFG.src;
-
-    // ---- Letter language: the envelope ALWAYS greets in English (user
-    // direction) — intro slides and letter buttons boot EN on every visit,
-    // including coming back from a journey (popstate reloads this page). The
-    // stored localStorage choice no longer drives THIS page's boot; only an
-    // explicit ?lang= URL does. Toggling still writes the choice, so the
-    // inner pages (story.html, adult/, store …) keep following it, and the
-    // chosen lang still travels into the in-page kids/adult launches below.
-    function gywbtLang() {
-      const m = /[?&]lang=(en|es)/.exec(location.search);
-      if (m) return m[1];
-      return "en";
-    }
-    const LETTER_TXT = {
-      en: { grown: "Glad You Were Born Today", kids: "Glad You Were Born Today (Kids)", toggle: "Versión en español", toggleAria: "Cambiar a la versión en español",
-            cine1: "Glad You Were Born Today", cine2: "Have a happier birthday",
-            open: "Tap to Open", seal: "Seal it back", openAria: "Open the envelope", sealAria: "Close the envelope" },
-      es: { grown: "Feliz que naciste hoy", kids: "Feliz que naciste hoy (Para Niños)", toggle: "English version", toggleAria: "Switch to the English version",
-            cine1: "Feliz que naciste hoy", cine2: "Que tengas un cumpleaños más feliz",
-            open: "Toca para abrir", seal: "Séllalo de nuevo", openAria: "Abre el sobre", sealAria: "Cierra el sobre" },
-    };
-    let lang = gywbtLang();
-    const grownLink = document.querySelector(".sheet-btn.grown");
-    const kidsLink = document.querySelector(".sheet-btn.kids");
-    const langBtn = document.getElementById("langToggle");
-    function renderLetter() {
-      const T = LETTER_TXT[lang];
-      grownLink.textContent = T.grown;
-      kidsLink.textContent = T.kids;
-      langBtn.textContent = T.toggle;
-      langBtn.setAttribute("aria-label", T.toggleAria);
-      // The intro slides speak the same language as the letter (they render
-      // before the toggle is reachable, so this covers the load-time lang;
-      // a later toggle only matters for a replayed visit).
-      const lines = document.querySelectorAll(".cine__line");
-      if (lines.length >= 2) { lines[0].textContent = T.cine1; lines[1].textContent = T.cine2; }
-      // No stored preference: the chosen language travels ONLY via explicit
-      // URLs (fallback navigation) and the in-page launch's lang argument.
-      grownLink.href = lang === "es" ? "adult/?lang=es" : "adult/";
-      kidsLink.href = lang === "es" ? "story.html?lang=es" : "story.html";
-    }
-    renderLetter();
-    langBtn.addEventListener("click", function () {
-      lang = lang === "es" ? "en" : "es";
-      renderLetter();
-      onState();   // the open/seal button speaks the letter's language too
-    });
-
-    // ---- State machine ----
-    let state = "loading";
-    let fallbackMode = false;   // true once the static-poster bail path takes over
-    function setState(s) { state = s; onState(); }
-
-    const EPS = 1 / 30;      // one frame at 30fps
-    const END = () => (v.duration || 6) - EPS;
-
-    // rAF watcher pauses playback at a target time
-    let watchRAF = 0;
-    function playUntil(t, done) {
-      cancelAnimationFrame(watchRAF);
-      const step = () => {
-        if (v.paused) { v.currentTime = t; done(); return; }
-        if (v.currentTime >= t - EPS) { v.pause(); v.currentTime = t; done(); return; }
-        watchRAF = requestAnimationFrame(step);
+    // English is in the page. Spanish only ever comes from an explicit ?lang=es.
+    // Running times are measured from the films: grown-ups 39.6 s (phone 40.5), kids 42.4 s (phone 48.8).
+    const kidsTime = phoneFilm ? 49 : 42;
+    if (es) {
+      const T = {
+        title: "Que tengas un cumpleaños más feliz | Glad You Were Born Today",
+        hint: "Toca el sello para abrir", h1: "Que tengas un cumpleaños más feliz.",
+        promise: "Una canción de cumpleaños, una estrella llamada Starry y la tripulación que se cuela en los cumpleaños que nadie notó.",
+        open: "Abre tu invitación", skip: "o ve directo a la canción", close: "Volver al sobre",
+        who: "¿Para quién es la fiesta?", sub: "Dos historias cortas, una canción. Elige la tuya.",
+        gTag: "Para grandes", gTitle: "Hay cumpleaños que pasan de largo.", gLine: "Starry y la tripulación se cuelan en un patio tranquilo.", gTime: "unos 40 s",
+        kTag: "Para niños", kTitle: "Un cumpleaños que nadie notó.", kLine: "El radar de fiestas se enciende y la tripulación llega volando.", kTime: "unos " + kidsTime + " s",
+        watch: "Ver la historia", skipStory: "Salta la historia y escucha la canción"
       };
-      v.play().catch(() => { cancelAnimationFrame(watchRAF); v.currentTime = CFG.anchor; setState("sealed"); });  // play only ever follows a user gesture; catch resets safely
-      watchRAF = requestAnimationFrame(step);
-    }
+      root.lang = "es"; document.title = T.title;
+      document.querySelectorAll("[data-t]").forEach(n => { n.textContent = T[n.dataset.t]; });
+      document.querySelectorAll("[data-aria]").forEach(n => n.setAttribute("aria-label", T[n.dataset.aria]));
+      document.querySelectorAll("[data-lang]").forEach(a => { a.textContent = "English version"; a.lang = "en"; a.href = "./" + a.hash; });
+      document.querySelectorAll("[data-skip],.pick").forEach(a => { a.href = a.getAttribute("href") + LANG; });
+    } else document.querySelector("[data-t=kTime]").textContent = "about " + kidsTime + " sec";
 
-    function onState() {
-      const sealed = state === "sealed", open = state === "open";
-      stage.classList.toggle("idle", sealed);
-      if (sealed) playCine();
-      btn.hidden = !((sealed && introDone) || open);
-      const BT = LETTER_TXT[lang];   // seal/open follow the letter's language (user direction 2026-08-18)
-      btn.textContent = open ? BT.seal : BT.open;
-      btn.classList.toggle("is-seal", open);   // quiet style while the choices are showing
-      btn.setAttribute("aria-label", open ? BT.sealAria : BT.openAria);
-      sheetEl.setAttribute("aria-hidden", open ? "false" : "true");
-      if (!open) { sheetEl.style.opacity = "0"; sheetEl.style.pointerEvents = "none"; }
-      if (open) revealSheet();                     // defined in Task 5
-    }
+    function track(name, item) { if (window.GY) GY.track(name, item); }
+    document.querySelectorAll("[data-skip]").forEach(a => a.addEventListener("click", () => track("skip_to_song")));
 
-    // ---- Cinematic intro: blank sky, the lines fade through, THEN the
-    // envelope pops in. A tap during the text skips straight to the envelope
-    // (it does NOT open it sight-unseen). Reduced motion skips to the envelope.
-    const cineEl = document.getElementById("cine");
-    const cineLines = cineEl.querySelectorAll(".cine__line");
-    let cinePlayed = false, introDone = false, cineTimers = [];
-    function stopCine() {
-      cineTimers.forEach(clearTimeout); cineTimers = [];
-      cineLines.forEach(l => l.classList.remove("is-on"));
-    }
-    function endIntro() {
-      if (introDone) return;
-      introDone = true;
-      stopCine();
-      cineEl.style.display = "none";
-      stage.classList.remove("veil");
-      stage.classList.add("pop");
-      onState();                      // reveal the Tap to Open button
-    }
-    // The opening text lines are switched off (user direction, 2026-12-12):
-    // the page goes straight to the envelope.
-    function playCine() {
-      if (cinePlayed) return;
-      cinePlayed = true;
-      endIntro();
-    }
+    // ---- the envelope film: frame 0 is sealed, the letter is out by OUT seconds ----
+    const v = $("film"), m = portrait ? "-m" : "", OUT = portrait ? 2.7 : 2.3;
+    v.poster = "assets/envelope-poster" + m + ".webp"; v.src = "assets/vid/envelope" + m + ".mp4";
 
-    // ---- Boot: no intro video — the page waits on the sealed envelope (frame 0) ----
-    v.addEventListener("loadeddata", () => {
-      if (state !== "loading") return;
-      loading.classList.add("gone"); ph.classList.add("gone");
-      setState("sealed");
-    }, { once: true });
-    v.load();
+    let state = "sealed", late = 0;
+    function show(s) {
+      state = s;
+      root.classList.toggle("is-opening", s === "opening"); root.classList.toggle("is-open", s === "open");
+      $("door").inert = s !== "sealed"; $("invite").setAttribute("aria-hidden", s === "open" ? "false" : "true");
+    }
+    function openIt() {
+      if (state === "opening") { reveal(); return; }       // a second tap skips the animation
+      if (state !== "sealed") return;
+      track("envelope_open");
+      if (window.swMusic) swMusic.on();                       // the tap is a gesture: the strings may start
+      prepare(); show("opening");
+      if (reduced) { reveal(); return; }
+      v.playbackRate = 1.4;
+      v.play().catch(reveal);
+      late = setTimeout(reveal, 3200);                        // never wait on a slow film
+    }
+    v.addEventListener("timeupdate", () => { if (state === "opening" && v.currentTime >= OUT) reveal(); });
+    function reveal(quiet) {
+      if (state === "open" || (state === "sealed" && quiet !== true)) return;
+      clearTimeout(late); show("open");
+      history.replaceState(null, "", location.pathname + LANG + "#invite");   // Back from a story returns to this choice
+      $("who").focus({ preventScroll: true });
+      if (!reduced && quiet !== true) celebrateOpen();
+    }
+    function closeIt() {
+      if (state !== "open") return;
+      show("sealed"); v.pause(); v.currentTime = 0;
+      history.replaceState(null, "", location.pathname + LANG);
+      confetti = []; $("balloons").textContent = "";
+      $("open").focus({ preventScroll: true });
+    }
+    $("open").addEventListener("click", openIt);
+    $("stage").addEventListener("click", e => { if (state === "opening" || e.target.closest(".seal")) openIt(); });
+    $("close").addEventListener("click", closeIt);
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !document.querySelector(".gnav__panel.open,dialog[open]")) closeIt();
+    }, true);
 
-    // Video never arrives: static-poster fallback — the site must never dead-end
-    const bail = setTimeout(() => {
-      if (state !== "loading") return;
-      fallbackMode = true;
-      v.remove();
-      ph.src = CFG.poster; ph.classList.remove("gone"); ph.style.filter = "none"; ph.style.transform = "none";
-      loading.classList.add("gone");
-      endIntro();                     // never strand the poster behind the intro veil
-      setState("sealed");
-      // in fallback, "open" = reveal buttons over the poster, centered
-      toggle = function () {
-        if (state === "sealed") { if (window.swMusic) window.swMusic.on(); setState("open"); sheetEl.style.left = "50%"; sheetEl.style.top = "58%"; sheetEl.style.opacity = "1"; sheetEl.style.pointerEvents = "auto"; fireConfetti(); }
-        else if (state === "open") { setState("sealed"); }
-      };
-      // Task 5's tap/btn listeners already delegate through this reassigned `toggle`
-      // via arrow-wrapper closures — no extra listeners are added here. Note that
-      // setState("open") still runs onState() → revealSheet(), whose scale clamp and
-      // focus-move apply in fallback mode too; only left/top are overridden below it.
-    }, 8000);
-    v.addEventListener("loadeddata", () => clearTimeout(bail), { once: true });
-
-    // ---- Buttons on the letter: cover-crop mapping -----------------------
-    function revealSheet() {
-      const vw = window.innerWidth, vh = window.innerHeight;
-      const scale = Math.max(vw / CFG.frameW, vh / CFG.frameH);
-      const dw = CFG.frameW * scale, dh = CFG.frameH * scale;
-      const ox = (dw - vw) / 2, oy = (dh - vh) / 2;
-      let left = CFG.letter.x * dw - ox;
-      let top  = CFG.letter.y * dh - oy;
-      // clamp so the buttons can never land offscreen (e.g. after rotating the
-      // phone while open)
-      left = Math.min(vw * 0.88, Math.max(vw * 0.12, left));
-      top  = Math.min(vh * 0.88, Math.max(vh * 0.12, top));
-      sheetEl.style.left = left + "px";
-      sheetEl.style.top  = top + "px";
-      // Scale from the LETTER's rendered width, not the viewport (user
-      // report: buttons drift out of proportion across resolutions/zoom).
-      // The stack's CSS base width is 272px; target ~53% of the letter's
-      // on-screen width (letter.w × the cover-cropped frame width) — was
-      // 66%, trimmed 20% on user direction 2026-08-18. Floor 0.8 keeps the
-      // two-line .sheet-btn above the 44px tap-target minimum (see
-      // task-6-report.md) and deliberately wins over the 20% trim on small
-      // viewports; ceiling 1.36 (1.7 × 0.8) keeps 4K/large displays
-      // letter-proportional. Portrait CFG has no letter.w and keeps the
-      // legacy height-driven scale (its buttons sit on open sky, not a
-      // measured sheet).
-      const s = CFG.letter.w
-        ? Math.min(1.36, Math.max(0.8, (CFG.letter.w * dw * 0.53) / 272))
-        : Math.min(1.18, Math.max(0.92, (CFG.letter.h * dh) / 440));
-      sheetEl.style.setProperty("--s", s.toFixed(3));
-      sheetEl.style.opacity = "1";
-      sheetEl.style.pointerEvents = "auto";      // ONLY here does the overlay become tappable
-      // move focus to the first choice, but only when the reveal was triggered by the
-      // opener (tap layer or the sr-only button) — not on a resize reposition while
-      // already open, which would otherwise steal focus from wherever the user is.
-      if (document.activeElement === btn || document.activeElement === tap) {
-        sheetEl.querySelector("a").focus({ preventScroll: true });
+    // ---- what comes next is fetched while the envelope opens: the card pictures, the
+    // balloons and the story player. The films themselves wait for a pick. ----
+    const mount = {};
+    let prepared = false;
+    function script(src) {
+      return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    }
+    function prepare() {
+      if (prepared) return; prepared = true;
+      document.querySelectorAll("img[data-src]").forEach(i => { i.src = i.dataset.src; });
+      if (reduced) { v.preload = "metadata"; } else {
+        BALLOON_PICS.forEach(u => { new Image().src = u; });
+        script("assets/vendor/hls-1.5.20.min.js").catch(() => {});
       }
+      // both players define mountTapWorld, so keep each one as it arrives
+      Promise.all([script("story-config.js?v=39"), script("adult-config.js?v=56")])
+        .then(() => script("tap-engine.js?v=38")).then(() => { mount.kids = window.mountTapWorld; return script("adult/tap-engine.js?v=42"); })
+        .then(() => { mount["grown-ups"] = window.mountTapWorld; }).catch(() => {});
     }
 
-    // ---- Open / close (let: the Task 6 static-poster fallback reassigns it) ----
-    let toggle = function () {
-      if (!introDone) { endIntro(); return; }      // tap during the text: skip to the envelope
-      if (state === "sealed") {
-        if (window.swMusic) window.swMusic.on();   // the tap is a user gesture: music may start
-        setState("opening");
-        if (reduced) { v.currentTime = END(); setState("open"); fireConfetti(); return; }
-        playUntil(END(), () => { setState("open"); celebrateOpen(); });
-      } else if (state === "open") {
-        setState("closing");
-        if (reduced) { v.currentTime = CFG.anchor; setState("sealed"); return; }
-        let last = performance.now();
-        const back = (now) => {
-          const dt = (now - last) / 1000; last = now;
-          v.currentTime = Math.max(CFG.anchor, v.currentTime - dt * 1.6);
-          if (v.currentTime <= CFG.anchor + EPS) { v.currentTime = CFG.anchor; setState("sealed"); return; }
-          requestAnimationFrame(back);
-        };
-        requestAnimationFrame(back);
-      }
-    };
-
-    // A tap on the envelope only OPENS it (or skips the intro text). Sealing
-    // back is the button's job alone — misclicks around the kids/adult choices
-    // were closing the letter and forcing the re-open wait (QA).
-    tap.addEventListener("click", () => { if (state !== "open") toggle(); });
-    btn.addEventListener("click", () => toggle());
-    if (/[?&]open/.test(location.search))        // QA shortcut, same as old page
-      v.addEventListener("loadeddata", () => setTimeout(() => { v.currentTime = CFG.anchor; setState("sealed"); toggle(); }, 300), { once: true });
-
-    // ---- In-page kids story: launching on the SAME page keeps the audio
-    // element gesture-unlocked, so the music switches to the kids track and
-    // plays through the story with zero extra taps (a navigation would let
-    // the browser re-mute everything).
-    // Tear the envelope down for real when a journey takes over: release the
-    // envelope video's decoder and remove the nodes — hidden layers with a
-    // parked video were still costing memory/compositing on older devices (QA).
-    function teardownEnvelope() {
-      try { v.pause(); v.removeAttribute("src"); v.load(); } catch (err) {}
-      [stage, document.querySelector(".ui"), sheetEl, cineEl,
-       document.getElementById("confetti"), loading].forEach(function (n) {
-        if (n && n.parentNode) n.parentNode.removeChild(n);
-      });
-      // The envelope itself carries no nav (user direction) — but the journey
-      // that replaces it should match the standalone pages, so the overlay
-      // header (logo + stacked menu) mounts the moment a journey takes over.
-      // Injected AFTER the launch's pushState so nav.js reads the right lang.
-      if (!document.querySelector(".gnav")) {
-        var nav = document.createElement("script");
-        nav.src = "nav.js?v=23";
-        nav.setAttribute("data-overlay", "");
-        document.body.appendChild(nav);
-      }
-    }
-
-    document.querySelector(".sheet-btn.kids").addEventListener("click", function (e) {
-      if (!window.mountTapWorld || !window.GYWBT_KIDS_CONFIG) return;  // fall back to story.html
+    // ---- a pick opens the story in this page, so the tap that opened the envelope also
+    // lets its sound play. If the player is not here yet, the link opens the story's own page.
+    document.querySelectorAll(".pick").forEach(a => a.addEventListener("click", e => {
+      const side = a.dataset.side;
+      track("story_pick", side);
+      if (!mount[side] || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
-      // Quiet first scene: silence the envelope strings WITHOUT recording a
-      // mute — the config's onScene hook starts the kids theme when scene 2
-      // arrives (the audio element stays gesture-unlocked from the seal tap).
-      if (window.swMusic && window.swMusic.hush) window.swMusic.hush();
-      try { history.pushState({ kids: 1 }, "", (lang === "es" ? "?lang=es" : "") + "#kids"); } catch (err) {}
-      teardownEnvelope();
-      var world = document.createElement("div");
-      world.id = "world";
-      document.body.appendChild(world);
-      mountTapWorld(world, GYWBT_KIDS_CONFIG(lang));
-    });
+      if (window.swMusic) { swMusic.on(); swMusic.hush(); }   // unlocked by this tap, then quiet until the song's entrance at six seconds
+      history.pushState(null, "", location.pathname + LANG + (side === "kids" ? "#kids" : "#adult"));
+      v.removeAttribute("src"); v.load();
+      ["stage", "door", "invite", "balloons", "confetti"].forEach(id => $(id).remove());
+      confetti = [];
+      root.classList.remove("is-open");
+      const world = document.createElement("div");
+      world.id = "world"; document.body.appendChild(world);
+      mount[side](world, (side === "kids" ? GYWBT_KIDS_CONFIG : GYWBT_ADULT_CONFIG)(es ? "es" : "en"));
+    }));
+    addEventListener("popstate", () => location.reload());
 
-    // ---- In-page adult journey: same trick as the kids story above — launch
-    // on the SAME page so the envelope tap's audio unlock carries into the
-    // journey. The adult engine (adult/tap-engine.js) isn't loaded by default
-    // (it's a different, heavier engine than the kids one already on this
-    // page), so it's fetched here, in-gesture, and only mounted once it
-    // arrives; a load failure falls back to a normal navigation.
-    document.querySelector(".sheet-btn.grown").addEventListener("click", function (e) {
-      if (!window.GYWBT_ADULT_CONFIG) return;  // fall back to adult/
-      e.preventDefault();
-      // Quiet first scene, same as the kids launch above: hush the strings and
-      // let the adult config's onScene hook start the adult theme (its own
-      // /adult/ track, a different file despite the shared filename) at scene 2.
-      if (window.swMusic && window.swMusic.hush) window.swMusic.hush();
-      try { history.pushState({ adult: 1 }, "", (lang === "es" ? "?lang=es" : "") + "#adult"); } catch (err) {}
-      teardownEnvelope();
-      var world = document.createElement("div");
-      world.id = "world";
-      document.body.appendChild(world);
-      var engine = document.createElement("script");
-      engine.src = "adult/tap-engine.js?v=41";
-      engine.onload = function () { mountTapWorld(world, GYWBT_ADULT_CONFIG(lang)); };
-      engine.onerror = function () { location.href = "adult/"; };
-      document.body.appendChild(engine);
-    });
-    window.addEventListener("popstate", function () { location.reload(); });
-
-    // ==== THE OPENING CELEBRATION (user direction 2026-12-13: "a lot of
-    // confetti and a lot more balloons ... flying up quickly through the
-    // screen") ====
-    // Confetti: the big centre burst, then a cannon from each lower corner and
-    // one more from the middle. Balloons: two fast waves rising the full height
-    // of the screen. Decoration only: it never takes a tap, and the reduced-
-    // motion path above skips it.
-    const balloonLayer = document.createElement("div");
-    balloonLayer.className = "eb";
-    balloonLayer.setAttribute("aria-hidden", "true");
-    document.body.appendChild(balloonLayer);
+    // ---- the celebration: confetti cannons and two waves of balloon photos, behind the panel ----
     const BALLOON_PICS = ["01-cherry-red", "02-cobalt-blue", "03-honey-gold", "04-blush-pink",
       "05-emerald-green", "06-tangerine", "07-lilac", "08-turquoise"].map(n => "assets/balloons/" + n + ".webp?v=1");
-    // fetch the eight pictures ahead of time, so the rush does not wait on the network
-    window.addEventListener("load", () => setTimeout(() => BALLOON_PICS.forEach(u => { new Image().src = u; }), 1200));
     function flyBalloon() {
-      const b = document.createElement("span");
+      if (state !== "open" || !$("balloons")) return;
+      const b = document.createElement("span"), inner = new Image();
       b.className = "eb-b";
-      const w = (isMobile ? 62 : 92) + Math.random() * (isMobile ? 46 : 78);   // picture width; the balloon itself is about 85% of it
       b.style.left = (Math.random() * 100) + "vw";
-      b.style.setProperty("--w", w.toFixed(0) + "px");
-      b.style.setProperty("--t", (3.4 + Math.random() * 2.4).toFixed(2) + "s");     // slowed 2026-12-14: 3.4–5.8s bottom to top (was 1.5–3s)
+      b.style.setProperty("--w", ((isMobile ? 62 : 92) + Math.random() * (isMobile ? 46 : 78)).toFixed(0) + "px");
+      b.style.setProperty("--t", (3.4 + Math.random() * 2.4).toFixed(2) + "s");
       b.style.setProperty("--sway", (10 + Math.random() * 22).toFixed(0) + "px");
       b.style.setProperty("--s", (1.7 + Math.random() * 1.3).toFixed(2) + "s");
-      const inner = new Image();
-      inner.className = "eb-i";
-      inner.alt = "";
-      inner.draggable = false;
-      inner.decoding = "async";
+      inner.className = "eb-i"; inner.alt = ""; inner.decoding = "async";
       inner.src = BALLOON_PICS[(Math.random() * BALLOON_PICS.length) | 0];
-      inner.style.animationDelay = "-" + (Math.random() * 2).toFixed(2) + "s";   // start mid-sway, out of step
+      inner.style.animationDelay = "-" + (Math.random() * 2).toFixed(2) + "s";
       b.appendChild(inner);
-      b.addEventListener("animationend", function (e) { if (e.animationName === "eb-rise") b.remove(); });
-      balloonLayer.appendChild(b);
+      b.addEventListener("animationend", e => { if (e.animationName === "eb-rise") b.remove(); });
+      $("balloons").appendChild(b);
     }
-    function balloonWave(n, over) {
-      for (let i = 0; i < n; i++) setTimeout(flyBalloon, Math.random() * over);
-    }
+    function balloonWave(n, over) { for (let i = 0; i < n; i++) setTimeout(flyBalloon, Math.random() * over); }
     function celebrateOpen() {
-      fireConfetti();                                             // the centre burst
-      setTimeout(() => fireConfetti(0.08, 0.92, 0.55), 180);      // lower-left cannon
-      setTimeout(() => fireConfetti(0.92, 0.92, 0.55), 360);      // lower-right cannon
-      setTimeout(() => fireConfetti(0.5, 0.42, 0.6), 900);        // and once more
-      balloonWave(isMobile ? 26 : 40, 2400);                      // the rush, spread over a little longer
-      setTimeout(() => balloonWave(isMobile ? 14 : 20, 2000), 2600);   // a second wave behind it
+      fireConfetti();
+      setTimeout(() => fireConfetti(0.08, 0.92, 0.55), 180);
+      setTimeout(() => fireConfetti(0.92, 0.92, 0.55), 360);
+      balloonWave(isMobile ? 26 : 40, 2400);
+      setTimeout(() => balloonWave(isMobile ? 14 : 20, 2000), 2600);
     }
-
-    // ==== CONFETTI (verbatim from Assets/envelope/confetti-snippet.js) ====
-    const isMobile = window.matchMedia("(max-width: 760px), (pointer: coarse)").matches;
-
-    const confettiCanvas = document.getElementById("confetti");
-    const cctx = confettiCanvas.getContext("2d");
-    let cdpr = Math.min(window.devicePixelRatio, 2);
+    const confettiCanvas = $("confetti"), cctx = confettiCanvas.getContext("2d");
+    let cdpr = 1;
     function sizeConfetti() {
-      cdpr = Math.min(window.devicePixelRatio, 2);
-      confettiCanvas.width = Math.floor(window.innerWidth * cdpr);
-      confettiCanvas.height = Math.floor(window.innerHeight * cdpr);
-      confettiCanvas.style.width = window.innerWidth + "px";
-      confettiCanvas.style.height = window.innerHeight + "px";
+      cdpr = Math.min(devicePixelRatio, 2);
+      confettiCanvas.width = Math.floor(innerWidth * cdpr); confettiCanvas.height = Math.floor(innerHeight * cdpr);
+      confettiCanvas.style.width = innerWidth + "px"; confettiCanvas.style.height = innerHeight + "px";
     }
-    sizeConfetti();
-
+    sizeConfetti(); addEventListener("resize", sizeConfetti);
     const CONFETTI_COLORS = ["#f973ab", "#ff9ec7", "#e9b949", "#f4d06f", "#8fdcc0", "#c9a7f5", "#fff6fb", "#a23a2e"];
     let confetti = [];
     let confettiRAF = 0, confettiLast = 0;
 
-    // fx / fy: where the burst starts, as fractions of the screen (default: the
-    // middle). mult scales the number of pieces. (2026-12-13, user direction:
-    // "a lot of confetti" on the envelope open.)
+    // fx / fy: where the burst starts, as fractions of the screen. mult scales the number of pieces.
     function fireConfetti(fx, fy, mult) {
       const cw = window.innerWidth, chh = window.innerHeight;
       const ox = cw * (fx == null ? 0.5 : fx), oy = chh * (fy == null ? 0.5 : fy);
-      const n = Math.round((reduced ? 36 : (isMobile ? 190 : 360)) * (mult || 1));
-      const vscale = reduced ? 0.5 : 1;
+      if (state !== "open") return;
+      const n = Math.round((isMobile ? 190 : 360) * (mult || 1));
       for (let i = 0; i < n; i++) {
         const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.15;
-        const sp = (reduced ? 180 : 520) + Math.random() * (reduced ? 150 : 760);
+        const sp = 520 + Math.random() * 760;
         confetti.push({
           x: ox + (Math.random() - 0.5) * 60,
           y: oy + (Math.random() - 0.5) * 30,
-          vx: Math.cos(ang) * sp * vscale,
-          vy: Math.sin(ang) * sp * vscale,
+          vx: Math.cos(ang) * sp,
+          vy: Math.sin(ang) * sp,
           w: 6 + Math.random() * 6,
           h: 9 + Math.random() * 9,
           rot: Math.random() * Math.PI,
@@ -845,7 +429,7 @@
           phase: Math.random() * Math.PI * 2,
           color: CONFETTI_COLORS[(Math.random() * CONFETTI_COLORS.length) | 0],
           life: 0,
-          max: (reduced ? 1.6 : 2.6) + Math.random() * 1.2,
+          max: 2.6 + Math.random() * 1.2,
           round: Math.random() < 0.18,
         });
       }
@@ -856,7 +440,7 @@
       let dt = (now - confettiLast) / 1000; confettiLast = now;
       if (dt > 0.05) dt = 0.05;
       const chh = window.innerHeight;
-      const grav = reduced ? 600 : 1500;
+      const grav = 1500;
       cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
       cctx.save();
       cctx.scale(cdpr, cdpr);
@@ -885,10 +469,11 @@
       if (confetti.length) { confettiRAF = requestAnimationFrame(confettiStep); }
       else { cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); confettiRAF = 0; }
     }
-    // ======================================================================
 
-    window.addEventListener("resize", () => { sizeConfetti(); if (state === "open" && !fallbackMode) revealSheet(); });
+    if (location.hash === "#invite") { prepare(); v.addEventListener("loadedmetadata", () => { v.currentTime = Math.max(0, v.duration - .05); }, { once: true }); reveal(true); }
   })();
   </script>
+  <script src="nav.js?v=23" data-overlay></script>
+  <script src="music.js?v=27" data-once data-gesture-only data-src="assets/audio/envelope.m4a?v=3"></script>
 </body>
 </html>

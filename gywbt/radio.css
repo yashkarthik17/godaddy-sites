@@ -244,6 +244,20 @@ html[data-band="adults"] .radio { --glow: #FF8FD0; --glow-soft: rgba(255, 143, 2
 .song--off { cursor: default; }
 .song--off:hover { background: none; }
 .song--off .song__t, .song--off .song__f { color: var(--ink-soft); font-weight: 600; }
+.sgroup > summary { display: block; list-style: none; cursor: pointer; min-height: 44px; }
+.sgroup > summary::-webkit-details-marker { display: none; }
+.sgroup > summary:focus-visible { outline: 3px solid var(--pink-deep); outline-offset: 2px; border-radius: 10px; }
+.sgroup > summary .sgroup__h { min-height: 44px; }
+.sgroup__n { white-space: nowrap; }
+.sgroup__n::after { content: " \25BE"; }
+.sgroup[open] .sgroup__n::after { content: " \25B4"; }
+@media (max-width: 640px) { .sgroup { margin-top: 10px; padding-top: 8px; } }
+.songs__send { margin-top: 12px; }
+.tv__send { min-height: 44px; padding: 6px 14px; border: 0; border-radius: 999px; cursor: pointer; background: var(--glow); color: var(--ink);
+  font-family: var(--font-display); font-weight: 800; font-size: .9rem; }
+.tv__send[hidden], .tv__links a[hidden] { display: none; }
+.tv__send:focus-visible { outline: 3px solid #FFC93C; outline-offset: 2px; }
+.tv__links--ours .tv__send { margin-left: 8px; }
 .songs__more { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: .93rem; }
 .songs__more a { color: var(--pink-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .songs__more a:hover { color: var(--ink); }

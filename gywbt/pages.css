@@ -1,0 +1,20 @@
+/* contact, privacy, terms and 404 */
+body { margin: 0; background: #FFF9EE; color: #1D2B50; font: 400 1.0625rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; }
+.page { box-sizing: border-box; max-width: 46rem; margin: 0 auto; padding: clamp(32px, 7vh, 72px) 20px 24px; }
+.page h1 { font: 800 clamp(2rem, 6vw, 3rem)/1.1 "Baloo 2", ui-rounded, system-ui, sans-serif; margin: 0 0 12px; text-wrap: balance; }
+.page h2 { font: 800 1.35rem/1.25 "Baloo 2", ui-rounded, system-ui, sans-serif; margin: 34px 0 8px; }
+.page p, .page ul { margin: 0 0 12px; }
+.page ul { padding-left: 22px; }
+.page li { margin-bottom: 8px; }
+.page a:not(.gy-btn) { color: #1D2B50; font-weight: 600; text-underline-offset: 3px; }
+.page a:focus-visible { outline: 3px solid #1D2B50; outline-offset: 3px; }
+.page .when { color: #3E5580; }
+.page .gy-form { margin: 24px 0; }
+.page textarea { box-sizing: border-box; resize: vertical; }
+.page .gy-field input { box-sizing: border-box; }
+.page address { font-style: normal; margin: 0 0 12px; }
+.page address a { display: inline-flex; align-items: center; min-height: 44px; }
+.lost { text-align: center; }
+.lost img { width: min(230px, 60vw); height: auto; }
+.lost .gy-row { justify-content: center; margin: 24px 0 8px; }
+.lost p a:not(.gy-btn) { display: inline-flex; align-items: center; min-height: 44px; }
