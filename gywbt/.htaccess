@@ -13,6 +13,11 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\. [NC]
   RewriteRule ^ https://gywbt.com%{REQUEST_URI} [L,R=301,NE]
+  # Anything that is not a real file or folder shows our own "not found" page.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ /404.php [L]
 </IfModule>
 
 <IfModule mod_mime.c>
