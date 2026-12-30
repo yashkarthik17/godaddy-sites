@@ -150,32 +150,30 @@
   .play::before{content:"";border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent currentColor;}
   .invite__more{display:flex;flex-wrap:wrap;justify-content:center;gap:0 30px;margin-top:12px;}
 
+  /* Upright screens (user direction 2026-12-30: no header, less text, rule of thirds).
+     One thing in each third: the headline, the envelope (it fills the middle third of the film), the button. */
   @media (orientation:portrait){
-    .scene{--w:max(100vw,56.25vh);aspect-ratio:9/16;left:calc(50vw - var(--w) / 2);top:40px;}   /* the strip above it is under the menu bar */
+    .scene{--h:100vh;--h:100dvh;--w:max(100vw,calc(var(--h) * .5625));aspect-ratio:9/16;left:calc(50vw - var(--w) / 2);top:calc(var(--h) / 2 - var(--w) * .88889);}
     .is-opening .scene,.is-open .scene{translate:none;}
-    .seal{top:52.4%;width:22%;}
-    .seal span{left:50%;top:calc(100% + 8px);transform:translateX(-50%);}
-    .seal span::before{right:auto;left:50%;top:auto;bottom:100%;margin:0 0 0 -6px;border-color:transparent transparent #1D2B50;}
-    .door{justify-content:flex-start;align-items:center;text-align:center;padding:18px 20px max(10px,env(safe-area-inset-bottom));color:#fff;
-      background:linear-gradient(180deg,rgba(18,27,52,.62) 0,rgba(18,27,52,.4) 16%,rgba(18,27,52,0) 28%,rgba(18,27,52,0) 63%,rgba(18,27,52,.86) 73%,rgba(18,27,52,.95));}
-    .door > *,.door > h1{max-width:520px;}
-    h1{font-size:clamp(36px,11.2vw,76px);text-shadow:0 2px 16px rgba(18,27,52,.55);}
-    :lang(es) h1{font-size:clamp(32px,9.4vw,68px);}
-    .promise{margin:auto 0 14px;font-size:clamp(16px,2.4vw,21px);line-height:1.42;}
-    .door__go{align-self:stretch;margin:0 auto;width:100%;flex-direction:column;gap:2px;}
+    .stage::after{display:none;}
+    .seal{top:52.4%;width:22%;} .seal span{display:none;}
+    .door{inset:0;display:grid;grid-template:repeat(3,minmax(0,1fr)) / minmax(0,1fr);justify-items:center;padding:0 24px;text-align:center;color:#fff;
+      background:linear-gradient(180deg,rgba(18,27,52,.5) 0,rgba(18,27,52,.26) 20%,rgba(18,27,52,0) 33%,rgba(18,27,52,0) 67%,rgba(18,27,52,.62) 84%,rgba(18,27,52,.8));}
+    .door > *{grid-column:1;max-width:460px;} .door > h1{max-width:92vw;}
+    h1{grid-row:1;padding-top:max(5vh,env(safe-area-inset-top));font-size:clamp(30px,min(11.6vw,5.5vh),66px);text-shadow:0 2px 16px rgba(18,27,52,.6);}
+    :lang(es) h1{font-size:clamp(26px,min(9.2vw,4.1vh),56px);}
+    .promise{display:none;}
+    .door__go{grid-row:3;align-self:center;width:100%;flex-direction:column;gap:0;padding-bottom:48px;}
     .open-btn{width:100%;}
-    .lang{align-self:center;margin-top:-4px;}
+    .door__go .text-link{margin-top:10px;}
+    .lang{grid-row:3;align-self:end;margin:0 0 max(14px,env(safe-area-inset-bottom));}
+    .door .text-link{text-shadow:0 1px 8px rgba(18,27,52,.8);}
     .text-link:focus-visible{outline-color:#FFC93C;} .invite .text-link:focus-visible{outline-color:#1D2B50;}
     .open-btn:focus-visible{outline-color:#fff;}
-  }
-  /* squarer upright screens (small phones, tablets): less room between the seal and the words */
-  @media (orientation:portrait) and (min-aspect-ratio:53/100){
-    .seal span{display:none;}
-    .door{background:linear-gradient(180deg,rgba(18,27,52,.62) 0,rgba(18,27,52,.4) 16%,rgba(18,27,52,0) 28%,rgba(18,27,52,0) 50%,rgba(18,27,52,.86) 64%,rgba(18,27,52,.95));}
-  }
-  @media (orientation:portrait) and (min-width:600px){
-    .scene{top:-6vh;}
-    .door{background:linear-gradient(180deg,rgba(18,27,52,.62) 0,rgba(18,27,52,.4) 16%,rgba(18,27,52,0) 28%,rgba(18,27,52,0) 66%,rgba(18,27,52,.86) 77%,rgba(18,27,52,.95));}
+    /* the bar comes back with the story; while the invitation is open only the music control shows */
+    html:not(.in-story) .gnav{background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;}
+    html:not(.in-story) .gnav__brand,html:not(.in-story) .gnav__end > :not(.gnav__music),html:not(.in-story):not(.is-open) .gnav__music{display:none !important;}
+    html:not(.in-story) .gnav__music{pointer-events:auto;}
   }
   @media (max-width:700px){
     .invite{padding:10px;}
@@ -359,7 +357,7 @@
       v.removeAttribute("src"); v.load();
       ["stage", "door", "invite", "balloons", "confetti"].forEach(id => $(id).remove());
       confetti = [];
-      root.classList.remove("is-open");
+      root.classList.remove("is-open"); root.classList.add("in-story");
       const world = document.createElement("div");
       world.id = "world"; document.body.appendChild(world);
       mount[side](world, (side === "kids" ? GYWBT_KIDS_CONFIG : GYWBT_ADULT_CONFIG)(es ? "es" : "en"));
