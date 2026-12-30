@@ -28,7 +28,8 @@
   // (The World, and the grown-ups What We Do). They open with a bigger welcome:
   // more balloons and confetti (user direction 2026-12-13).
   var ARRIVE = !!(document.currentScript && document.currentScript.hasAttribute("data-arrive"));
-  var MAX_BALLOONS = ARRIVE ? 14 : (MORE ? 9 : 3);
+  var PHONE = window.innerWidth < 700;   // phones: few, small, and half off the edge, so nothing covers a button
+  var MAX_BALLOONS = PHONE ? 3 : (ARRIVE ? 10 : (MORE ? 8 : 3));
 
   var css = [
     ".pz{position:fixed;inset:0;z-index:900;overflow:hidden;pointer-events:none;}",
@@ -71,9 +72,9 @@
     b.className = "pz-b";
     side = 1 - side;                                   // alternate left / right edge
     // the picture is centred on x, so keep it far enough in that the edge of the screen does not cut it
-    var x = side ? rnd(small ? 82 : 91, small ? 89 : 95.5) : rnd(small ? 11 : 4.5, small ? 18 : 9);
+    var x = side ? rnd(small ? 98 : 94, small ? 101 : 97.5) : rnd(small ? -1 : 2.5, small ? 2 : 6);
     b.style.left = x + "vw";
-    b.style.setProperty("--w", Math.round(rnd(small ? 50 : 70, small ? 74 : 108)) + "px");
+    b.style.setProperty("--w", Math.round(rnd(small ? 32 : 66, small ? 44 : 96)) + "px");
     b.style.setProperty("--t", rnd(7, 10).toFixed(1) + "s");
     b.style.setProperty("--s", rnd(2.2, 3.4).toFixed(2) + "s");
     var inner = new Image();

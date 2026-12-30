@@ -108,7 +108,13 @@
       '@keyframes sw-music-bob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}' +
       '@media (prefers-reduced-motion:reduce){#sw-music.is-on{animation:none;}}';
     document.head.appendChild(css);
-    document.body.appendChild(btn);
+    // The song control lives in the header (CRO audit 2026-12: it sat on the captions).
+    function dock() { var slot = document.querySelector('.gnav__music'); if (slot) slot.appendChild(btn); return !!slot; }
+    if (!dock()) {
+      document.body.appendChild(btn);
+      var seek = new MutationObserver(function () { if (dock()) seek.disconnect(); });
+      seek.observe(document.body, { childList: true });
+    }
 
     function setUi(on) {
       btn.classList.toggle('is-on', on);

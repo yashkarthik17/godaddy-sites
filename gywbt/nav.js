@@ -21,7 +21,7 @@
   // data-minimal on the script tag: render ONLY a floating stacked-menu
   // icon + the dropdown panel — no bar, no brand, no body padding. For the
   // cinematic pages (envelope, journeys) where a full bar doesn't belong.
-  var MINIMAL = !!(document.currentScript && document.currentScript.hasAttribute('data-minimal'));
+  var MINIMAL = false;   // retired 2026-12-29: every page carries the same bar
   // data-overlay on the script tag: the journey pages — a semi-transparent
   // glass header laid over the full-bleed video: logo left, stacked-menu icon
   // right, compact dropdown card. No body padding, no inline links.
@@ -32,18 +32,18 @@
   var root = inAdult ? "../" : "";
   var adult = inAdult ? "" : "adult/";
   var file = path.split("/").pop() || "index.html";
-  var dark = inAdult;
+  var dark = inAdult || ["song.html", "hire.html"].indexOf(file) >= 0;
   var lang = gywbtLang();
 
   var NAV_LABELS = {
-    en: { home: "Home", store: "Party Store",
+    en: { watch: "Watch", parties: "Parties", crewShort: "The Crew", hear: "Hear the song", hearShort: "Song", kids: "Kids", grown: "Grown-ups", sides: "Choose a side", cards: "Card Studio", games: "Games", gMore: "More to explore", home: "Home", store: "Party Store",
           hire: "Hire the Crew", mission: "Our Mission", crew: "Starry & the Birthday Crasherz", about: "What We Do", song: "The Song",
           world: "The World", series: "The Series", videos: "Videos", radio: "Birthday Carols",
           sLegend: "The Legend", sPad: "The Crash Pad", sFiles: "The Crasher Files", sBook: "The Handbook",
           trail: "The World, stop by stop",
           gMeet: "Meet Starry", gWatch: "Watch & listen", gParty: "Throw a party", gAbout: "About us",
           menu: "Menu", brandHome: "Glad You Were Born Today — home" },
-    es: { home: "Inicio", store: "La Tienda de Fiestas",
+    es: { watch: "Mira", parties: "Fiestas", crewShort: "La Tripulación", hear: "Escucha la canción", hearShort: "Canción", kids: "Niños", grown: "Grandes", sides: "Elige un lado", cards: "Estudio de Tarjetas", games: "Juegos", gMore: "Más por explorar", home: "Inicio", store: "La Tienda de Fiestas",
           hire: "Contrata a la Tripulación", mission: "Nuestra Misión", crew: "Starry y los Birthday Crasherz", about: "Qué Hacemos", song: "La Canción",
           world: "El Mundo", series: "La Serie", videos: "Videos", radio: "Birthday Carols",
           sLegend: "La Leyenda", sPad: "El Crash Pad", sFiles: "Los Expedientes Crasher", sBook: "El Manual",
@@ -58,32 +58,29 @@
   // "The World" is the lore hub (world.html); its sub-pages (legend, crashpad,
   // files, handbook) light the same tab. "The Series" is the web-series page.
   var WORLD_PAGES = ["world.html", "legend.html", "crashpad.html", "files.html", "handbook.html"];
+  // Five links in a visitor's order, then everything else in the menu (CRO audit 2026-12, finding 8).
   var LINKS = [
-    { key: "home",     label: T.home,     href: root + "index.html",  match: !inAdult && file === "index.html" },
-    { key: "crew", group: "meet",     label: T.crew,     href: adult + "crew.html",  match: file === "crew.html" },
-    { key: "world", group: "meet",    label: T.world,    href: root + "world.html",  match: !inAdult && WORLD_PAGES.indexOf(file) >= 0 },
-    // The song comes first in "Watch & listen" (user direction 2026-12-12: far more
-    // focus on the song). It opens the player on What We Do.
-    { key: "song", group: "watch",     label: T.song,     href: adult + "about.html#song", match: false },
-    { key: "series", group: "watch",   label: T.series,   href: root + "series.html", match: !inAdult && file === "series.html" },
-    // The short videos live in their own row on the series page.
-    { key: "videos", group: "watch",   label: T.videos,   href: root + "series.html#videos", match: false },
-    // One radio per site: the kids' pages open radio.html (Kids Station), the
-    // grown-ups' pages open adult/radio.html (Grown-Ups Station).
-    { key: "radio", group: "watch",    label: T.radio,    href: "radio.html",         match: file === "radio.html" },
-    { key: "store", group: "party",    label: T.store,    href: root + "store.html",  match: file === "store.html" },
-    { key: "hire", group: "party",     label: T.hire,     href: root + "hire.html",   match: file === "hire.html" },
-    // What We Do (adult/about.html): the page the grown-ups story leads into. The song, the crew
-    // at your party, the merch, and the way to the rest of the site.
-    { key: "about", group: "about",    label: T.about,    href: adult + "about.html", match: inAdult && file === "about.html" },
-    { key: "mission", group: "about",  label: T.mission,  href: root + "mission.html", match: file === "mission.html" },
+    { key: "song",   label: T.song,      href: root + "song.html",  match: file === "song.html" },
+    { key: "crew",   label: T.crewShort, href: inAdult ? "crew.html" : root + "crashers.html", match: file === "crew.html" || file === "crashers.html" },
+    { key: "watch",  label: T.watch,     href: root + "series.html", match: file === "series.html" },
+    { key: "store",  label: T.store,     href: root + "store.html", match: file === "store.html" },
+    { key: "hire",   label: T.parties,   href: root + "hire.html",  match: file === "hire.html" },
+    { key: "world", group: "more",   label: T.world,   href: root + "world.html",   match: !inAdult && WORLD_PAGES.indexOf(file) >= 0 },
+    { key: "radio", group: "more",   label: T.radio,   href: "radio.html",          match: file === "radio.html" },
+    { key: "cards", group: "more",   label: T.cards,   href: root + "cards.html",   match: file === "cards.html" },
+    { key: "games", group: "more",   label: T.games,   href: root + "games.html",   match: file === "games.html" },
+    { key: "about", group: "more",   label: T.about,   href: adult + "about.html",  match: inAdult && file === "about.html" },
+    { key: "mission", group: "more", label: T.mission, href: root + "mission.html", match: file === "mission.html" },
   ];
+  // The Kids / Grown-ups switch: each page's twin, or that side's landing page.
+  var TWIN = { "crew.html": "crashers.html", "about.html": "world.html", "radio.html": "radio.html" };
+  var sideKids = root + (inAdult && TWIN[file] || "world.html");
+  var sideGrown = adult + ({ "crashers.html": "crew.html", "radio.html": "radio.html" }[file] || "about.html");
   // No stored preference: a page that resolved Spanish (?lang=es) forwards
   // the choice explicitly on every nav link, so the language survives
   // navigation without any storage. Brand link stays clean - the envelope
   // always greets in English.
   if (lang === 'es') LINKS.forEach(function (l) {
-    if (l.key === 'home') return;   // the envelope ALWAYS greets in English
     var hash = l.href.indexOf('#'), frag = hash >= 0 ? l.href.slice(hash) : '', base = hash >= 0 ? l.href.slice(0, hash) : l.href;
     l.href = base + (base.indexOf('?') >= 0 ? '&' : '?') + 'lang=es' + frag;   // ?lang goes before any #section
   });
@@ -121,8 +118,8 @@
 
   // the bar shows the essentials inline; the menu always carries everything
   // The menu sorts the pages into named groups; the bar shows the same groups with a thin divider between them.
-  var GROUPS = { meet: T.gMeet, watch: T.gWatch, party: T.gParty, about: T.gAbout };
-  var INLINE = ["crew", "world", "song", "series", "radio", "store", "hire", "about", "mission"];
+  var GROUPS = { more: T.gMore };
+  var INLINE = ["song", "crew", "watch", "store", "hire"];
 
   var css = [
     (MINIMAL || OVERLAY) ? "" : "body{padding-top:56px;}",
@@ -165,6 +162,25 @@
     ".gnav--dark .gnav__links a:hover{background:rgba(255,255,255,.10);color:#fff;}",
     ".gnav__links a.is-here{background:#1D2B50;color:#fff;}",
     ".gnav--dark .gnav__links a.is-here{background:#e6c46a;color:#1D2B50;}",
+    ".gnav__end{display:flex;align-items:center;gap:10px;margin-left:auto;}",
+    ".gnav__links{margin:0 auto 0 clamp(10px,2vw,28px);}",
+    ".gnav__links a.is-here{background:none !important;border-radius:0;color:#1D2B50;box-shadow:inset 0 -3px 0 #F2BC36;}",
+    ".gnav--dark .gnav__links a.is-here{color:#fff;}",
+    ".gnav__side{display:flex;padding:3px;border-radius:999px;background:rgba(29,43,80,.1);}",
+    ".gnav--dark .gnav__side,.gnav--darkpanel .gnav__side{background:rgba(255,255,255,.14);}",
+    ".gnav__side a{display:flex;align-items:center;min-height:34px;padding:0 13px;border:0;border-radius:999px;font-size:.84rem;font-weight:700;color:inherit;}",
+    ".gnav__side{color:#1D2B50;}.gnav--dark .gnav__side{color:#FFF9EE;}",
+    ".gnav__side a[aria-current]{background:#1D2B50;color:#fff;}",
+    ".gnav--dark .gnav__side a[aria-current],.gnav--darkpanel .gnav__side a[aria-current]{background:#fff;color:#1D2B50;}",
+    ".gnav__panel .gnav__side{align-self:flex-start;margin:10px 0 4px;}.gnav__panel .gnav__side a{min-height:44px;padding:0 20px;border:0;}",
+    ".gnav__hear{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;color:#1D2B50;font-weight:800;font-size:.94rem;white-space:nowrap;",
+    "  background:linear-gradient(180deg,#FFDF7E,#F2BC36);box-shadow:0 2px 0 #B8862E;}",
+    ".gnav__hear::before{content:'';border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;}",
+    ".gnav__hear s{display:none;text-decoration:none;}",
+    ".gnav a:focus-visible,.gnav__panel a:focus-visible{outline:3px solid #FFC93C;outline-offset:2px;}",
+    ".gnav__music{display:flex;}.gnav__music #sw-music{position:static;width:44px;height:44px;box-shadow:none;border:1px solid rgba(255,255,255,.35);}",
+    "@media (max-width:1080px){.gnav__end>.gnav__side{display:none;}.gnav__hear{min-height:44px;}}",
+    "@media (max-width:600px){.gnav__hear s{display:inline;}.gnav__hear b{display:none;}.gnav__hear{padding:0 14px;}.gnav__brand{font-size:.86rem;}.gnav__brand b{white-space:normal;line-height:1.05;max-width:7.6em;}}",
     ".gnav__burger{flex:none;display:flex;flex-direction:column;justify-content:center;width:42px;height:42px;",
     "  padding:0 10px;border:1px solid rgba(29,43,80,.22);border-radius:12px;background:transparent;cursor:pointer;}",
     ".gnav__burger i{display:block;height:2px;margin:2px 0;border-radius:2px;background:#1D2B50;transition:transform .2s ease,opacity .2s ease;}",
@@ -178,7 +194,7 @@
     "  background:rgba(255,253,246,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);",
     "  border-bottom:1px solid rgba(201,162,39,.35);box-shadow:0 18px 30px rgba(29,43,80,.18);",
     "  font-family:'Baloo 2',ui-rounded,'SF Pro Rounded','Segoe UI',system-ui,sans-serif;}",
-    ".gnav__panel.open{display:flex;}",
+    ".gnav__panel.open{display:flex;max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px);overflow:auto;}",
     ".gnav__panel a{text-decoration:none;color:#1D2B50;font-weight:600;font-size:1.02rem;padding:12px 6px;border-bottom:1px solid rgba(29,43,80,.08);}",
     ".gnav__panel a:last-child{border-bottom:0;}",
     ".gnav__panel a.gnav__sub{padding:9px 6px 9px 24px;font-size:.95rem;font-weight:500;}",
@@ -206,19 +222,33 @@
     ".gnav--darkpanel{background:rgba(18,27,52,.97);border-bottom-color:rgba(230,196,106,.35);}",
     ".gnav--darkpanel a{color:#FFF9EE;border-bottom-color:rgba(255,255,255,.08);}",
     ".gnav--darkpanel a.is-here{color:#e6c46a;}",
-    "@media (max-width:1260px){.gnav__links{display:none;}}",
-    "@media (min-width:1261px){.gnav__burger{display:none;}.gnav__panel:not(.gnav__panel--mini){display:none !important;}}",
+    "@media (max-width:1080px){.gnav__links{display:none;}}",
+    "@media (min-width:1081px){.gnav__burger{display:none;}.gnav__panel:not(.gnav__panel--mini){display:none !important;}}",
     "a.gnav__skip{position:absolute;left:-9999px;}",
     // The journey engine stamps html.tw-playing while the story video runs
     // (user report: the bar sat on top of the video) — the header sleeps
     // during playback and returns with the end screen.
-    ".gnav,.gnav-mini{transition:opacity .4s ease,visibility .4s ease;}",
-    "html.tw-playing .gnav,html.tw-playing .gnav-mini{opacity:0;visibility:hidden;pointer-events:none;}",
+    ".gnav,.gnav>*,.gnav__end>*{transition:opacity .4s ease,visibility .4s ease,background .4s ease;}",
+    // The song control stays, in the corner and clear of the captions.
+    "html.tw-playing .gnav{background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;}",
+    "html.tw-playing .gnav__brand,html.tw-playing .gnav__links,html.tw-playing .gnav__end>:not(.gnav__music){opacity:0;visibility:hidden;}",
+    "html.tw-playing .gnav__music{pointer-events:auto;}",
   ].join("\n");
 
   function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
 
+  function buildSide() {
+    var s = el("div", "gnav__side"); s.setAttribute("role", "group"); s.setAttribute("aria-label", T.sides);
+    [[T.kids, sideKids, !dark], [T.grown, sideGrown, dark]].forEach(function (o) {
+      var a = document.createElement("a"); a.textContent = o[0]; a.href = withLang(o[1]);
+      if (o[2]) a.setAttribute("aria-current", "true");
+      s.appendChild(a);
+    });
+    return s;
+  }
+
   function fillPanel(panel) {
+    panel.appendChild(buildSide());
     var last = null;
     LINKS.forEach(function (l) {
       if (l.group && l.group !== last) {
@@ -315,6 +345,7 @@
     mark.src = "/assets/logo.webp?v=1";
     mark.alt = "";
     brand.appendChild(mark);
+    var bt = document.createElement("b"); bt.textContent = "Glad You Were Born Today"; brand.appendChild(bt);
     bar.appendChild(brand);
 
     var links = el("nav", "gnav__links"), lastGroup = null;
@@ -329,13 +360,21 @@
     });
     bar.appendChild(links);
 
+    var end = el("div", "gnav__end");
+    if (!OVERLAY) end.appendChild(buildSide());
+    end.appendChild(el("div", "gnav__music"));
+    var hear = el("a", "gnav__hear"), hb = document.createElement("b"), hs = document.createElement("s");
+    hear.href = withLang(root + "song.html"); hb.textContent = T.hear; hs.textContent = T.hearShort; hear.setAttribute("aria-label", T.hear);
+    hear.appendChild(hb); hear.appendChild(hs); end.appendChild(hear);
+    bar.appendChild(end);
+
     var burger = el("button", "gnav__burger");
     burger.setAttribute("aria-label", T.menu);
     burger.setAttribute("aria-expanded", "false");
     burger.appendChild(document.createElement("i"));
     burger.appendChild(document.createElement("i"));
     burger.appendChild(document.createElement("i"));
-    bar.appendChild(burger);
+    end.appendChild(burger);
 
     var panel = el("nav", "gnav__panel" + ((dark || OVERLAY) ? " gnav--darkpanel" : "") + (OVERLAY ? " gnav__panel--mini" : ""));
     fillPanel(panel);

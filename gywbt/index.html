@@ -321,6 +321,7 @@
     .open-cta:not(.is-seal), .sheet-btn{ animation:none; }
   }
 </style>
+  <script src="site.js?v=1" defer></script>
 </head>
 <body>
   <div class="stage veil" aria-hidden="true">
@@ -352,7 +353,7 @@
   <canvas id="confetti"></canvas>
   <div class="loading" id="loading">Folding the paper…</div>
 
-  <script src="music.js?v=26" data-once data-gesture-only data-src="assets/audio/envelope.m4a?v=3"></script>
+  <script src="music.js?v=27" data-once data-gesture-only data-src="assets/audio/envelope.m4a?v=3"></script>
   <script src="tap-engine.js?v=37"></script>
   <script src="story-config.js?v=38"></script>
   <script src="adult-config.js?v=55"></script>
@@ -705,7 +706,7 @@
       // Injected AFTER the launch's pushState so nav.js reads the right lang.
       if (!document.querySelector(".gnav")) {
         var nav = document.createElement("script");
-        nav.src = "nav.js?v=22";
+        nav.src = "nav.js?v=23";
         nav.setAttribute("data-overlay", "");
         document.body.appendChild(nav);
       }
