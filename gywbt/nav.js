@@ -32,17 +32,17 @@
   var root = inAdult ? "../" : "";
   var adult = inAdult ? "" : "adult/";
   var file = path.split("/").pop() || "index.html";
-  var dark = inAdult || ["song.html", "hire.html"].indexOf(file) >= 0;
+  var dark = inAdult || ["song.html", "hire.html", "van.html"].indexOf(file) >= 0;
   var lang = gywbtLang();
 
   var NAV_LABELS = {
-    en: { watch: "The Series", parties: "Parties", crewShort: "The Crew", hear: "Hear the song", hearShort: "Song", kids: "Kids", grown: "Grown-ups", sides: "Choose a side", cards: "Card Studio", games: "Games", gMore: "More to explore", home: "Home", store: "Party Store",
+    en: { watch: "The Series", parties: "Parties", van: "The Party Van", crewShort: "The Crew", hear: "Hear the song", hearShort: "Song", kids: "Kids", grown: "Grown-ups", sides: "Choose a side", cards: "Card Studio", games: "Games", gMore: "More to explore", home: "Home", store: "Party Store",
           hire: "Hire the Crew", mission: "Our Mission", crew: "Starry & the Birthday Crasherz", about: "What We Do", song: "The Song",
           world: "The World", series: "The Series", videos: "Videos", radio: "Birthday Carols",
           sLegend: "The Story", sPad: "The Clubhouse", sFiles: "The Crew Files", sBook: "The Handbook",
           gMeet: "Meet Starry", gWatch: "Watch & listen", gParty: "Throw a party", gAbout: "About us",
           menu: "Menu", brandHome: "Glad You Were Born Today — home" },
-    es: { watch: "La Serie", parties: "Fiestas", crewShort: "La Tripulación", hear: "Escucha la canción", hearShort: "Canción", kids: "Niños", grown: "Grandes", sides: "Elige un lado", cards: "Estudio de Tarjetas", games: "Juegos", gMore: "Más por explorar", home: "Inicio", store: "La Tienda de Fiestas",
+    es: { watch: "La Serie", parties: "Fiestas", van: "La Camioneta de Fiestas", crewShort: "La Tripulación", hear: "Escucha la canción", hearShort: "Canción", kids: "Niños", grown: "Grandes", sides: "Elige un lado", cards: "Estudio de Tarjetas", games: "Juegos", gMore: "Más por explorar", home: "Inicio", store: "La Tienda de Fiestas",
           hire: "Contrata a la Tripulación", mission: "Nuestra Misión", crew: "Starry y los Birthday Crasherz", about: "Qué Hacemos", song: "La Canción",
           world: "El Mundo", series: "La Serie", videos: "Videos", radio: "Birthday Carols",
           sLegend: "La Historia", sPad: "El Club", sFiles: "Los Expedientes", sBook: "El Manual",
@@ -64,6 +64,7 @@
     { key: "hire",   label: T.parties,   href: root + "hire.html",  match: file === "hire.html" },
     { key: "world", group: "more",   label: T.world,   href: root + "world.html",   match: !inAdult && file === "world.html" },
     { key: "radio", group: "more",   label: T.radio,   href: "radio.html",          match: file === "radio.html" },
+    { key: "van", group: "more",     label: T.van,     href: root + "van.html",     match: file === "van.html" },
     { key: "cards", group: "more",   label: T.cards,   href: root + "cards.html",   match: file === "cards.html" },
     { key: "games", group: "more",   label: T.games,   href: root + "games.html",   match: file === "games.html" },
     { key: "about", group: "more",   label: T.about,   href: adult + "about.html",  match: inAdult && file === "about.html" },
