@@ -98,7 +98,7 @@
     .faces img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transform-origin: 50% 34%; transform: scale(1.3); }
 
     /* ---- the series ---- */
-    .eps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); margin: 24px 0; padding: 0; list-style: none; }
+    .eps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); margin: 24px 0; padding: 0; list-style: none; }
     .eps a { position: relative; display: block; text-decoration: none; }
     .eps img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; }
     .eps a::before { content: "\25B6"; position: absolute; left: 12px; top: 12px; display: grid; place-items: center; width: 42px; height: 42px; padding-left: 3px; border-radius: 50%; background: var(--cream); color: #1D2B50; }
@@ -119,6 +119,12 @@
     .open label { display: block; margin-bottom: 9px; font-weight: 600; line-height: 1.4; }
 
     /* ---- party hire, in short ---- */
+    /* the party van: the side view large, back and front beside it (beneath it on phones) */
+    .vans { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(10px, 1.6vw, 18px); margin: clamp(20px, 4vh, 34px) 0 0; }
+    .vans img { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; }
+    .vans .vans__side { grid-row: span 2; }
+    .vans figcaption { grid-column: 1 / -1; font-family: var(--font-royal); font-style: italic; font-size: 1.2rem; text-align: center; color: var(--cream-soft); }
+    @media (max-width: 700px) { .vans { grid-template-columns: 1fr 1fr; } .vans .vans__side { grid-column: 1 / -1; grid-row: auto; } }
     .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 30px); margin: clamp(20px, 4vh, 34px) 0 0; padding: 0; list-style: none; }
     .plans img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; }
     .plans h3 { margin-top: 12px; font-size: 1.3rem; line-height: 1.15; }
@@ -199,11 +205,12 @@
 
       <section class="sec" id="series">
         <h2 data-i18n="ser_h">Watch the series.</h2>
-        <p class="note" data-i18n="ser_p">The December episode is here in two parts, with trailers and two story shorts beside it.</p>
+        <p class="note" data-i18n="ser_p">October, November, December and January are here, with trailers and two story shorts beside them.</p>
         <ul class="eps">
-          <li><a href="../series.html#now"><img src="../assets/vid/series/december-part-1.webp" width="896" height="512" alt="" loading="lazy" /><b data-i18n="ser_1">The Birthday Summit, Part 1</b><span>1:01</span></a></li>
-          <li><a href="../series.html#now"><img src="../assets/vid/series/december-part-2.webp" width="896" height="512" alt="" loading="lazy" /><b data-i18n="ser_2">The Birthday Summit, Part 2</b><span>1:33</span></a></li>
-          <li><a href="../series.html#videos"><img src="../assets/vid/clips/birthday-bell.webp" width="896" height="512" alt="" loading="lazy" /><b data-i18n="ser_3">The Birthday Bell</b><span>1:00</span></a></li>
+          <li><a href="../series.html#now"><img src="../assets/vid/series/october.webp" width="1280" height="720" alt="" loading="lazy" /><b data-i18n="ser_1">October</b><span>2:19</span></a></li>
+          <li><a href="../series.html#now"><img src="../assets/vid/series/november.webp" width="1280" height="720" alt="" loading="lazy" /><b data-i18n="ser_2">November</b><span>2:44</span></a></li>
+          <li><a href="../series.html#now"><img src="../assets/vid/series/december.webp" width="1280" height="720" alt="" loading="lazy" /><b data-i18n="ser_3">December</b><span>2:40</span></a></li>
+          <li><a href="../series.html#now"><img src="../assets/vid/series/january.webp" width="1280" height="720" alt="" loading="lazy" /><b data-i18n="ser_4">January</b><span>2:50</span></a></li>
         </ul>
         <a class="gy-btn" href="../series.html" data-i18n="ser_go">Watch the series</a>
       </section>
@@ -248,6 +255,12 @@
       <section class="sec" id="party">
         <h2 data-i18n="party_h">Have us at your party</h2>
         <p class="note" data-i18n="party_p">Booking isn&rsquo;t open yet, but you can raise a hand. Tell us the date and the city, and we&rsquo;ll keep it a surprise to exactly one person.</p>
+        <figure class="vans">
+          <img class="vans__side" src="assets/van-side.webp" width="1536" height="1024" alt="The party van driving down a sunny street: a sky-blue wrap with Starry, a rainbow birthday cake, presents and a Glad You Were Born Today banner" data-i18n-alt="van_side_alt" loading="lazy" />
+          <img src="assets/van-back.webp" width="1536" height="1024" alt="The back of the party van beside a park, with Starry, the cake and a stack of presents" data-i18n-alt="van_back_alt" loading="lazy" />
+          <img src="assets/van-front.webp" width="1536" height="1024" alt="The front of the party van under a city overpass, sky blue with white clouds" data-i18n-alt="van_front_alt" loading="lazy" />
+          <figcaption data-i18n="van_cap">The party van is on its way.</figcaption>
+        </figure>
         <ul class="plans">
           <li>
             <img src="assets/glowup.webp" width="1920" height="1080" alt="" loading="lazy" />
@@ -298,10 +311,11 @@
     var T = {
       hero_eyebrow: "Qué hacemos",
       ser_h: "Mira la serie.",
-      ser_p: "El episodio de diciembre ya está aquí, en dos partes, junto con avances y dos historias cortas.",
-      ser_1: "La Cumbre de Cumpleaños, parte 1",
-      ser_2: "La Cumbre de Cumpleaños, parte 2",
-      ser_3: "La campana de cumpleaños",
+      ser_p: "Ya llegaron octubre, noviembre, diciembre y enero, junto con avances y dos historias cortas.",
+      ser_1: "Octubre",
+      ser_2: "Noviembre",
+      ser_3: "Diciembre",
+      ser_4: "Enero",
       ser_go: "Mira la serie",
       see: "Míralo",
       hero_h1: "Todo empezó con una canción de cumpleaños.",
@@ -328,6 +342,10 @@
       merch_go: "Date una vuelta por la tienda",
       party_h: "Invítanos a tu fiesta",
       party_p: "Las reservas aún no están abiertas, pero ya puedes levantar la mano. Dinos la fecha y la ciudad, y será sorpresa para una sola persona.",
+      van_cap: "La camioneta de fiestas viene en camino.",
+      van_side_alt: "La camioneta de fiestas en una calle soleada: azul cielo, con Starry, un pastel de arcoíris, regalos y un letrero de Glad You Were Born Today",
+      van_back_alt: "La parte de atrás de la camioneta junto a un parque, con Starry, el pastel y una pila de regalos",
+      van_front_alt: "El frente de la camioneta bajo un puente de la ciudad, azul cielo con nubes blancas",
       way1_h: "El Sobrevuelo", way1_tag: "para los más discretos",
       way1_p: "Un Crasher, elegido según el mes de cumpleaños. Confeti, la canción a todo volumen y una tarjeta de toda la tripulación.",
       way2_h: "El Colado Completo", way2_tag: "el de la película",
