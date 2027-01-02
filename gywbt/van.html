@@ -67,7 +67,11 @@
        side and melts into a soft copy of the same frames behind the words (a tiny canvas,
        stretched: no CSS blur or mask, which are slow over a moving picture). */
     .hero { position: relative; z-index: 1; isolation: isolate; display: flex; align-items: flex-end; overflow: hidden; background: #07120F;
-      min-height: calc(100vh - 56px); min-height: calc(100svh - 56px); }
+      min-height: 100vh; min-height: 100svh; }
+    /* the picture starts at the very top: the menu bar is see-through over it, and solid again further down */
+    html body { padding-top: 0; }
+    html.over-film .gnav--dark:not(.gnav--open) { background: linear-gradient(180deg, rgba(7, 12, 26, .78), rgba(7, 12, 26, 0)) no-repeat; border-bottom-color: transparent; box-shadow: none;
+      -webkit-backdrop-filter: none; backdrop-filter: none; }
     .hero__glow { position: absolute; inset: 0; z-index: -2; display: none; width: 100%; height: 100%; }
     .hero__film { position: absolute; inset: 0; z-index: -3; pointer-events: none; }
     .hero__film img, .hero__film video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
@@ -79,9 +83,9 @@
     .hero h1 { margin-top: 6px; font-weight: 800; font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1; text-wrap: balance; text-shadow: 0 3px 22px rgba(0, 0, 0, .55); }
     .hero p { margin: 12px 0 0; max-width: 40ch; font-size: 1.12rem; line-height: 1.5; text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
     @media (min-width: 861px) {
-      .hero { align-items: center; min-height: min(calc(100vh - 56px), 860px); }
+      .hero { align-items: center; min-height: min(100vh, 916px); }
       .hero::before { background: linear-gradient(90deg, rgba(7, 12, 26, .84) 0%, rgba(7, 12, 26, .58) 42%, rgba(7, 12, 26, 0) 74%); }
-      .hero__in { padding-top: 48px; padding-bottom: 48px; }
+      .hero__in { padding-top: 96px; padding-bottom: 48px; }
       .hero__in > * { max-width: 50%; }
       .hero__glow { display: block; }
       .hero__film { left: auto; width: min(76%, 1360px); }
@@ -359,14 +363,22 @@
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     }
     v.muted = true;
-    function show() { v.classList.add('is-on'); requestAnimationFrame(tick); }
+    function show() {
+      if (!v.classList.contains('is-on')) { v.classList.add('is-on'); if (v.currentTime > .4) v.currentTime = 0; }   /* always from its first second */
+      requestAnimationFrame(tick);
+    }
     v.addEventListener('playing', show);
     if (!v.paused && v.readyState > 2) show();   /* on a slow page the film can start before this script runs */
     document.addEventListener('visibilitychange', sync);
     /* a phone in low-power mode refuses to start it alone; the first touch does */
     ['touchend', 'click'].forEach(function (ev) { document.addEventListener(ev, function () { if (v.paused) sync(); }, { passive: true }); });
     window.addEventListener('resize', function () { if (v.paused) v.videoWidth ? paint(v, v.videoWidth, v.videoHeight) : first(); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: .05 }).observe(hero);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      seen = es[es.length - 1].isIntersecting; sync();
+      if (!seen && v.currentTime) v.currentTime = 0;
+    }, { threshold: .05 }).observe(hero);
+    function bar() { document.documentElement.classList.toggle('over-film', hero.getBoundingClientRect().bottom > 56); }
+    window.addEventListener('scroll', bar, { passive: true }); window.addEventListener('resize', bar); bar();
     sync();
   })();
   </script>
