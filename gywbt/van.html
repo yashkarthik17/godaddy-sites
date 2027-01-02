@@ -95,10 +95,10 @@
     .steps h3 { margin-top: 6px; font-weight: 800; font-size: 1.28rem; line-height: 1.2; }
     .steps p { margin: 6px 0 0; line-height: 1.5; color: var(--cream-soft); }
 
-    /* ---- the van: the pitch, then every side of it ---- */
-    #look h2 { font-weight: 800; font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.04; }
-    .pitch { margin: 10px 0 0; max-width: 46ch; font-size: clamp(1.08rem, 1.7vw, 1.3rem); line-height: 1.5; }
-    .look { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 26px); margin-top: 20px; }
+    /* ---- the van, right after the header: pictures only, the heading is for screen readers ---- */
+    .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    #look { position: relative; margin-top: clamp(20px, 4vh, 40px); }
+    .look { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 26px); }
     .look figure { margin: 0; }
     .look__wide { grid-column: 1 / -1; }
     .look img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px; }
@@ -180,15 +180,14 @@
       <div class="hero__in">
         <span class="hero__eyebrow" data-i18n="hero_eyebrow">The party van</span>
         <h1 data-i18n="hero_h1">Hire us at your party.</h1>
-        <p data-i18n="hero_p">You give us the date. We bring Starry, the Crashers and so much confetti you&rsquo;ll still be finding it next year.</p>
+        <p data-i18n="hero_p">We come to you with the Crashers, the confetti and the birthday song.</p>
         <div class="gy-row"><a class="gy-btn" href="#request" data-i18n="hero_go">Request the Crashers</a></div>
       </div>
     </header>
 
     <div class="wrap">
       <section id="look" aria-labelledby="look-h" style="scroll-margin-top: 76px">
-        <h2 id="look-h" data-i18n="look_h">Nobody forgets the year this showed up.</h2>
-        <p class="pitch" data-i18n="look_p">The doors fly open, Starry and the Crashers pile out, and your whole street knows whose birthday it is.</p>
+        <h2 id="look-h" class="vh" data-i18n="look_h">The party van</h2>
         <div class="look">
           <figure class="look__wide"><img src="adult/assets/van-side.webp" width="1536" height="1024" alt="The party van driving down a sunny street: a sky-blue wrap with Starry, a rainbow birthday cake, presents and a Glad You Were Born Today banner" data-i18n-alt="side_alt" loading="lazy" /></figure>
           <figure><img src="adult/assets/van-front.webp" width="1536" height="1024" alt="The front of the party van under a city overpass, sky blue with white clouds" data-i18n-alt="front_alt" loading="lazy" /></figure>
@@ -277,7 +276,7 @@
       title: "Contrátanos para tu fiesta: la camioneta de fiestas | Glad You Were Born Today",
       hero_eyebrow: "La camioneta de fiestas",
       hero_h1: "Contrátanos para tu fiesta.",
-      hero_p: "Tú pones la fecha. Nosotros llevamos a Starry, a los Crashers y tanto confeti que lo vas a seguir encontrando el próximo año.",
+      hero_p: "Vamos a tu fiesta con los Crashers, el confeti y la canción de cumpleaños.",
       hero_go: "Pedir a los Crashers",
       side_alt: "La camioneta de fiestas en una calle soleada: azul cielo, con Starry, un pastel de arcoíris, regalos y un letrero de Glad You Were Born Today",
       film_alt: "Starry en una fiesta de cumpleaños, con un pastel de velas encendidas",
@@ -288,8 +287,7 @@
       how2_p: "Te avisamos cuando abran las reservas en tu zona. Por ahora no pagas nada.",
       how3_h: "Llegamos",
       how3_p: "Llega la camioneta, se bajan los Crashers y empieza la fiesta.",
-      look_h: "Nadie olvida el año en que llegó esta camioneta.",
-      look_p: "Se abren las puertas, se bajan Starry y los Crashers, y toda la calle se entera de quién cumple años.",
+      look_h: "La camioneta de fiestas",
       front_alt: "El frente de la camioneta bajo un puente de la ciudad, azul cielo con nubes blancas",
       back_alt: "La parte de atrás de la camioneta junto a un parque, con Starry, el pastel y una pila de regalos",
       ask_h: "Elige cómo nos colamos",
