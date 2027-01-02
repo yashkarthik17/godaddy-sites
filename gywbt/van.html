@@ -69,29 +69,22 @@
     .hero { position: relative; z-index: 1; isolation: isolate; display: flex; align-items: flex-end; overflow: hidden; background: #07120F;
       min-height: calc(100vh - 56px); min-height: calc(100svh - 56px); }
     .hero__glow { position: absolute; inset: 0; z-index: -2; display: none; width: 100%; height: 100%; }
-    .hero__film { position: absolute; inset: 0; z-index: -3; }
+    .hero__film { position: absolute; inset: 0; z-index: -3; pointer-events: none; }
     .hero__film img, .hero__film video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
     .hero__film video { opacity: 0; transition: opacity .6s ease; }
     .hero__film video.is-on { opacity: 1; }
     .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(7, 12, 26, .94) 0%, rgba(7, 12, 26, .74) 30%, rgba(7, 12, 26, 0) 62%); }
     .hero__in { width: 100%; max-width: 1080px; margin: 0 auto; padding: 40vh clamp(16px, 4vw, 40px) clamp(26px, 5vh, 56px); }
-    .hero__toggle { position: absolute; z-index: 1; right: max(14px, env(safe-area-inset-right)); top: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
-      border: 1px solid rgba(255, 255, 255, .45); border-radius: 50%; background: rgba(7, 12, 26, .55); color: #fff; cursor: pointer; }
-    .hero__toggle:hover { background: rgba(7, 12, 26, .85); }
-    .hero__toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-    .hero__toggle[hidden], .hero__toggle .i-pause, .hero__toggle.is-playing .i-play { display: none; }
-    .hero__toggle.is-playing .i-pause { display: block; }
     .hero__eyebrow { font-family: var(--font-display); font-weight: 700; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
     .hero h1 { margin-top: 6px; font-weight: 800; font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1; text-wrap: balance; text-shadow: 0 3px 22px rgba(0, 0, 0, .55); }
     .hero p { margin: 12px 0 0; max-width: 40ch; font-size: 1.12rem; line-height: 1.5; text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
     @media (min-width: 861px) {
       .hero { align-items: center; min-height: min(calc(100vh - 56px), 860px); }
-      .hero::before { background: linear-gradient(90deg, rgba(7, 12, 26, .86) 0%, rgba(7, 12, 26, .62) 45%, rgba(7, 12, 26, 0) 72%); }
+      .hero::before { background: linear-gradient(90deg, rgba(7, 12, 26, .84) 0%, rgba(7, 12, 26, .58) 42%, rgba(7, 12, 26, 0) 74%); }
       .hero__in { padding-top: 48px; padding-bottom: 48px; }
       .hero__in > * { max-width: 50%; }
       .hero__glow { display: block; }
-      .hero__toggle { top: auto; bottom: 14px; }
-      .hero__film { left: auto; width: min(62%, 1060px); }
+      .hero__film { left: auto; width: min(76%, 1360px); }
       .hero__film img, .hero__film video { object-position: 50% 32%; }
     }
 
@@ -102,7 +95,9 @@
     .steps h3 { margin-top: 6px; font-weight: 800; font-size: 1.28rem; line-height: 1.2; }
     .steps p { margin: 6px 0 0; line-height: 1.5; color: var(--cream-soft); }
 
-    /* ---- the other two sides ---- */
+    /* ---- the van: the pitch, then every side of it ---- */
+    #look h2 { font-weight: 800; font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.04; }
+    .pitch { margin: 10px 0 0; max-width: 46ch; font-size: clamp(1.08rem, 1.7vw, 1.3rem); line-height: 1.5; }
     .look { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 26px); margin-top: 20px; }
     .look figure { margin: 0; }
     .look__wide { grid-column: 1 / -1; }
@@ -180,18 +175,27 @@
       <canvas class="hero__glow" width="96" height="54" aria-hidden="true"></canvas>
       <div class="hero__film">
         <img src="assets/vid/van-hero.webp" width="720" height="1280" alt="Starry at a birthday party, holding out a cake with lit candles" data-i18n-alt="film_alt" fetchpriority="high" />
-        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/vid/van-hero.mp4"></video>
+        <video src="assets/vid/van-hero.mp4" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true" tabindex="-1"></video>
       </div>
       <div class="hero__in">
         <span class="hero__eyebrow" data-i18n="hero_eyebrow">The party van</span>
         <h1 data-i18n="hero_h1">Hire us at your party.</h1>
-        <p data-i18n="hero_p">We pull up in the van, jump out and crash your party. Confetti, the song, all of it.</p>
-        <div class="gy-row"><a class="gy-btn" href="#request" data-i18n="hero_go">Request the Crashers</a><a class="gy-btn gy-btn--ghost" href="#look" data-i18n="hero_see">See the van</a></div>
+        <p data-i18n="hero_p">You give us the date. We bring Starry, the Crashers and so much confetti you&rsquo;ll still be finding it next year.</p>
+        <div class="gy-row"><a class="gy-btn" href="#request" data-i18n="hero_go">Request the Crashers</a></div>
       </div>
-      <button class="hero__toggle" type="button" hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path class="i-play" d="M5 2.5v15L17.5 10z"/><path class="i-pause" d="M4.5 3h4v14h-4zM11.5 3h4v14h-4z"/></svg></button>
     </header>
 
     <div class="wrap">
+      <section id="look" aria-labelledby="look-h" style="scroll-margin-top: 76px">
+        <h2 id="look-h" data-i18n="look_h">Nobody forgets the year this showed up.</h2>
+        <p class="pitch" data-i18n="look_p">The doors fly open, Starry and the Crashers pile out, and your whole street knows whose birthday it is.</p>
+        <div class="look">
+          <figure class="look__wide"><img src="adult/assets/van-side.webp" width="1536" height="1024" alt="The party van driving down a sunny street: a sky-blue wrap with Starry, a rainbow birthday cake, presents and a Glad You Were Born Today banner" data-i18n-alt="side_alt" loading="lazy" /></figure>
+          <figure><img src="adult/assets/van-front.webp" width="1536" height="1024" alt="The front of the party van under a city overpass, sky blue with white clouds" data-i18n-alt="front_alt" loading="lazy" /></figure>
+          <figure><img src="adult/assets/van-back.webp" width="1536" height="1024" alt="The back of the party van beside a park, with Starry, the cake and a stack of presents" data-i18n-alt="back_alt" loading="lazy" /></figure>
+        </div>
+      </section>
+
       <section aria-labelledby="how-h">
         <h2 id="how-h" data-i18n="how_h">How it works</h2>
         <ol class="steps">
@@ -199,15 +203,6 @@
           <li><h3 data-i18n="how2_h">We write you back</h3><p data-i18n="how2_p">You&rsquo;ll hear from us when booking opens in your area. You pay nothing now.</p></li>
           <li><h3 data-i18n="how3_h">We show up</h3><p data-i18n="how3_p">The van pulls up, the Crashers jump out, and the party&rsquo;s on.</p></li>
         </ol>
-      </section>
-
-      <section id="look" aria-labelledby="look-h" style="scroll-margin-top: 76px">
-        <h2 id="look-h" data-i18n="look_h">This is what pulls up</h2>
-        <div class="look">
-          <figure class="look__wide"><img src="adult/assets/van-side.webp" width="1536" height="1024" alt="The party van driving down a sunny street: a sky-blue wrap with Starry, a rainbow birthday cake, presents and a Glad You Were Born Today banner" data-i18n-alt="side_alt" loading="lazy" /></figure>
-          <figure><img src="adult/assets/van-front.webp" width="1536" height="1024" alt="The front of the party van under a city overpass, sky blue with white clouds" data-i18n-alt="front_alt" loading="lazy" /></figure>
-          <figure><img src="adult/assets/van-back.webp" width="1536" height="1024" alt="The back of the party van beside a park, with Starry, the cake and a stack of presents" data-i18n-alt="back_alt" loading="lazy" /></figure>
-        </div>
       </section>
 
       <section class="ask" id="request" aria-labelledby="ask-h">
@@ -282,9 +277,8 @@
       title: "Contrátanos para tu fiesta: la camioneta de fiestas | Glad You Were Born Today",
       hero_eyebrow: "La camioneta de fiestas",
       hero_h1: "Contrátanos para tu fiesta.",
-      hero_p: "Llegamos en la camioneta, nos bajamos y nos colamos en tu fiesta. Confeti, la canción, todo.",
+      hero_p: "Tú pones la fecha. Nosotros llevamos a Starry, a los Crashers y tanto confeti que lo vas a seguir encontrando el próximo año.",
       hero_go: "Pedir a los Crashers",
-      hero_see: "Ver la camioneta",
       side_alt: "La camioneta de fiestas en una calle soleada: azul cielo, con Starry, un pastel de arcoíris, regalos y un letrero de Glad You Were Born Today",
       film_alt: "Starry en una fiesta de cumpleaños, con un pastel de velas encendidas",
       how_h: "Cómo funciona",
@@ -294,7 +288,8 @@
       how2_p: "Te avisamos cuando abran las reservas en tu zona. Por ahora no pagas nada.",
       how3_h: "Llegamos",
       how3_p: "Llega la camioneta, se bajan los Crashers y empieza la fiesta.",
-      look_h: "Esto es lo que llega a tu calle",
+      look_h: "Nadie olvida el año en que llegó esta camioneta.",
+      look_p: "Se abren las puertas, se bajan Starry y los Crashers, y toda la calle se entera de quién cumple años.",
       front_alt: "El frente de la camioneta bajo un puente de la ciudad, azul cielo con nubes blancas",
       back_alt: "La parte de atrás de la camioneta junto a un parque, con Starry, el pastel y una pila de regalos",
       ask_h: "Elige cómo nos colamos",
@@ -339,18 +334,15 @@
   })();
   </script>
   <script>
-  /* The header film: silent and looping. It starts by itself, except for anyone who asked for less
-     motion or less data: they get the still picture and the play button. */
+  /* The live background of the header: silent, looping, no controls, always playing while it is on
+     screen. The still picture underneath shows only until the first frame is ready. */
   (function () {
     var hero = document.querySelector('.hero'), v = hero.querySelector('video'), film = hero.querySelector('.hero__film'), still = film.querySelector('img'),
-        btn = hero.querySelector('.hero__toggle'), glow = hero.querySelector('.hero__glow'), g = glow.getContext('2d'), last = 0,
-        ES = /[?&]lang=es/.test(location.search),
-        calm = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData),
-        want = !calm, seen = true;   /* want: the visitor's choice; seen: the header is on screen */
+        glow = hero.querySelector('.hero__glow'), g = glow.getContext('2d'), last = 0, seen = true;
     var tiny = document.createElement('canvas'), tg = tiny.getContext('2d'); tiny.width = 7; tiny.height = 4; tg.imageSmoothingQuality = 'high';
     function paint(src, w, h) {   /* the frame, shrunk to 7 x 4 and stretched back, fading out where the film begins */
       if (!w || innerWidth <= 860) return;
-      var W = glow.width, H = glow.height, ch = w * 4 / 7, x = film.offsetLeft / hero.offsetWidth * W, fade = g.createLinearGradient(x, 0, x + (W - x) * .36, 0);
+      var W = glow.width, H = glow.height, ch = w * 4 / 7, x = film.offsetLeft / hero.offsetWidth * W, fade = g.createLinearGradient(x, 0, x + (W - x) * .5, 0);
       fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, '#000');
       try { tg.drawImage(src, 0, (h - ch) * .4, w, ch, 0, 0, 7, 4); } catch (e) { return; }
       g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = '#07120F'; g.fillRect(0, 0, W, H);
@@ -361,27 +353,21 @@
     if (still.complete && still.naturalWidth) first(); else still.addEventListener('load', first);
     function tick(t) {
       if (v.paused) return;
-      if (t - last > 200) { last = t; paint(v, v.videoWidth, v.videoHeight); }
+      if (t - last > 250) { last = t; paint(v, v.videoWidth, v.videoHeight); }
       requestAnimationFrame(tick);
     }
-    function label() {
-      btn.classList.toggle('is-playing', !v.paused);
-      btn.setAttribute('aria-label', v.paused ? (ES ? 'Reproducir el video' : 'Play the video') : (ES ? 'Pausar el video' : 'Pause the video'));
-    }
     function sync() {
-      if (want && seen && !document.hidden) {
-        if (!v.src) v.src = v.getAttribute('data-src');
-        var p = v.play(); if (p && p.catch) p.catch(function () {});
-      } else v.pause();
+      if (!seen || document.hidden) { v.pause(); return; }
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
     }
     v.muted = true;
     v.addEventListener('playing', function () { v.classList.add('is-on'); requestAnimationFrame(tick); });
-    v.addEventListener('play', label); v.addEventListener('pause', label);
-    btn.addEventListener('click', function () { want = v.paused; sync(); });
     document.addEventListener('visibilitychange', sync);
+    /* a phone in low-power mode refuses to start it alone; the first touch does */
+    ['touchend', 'click'].forEach(function (ev) { document.addEventListener(ev, function () { if (v.paused) sync(); }, { passive: true }); });
     window.addEventListener('resize', function () { if (v.paused) v.videoWidth ? paint(v, v.videoWidth, v.videoHeight) : first(); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: .05 }).observe(hero);
-    label(); btn.hidden = false; sync();
+    sync();
   })();
   </script>
   <script src="pizzazz.js?v=7" defer></script>
