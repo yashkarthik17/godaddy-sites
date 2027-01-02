@@ -359,7 +359,9 @@
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     }
     v.muted = true;
-    v.addEventListener('playing', function () { v.classList.add('is-on'); requestAnimationFrame(tick); });
+    function show() { v.classList.add('is-on'); requestAnimationFrame(tick); }
+    v.addEventListener('playing', show);
+    if (!v.paused && v.readyState > 2) show();   /* on a slow page the film can start before this script runs */
     document.addEventListener('visibilitychange', sync);
     /* a phone in low-power mode refuses to start it alone; the first touch does */
     ['touchend', 'click'].forEach(function (ev) { document.addEventListener(ev, function () { if (v.paused) sync(); }, { passive: true }); });
