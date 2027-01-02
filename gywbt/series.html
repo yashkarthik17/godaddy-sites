@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Watch Starry &amp; the Birthday Crasherz | Glad You Were Born Today</title>
-  <meta name="description" content="Watch the October, November, December and January episodes, three short clips and both story shorts from Starry &amp; the Birthday Crasherz. More of the series is coming soon." />
+  <meta name="description" content="Watch the October, November, December and January episodes, two short clips and both story shorts from Starry &amp; the Birthday Crasherz. More of the series is coming soon." />
   <link rel="canonical" href="https://gywbt.com/series.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Glad You Were Born Today" />
   <meta property="og:title" content="Watch Starry &amp; the Birthday Crasherz | Glad You Were Born Today" />
-  <meta property="og:description" content="Watch the October, November, December and January episodes, three short clips and both story shorts from Starry &amp; the Birthday Crasherz. More of the series is coming soon." />
+  <meta property="og:description" content="Watch the October, November, December and January episodes, two short clips and both story shorts from Starry &amp; the Birthday Crasherz. More of the series is coming soon." />
   <meta property="og:url" content="https://gywbt.com/series.html" />
   <meta property="og:image" content="https://gywbt.com/assets/share/series.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -143,11 +143,6 @@
       .rail--two .tile { width: auto; }
     }
 
-    /* videos: three tiles that open the player */
-    @media (min-width: 980px) {
-      .rail--three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; overflow: visible; }
-      .rail--three .tile { width: auto; }
-    }
     .tile__pic .pill--time { top: auto; left: auto; right: 12px; bottom: 12px; background: rgba(11, 12, 16, .86); color: var(--cream); }
     .tile--cw { width: min(300px, 72vw); }
     .tile--cw h3 { margin: 0; font-size: 1.05rem; }
@@ -407,8 +402,8 @@
     <!-- ============ VIDEOS ============ -->
     <section class="row" id="videos">
       <div class="row__head"><h2 data-i18n="vid_h2">Trailers &amp; more</h2></div>
-      <p class="row__note" data-i18n="vid_note">Three short videos from the world of Starry &amp; the Birthday Crasherz. Pick one and it plays right here.</p>
-      <div class="rail rail--three">
+      <p class="row__note" data-i18n="vid_note">Two short videos from the world of Starry &amp; the Birthday Crasherz. Pick one and it plays right here.</p>
+      <div class="rail rail--two">
             <a class="tile" href="assets/vid/clips/birthday-bell.mp4" data-video="assets/vid/clips/birthday-bell.mp4" data-poster="assets/vid/clips/birthday-bell.webp" data-key="bell">
               <span class="tile__pic">
                 <img src="assets/vid/clips/birthday-bell.webp" width="1280" height="720" loading="lazy" alt="Inside Birthday Crasherz Headquarters, Starry stands under a golden bell with arms wide while all twelve Crashers look out of their painted doors" data-i18n-alt="vid1_alt" />
@@ -432,19 +427,6 @@
                 <span class="kicker" data-i18n="vid2_tag">A party rescue</span>
                 <h3 data-i18n="vid2_h3">They&rsquo;re Singing It Again!</h3>
                 <p data-i18n="vid2_p">A sad little &ldquo;Happy Birthday&rdquo; reaches Headquarters. The Crasherz pile into the wagon, find a party where the cake has fallen, and turn the whole night around. Then everybody gets introduced.</p>
-                <span class="tile__go" data-i18n="vid_go">Play the video &rarr;</span>
-              </span>
-            </a>
-            <a class="tile" href="assets/vid/clips/surprise.mp4" data-video="assets/vid/clips/surprise.mp4" data-poster="assets/vid/clips/surprise.webp" data-key="surprise">
-              <span class="tile__pic">
-                <img src="assets/vid/clips/surprise.webp" width="1280" height="720" loading="lazy" alt="A living room full of balloons: a family claps around a cake that reads Glad You Were Born Today, with Starry and all twelve Crashers lined up in front" data-i18n-alt="vid3_alt" />
-                <span class="pill pill--time">1:23</span>
-                <span class="tile__play" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5v15L17.5 10z" fill="currentColor"/></svg></span>
-              </span>
-              <span class="tile__body">
-                <span class="kicker" data-i18n="vid3_tag">A party rescue, the other cut</span>
-                <h3 data-i18n="vid3_h3">Surprise!</h3>
-                <p data-i18n="vid3_p">The same rescue, told another way. The cake is ruined, the Crasherz disappear, the room goes quiet, and then: surprise!</p>
                 <span class="tile__go" data-i18n="vid_go">Play the video &rarr;</span>
               </span>
             </a>
@@ -1030,7 +1012,7 @@
       jan_p: "Todo el pueblo salió a celebrar el Año Nuevo, y a medianoche Ava cumple nueve. Garnet y Ruby se encargan de que los fuegos artificiales también sean para la cumpleañera.",
       vid_h2: "Tráilers y más",
       vid_flag: "Nuevo",
-      vid_note: "Tres videos cortos del mundo de Starry y los Birthday Crasherz. Elige uno y se reproduce aquí mismo.",
+      vid_note: "Dos videos cortos del mundo de Starry y los Birthday Crasherz. Elige uno y se reproduce aquí mismo.",
       vid_go: "Reproducir el video &rarr;",
       vp_close: "Volver a la serie",
       vid1_alt: "Dentro del Cuartel General de los Birthday Crasherz, Starry abre los brazos bajo una campana dorada mientras los doce Crashers se asoman por sus puertas pintadas",
@@ -1041,10 +1023,6 @@
       vid2_tag: "Un rescate de fiesta",
       vid2_h3: "¡Ya la están cantando otra vez!",
       vid2_p: "Un “Feliz cumpleaños” muy triste llega al Cuartel General. Los Crasherz se suben a la carreta, encuentran una fiesta donde se cayó el pastel y le dan la vuelta a toda la noche. Después, las presentaciones.",
-      vid3_alt: "Una sala llena de globos: una familia aplaude alrededor de un pastel que dice Glad You Were Born Today, con Starry y los doce Crashers formados al frente",
-      vid3_tag: "Un rescate de fiesta, la otra versión",
-      vid3_h3: "¡Sorpresa!",
-      vid3_p: "El mismo rescate, contado de otra manera. El pastel se arruinó, los Crasherz desaparecen, la sala se queda en silencio, y entonces: ¡sorpresa!",
 
       watch_kicker: "En cartelera",
       watch_h2: "Cortos",
